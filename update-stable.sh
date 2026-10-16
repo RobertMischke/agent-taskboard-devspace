@@ -95,6 +95,13 @@ done
 
 "${ROOT_DIR}/stop-stable.sh"
 
+# Optional operator step while Stable is stopped (for example a state repair that
+# must not race the running backend). Unset by default.
+if [[ -n "${STABLE_PRE_START_HOOK:-}" ]]; then
+  section "Pre-start hook"
+  "${STABLE_PRE_START_HOOK}"
+fi
+
 # ─── pull ────────────────────────────────────────────────────────────────────
 
 section "Pulling origin/main"
