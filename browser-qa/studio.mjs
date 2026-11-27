@@ -5,17 +5,26 @@
 //     --wait-for app-remote-hosts-panel --scroll-to .rh__summary --viewport 1606x1100
 // Options: --base URL (default http://localhost:4011), --viewport WxH[:dark] (repeatable,
 // default 1440x900 and 1920x1080), --scope SELECTOR (layout checks only below it),
-// --wait-for SELECTOR, --click SELECTOR (repeatable), --scroll-to SELECTOR, --settle MS.
+// --wait-for SELECTOR, --click SELECTOR (repeatable), --scroll-to SELECTOR, --settle MS,
+// --full-page 1 (screenshot of the whole page instead of the viewport),
+// --after-click MS (wait after the last --click before the checks, default 4000),
+// --token-file PATH (a file with an API bearer token; sent only to requests of --base, never
+// printed: for a view of a remote Studio that needs a signed-in caller; the page is then told
+// it has a signed-in user with --token-role, default operator, because the Studio answers
+// "not signed in" to tokens. The server still authorises every request by the token alone).
+// --alias /api/from=/api/to (repeatable): requests for the first path are sent to the second
+// one on the same base (a route the token may not call but whose data another route serves).
 // Checks per view: visible text or controls overlapping each other, content spilling
 // out of its box, nested scroll containers (a second scrollbar, with the element
 // that escapes its clipping parent and causes it), failed /api/ requests and page
 // errors. Writes screenshots and report.json to artifacts/studio-qa/<route>/.
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launchBrowser, artifactDir, createReport } from './lib.mjs';
 
 function parseArgs(argv) {
-  const o = { base: 'http://localhost:4011', views: [], clicks: [], scope: 'body', settle: 4000, positional: [] };
+  const o = { base: 'http://localhost:4011', views: [], clicks: [], aliases: [], scope: 'body', settle: 4000, positional: [] };
   for (let i = 0; i < argv.length; i++) {
     const key = argv[i];
     if (!key.startsWith('--')) { o.positional.push(key); continue; }
@@ -28,6 +37,11 @@ function parseArgs(argv) {
     else if (key === '--click') o.clicks.push(value);
     else if (key === '--scroll-to') o.scrollTo = value;
     else if (key === '--settle') o.settle = Number(value);
+    else if (key === '--full-page') o.fullPage = value !== '0';
+    else if (key === '--after-click') o.afterClick = Number(value);
+    else if (key === '--token-file') o.tokenFile = value;
+    else if (key === '--token-role') o.tokenRole = value;
+    else if (key === '--alias') o.aliases.push(value.split('='));
     else throw new Error(`unknown option ${key}`);
   }
   if (!o.views.length) o.views.push('1440x900', '1920x1080');
@@ -138,6 +152,7 @@ function auditLayout(scopeSelector) {
   return { spills, overlaps, scrollers, scopeBox: scope.getBoundingClientRect().toJSON() };
 }
 
+const bearer = o.tokenFile ? readFileSync(o.tokenFile, 'utf8').trim() : '';
 const browser = await launchBrowser();
 try {
   for (const view of o.views) {
@@ -145,6 +160,12 @@ try {
     const [width, height] = size.split('x').map(Number);
     const tag = `${size}/${theme}`;
     const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
+    if (bearer) await context.route(`${o.base}/**`, r => r.continue({ headers: { ...r.request().headers(), authorization: `Bearer ${bearer}` } }));
+    for (const [from, to] of o.aliases)
+      await context.route(url => url.origin === new URL(o.base).origin && url.pathname === from, r => r.continue({
+        url: o.base + to + new URL(r.request().url()).search, headers: { ...r.request().headers(), ...(bearer ? { authorization: `Bearer ${bearer}` } : {}) } }));
+    if (bearer) await context.route(`${o.base}/api/auth/status`, r => r.fulfill({ json: { profile: 'networked', bootstrapRequired: false, authenticated: true,
+      user: { id: 'qa-token', username: 'qa-token', displayName: 'QA token', role: o.tokenRole ?? 'operator', projects: ['*'], disabled: false, mustChangePassword: false, hasFactor: true } } }));
     const page = await context.newPage();
     const failures = new Map();
     page.on('pageerror', error => failures.set(`page error: ${error.message.slice(0, 160)}`, 1));
@@ -167,6 +188,8 @@ try {
     }
     if (o.waitFor) await page.waitForSelector(o.waitFor, { timeout: 60_000 });
     for (const selector of o.clicks) await page.click(selector);
+    // A click may open a tab whose content is loaded lazily: without this wait the screenshot shows an empty pane.
+    if (o.clicks.length) await page.waitForTimeout(o.afterClick ?? 4000);
     if (o.scrollTo) await page.locator(o.scrollTo).first().evaluate(el => el.scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(300);
 
@@ -182,7 +205,7 @@ try {
           + (s.scrollTop ? `; currently scrolled ${s.scrollTop}px, moving the view up and leaving empty space below` : ''));
     }
     for (const [message, count] of failures) report.fail(`${tag}: ${message}${count > 1 ? ` (x${count})` : ''}`);
-    await page.screenshot({ path: `${outDir}/${size}-${theme}.png` });
+    await page.screenshot({ path: `${outDir}/${size}-${theme}.png`, fullPage: !!o.fullPage });
     await context.close();
   }
 } finally { await browser.close(); }

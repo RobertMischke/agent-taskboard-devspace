@@ -8,6 +8,10 @@ Reusable headless browser checks for pages produced in this devspace (Dossiers, 
 node browser-qa/dossier.mjs <path/to/docs/.../index.html>   # one Dossier page
 node browser-qa/studio.mjs /workspace/settings/execution-hosts --scope app-remote-hosts-panel --wait-for app-remote-hosts-panel
                                                              # one Agent Studio view (Stable 4011)
+node browser-qa/studio.mjs /workspace/deployments out --base https://studio.example --token-file ~/.secrets/token.txt \
+  --alias /api/v1/projects=/api/projects --click "text=Magazine" --full-page 1
+                                                             # a remote Studio with an API token (pages that need
+                                                             # owner-only routes stay empty: use a shadow instance)
 node browser-qa/selftest.mjs                                 # after every change in this folder
 ```
 
