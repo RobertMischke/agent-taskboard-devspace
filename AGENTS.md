@@ -17,6 +17,16 @@ For project-specific rules, read the `AGENTS.md` inside the target project after
 
 ---
 
+## Operating the live Studio: studio-op
+
+The live Studio runs on runner-01 (`https://robert.omgai.dev`). Operator sessions use the product CLI `studio-op`, not private scripts (decided 06.12.2026).
+
+- Usage, install, config, commands, exit codes: `docs/operations/setup/studio-op.md` in the product repo. That file is the one place for usage knowledge; gaps found in use go there through cards.
+- Runbooks for agent sessions: the `operator` skill, `.agents/skills/operator/SKILL.md`.
+- On this laptop: the three folders live in `C:\Projects\agent-studio-operator\current` (refresh with `update.sh` there). The CLI is linked globally, the skill is linked into `~/.claude/skills/operator` and `~/.codex/skills/operator`, and the config is `~/.config/agent-studio/studio-op.json`.
+
+---
+
 ## Agent Task Processor Dev / Stable
 
 This workspace contains two side-by-side checkouts of Agent Task Processor:
