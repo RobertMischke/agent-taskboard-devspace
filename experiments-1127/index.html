@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimente der Nacht – Varianten</title>
+<style>
+:root { --bg: #f6f7f9; --surface: #ffffff; --line: #dfe3ea; --text: #14171c; --muted: #5b6472; --accent: #2c50d0; --chip: #eef1f6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101318; --surface: #171b22; --line: #2a303a; --text: #e8ebf0; --muted: #9aa4b2; --accent: #7f9cff; --chip: #212732; } }
+:root[data-theme="dark"] { --bg: #101318; --surface: #171b22; --line: #2a303a; --text: #e8ebf0; --muted: #9aa4b2; --accent: #7f9cff; --chip: #212732; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 21px; margin: 40px 0 6px; }
+h3 { font-size: 16px; margin: 0 0 4px; }
+p { margin: 0 0 10px; max-width: 80ch; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card .shot { display: block; max-height: 300px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card img { display: block; width: 100%; height: auto; }
+.card .body { padding: 14px 16px 16px; }
+.card ul { margin: 6px 0 10px; padding-left: 18px; }
+.tag { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 8px; font-size: 12px; margin: 0 6px 6px 0; font-family: ui-monospace, Consolas, monospace; }
+@media (max-width: 900px) { .grid, .grid.two { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Experimente der Nacht: Varianten zum Ansehen</h1>
+<p class="muted">Stand 27.11.2026, 10:30 UTC. Zehn Prototypen und vier Dokumente: je eine eigenständige HTML-Datei mit Beispieldaten der Nacht, nichts davon ist in die Anwendung eingearbeitet. Jeder Link öffnet die anklickbare Fassung. Alle Seiten sind ohne Fehler und ohne Netzzugriff geladen (hell, dunkel, Telefonbreite). Die vier Design-Richtungen der durchgestylten Version stehen auf einer <a href="../styled-version/index.html">eigenen Vergleichsseite</a>.</p>
+<p class="muted">Sprung: <a href="#briefing">Tagesbriefing</a> · <a href="#simulator">Simulator</a> · <a href="#entscheiden">Entscheiden und Karte lesen</a> · <a href="#ideen">Deine notierten Ideen</a> · <a href="#dokumente">Dossier-Entwürfe und Bedrohungsmodell</a> · <a href="#brauche">Was ich von dir brauche</a></p>
+
+<h2 id="briefing">Tagesbriefing für dich</h2>
+<p>Derselbe Auftrag, dreimal: zweimal als Bericht (mittlere und hohe Denkstufe, gleiches Modell) und einmal anders gedacht, als Stapel von Entscheidungen. A und B sind zugleich ein Vergleich, ob die höhere Stufe sich lohnt.</p>
+<div class="grid">
+  <section class="card"><a class="shot" href="briefing-a/report.html"><img src="shots/exp-briefing-a.png" alt="Tagesbriefing Variante A"></a><div class="body">
+    <h3>A · Bericht</h3><span class="tag">AGT-4062</span><span class="tag">gpt-6.1-sol medium</span>
+    <ul><li>Ein Satz zum Zustand, dann fünf Abschnitte: seit dem letzten Besuch, braucht dich, in deinem Auftrag, Kapazität, Risiken.</li><li>Sagt offen, welche Zahlen es nicht kennt.</li></ul>
+    <a href="briefing-a/report.html">Öffnen</a> · <a href="briefing-a/status.md">Was dafür im Produkt fehlt</a></div></section>
+  <section class="card"><a class="shot" href="briefing-b/report.html"><img src="shots/exp-briefing-b.png" alt="Tagesbriefing Variante B"></a><div class="body">
+    <h3>B · Bericht, höhere Stufe</h3><span class="tag">AGT-4063</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>Gleicher Aufbau wie A, dichter: Kontingent gegen verstrichene Zeit als Balken, Wartezeit des Layout-Fixes ausgerechnet (9 h 34 min).</li><li>Unterscheidet Messwert und Annahme im Text.</li></ul>
+    <a href="briefing-b/report.html">Öffnen</a> · <a href="briefing-b/status.md">Was dafür im Produkt fehlt</a></div></section>
+  <section class="card"><a class="shot" href="briefing-c/report.html"><img src="shots/exp-briefing-c.png" alt="Tagesbriefing Variante C"></a><div class="body">
+    <h3>C · Entscheidungen zuerst</h3><span class="tag">AGT-4073</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Fünf Entscheidungskarten, die blockierendste zuerst: Frage, Empfehlung des Operators, was dahinter wartet, was ohne Antwort passiert, Antwort-Knöpfe.</li><li>Der Bericht liegt eingeklappt darunter. Spricht dich mit „Sie" an; das ließe sich ändern.</li></ul>
+    <a href="briefing-c/report.html">Öffnen</a> · <a href="briefing-c/status.md">Was dafür im Produkt fehlt</a></div></section>
+</div>
+
+<h2 id="simulator">Pipeline-Simulator</h2>
+<p>Zwei neue Fassungen neben den beiden vom 24.11. (AGT-4025 und AGT-4026, die in Human Review liegen). Beide rechnen den 26.11. nach: 19 Karten in drei Ketten, die Überlappungsregel, ein Kettenkopf mit drei Konflikten. Die Zahlen stammen aus einem Modell, nicht aus Messungen.</p>
+<div class="grid two">
+  <section class="card"><a class="shot" href="simulator-1/report.html"><img src="shots/exp-simulator-1.png" alt="Simulator Variante 1"></a><div class="body">
+    <h3>1 · Zwei Welten nebeneinander</h3><span class="tag">AGT-4064</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>A ist der Tag, wie er war; B dieselbe Welle mit geänderten Regeln. Regler für Slots, Gate-Slots, Testzeitpunkt, Überlappungsregel, Kettenform, Konfliktbehandlung, Wartezeit auf einen Menschen.</li><li>Karten wandern sichtbar durch Ready, Coding, Review, Gate; Klick auf eine Karte zeigt ihren Weg.</li></ul>
+    <a href="simulator-1/report.html">Öffnen</a> · <a href="simulator-1/status.md">Erkenntnisse und Kalibrierung</a></div></section>
+  <section class="card"><a class="shot" href="simulator-2/report.html"><img src="shots/exp-simulator-2.png" alt="Simulator Variante 2"></a><div class="body">
+    <h3>2 · Ablaufdiagramm, das die Last trägt</h3><span class="tag">AGT-4074</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Die Pipeline als ein Diagramm: Stationen als Knoten, Schleifen als Schleifen (Fix-Runde, Konflikt-Runde, Warten auf einen Menschen). Der Engpass ist benannt und beziffert.</li><li>Tageswerte in drei Spalten: wie es war, mit den Korrekturen, eigene Einstellungen. Im Modell 6 gegen 19 Karten am Tag.</li></ul>
+    <a href="simulator-2/report.html">Öffnen</a> · <a href="simulator-2/status.md">Erkenntnisse und Kalibrierung</a></div></section>
+</div>
+
+<h2 id="entscheiden">Entscheiden und Karte lesen</h2>
+<p>Zwei Seiten, die heute am meisten Zeit kosten, neu gedacht. Beide weichen vom blauen Seitenkopf ab und nutzen einen neutralen Kopf mit warmem Akzent; das wäre beim Bau anzugleichen.</p>
+<div class="grid two">
+  <section class="card"><a class="shot" href="decision-desk/report.html"><img src="shots/exp-decision-desk.png" alt="Needs you als Entscheidungstisch"></a><div class="body">
+    <h3>Needs you als Entscheidungstisch</h3><span class="tag">AGT-4149</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Links die offenen Entscheidungen, geordnet nach der Arbeit, die eine Antwort freigibt. Rechts je Entscheidung: Frage, was dahinter wartet, Empfehlung des Operators, was ohne Antwort passiert, ein Knopf für die sichere Vorgabe.</li><li>Inhalt ist der Stand von heute früh: 15 verweigerte Abnahmen, vier Override-Karten, Launcher-Fixes, zweiter Coding-Host, Design-Richtung. Reiter für Beantwortetes und für stehende Regeln.</li></ul>
+    <a href="decision-desk/report.html">Öffnen</a> · <a href="decision-desk/status.md">Was das Produkt dafür schon hat</a></div></section>
+  <section class="card"><a class="shot" href="card-story/report.html"><img src="shots/exp-card-story.png" alt="Karten-Detail als lesbare Geschichte"></a><div class="body">
+    <h3>Karten-Detail als lesbare Geschichte</h3><span class="tag">AGT-4150</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Eine Karte von oben nach unten lesbar: Stand in einem Satz, dann Auftrag, Coding-Läufe, Review, Fix-Runden, Integration, Abnahme, Deploy. Rohdaten liegen eingeklappt darunter.</li><li>Beispiel ist AGT-4011 mit seinen vier Integrationsrunden; das Diagramm zeigt, warum drei Runden scheiterten. Unbekanntes steht als unbekannt da.</li></ul>
+    <a href="card-story/report.html">Öffnen</a> · <a href="card-story/status.md">Datenquellen je Abschnitt</a></div></section>
+</div>
+
+<h2 id="ideen">Deine notierten Ideen als Prototyp</h2>
+<p>Drei Ideen aus deinen Notizen vom 16.10., 09.11. und 17.11., gefüllt mit den echten Ergebnissen der Nacht.</p>
+<div class="grid">
+  <section class="card"><a class="shot" href="magazine/report.html"><img src="shots/exp-magazine.png" alt="Studio-Magazin"></a><div class="body">
+    <h3>Das Studio-Magazin</h3><span class="tag">AGT-4161</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Eine Ausgabe „27 November 2026": Titelseite mit den drei wichtigsten Berichten und ihren Wichtigkeitszahlen, Inhaltsverzeichnis, ein Artikel je Persona mit einer Grafik, am Ende alle offenen Entscheidungen für dich.</li><li>Ein Vortragsmodus („Present issue") zeigt die Ausgabe als Folien. Der Begleittext beschreibt das Berichtsschema, das eine Persona füllen müsste, und die Wichtigkeitsformel.</li></ul>
+    <a href="magazine/report.html">Öffnen</a> · <a href="magazine/status.md">Berichtsschema und Bauabschnitte</a></div></section>
+  <section class="card"><a class="shot" href="fact-views/report.html"><img src="shots/exp-fact-views.png" alt="Ansichten aus Fakten und Bewertungen"></a><div class="body">
+    <h3>Ansichten aus Fakten und Bewertungen</h3><span class="tag">AGT-4162</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Drei Ansichten (Backup-Bereitschaft, Kapazität heute früh, Zustand der Gates). Fakten kommen vom Produkt, das Urteil schreibt eine Persona mit Autor, Modell, Zeit, Quellen und Ablaufdatum.</li><li>Rechts steht die Spezifikation, die das Modell geliefert hat, und lässt sich ändern: ungültige Blöcke fallen sichtbar auf die Fakten zurück. Ein Schalter blendet alle Bewertungen aus.</li></ul>
+    <a href="fact-views/report.html">Öffnen</a> · <a href="fact-views/view-spec.schema.json">Schema</a> · <a href="fact-views/status.md">Faktenquellen und Kosten</a></div></section>
+  <section class="card"><a class="shot" href="fleet-glance/report.html"><img src="shots/exp-fleet-glance.png" alt="Die Flotte auf einen Blick"></a><div class="body">
+    <h3>Die Flotte auf einen Blick</h3><span class="tag">AGT-4163</span><span class="tag">gpt-6.2-astra high</span>
+    <ul><li>Drei Hosts mit Slots, Last, Warteschlange und dem Grund, warum ein freier Slot nicht genommen wird. Darunter der Fluss von Ready bis Post-Merge mit Raten und markierter Engstelle.</li><li>Zeitleiste der Nacht: was beobachtet wurde, was getan wurde, von wem, mit welcher Wirkung. Ereignisse ohne Reaktion bleiben offen markiert. Was das Produkt nicht misst, steht als „unknown" da.</li></ul>
+    <a href="fleet-glance/report.html">Öffnen</a> · <a href="fleet-glance/status.md">Was heute aufgezeichnet wird</a></div></section>
+</div>
+
+<h2 id="dokumente">Dossier-Entwürfe und Bedrohungsmodell</h2>
+<p>Vier Dokumente zum Lesen. Die drei Dossier-Entwürfe enthalten Entscheidungen, die bei dir liegen; sie sind noch nicht als Dossier im Studio angelegt.</p>
+<div class="grid two">
+  <section class="card"><div class="body">
+    <h3>Review- und Integrationskapazität: von vier auf zwanzig Merges pro Stunde</h3><span class="tag">AGT-4151</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>Die Integrationsspur schaffte in der Nacht drei bis sechs Merges pro Stunde bei acht bis zehn Lieferungen. Der Entwurf rechnet die Stufen dorthin durch.</li></ul>
+    <a href="dossier-capacity/dossier/index.html">Dossier-Entwurf</a> · <a href="dossier-capacity/report.html">Bericht</a></div></section>
+  <section class="card"><div class="body">
+    <h3>Zweiter Coding-Host</h3><span class="tag">AGT-4152</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>Was ein Host braucht, wie er eingeschrieben wird und wie Arbeit über Hosts verteilt wird. Die 24-Kern-Maschine war in der Nacht zu einem Viertel ausgelastet.</li></ul>
+    <a href="dossier-second-host/dossier/index.html">Dossier-Entwurf</a> · <a href="dossier-second-host/report.html">Bericht</a></div></section>
+  <section class="card"><div class="body">
+    <h3>Gates als Messungen</h3><span class="tag">AGT-4153</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>Zielbild nach dieser Woche: jede Stelle, an der eine Karte noch anhalten kann, ist benannt, mit automatischer Erholung und dem Rest, der bei dir bleibt.</li></ul>
+    <a href="dossier-gates/dossier/index.html">Dossier-Entwurf</a> · <a href="dossier-gates/report.html">Bericht</a> · <a href="dossier-gates/dossier/stop-census.csv">Liste der Haltepunkte</a></div></section>
+  <section class="card"><div class="body">
+    <h3>Bedrohungsmodell der Installation</h3><span class="tag">AGT-4171</span><span class="tag">gpt-6.1-sol high</span>
+    <ul><li>Werte, Akteure, Vertrauensgrenzen mit zwei Diagrammen, die zehn Angriffspfade mit dem höchsten Schaden und prüfbare Invarianten. Die Sicherheitsbefunde der Woche sind eingeordnet.</li></ul>
+    <a href="threat-model/report.html">Öffnen</a> · <a href="threat-model/threat-model.md">Als Text</a></div></section>
+</div>
+
+<h2 id="brauche">Was ich von dir brauche</h2>
+<p>Je Thema reicht ein Satz: welche Briefing-Fassung gebaut werden soll, welcher Simulator weiterverfolgt wird, und welche der fünf neuen Seiten (Entscheidungstisch, Karten-Geschichte, Magazin, Ansichten aus Fakten und Bewertungen, Flotte auf einen Blick) als Nächstes ins Produkt soll. Die Prototyp-Karten liegen in Human Review; ich nehme sie nicht selbst ab.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,656 @@
+[
+ {
+  "project": "backend.Isolated.Tests/OrchestratorApi.Isolated.Tests.csproj",
+  "dir": "backend.Isolated.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 2,
+  "cs_lines": 287,
+  "refs": [
+   "backend/OrchestratorApi.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj",
+   "task-server/TaskServer.csproj"
+  ],
+  "packages": [
+   "Microsoft.AspNetCore.Mvc.Testing",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "Xunit.SkippableFact",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "backend.Tests/OrchestratorApi.Tests.csproj",
+  "dir": "backend.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 1578,
+  "cs_lines": 469524,
+  "refs": [
+   "backend/OrchestratorApi.csproj",
+   "update-service/UpdateService.csproj",
+   "runner/AgentRunner.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj",
+   "task-server/TaskServer.csproj",
+   "operations-server/OperationsServer.csproj",
+   "orchestrator-engine/OrchestratorEngine.csproj"
+  ],
+  "packages": [
+   "Microsoft.AspNetCore.Mvc.Testing",
+   "Microsoft.Extensions.TimeProvider.Testing",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "Xunit.SkippableFact",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "backend/OrchestratorApi.csproj",
+  "dir": "backend",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 2098,
+  "cs_lines": 533658,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+   "task-server/TaskServer.csproj",
+   "contracts/Operations.Contracts/Operations.Contracts.csproj",
+   "cli-hosting/AgentStudio.CliHosting.csproj",
+   "retention/AgentStudio.Retention.csproj",
+   "tools/SilentCatchAnalyzer/SilentCatchAnalyzer.csproj",
+   "orchestration-decisions/Orchestration.Decisions.csproj"
+  ],
+  "packages": [
+   "Microsoft.AspNetCore.OpenApi",
+   "Microsoft.OpenApi",
+   "Microsoft.Data.Sqlite",
+   "SQLitePCLRaw.lib.e_sqlite3",
+   "Porta.Pty",
+   "Microsoft.CodeAnalysis.CSharp",
+   "Markdig",
+   "HtmlSanitizer",
+   "AngleSharp",
+   "Serilog.AspNetCore",
+   "Serilog.Sinks.Console",
+   "CodingAgentRunner",
+   "TokenEconomy"
+  ],
+  "internals_visible_to": [
+   "OrchestratorApi.Tests",
+   "OrchestratorApi.Isolated.Tests"
+  ],
+  "compile_include": [
+   "../cli-hosting/HostSources/ModelInvocationOutbox.cs"
+  ]
+ },
+ {
+  "project": "cli-hosting/AgentStudio.CliHosting.csproj",
+  "dir": "cli-hosting",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 14,
+  "cs_lines": 2806,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+   "orchestration-decisions/Orchestration.Decisions.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "companion/relay/CompanionRelay.csproj",
+  "dir": "companion/relay",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 3,
+  "cs_lines": 235,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "contracts/Operations.Contracts/Operations.Contracts.csproj",
+  "dir": "contracts/Operations.Contracts",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 2,
+  "cs_lines": 118,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+  "dir": "contracts/TaskServer.Contracts",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 216,
+  "cs_lines": 33496,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [
+   "OrchestratorApi.Tests"
+  ],
+  "compile_include": []
+ },
+ {
+  "project": "demo-replay-runner.Tests/DemoReplayRunner.Tests.csproj",
+  "dir": "demo-replay-runner.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 4,
+  "cs_lines": 382,
+  "refs": [
+   "demo-replay-runner/DemoReplayRunner.csproj"
+  ],
+  "packages": [
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "demo-replay-runner/DemoReplayRunner.csproj",
+  "dir": "demo-replay-runner",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 7,
+  "cs_lines": 523,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [
+   "DemoReplayRunner.Tests"
+  ],
+  "compile_include": []
+ },
+ {
+  "project": "docs/backend-cut-plan/analysis/DependencyMap.csproj",
+  "dir": "docs/backend-cut-plan/analysis",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 1,
+  "cs_lines": 1056,
+  "refs": [],
+  "packages": [
+   "Microsoft.CodeAnalysis.CSharp"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "operations-agent/OperationsAgent.csproj",
+  "dir": "operations-agent",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 5,
+  "cs_lines": 701,
+  "refs": [
+   "contracts/Operations.Contracts/Operations.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "operations-server.Tests/OperationsServer.Tests.csproj",
+  "dir": "operations-server.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 7,
+  "cs_lines": 1529,
+  "refs": [
+   "operations-server/OperationsServer.csproj",
+   "operations-agent/OperationsAgent.csproj",
+   "task-server/TaskServer.csproj"
+  ],
+  "packages": [
+   "Microsoft.AspNetCore.TestHost",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "operations-server/OperationsServer.csproj",
+  "dir": "operations-server",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 12,
+  "cs_lines": 1235,
+  "refs": [
+   "contracts/Operations.Contracts/Operations.Contracts.csproj",
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [
+   "Microsoft.Data.Sqlite",
+   "SQLitePCLRaw.lib.e_sqlite3"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "orchestration-decisions/Orchestration.Decisions.csproj",
+  "dir": "orchestration-decisions",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 103,
+  "cs_lines": 13015,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "orchestrator-engine.Tests/OrchestratorEngine.Tests.csproj",
+  "dir": "orchestrator-engine.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 13,
+  "cs_lines": 2602,
+  "refs": [
+   "orchestrator-engine/OrchestratorEngine.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj",
+   "runner/AgentRunner.csproj",
+   "task-server/TaskServer.csproj"
+  ],
+  "packages": [
+   "Microsoft.AspNetCore.Mvc.Testing",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "orchestrator-engine/OrchestratorEngine.csproj",
+  "dir": "orchestrator-engine",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 15,
+  "cs_lines": 1908,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+   "cli-hosting/AgentStudio.CliHosting.csproj",
+   "orchestration-decisions/Orchestration.Decisions.csproj"
+  ],
+  "packages": [
+   "Anthropic",
+   "Microsoft.Data.Sqlite",
+   "SQLitePCLRaw.lib.e_sqlite3"
+  ],
+  "internals_visible_to": [
+   "OrchestratorEngine.Tests"
+  ],
+  "compile_include": [
+   "../cli-hosting/HostSources/ModelInvocationOutbox.cs"
+  ]
+ },
+ {
+  "project": "retention.Tests/AgentStudio.Retention.Tests.csproj",
+  "dir": "retention.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 10,
+  "cs_lines": 862,
+  "refs": [
+   "retention/AgentStudio.Retention.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj",
+   "task-server/TaskServer.csproj"
+  ],
+  "packages": [
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "retention/AgentStudio.Retention.csproj",
+  "dir": "retention",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 9,
+  "cs_lines": 1717,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "runner.Tests/AgentRunner.Tests.csproj",
+  "dir": "runner.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 222,
+  "cs_lines": 69101,
+  "refs": [
+   "runner/AgentRunner.csproj",
+   "backend/OrchestratorApi.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj"
+  ],
+  "packages": [
+   "Microsoft.Extensions.TimeProvider.Testing",
+   "Microsoft.AspNetCore.Mvc.Testing",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "Xunit.SkippableFact",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "runner/AgentRunner.csproj",
+  "dir": "runner",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 279,
+  "cs_lines": 77527,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+   "orchestration-decisions/Orchestration.Decisions.csproj",
+   "cli-hosting/AgentStudio.CliHosting.csproj"
+  ],
+  "packages": [
+   "CodingAgentRunner",
+   "Porta.Pty",
+   "Microsoft.Data.Sqlite",
+   "SQLitePCLRaw.lib.e_sqlite3"
+  ],
+  "internals_visible_to": [
+   "OrchestratorApi.Tests",
+   "AgentRunner.Tests",
+   "TaskServer.Tests",
+   "OrchestratorEngine.Tests"
+  ],
+  "compile_include": [
+   "../backend/Features/Pipeline/MachineGateSlots.cs",
+   "../backend/Features/Pipeline/GateFairness/GateSlotFairnessPolicy.cs",
+   "../cli-hosting/HostSources/ModelInvocationOutbox.cs"
+  ]
+ },
+ {
+  "project": "scripts/operator/backend-shard-benchmark/Planner.csproj",
+  "dir": "scripts/operator/backend-shard-benchmark",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 1,
+  "cs_lines": 198,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "scripts/release/InstalledFakeCodex/InstalledFakeCodex.csproj",
+  "dir": "scripts/release/InstalledFakeCodex",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 1,
+  "cs_lines": 74,
+  "refs": [],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "setup.Tests/AgentOrchestratorSetup.Tests.csproj",
+  "dir": "setup.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 9,
+  "cs_lines": 3045,
+  "refs": [
+   "setup/AgentOrchestratorSetup.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj"
+  ],
+  "packages": [
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "setup/AgentOrchestratorSetup.csproj",
+  "dir": "setup",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 26,
+  "cs_lines": 6905,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [
+   "AgentOrchestratorSetup.Tests"
+  ],
+  "compile_include": []
+ },
+ {
+  "project": "studio-bff/StudioBff.csproj",
+  "dir": "studio-bff",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 2,
+  "cs_lines": 247,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "task-server.Tests/TaskServer.Tests.csproj",
+  "dir": "task-server.Tests",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 150,
+  "cs_lines": 47115,
+  "refs": [
+   "task-server/TaskServer.csproj",
+   "cli-hosting/AgentStudio.CliHosting.csproj",
+   "studio-bff/StudioBff.csproj",
+   "runner/AgentRunner.csproj",
+   "backend/OrchestratorApi.csproj",
+   "testsupport/AgentStudio.TestSupport.csproj"
+  ],
+  "packages": [
+   "CodingAgentRunner",
+   "Microsoft.AspNetCore.Mvc.Testing",
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "task-server/TaskServer.csproj",
+  "dir": "task-server",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 241,
+  "cs_lines": 65104,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj",
+   "contracts/Operations.Contracts/Operations.Contracts.csproj",
+   "retention/AgentStudio.Retention.csproj",
+   "cli-hosting/AgentStudio.CliHosting.csproj",
+   "orchestration-decisions/Orchestration.Decisions.csproj"
+  ],
+  "packages": [
+   "Microsoft.Diagnostics.NETCore.Client",
+   "Microsoft.Diagnostics.Tracing.TraceEvent",
+   "TokenEconomy",
+   "Microsoft.Data.Sqlite",
+   "SQLitePCLRaw.lib.e_sqlite3"
+  ],
+  "internals_visible_to": [
+   "TaskServer.Tests"
+  ],
+  "compile_include": []
+ },
+ {
+  "project": "testsupport/AgentStudio.TestSupport.csproj",
+  "dir": "testsupport",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 21,
+  "cs_lines": 2421,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [
+   "xunit",
+   "Xunit.SkippableFact",
+   "Serilog"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "tools/SilentCatchAnalyzer/SilentCatchAnalyzer.csproj",
+  "dir": "tools/SilentCatchAnalyzer",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 1,
+  "cs_lines": 50,
+  "refs": [],
+  "packages": [
+   "Microsoft.CodeAnalysis.CSharp"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "tools/dependency-map/src/DependencyMap.csproj",
+  "dir": "tools/dependency-map/src",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 7,
+  "cs_lines": 1392,
+  "refs": [],
+  "packages": [
+   "Microsoft.CodeAnalysis.CSharp.Workspaces",
+   "Microsoft.CodeAnalysis.Workspaces.MSBuild"
+  ],
+  "internals_visible_to": [
+   "DependencyMap.Tests"
+  ],
+  "compile_include": []
+ },
+ {
+  "project": "tools/dependency-map/tests/DependencyMap.Tests.csproj",
+  "dir": "tools/dependency-map/tests",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "",
+  "cs_files": 2,
+  "cs_lines": 418,
+  "refs": [
+   "tools/dependency-map/src/DependencyMap.csproj"
+  ],
+  "packages": [
+   "Microsoft.NET.Test.Sdk",
+   "xunit",
+   "xunit.runner.visualstudio"
+  ],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "tools/dispatch-replay/DispatchReplay.Host.csproj",
+  "dir": "tools/dispatch-replay",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 1,
+  "cs_lines": 2,
+  "refs": [
+   "backend/OrchestratorApi.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "tools/project-deployment-import/ProjectDeploymentImport.csproj",
+  "dir": "tools/project-deployment-import",
+  "in_sln": false,
+  "sdk": "Microsoft.NET.Sdk",
+  "output": "Exe",
+  "cs_files": 1,
+  "cs_lines": 17,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ },
+ {
+  "project": "update-service/UpdateService.csproj",
+  "dir": "update-service",
+  "in_sln": true,
+  "sdk": "Microsoft.NET.Sdk.Web",
+  "output": "",
+  "cs_files": 21,
+  "cs_lines": 4813,
+  "refs": [
+   "contracts/TaskServer.Contracts/TaskServer.Contracts.csproj"
+  ],
+  "packages": [],
+  "internals_visible_to": [],
+  "compile_include": []
+ }
+]

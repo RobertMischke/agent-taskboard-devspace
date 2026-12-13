@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Research: Pipeline world | Delivery simulator</title><link rel="icon" href="data:,"><style>
+/* Studio tokens copied from the active checkout. No external stylesheet or font. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+  
+  
+  
+  --color-orange-100: #fde9dc;
+  --color-orange-200: #f5cdb8;
+  --color-orange-300: #ecaf95;
+  --color-orange-400: #e29076;
+  --color-orange-500: #d97757; 
+  --color-orange-600: #b65f44;
+  --color-orange-700: #8d5a3d;
+  --color-orange-800: #6a4530;
+  --color-orange-900: #a8472d;
+
+  
+  
+  
+  --color-slate-50:  #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-450: #8b9bb0;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  
+  
+  
+  --color-mocha-base:     #1e1e2e; 
+  --color-mocha-mantle:   #181825; 
+  --color-mocha-crust:    #11111b;
+  --color-mocha-surface0: #313244;
+  --color-mocha-surface1: #45475a;
+  --color-mocha-surface2: #585b70;
+  --color-mocha-overlay0: #6c7086;
+  --color-mocha-overlay1: #7f849c;
+  --color-mocha-overlay2: #9399b2;
+  --color-mocha-subtext0: #a6adc8;
+  --color-mocha-subtext1: #bac2de;
+  --color-mocha-text:     #cdd6f4;
+  --color-mocha-rosewater: #f5e0dc;
+  --color-mocha-flamingo:  #f2cdcd;
+  --color-mocha-pink:      #f5c2e7;
+  --color-mocha-mauve:     #cba6f7;
+  --color-mocha-red:       #f38ba8;
+  --color-mocha-peach:     #fab387;
+  --color-mocha-yellow:    #f9e2af;
+  --color-mocha-green:     #a6e3a1;
+  --color-mocha-teal:      #94e2d5;
+  --color-mocha-sky:       #89dceb;
+  --color-mocha-sapphire:  #74c7ec;
+  --color-mocha-blue:      #89b4fa;
+  --color-mocha-lavender:  #b4befe;
+
+  
+  --color-mocha-base-0:   #0f0f1a;
+  --color-mocha-base-3:   #252537;
+
+  
+  
+  
+  --color-grey-50:  #ffffff;
+  --color-grey-100: #f8f8f8;
+  --color-grey-150: #f3f3f3;
+  --color-grey-200: #ececec;
+  --color-grey-300: #e1e1e1;
+  --color-grey-400: #d4d4d4;
+  --color-grey-500: #b4b4b4;
+  --color-grey-600: #888888;
+  --color-grey-700: #6e6e6e;
+  --color-grey-750: #626262;
+  --color-grey-800: #555555;
+  --color-grey-850: #4a4a4a;
+  --color-grey-900: #333333;
+  --color-grey-950: #1a1a1a;
+
+  
+  
+  
+  
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #116432;
+  --color-green-900: #14532d;
+  --color-green-vscode: #4ec9b0; 
+  --color-teal-700: #0f766e; 
+  --color-teal-800: #0c625c;
+
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fda4af;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #be123c;
+  --color-red-900: #7f1d1d;
+  --color-rose-500: #f43f5e;
+
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #569cd6; 
+  --color-blue-500: #3b82f6;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-sky-100:  #e0f2fe;
+  --color-sky-800:  #075985;
+  --color-sky-cppc: #89dceb;
+
+  --color-yellow-200: #f9e2af;
+  --color-yellow-300: #fcd34d;
+  --color-yellow-700: #a16207;
+  --color-yellow-vscode: #cca700;
+  --color-amber-700:  #b45309;
+  --color-amber-800:  #965009;
+  --color-amber-900:  #7b3d08;
+  --color-brown-800:  #806247;
+
+  --color-violet-300: #c4b5fd;
+  --color-violet-700: #6d28d9;
+  --color-purple-vscode: #c586c0;
+
+  
+  --color-indigo-500: #818cf8;
+  --color-sapphire:   #74c7ec;
+
+  
+  
+  
+  
+  --alpha-black-04:  rgba(0, 0, 0, 0.04);
+  --alpha-black-05:  rgba(0, 0, 0, 0.05);
+  --alpha-black-06:  rgba(0, 0, 0, 0.06);
+  --alpha-black-08:  rgba(0, 0, 0, 0.08);
+  --alpha-black-10:  rgba(0, 0, 0, 0.10);
+  --alpha-black-12:  rgba(0, 0, 0, 0.12);
+  --alpha-black-16:  rgba(0, 0, 0, 0.16);
+  --alpha-black-18:  rgba(0, 0, 0, 0.18);
+  --alpha-black-20:  rgba(0, 0, 0, 0.20);
+  --alpha-black-24:  rgba(0, 0, 0, 0.24);
+  --alpha-black-30:  rgba(0, 0, 0, 0.30);
+  --alpha-black-32:  rgba(0, 0, 0, 0.32);
+  --alpha-black-40:  rgba(0, 0, 0, 0.40);
+  --alpha-black-50:  rgba(0, 0, 0, 0.50);
+
+  --alpha-white-04:  rgba(255, 255, 255, 0.04);
+  --alpha-white-06:  rgba(255, 255, 255, 0.06);
+  --alpha-white-08:  rgba(255, 255, 255, 0.08);
+  --alpha-white-10:  rgba(255, 255, 255, 0.10);
+  --alpha-white-12:  rgba(255, 255, 255, 0.12);
+  --alpha-white-20:  rgba(255, 255, 255, 0.20);
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --shadow-100:       0 1px 2px rgba(0, 0, 0, 0.20);
+  --shadow-200:       0 2px 6px rgba(0, 0, 0, 0.30);
+  --shadow-300:       0 4px 16px rgba(0, 0, 0, 0.50);
+  --shadow-400:       0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-500:       0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --shadow-100-light: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-200-light: 0 4px 14px rgba(0, 0, 0, 0.10);
+  --shadow-300-light: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-400-light: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --shadow-500-light: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+
+
+:root {
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  
+  
+  
+  --studio-bg-titlebar:     var(--color-mocha-mantle);    
+  --studio-bg-activitybar:  var(--color-mocha-mantle);    
+  --studio-bg-sidebar:      var(--color-mocha-mantle);    
+  --studio-bg-editor:       var(--color-mocha-base-0);    
+  --studio-bg-elevated:     var(--color-mocha-base);      
+  --studio-bg-tab-active:   var(--color-mocha-base);      
+  --studio-bg-tab-inactive: var(--color-mocha-mantle);    
+  --studio-bg-hover:        var(--alpha-white-04);
+  --studio-bg-selected:     var(--color-mocha-base-3);    
+  
+  
+  
+  
+  
+  --studio-bg-surface:      var(--color-mocha-base-0);    
+  --studio-surface:         var(--studio-bg-elevated);
+  --studio-surface-muted:   color-mix(in srgb, var(--studio-fg-dim) 7%, var(--studio-bg-elevated));
+
+  
+  
+  --studio-wiki-bg:         var(--studio-bg-surface);
+  --studio-wiki-fg:         var(--studio-fg);
+  --studio-wiki-muted:      var(--studio-fg-dim);
+  --studio-wiki-soft:       var(--studio-surface-muted);
+  --studio-wiki-border:     var(--studio-border-strong);
+  --studio-wiki-link:       var(--studio-accent-3-strong);
+  --studio-wiki-gutter:     var(--studio-bg-elevated);
+
+  
+  
+  
+  
+  --studio-wiki-source-bg:              var(--studio-surface-muted);
+  --studio-wiki-source-fg:              var(--studio-text-muted);
+  --studio-wiki-source-border:          var(--studio-border-strong);
+  --studio-wiki-source-readonly-bg:     color-mix(in srgb, var(--studio-accent-3) 10%, var(--studio-bg-elevated));
+  --studio-wiki-source-readonly-fg:     var(--studio-accent-3-strong);
+  --studio-wiki-source-readonly-border: color-mix(in srgb, var(--studio-accent-3) 42%, var(--studio-border-strong));
+  --studio-wiki-source-hover-border:    color-mix(in srgb, var(--studio-accent-3) 64%, var(--studio-border-strong));
+  --studio-wiki-source-card-bg:         var(--studio-card-bg);
+  --studio-wiki-source-card-fg:        var(--studio-text-secondary);
+  --studio-wiki-source-description-fg: var(--studio-text-secondary);
+  --studio-wiki-source-card-border:     var(--studio-card-border);
+  --studio-wiki-source-label-fg:        var(--studio-text-muted);
+  --studio-wiki-source-control-bg:      var(--studio-bg-surface);
+  --studio-wiki-source-control-fg:      var(--studio-text-secondary);
+  --studio-wiki-source-control-border:  color-mix(in srgb, var(--studio-fg-dim) 58%, var(--studio-bg-surface));
+  --studio-wiki-source-control-hover:   var(--studio-accent-3-strong);
+  --studio-wiki-source-control-focus:   var(--studio-accent-3-strong);
+  --studio-wiki-source-disabled-bg:     var(--studio-surface-muted);
+  --studio-wiki-source-disabled-fg:     var(--studio-text-muted);
+  --studio-wiki-source-disabled-border: var(--studio-border-muted);
+
+  
+  
+  
+  --studio-border:        var(--alpha-white-06);
+  --studio-border-strong: var(--alpha-white-10);
+  --studio-border-muted:  color-mix(in srgb, var(--studio-fg-dim) 18%, transparent);
+  
+  
+  
+  
+  
+  --studio-tab-dot-ring:  var(--studio-border);
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-panel-content-max: 1280px;
+
+  
+  
+  
+  --studio-scrim:         rgba(2, 6, 23, 0.65);
+  --studio-scrim-soft:    var(--alpha-black-40);
+
+  
+  
+  
+  --studio-fg:        var(--color-slate-200);
+  --studio-fg-strong: var(--color-slate-50);
+  --studio-fg-dim:    var(--color-slate-400);
+  --studio-fg-muted:  var(--color-slate-450);
+  --studio-text-primary:   var(--studio-fg-strong);
+  --studio-text-secondary: var(--studio-fg);
+  --studio-text-muted:     var(--studio-fg-dim);
+
+  
+  
+  
+  --studio-accent:         var(--color-orange-500);   
+  --studio-accent-2:       var(--color-green-vscode); 
+  --studio-accent-3:       var(--color-blue-400);     
+  --studio-accent-4:       var(--color-purple-vscode);
+  --studio-accent-warn:    var(--color-yellow-vscode);
+  --studio-accent-success: var(--color-green-600);
+  --studio-accent-6:       var(--color-red-500);
+  --studio-success:        var(--studio-accent-success-strong);
+  --studio-warn:           var(--studio-accent-warn-strong);
+  --studio-error:          var(--studio-accent-6-strong);
+  --studio-mono:           var(--studio-fg-strong);
+  --studio-hash:           var(--studio-accent-success-strong);
+
+  
+  
+  
+  --studio-auto-pickup-active:  var(--studio-accent-teal);
+  --studio-auto-pickup-paused:  var(--studio-fg-dim);
+  --studio-auto-pickup-manual:  var(--studio-fg-muted);
+  --studio-auto-pickup-blocked: var(--studio-accent-warn-strong);
+
+  
+  
+  
+  
+  --studio-status-success: var(--studio-success);
+  --studio-status-warning: var(--studio-warn);
+  --studio-status-danger:  var(--studio-error);
+  --studio-status-info:    var(--studio-accent-teal);
+  --studio-status-running: var(--studio-accent-3-strong);
+  --studio-status-neutral: var(--studio-fg-dim);
+  --studio-status-compact-success: var(--studio-status-success);
+  --studio-status-compact-warning: var(--studio-status-warning);
+  --studio-status-compact-info: var(--studio-status-info);
+  --studio-status-compact-danger: var(--studio-status-danger);
+  
+  --studio-status-chip-surface: var(--studio-bg-surface);
+  --studio-board-manual-fg: var(--studio-accent);
+  --studio-board-manual-bg: color-mix(in srgb, var(--studio-accent) 12%, var(--studio-bg-editor));
+  --studio-board-manual-border: color-mix(in srgb, var(--studio-accent) 55%, transparent);
+
+  
+  --studio-live-stalled-bg: color-mix(in srgb, var(--studio-accent-warn) 8%, var(--studio-bg-elevated));
+  --studio-live-stalled-fg: var(--studio-fg-muted);
+  --studio-hold-blocked-bg: color-mix(in srgb, var(--studio-warn) 7%, var(--studio-bg-elevated));
+  --studio-hold-stalled-bg: color-mix(in srgb, var(--studio-warn) 7%, var(--studio-bg-elevated));
+  --studio-hold-muted-fg: var(--studio-fg-muted);
+  --studio-hold-mechanism-bg: color-mix(in srgb, var(--studio-fg-dim) 10%, transparent);
+
+  
+  
+  
+  
+  
+  --studio-accent-strong:         var(--color-orange-300);
+  --studio-accent-3-strong:       var(--color-blue-300);
+  --studio-accent-4-strong:       var(--color-violet-300);
+  --studio-accent-success-strong: var(--color-green-300);
+  --studio-accent-warn-strong:    var(--color-yellow-300);
+  --studio-accent-6-strong:       var(--color-red-300);
+
+  
+  
+  
+  
+  --studio-accent-teal:           var(--color-mocha-teal);
+
+  
+  
+  
+  --studio-model-sol:     var(--color-mocha-blue);
+  --studio-model-ter:     var(--color-mocha-teal);
+  --studio-model-opus:    var(--color-mocha-mauve);
+  --studio-model-sonnet:  var(--color-mocha-peach);
+  --studio-model-haiku:   var(--color-mocha-yellow);
+  --studio-model-gemini:  var(--color-mocha-pink);
+  --studio-model-openai:  var(--color-mocha-sky);
+  --studio-model-human:   var(--color-slate-300);
+  --studio-model-unknown: var(--color-slate-400);
+
+  
+  
+  
+  
+  
+  --studio-bg-running: color-mix(in srgb, var(--studio-accent-3) 14%, var(--studio-bg-elevated));
+  --shadow-running:    0 0 0 1px color-mix(in srgb, var(--studio-accent-3) 28%, transparent),
+                       0 4px 12px color-mix(in srgb, var(--studio-accent-3) 14%, transparent);
+
+  
+  
+  
+  
+  --studio-card-bg:              var(--studio-bg-elevated);
+  --studio-card-border:          var(--studio-border-strong);
+  --studio-card-border-hover:    color-mix(in srgb, var(--studio-fg-dim) 32%, transparent);
+  --studio-card-shadow:          0 1px 2px var(--alpha-black-20);
+  --studio-card-shadow-hover:    0 2px 6px var(--alpha-black-20),
+                                 0 10px 24px var(--alpha-black-40);
+  --studio-card-radius:          12px;
+  --studio-card-padding:         var(--studio-spacing-4);
+  --studio-card-section-gap:     var(--studio-spacing-3);
+  --studio-card-list-gap:        var(--studio-spacing-3);
+  
+  
+  --studio-count-height:         20px;
+  --studio-count-min-width:      22px;
+  --studio-count-radius:         10px;
+  --studio-count-padding-inline: var(--studio-spacing-2);
+  --studio-count-size:           var(--studio-lane-header-secondary-size);
+  --studio-count-bg:             var(--studio-bg-hover);
+  --studio-count-fg:             var(--studio-fg-dim);
+  --studio-card-title-size:      15px;
+  --studio-card-title-weight:    600;
+  --studio-card-title-lh:        1.35;
+  --studio-card-meta-size:       11px;
+  --studio-card-pill-height:     22px;
+  --studio-action-height-sm:     28px;
+  --studio-action-radius-sm:     6px;
+  --studio-card-pill-radius:     7px;
+  --studio-card-pill-padding-x:  var(--studio-spacing-2);
+  --studio-card-compact-padding-block: var(--studio-spacing-2);
+  --studio-card-compact-padding-inline: var(--studio-spacing-3);
+  --studio-card-compact-radius:  10px;
+  --studio-card-compact-title-size: 13px;
+  --studio-card-compact-title-lh: 1.25;
+  --studio-card-muted-bg:        color-mix(in srgb, var(--studio-fg-dim) 7%, var(--studio-bg-elevated));
+  --studio-card-muted-border:    color-mix(in srgb, var(--studio-fg-dim) 18%, transparent);
+  --studio-card-state-border:    color-mix(in srgb, var(--task-card-state-color, var(--studio-card-border)) 38%, var(--studio-card-border));
+  --studio-card-running-border:  color-mix(in srgb, var(--studio-accent-3) 58%, var(--studio-card-border));
+  --studio-card-attention-bg:    color-mix(in srgb, var(--studio-accent-6) 9%, var(--studio-bg-elevated));
+  --studio-card-attention-border: color-mix(in srgb, var(--studio-accent-6) 62%, var(--studio-card-border));
+
+  
+  
+  
+  
+  --studio-deck-panel-radius:   10px;
+  --studio-deck-panel-inset:    var(--studio-spacing-4);
+  --studio-deck-panel-gap:      var(--studio-spacing-3);
+
+  
+  
+  --studio-commit-bg:       var(--studio-card-muted-bg);
+  --studio-commit-border:   var(--studio-card-muted-border);
+  --studio-commit-fg:       var(--studio-fg);
+  --studio-commit-muted-fg: var(--studio-fg-dim);
+
+  
+  
+  --studio-on-accent: var(--color-grey-950);
+  
+  
+  --studio-tab-count-active-bg: var(--color-orange-700);
+  --studio-tab-count-active-fg: var(--color-grey-50);
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-nav-active-bg:       color-mix(in srgb, var(--studio-accent) 30%, var(--studio-bg-selected));
+  --studio-nav-active-bg-hover: color-mix(in srgb, var(--studio-accent) 38%, var(--studio-bg-selected));
+  --studio-nav-active-fg:       var(--studio-fg-strong);
+  --studio-nav-active-bar:      var(--studio-accent);
+
+  
+  
+  
+  --severity-pass:    var(--color-green-400);
+  --severity-warn:    var(--color-yellow-200);
+  --severity-high:    var(--color-mocha-red);
+  --severity-info:    var(--color-mocha-blue);
+  --severity-pending: var(--color-violet-300);
+
+  
+  
+  
+  --lane-backlog:      #9d9d9d;
+  --lane-prep:         #d1bfa5;
+  --lane-ready:        var(--color-green-vscode);
+  --lane-progress:     var(--studio-accent-warn-strong);
+  --lane-auto-review:  var(--color-yellow-200);
+  --lane-human-review: var(--color-purple-vscode);
+  --lane-escalated:    var(--studio-accent-6);
+  --lane-completed:    #5fbf80;
+  --lane-archive:      var(--studio-fg-muted);
+  --lane-failed:       var(--color-mocha-red);
+
+
+  
+  
+  --studio-board-nav-lane-ready-fg:        var(--color-slate-300);
+  --studio-board-nav-lane-ready-bg:        color-mix(in srgb, var(--studio-board-nav-lane-ready-fg) 12%, transparent);
+  --studio-board-nav-lane-ready-border:    color-mix(in srgb, var(--studio-board-nav-lane-ready-fg) 24%, transparent);
+  --studio-board-nav-lane-progress-fg:     var(--studio-accent-warn-strong);
+  --studio-board-nav-lane-progress-bg:     color-mix(in srgb, var(--studio-board-nav-lane-progress-fg) 12%, transparent);
+  --studio-board-nav-lane-progress-border: color-mix(in srgb, var(--studio-board-nav-lane-progress-fg) 24%, transparent);
+  
+  
+  
+  
+  --studio-board-nav-lane-human-review-fg: var(--lane-human-review);
+  --studio-board-nav-lane-human-review-bg: color-mix(in srgb, var(--studio-board-nav-lane-human-review-fg) 12%, transparent);
+  --studio-board-nav-lane-human-review-border: color-mix(in srgb, var(--studio-board-nav-lane-human-review-fg) 24%, transparent);
+
+  
+  
+  
+  --diff-add-bg:      rgba(34, 197, 94, 0.18);
+  --diff-add-fg:      var(--color-green-200);
+  --diff-add-text:    var(--color-slate-200);
+  --diff-add-gutter:  color-mix(in srgb, var(--studio-accent-success) 30%, transparent);
+  --diff-rem-bg:      rgba(220, 38, 38, 0.20);
+  --diff-rem-fg:      var(--color-red-200);
+  --diff-rem-text:    var(--color-slate-200);
+  --diff-rem-gutter:  color-mix(in srgb, var(--studio-accent-6) 30%, transparent);
+  --diff-hunk-bg:     rgba(56, 189, 248, 0.08);
+  --diff-hunk-fg:     var(--color-blue-300);
+
+  
+  
+  
+  
+  
+  
+  --syntax-comment:  var(--color-mocha-overlay2);
+  --syntax-keyword:  var(--color-mocha-mauve);
+  --syntax-type:     var(--color-mocha-yellow);
+  --syntax-string:   var(--color-mocha-green);
+  --syntax-number:   var(--color-mocha-peach);
+  --syntax-title:    var(--color-mocha-blue);
+  --syntax-variable: var(--color-mocha-flamingo);
+  --syntax-meta:     var(--color-mocha-teal);
+  --syntax-tag:      var(--color-mocha-sky);
+  --syntax-selector: var(--color-mocha-pink);
+
+  
+  
+  
+  
+  
+  
+  
+  --notify-surface-bg:          rgba(17, 17, 27, 0.96);
+  --notify-surface-border:      var(--alpha-white-08);
+  --notify-surface-fg:          var(--studio-fg);
+  --notify-surface-fg-strong:   var(--studio-fg-strong);
+  --notify-surface-fg-dim:      var(--studio-fg-dim);
+  --notify-icon-bg-neutral:     var(--alpha-white-06);
+  --notify-icon-fg-neutral:     var(--studio-fg-dim);
+
+  --notify-success-border:      rgba(74, 222, 128, 0.32);
+  --notify-success-icon-bg:     rgba(74, 222, 128, 0.16);
+  --notify-success-icon-fg:     var(--color-green-300);
+  --notify-success-tint:        rgba(74, 222, 128, 0.10);
+
+  --notify-info-border:         rgba(129, 140, 248, 0.32);
+  --notify-info-icon-bg:        rgba(129, 140, 248, 0.16);
+  --notify-info-icon-fg:        var(--color-mocha-lavender);
+  --notify-info-tint:           rgba(129, 140, 248, 0.10);
+
+  --notify-warning-border:      rgba(251, 191, 36, 0.32);
+  --notify-warning-icon-bg:     rgba(251, 191, 36, 0.16);
+  --notify-warning-icon-fg:     var(--color-mocha-yellow);
+  --notify-warning-tint:        rgba(251, 191, 36, 0.10);
+
+  --notify-error-border:        rgba(248, 113, 113, 0.40);
+  --notify-error-icon-bg:       rgba(248, 113, 113, 0.18);
+  --notify-error-icon-fg:       var(--color-red-300);
+  --notify-error-tint:          rgba(248, 113, 113, 0.12);
+
+  --notify-accent-border:       rgba(139, 92, 246, 0.45);
+  --notify-accent-icon-bg:      rgba(139, 92, 246, 0.18);
+  --notify-accent-icon-fg:      var(--color-violet-300);
+  --notify-accent-tint:         rgba(139, 92, 246, 0.18);
+
+  
+  
+  
+  
+  
+  --studio-tooltip-bg:     rgba(15, 17, 28, 0.96);
+  --studio-tooltip-fg:     var(--color-slate-200);
+  --studio-tooltip-fg-strong: var(--color-slate-50);
+  --studio-tooltip-fg-dim: var(--color-slate-400);
+  --studio-tooltip-link:   #7dd3fc;
+  --studio-tooltip-border: rgba(148, 163, 184, 0.28);
+
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-multiplier-fg:      var(--color-mocha-pink);
+  --studio-multiplier-fg-free: var(--severity-pass);
+
+  
+  
+  
+  
+  
+  
+  --studio-bg-overlay: var(--color-mocha-crust);
+
+  
+  
+  
+  
+  
+  
+  
+  --elevation-resting:  none;
+  --elevation-card:     var(--shadow-100);
+  --elevation-popover:  var(--shadow-200);
+  --elevation-dropdown: var(--shadow-300);
+  --elevation-modal:    var(--shadow-400);
+  --elevation-tooltip:  var(--shadow-200);
+  --elevation-floating: var(--shadow-500);
+
+  
+  
+  
+  --font-ui:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --studio-lane-header-font: var(--font-ui);
+  --studio-lane-header-primary-size: 13px;
+  --studio-lane-header-secondary-size: 11px;
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-6: 32px;
+  --studio-spacing-7: 48px;
+
+  
+  
+  
+  
+  
+  
+  
+  --studio-modal-padding:         var(--studio-spacing-5); 
+  --studio-modal-padding-body:    var(--studio-modal-padding);
+  --studio-modal-padding-header:  var(--studio-spacing-4); 
+  --studio-modal-padding-footer:  var(--studio-spacing-4); 
+  --studio-modal-padding-body-sm: var(--studio-spacing-4); 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-modal-width-lg: min(90vw, 880px);
+  --studio-modal-width-prompt: min(90vw, 820px);
+  --studio-modal-height-prompt: min(80vh, 720px);
+  --studio-modal-width-run-details: min(90vw, 680px);
+  --studio-modal-height-run-details: min(80vh, 720px);
+
+  
+  
+  
+  
+  
+  
+  --studio-measure-prose: 74ch;
+  --studio-measure-prose-wide: 116ch;
+  --studio-measure-tabular-compact: 900px;
+  --studio-measure-tabular: 960px;
+
+  
+  
+  
+  --studio-activitybar-w: 48px;
+  --studio-titlebar-h:    36px;
+  
+  
+  --studio-header-nav-h:        44px;
+  --studio-header-usage-h:      40px;
+  --studio-header-touch-row-h:  48px;
+  --studio-header-phone-h:      48px;
+  --studio-target-coarse-min:   44px;
+  --studio-tabbar-h:      36px;
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-rail-width:               36px;
+  --studio-rail-item-min-height:     28px;
+  --studio-rail-item-padding-block:  var(--studio-spacing-1);  
+  --studio-rail-item-padding-inline: var(--studio-spacing-1);  
+  --studio-rail-gap:                 var(--studio-spacing-2);  
+  --studio-rail-padding-block:       var(--studio-spacing-2);  
+  --studio-rail-padding-inline:      var(--studio-spacing-1);  
+
+  
+  
+  
+  
+  
+  --studio-rail-trailing-gutter:     var(--studio-spacing-5);  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-explorer-row-pad:     8px;   
+  --studio-explorer-row-chev:    14px;  
+  --studio-explorer-row-gap:     8px;   
+  --studio-explorer-row-glyph:   16px;  
+  --studio-explorer-row-glyph-x:
+    calc(var(--studio-explorer-row-pad) + var(--studio-explorer-row-chev) + var(--studio-explorer-row-gap)); 
+  --studio-explorer-row-name-x:
+    calc(var(--studio-explorer-row-glyph-x) + var(--studio-explorer-row-glyph) + var(--studio-explorer-row-gap)); 
+
+  
+  
+  
+  
+  
+  
+  --studio-explorer-project-indent: var(--studio-spacing-3); 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --studio-row-pad-block-compact:  3px;
+  --studio-row-pad-block-default:  6px;
+  --studio-row-pad-block-cozy:     10px;
+
+  --studio-row-pad-inline-compact: 6px;
+  --studio-row-pad-inline-default: 10px;
+  --studio-row-pad-inline-cozy:    14px;
+
+  --studio-row-gap-compact:        3px;
+  --studio-row-gap-default:        6px;
+  --studio-row-gap-cozy:           10px;
+
+  --studio-section-gap-compact:    10px;
+  --studio-section-gap-default:    16px;
+  --studio-section-gap-cozy:       24px;
+
+  
+  --studio-row-min-h-compact:      20px;
+  --studio-row-min-h-default:      24px;
+  --studio-row-min-h-cozy:         32px;
+
+  
+  --studio-row-min-h-interactive-compact: 32px;
+  --studio-row-min-h-interactive-default: 36px;
+  --studio-row-min-h-interactive-cozy:    40px;
+
+  
+  
+  --studio-row-pad-block:  var(--studio-row-pad-block-compact);
+  --studio-row-pad-inline: var(--studio-row-pad-inline-compact);
+  --studio-row-gap:        var(--studio-row-gap-compact);
+  --studio-section-gap:    var(--studio-section-gap-compact);
+  --studio-row-min-h:      var(--studio-row-min-h-compact);
+  --studio-row-min-h-interactive: var(--studio-row-min-h-interactive-compact);
+}
+
+
+
+
+[data-studio-theme='light'] {
+  
+  --studio-bg-titlebar:     var(--color-grey-150);
+  --studio-bg-activitybar:  var(--color-grey-200);
+  --studio-bg-sidebar:      var(--color-grey-100);
+  --studio-bg-editor:       var(--color-grey-50);
+  --studio-bg-elevated:     var(--color-grey-200);
+  --studio-bg-tab-active:   var(--color-grey-50);
+  --studio-bg-tab-inactive: var(--color-grey-200);
+  --studio-bg-hover:        var(--alpha-black-05);
+  --studio-bg-selected:     rgba(217, 119, 87, 0.15);
+  
+  
+  
+  --studio-bg-surface:      #ffffff;
+  --studio-surface:         var(--studio-bg-surface);
+  --studio-surface-muted:   color-mix(in srgb, var(--studio-fg-muted) 6%, var(--studio-bg-surface));
+
+  
+  
+  --studio-wiki-bg:         var(--color-grey-50);
+  --studio-wiki-fg:         var(--color-slate-900);
+  --studio-wiki-muted:      var(--color-slate-600);
+  --studio-wiki-soft:       var(--color-slate-50);
+  --studio-wiki-border:     var(--color-slate-200);
+  --studio-wiki-link:       var(--color-blue-500);
+  --studio-wiki-gutter:     var(--color-slate-50);
+
+  
+  
+  --studio-wiki-source-bg:              var(--studio-bg-sidebar);
+  --studio-wiki-source-fg:              var(--studio-text-muted);
+  --studio-wiki-source-border:          var(--studio-border);
+  --studio-wiki-source-readonly-bg:     color-mix(in srgb, var(--studio-accent) 8%, var(--studio-bg-sidebar));
+  --studio-wiki-source-readonly-fg:     var(--studio-accent-strong);
+  --studio-wiki-source-readonly-border: var(--studio-border);
+  --studio-wiki-source-hover-border:    var(--studio-border-strong);
+  --studio-wiki-source-card-bg:         var(--studio-surface-muted);
+  --studio-wiki-source-card-fg:        var(--studio-text-secondary);
+  --studio-wiki-source-description-fg: var(--studio-text-muted);
+  --studio-wiki-source-card-border:     var(--studio-border-strong);
+  --studio-wiki-source-label-fg:        var(--studio-text-muted);
+  --studio-wiki-source-control-bg:      var(--studio-bg-elevated);
+  --studio-wiki-source-control-fg:      var(--studio-text-secondary);
+  --studio-wiki-source-control-border:  var(--studio-border-strong);
+  --studio-wiki-source-control-hover:   var(--studio-accent-3-strong);
+  --studio-wiki-source-control-focus:   var(--studio-accent-3-strong);
+  --studio-wiki-source-disabled-bg:     var(--studio-surface-muted);
+  --studio-wiki-source-disabled-fg:     var(--studio-text-muted);
+  --studio-wiki-source-disabled-border: var(--studio-border-muted);
+
+  
+  --studio-border:        var(--color-grey-400);
+  --studio-border-strong: var(--color-grey-500);
+  --studio-border-muted:  color-mix(in srgb, var(--studio-fg-muted) 22%, transparent);
+  
+  
+  
+  
+  --studio-tab-dot-ring:  var(--alpha-black-50);
+
+  
+  --studio-scrim:         var(--alpha-black-40);
+  --studio-scrim-soft:    var(--alpha-black-20);
+
+  
+  --studio-fg:        var(--color-grey-900);
+  --studio-fg-strong: var(--color-grey-950);
+  --studio-fg-dim:    var(--color-grey-800);
+  --studio-fg-muted:  var(--color-grey-750);
+  --studio-text-primary:   var(--studio-fg-strong);
+  --studio-text-secondary: var(--studio-fg);
+  --studio-text-muted:     var(--studio-fg-dim);
+
+  
+  --studio-accent-warn:    var(--color-yellow-700);
+  --studio-accent-success: var(--color-green-700);
+  --studio-accent-6:       var(--color-red-700);
+
+  
+  
+  
+  
+  --studio-accent-strong:         var(--color-orange-700);
+  --studio-accent-3-strong:       var(--color-blue-700);
+  --studio-accent-4-strong:       var(--color-violet-700);
+  --studio-accent-success-strong: var(--color-green-700);
+  --studio-accent-warn-strong:    var(--color-amber-900);
+  --studio-accent-6-strong:       var(--color-red-700);
+  --studio-success:               var(--studio-accent-success-strong);
+  --studio-warn:                  var(--studio-accent-warn-strong);
+  --studio-error:                 var(--studio-accent-6-strong);
+  --studio-mono:                  var(--studio-fg-strong);
+  --studio-hash:                  var(--studio-accent-success-strong);
+
+  --studio-auto-pickup-active:  var(--studio-accent-teal);
+  --studio-auto-pickup-paused:  var(--studio-fg-dim);
+  --studio-auto-pickup-manual:  var(--studio-fg-muted);
+  --studio-auto-pickup-blocked: var(--studio-accent-warn-strong);
+
+  --studio-status-success: var(--studio-success);
+  --studio-status-warning: var(--studio-warn);
+  --studio-status-danger:  var(--studio-error);
+  --studio-status-info:    var(--studio-accent-teal);
+  --studio-status-running: var(--studio-accent-3-strong);
+  --studio-status-neutral: var(--studio-fg-dim);
+  
+  --studio-status-compact-success: var(--color-green-800);
+  --studio-status-compact-warning: var(--color-amber-800);
+  --studio-status-compact-info: var(--color-teal-800);
+  --studio-status-compact-danger: var(--color-red-900);
+  --studio-status-chip-surface: var(--studio-bg-surface);
+  --studio-board-manual-fg: var(--color-orange-800);
+  --studio-board-manual-bg: color-mix(in srgb, var(--studio-accent) 22%, var(--studio-bg-editor));
+  --studio-board-manual-border: color-mix(in srgb, var(--studio-board-manual-fg) 50%, transparent);
+
+  --studio-live-stalled-bg: color-mix(in srgb, var(--studio-accent-warn) 8%, var(--studio-bg-elevated));
+  --studio-live-stalled-fg: var(--studio-fg-muted);
+  --studio-hold-blocked-bg: color-mix(in srgb, var(--studio-warn) 7%, var(--studio-bg-elevated));
+  --studio-hold-stalled-bg: color-mix(in srgb, var(--studio-warn) 7%, var(--studio-bg-elevated));
+  --studio-hold-muted-fg: var(--studio-fg-muted);
+  --studio-hold-mechanism-bg: color-mix(in srgb, var(--studio-fg-dim) 10%, transparent);
+
+  
+  
+  
+  
+  
+  --studio-nav-active-bg:       color-mix(in srgb, var(--studio-accent) 26%, var(--studio-bg-elevated));
+  --studio-nav-active-bg-hover: color-mix(in srgb, var(--studio-accent) 34%, var(--studio-bg-elevated));
+
+  
+  --studio-accent-teal:           var(--color-teal-700);
+
+  
+  
+  
+  
+  --model-family-claude: #c2410c;
+  --model-family-codex:  #0369a1;
+  --model-family-gemini: #6d28d9;
+  --model-family-openai: #0f766e;
+
+  --studio-model-sol:     var(--color-blue-700);
+  --studio-model-ter:     var(--color-teal-700);
+  --studio-model-opus:    var(--color-violet-700);
+  --studio-model-sonnet:  var(--color-orange-700);
+  --studio-model-haiku:   var(--color-yellow-700);
+  --studio-model-gemini:  var(--color-red-800);
+  --studio-model-openai:  var(--color-sky-800);
+  --studio-model-human:   var(--color-grey-800);
+  --studio-model-unknown: var(--color-grey-700);
+
+  
+  
+  
+  
+  --studio-bg-running: color-mix(in srgb, var(--studio-accent-3) 10%, var(--studio-bg-elevated));
+  --shadow-running:    0 0 0 1px color-mix(in srgb, var(--studio-accent-3) 35%, transparent),
+                       0 4px 12px color-mix(in srgb, var(--studio-accent-3) 12%, transparent);
+
+  
+  
+  --studio-card-bg:              var(--studio-bg-surface);
+  --studio-card-border:          var(--studio-border);
+  --studio-card-border-hover:    var(--studio-border-strong);
+  --studio-card-shadow:          0 1px 2px var(--alpha-black-06);
+  --studio-card-shadow-hover:    0 2px 6px var(--alpha-black-10),
+                                 0 10px 22px var(--alpha-black-10);
+  --studio-card-muted-bg:        color-mix(in srgb, var(--studio-fg-muted) 6%, var(--studio-bg-surface));
+  --studio-card-muted-border:    color-mix(in srgb, var(--studio-fg-muted) 22%, transparent);
+  --studio-card-state-border:    color-mix(in srgb, var(--task-card-state-color, var(--studio-card-border)) 42%, var(--studio-card-border));
+  --studio-card-running-border:  color-mix(in srgb, var(--studio-accent-3) 62%, var(--studio-card-border));
+  --studio-card-attention-bg:    color-mix(in srgb, var(--studio-accent-6) 7%, var(--studio-bg-surface));
+  --studio-card-attention-border: color-mix(in srgb, var(--studio-accent-6) 58%, var(--studio-card-border));
+
+  
+  --studio-commit-bg:       var(--studio-card-muted-bg);
+  --studio-commit-border:   var(--studio-card-muted-border);
+  --studio-commit-fg:       var(--studio-fg);
+  --studio-commit-muted-fg: var(--studio-fg-dim);
+
+  
+  --severity-pass:    var(--color-green-800);
+  --severity-warn:    var(--color-amber-900);
+  --severity-high:    var(--color-red-800);
+  --severity-info:    var(--color-blue-700);
+  --severity-pending: var(--color-violet-700);
+
+  
+  --lane-backlog:      #6e6e6e;
+  --lane-prep:         var(--color-brown-800);
+  --lane-ready:        var(--color-green-700);
+  --lane-progress:     var(--studio-accent-warn-strong);
+  --lane-auto-review:  var(--color-amber-900);
+  --lane-human-review: var(--color-violet-700);
+  --lane-escalated:    var(--color-red-700);
+  --lane-completed:    var(--color-green-700);
+  --lane-archive:      var(--color-grey-850);
+  --lane-failed:       var(--color-red-700);
+
+
+  --studio-board-nav-lane-ready-fg:        var(--color-slate-600);
+  --studio-board-nav-lane-ready-bg:        color-mix(in srgb, var(--studio-board-nav-lane-ready-fg) 10%, transparent);
+  --studio-board-nav-lane-ready-border:    color-mix(in srgb, var(--studio-board-nav-lane-ready-fg) 22%, transparent);
+  --studio-board-nav-lane-progress-fg:     var(--color-amber-700);
+  --studio-board-nav-lane-progress-bg:     color-mix(in srgb, var(--studio-board-nav-lane-progress-fg) 10%, transparent);
+  --studio-board-nav-lane-progress-border: color-mix(in srgb, var(--studio-board-nav-lane-progress-fg) 22%, transparent);
+  
+  --studio-board-nav-lane-human-review-fg: var(--lane-human-review);
+  --studio-board-nav-lane-human-review-bg: color-mix(in srgb, var(--studio-board-nav-lane-human-review-fg) 10%, transparent);
+  --studio-board-nav-lane-human-review-border: color-mix(in srgb, var(--studio-board-nav-lane-human-review-fg) 22%, transparent);
+
+  
+  
+  --diff-add-bg:      var(--color-green-100);
+  --diff-add-fg:      var(--color-green-900);
+  --diff-add-text:    var(--color-green-900);
+  --diff-add-gutter:  color-mix(in srgb, var(--studio-accent-success) 50%, transparent);
+  --diff-rem-bg:      var(--color-red-100);
+  --diff-rem-fg:      var(--color-red-900);
+  --diff-rem-text:    var(--color-red-900);
+  --diff-rem-gutter:  color-mix(in srgb, var(--studio-accent-6) 50%, transparent);
+  --diff-hunk-bg:     var(--color-sky-100);
+  --diff-hunk-fg:     var(--color-sky-800);
+
+  
+  
+  
+  --syntax-comment:  var(--color-slate-500);
+  --syntax-keyword:  var(--color-violet-700);
+  --syntax-type:     var(--color-amber-700);
+  --syntax-string:   var(--color-green-700);
+  --syntax-number:   var(--color-orange-900);
+  --syntax-title:    var(--color-blue-700);
+  --syntax-variable: var(--color-red-800);
+  --syntax-meta:     var(--color-sky-800);
+  --syntax-tag:      var(--color-sky-800);
+  --syntax-selector: var(--color-violet-700);
+
+  
+  --studio-tooltip-bg:     rgba(255, 255, 255, 0.97);
+  --studio-tooltip-fg:     var(--color-grey-900);
+  --studio-tooltip-fg-strong: var(--color-grey-950);
+  --studio-tooltip-fg-dim: var(--color-grey-700);
+  --studio-tooltip-link:   var(--color-blue-700);
+  --studio-tooltip-border: rgba(0, 0, 0, 0.14);
+
+  
+  
+
+  
+  
+  
+  --studio-bg-overlay: var(--studio-bg-elevated);
+
+  
+  --elevation-card:     var(--shadow-100-light);
+  --elevation-popover:  var(--shadow-200-light);
+  --elevation-dropdown: var(--shadow-300-light);
+  --elevation-modal:    var(--shadow-400-light);
+  --elevation-tooltip:  var(--shadow-200-light);
+  --elevation-floating: var(--shadow-500-light);
+
+  
+  
+  
+  
+  
+  
+  --notify-surface-bg:          var(--studio-bg-elevated);
+  --notify-surface-border:      var(--studio-border-strong);
+  --notify-surface-fg:          var(--studio-fg);
+  --notify-surface-fg-strong:   var(--studio-fg-strong);
+  --notify-surface-fg-dim:      var(--studio-fg-muted);
+  --notify-icon-bg-neutral:     var(--alpha-black-06);
+  --notify-icon-fg-neutral:     var(--studio-fg-muted);
+
+  --notify-success-border:      rgba(21, 128, 61, 0.45);
+  --notify-success-icon-bg:     rgba(21, 128, 61, 0.14);
+  --notify-success-icon-fg:     var(--color-green-700);
+  --notify-success-tint:        rgba(21, 128, 61, 0.08);
+
+  --notify-info-border:         rgba(29, 78, 216, 0.40);
+  --notify-info-icon-bg:        rgba(29, 78, 216, 0.12);
+  --notify-info-icon-fg:        var(--color-blue-700);
+  --notify-info-tint:           rgba(29, 78, 216, 0.06);
+
+  --notify-warning-border:      rgba(180, 83, 9, 0.45);
+  --notify-warning-icon-bg:     rgba(180, 83, 9, 0.14);
+  --notify-warning-icon-fg:     var(--color-amber-700);
+  --notify-warning-tint:        rgba(180, 83, 9, 0.08);
+
+  --notify-error-border:        rgba(185, 28, 28, 0.50);
+  --notify-error-icon-bg:       rgba(185, 28, 28, 0.14);
+  --notify-error-icon-fg:       var(--color-red-700);
+  --notify-error-tint:          rgba(185, 28, 28, 0.08);
+
+  --notify-accent-border:       rgba(109, 40, 217, 0.50);
+  --notify-accent-icon-bg:      rgba(109, 40, 217, 0.14);
+  --notify-accent-icon-fg:      var(--color-violet-700);
+  --notify-accent-tint:         rgba(109, 40, 217, 0.10);
+}
+
+:root {color-scheme:dark;--motion:200ms;}
+[data-studio-theme="light"]{color-scheme:light;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--studio-bg-surface);color:var(--studio-text-primary);font:var(--studio-font-size-lg)/1.5 var(--font-ui);font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button,select,input[type=number]{min-height:36px;border:1px solid var(--studio-border-strong);border-radius:var(--studio-action-radius-sm);background:var(--studio-bg-surface);padding:var(--studio-spacing-1) var(--studio-spacing-2)}button{cursor:pointer}button:hover,select:hover{background:var(--studio-bg-hover)}button:active{background:var(--studio-bg-selected)}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--studio-accent-3-strong);outline-offset:3px}a{color:var(--studio-accent-3-strong);text-underline-offset:3px}h1{font-size:var(--studio-font-size-2xl);font-weight:800;margin:0}h2{scroll-margin-top:100px;font-size:var(--studio-font-size-xl);margin:0 0 var(--studio-spacing-2)}h3{font-size:var(--studio-font-size-lg);margin:0}p{margin:0 0 var(--studio-spacing-3);max-width:90ch}small,.muted{color:var(--studio-text-muted)}small{font-size:var(--studio-font-size-sm)}.mono{font-family:var(--font-mono)}.chrome{padding:var(--studio-spacing-3) var(--studio-spacing-5);background:var(--studio-bg-sidebar);border-bottom:1px solid var(--studio-border-muted);display:flex;align-items:center;justify-content:space-between;gap:var(--studio-spacing-3);flex-wrap:wrap}.brand{font-weight:650}.chrome nav{display:flex;gap:var(--studio-spacing-4);font-size:var(--studio-font-size-md)}main{padding:var(--studio-spacing-5);width:100%}.intro{display:flex;justify-content:space-between;align-items:start;gap:var(--studio-spacing-4);margin-bottom:var(--studio-spacing-4)}.intro p{margin-top:var(--studio-spacing-2)}.tag{display:inline-block;padding:var(--studio-spacing-1) var(--studio-spacing-2);border-radius:var(--studio-card-pill-radius);background:var(--studio-bg-hover);font-size:var(--studio-font-size-sm);white-space:nowrap}.toolbar{position:sticky;top:0;z-index:5;background:var(--studio-bg-surface);display:flex;gap:var(--studio-spacing-2);align-items:center;flex-wrap:wrap;padding:var(--studio-spacing-3) 0;border-block:1px solid var(--studio-border-muted)}.primary{background:var(--studio-accent-3-strong);color:var(--studio-bg-surface);border-color:transparent}.primary:hover{background:var(--studio-accent-3-strong);filter:brightness(.95)}.clock{font:650 var(--studio-font-size-2xl)/1.2 var(--font-mono);margin-right:var(--studio-spacing-2)}.clock small{display:block;font:var(--studio-font-size-sm)/1.5 var(--font-ui)}.toolbar .spacer{flex:1}.policy{padding:var(--studio-spacing-4) 0}.controls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--studio-spacing-3)}label{font-size:var(--studio-font-size-sm);color:var(--studio-text-muted);display:grid;gap:var(--studio-spacing-1)}label select,label input{width:100%;min-width:0;color:var(--studio-text-primary)}.policy-note{font-size:var(--studio-font-size-sm);margin:var(--studio-spacing-2) 0 0;color:var(--studio-text-muted)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:var(--studio-spacing-5)}.world{min-width:0;scroll-margin-top:100px}.world-head{display:flex;align-items:baseline;gap:var(--studio-spacing-2);flex-wrap:wrap;margin:var(--studio-spacing-2) 0}.world-head small{flex-basis:100%}.mark{width:var(--studio-count-height);height:var(--studio-count-height);display:inline-grid;place-items:center;border-radius:var(--studio-action-radius-sm);background:var(--studio-bg-hover);font-weight:700;font-size:var(--studio-font-size-sm)}.world.b .mark{outline:1px dashed var(--studio-accent-3-strong)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--studio-spacing-2);padding:var(--studio-spacing-3) 0;border-block:1px solid var(--studio-border-muted);margin-top:var(--studio-spacing-3)}.stat b{display:block;font-size:var(--studio-font-size-xl);font-weight:650}.stat span{font-size:var(--studio-font-size-sm);color:var(--studio-text-muted)}.summary{font-size:var(--studio-font-size-sm);padding:var(--studio-spacing-2) 0;min-height:42px}.board{display:flex;flex-direction:column;border-top:1px solid var(--studio-border-muted)}.lane{display:grid;grid-template-columns:108px 1fr;gap:var(--studio-spacing-2);padding:var(--studio-spacing-2) 0;border-bottom:1px solid var(--studio-border-muted);min-height:56px;scroll-margin-top:var(--studio-spacing-3)}.lane-head{padding-top:var(--studio-spacing-1)}.lane-head b{font-size:var(--studio-font-size-md)}.lane-head small{display:block;font-size:var(--studio-font-size-sm)}.cards{display:flex;flex-wrap:wrap;align-content:start;gap:var(--studio-spacing-1)}.card{min-height:32px;text-align:left;padding:var(--studio-spacing-1) var(--studio-spacing-2);border-radius:var(--studio-action-radius-sm);background:var(--studio-card-bg);border-color:var(--studio-card-border);position:relative;flex:0 1 auto;max-width:100%;font-size:var(--studio-font-size-sm);line-height:1.4;display:flex;align-items:center;gap:var(--studio-spacing-1)}.card b{font-family:var(--font-mono);font-weight:600}.card .area{color:var(--studio-text-muted);font-size:var(--studio-font-size-sm)}.card.active{color:var(--studio-accent-3-strong);background:var(--studio-bg-running)}.card.rework{color:var(--studio-accent-strong);background:color-mix(in srgb,var(--studio-accent) 8%,var(--studio-bg-surface))}.card.human{color:var(--studio-warn);background:var(--studio-hold-blocked-bg)}.card.done{color:var(--studio-text-muted)}.card.selected{outline:2px solid var(--studio-accent-3-strong);outline-offset:1px}.card .detail{display:none}.inspect .card{flex-basis:calc(50% - var(--studio-spacing-1));flex-wrap:wrap}.inspect .card .detail{display:block;width:100%;color:var(--studio-text-muted)}.empty{font-size:var(--studio-font-size-sm);color:var(--studio-text-muted);align-self:center}.util{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--studio-spacing-3);padding:var(--studio-spacing-3) 0;font-size:var(--studio-font-size-sm)}meter::-webkit-meter-bar{background:var(--studio-surface-muted);border:0}meter::-webkit-meter-optimum-value{background:var(--studio-accent-3-strong)}meter::-moz-meter-bar{background:var(--studio-accent-3-strong)}meter{display:block;width:100%;height:var(--studio-spacing-2);accent-color:var(--studio-accent-3-strong)}.quota{font-size:var(--studio-font-size-sm);padding:var(--studio-spacing-2) 0;border-top:1px solid var(--studio-border-muted)}.workspace-bottom{display:grid;grid-template-columns:1fr 1fr;gap:var(--studio-spacing-5);margin-top:var(--studio-spacing-5)}.plot{width:100%;height:auto;display:block}.plot text{font:12px var(--font-ui);fill:var(--studio-text-muted)}.plot .grid{stroke:var(--studio-border-muted);stroke-width:1}.plot .linea{stroke:var(--studio-text-secondary);fill:none;stroke-width:2}.plot .lineb{stroke:var(--studio-accent-3-strong);fill:none;stroke-width:2;stroke-dasharray:6 4}.history{max-height:210px;overflow:auto;padding:0;margin:var(--studio-spacing-2) 0;list-style:none;font-size:var(--studio-font-size-sm)}.history li{display:flex;gap:var(--studio-spacing-3);padding:var(--studio-spacing-1) 0;border-bottom:1px solid var(--studio-border-muted)}.history time{font-family:var(--font-mono);color:var(--studio-text-muted);min-width:42px}.analysis{margin-top:var(--studio-spacing-6);padding-top:var(--studio-spacing-5);border-top:1px solid var(--studio-border-muted)}.reading{max-width:100ch}.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--studio-spacing-5)}table{width:100%;border-collapse:collapse;font-size:var(--studio-font-size-md);margin:var(--studio-spacing-3) 0}th,td{text-align:right;padding:var(--studio-spacing-2);border-bottom:1px solid var(--studio-border-muted);vertical-align:top}th:first-child,td:first-child{text-align:left}thead th{color:var(--studio-text-muted);font-weight:500;background:var(--studio-surface-muted)}tbody th{font-weight:500}.findings{padding-left:var(--studio-spacing-5);margin:0}.findings li{margin-bottom:var(--studio-spacing-3)}.findings strong{color:var(--studio-text-primary)}details{padding:var(--studio-spacing-3) 0;border-bottom:1px solid var(--studio-border-muted)}summary{cursor:pointer;font-weight:600}details p,details ul{margin-top:var(--studio-spacing-3)}.source-list{display:flex;flex-wrap:wrap;gap:var(--studio-spacing-3);padding:0;list-style:none;font-size:var(--studio-font-size-md)}footer{margin-top:var(--studio-spacing-5);color:var(--studio-text-muted);font-size:var(--studio-font-size-sm)}#changeFeedback{color:var(--studio-accent-3-strong)}.forecast{background:var(--studio-surface-muted);padding:var(--studio-spacing-3);margin-top:var(--studio-spacing-4)}.section-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--studio-spacing-3);flex-wrap:wrap}.waits{font-size:var(--studio-font-size-sm);padding-top:var(--studio-spacing-2)}.waits div{display:flex;justify-content:space-between;gap:var(--studio-spacing-2);margin-bottom:var(--studio-spacing-1)}.waits span{color:var(--studio-text-muted)}.button-row{display:flex;gap:var(--studio-spacing-2);flex-wrap:wrap}.legend{display:flex;gap:var(--studio-spacing-3);font-size:var(--studio-font-size-sm);color:var(--studio-text-muted);flex-wrap:wrap;margin:var(--studio-spacing-3) 0}.overview{display:flex;gap:var(--studio-spacing-2);flex-wrap:wrap}.overview a{text-decoration:none;color:var(--studio-text-muted)}.test-result{font-family:var(--font-mono);font-size:var(--studio-font-size-sm)}
+@media(max-width:1100px){.controls{grid-template-columns:repeat(4,minmax(0,1fr))}.lane{grid-template-columns:90px 1fr}.card .area{display:none}}
+@media(max-width:700px){main{padding:var(--studio-spacing-4)}.chrome{padding:var(--studio-spacing-3) var(--studio-spacing-4)}.compare,.workspace-bottom,.analysis-grid{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{display:block}.intro .tag{margin-top:var(--studio-spacing-2)}.stats{grid-template-columns:repeat(2,1fr)}button,select,input[type=number]{min-height:44px}.card{min-height:44px}.lane{grid-template-columns:84px 1fr}.card .area{display:inline}.toolbar .spacer{display:none}.toolbar{gap:var(--studio-spacing-2)}.clock{flex:1 0 50%}.toolbar label{flex:1}.world.b{padding-top:var(--studio-spacing-4);border-top:1px solid var(--studio-border-strong)}th,td{padding:var(--studio-spacing-2) var(--studio-spacing-1);font-size:var(--studio-font-size-sm)}.inspect .card{flex-basis:100%}.analysis{margin-top:var(--studio-spacing-5)}}
+@media(prefers-reduced-motion:reduce){:root{--motion:0ms}html{scroll-behavior:auto}}
+</style><script>document.documentElement.dataset.studioTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';</script></head>
+<body><div class="chrome"><div class="brand">Agent Studio <span class="muted">/ Pipeline world</span></div><nav aria-label="Report navigation"><a href="#simulator">Simulator</a><a href="#findings">Findings</a><a href="#model">Model & evidence</a><button id="theme" aria-label="Switch color theme">Theme</button></nav></div>
+<main><header class="intro"><div><h1>Research: Twelve slots can still wait on one chain head.</h1><p class="muted">Change a delivery rule and watch the queues move. The 26 November reconstruction completes <b>4 → 7 cards</b> with overlap off and automatic conflict rounds; testing after merge lifts that to <b>12</b>.</p></div><span class="tag">Synthetic what-if · no product connection</span></header>
+<section id="simulator" aria-label="Interactive pipeline simulator">
+<div class="toolbar"><div class="clock"><span id="clock">10:30</span><small id="clockLabel">26 Nov 2026 · paused</small></div><button id="play" class="primary">Play</button><button id="step">Next event</button><button id="jump">+30 min</button><button id="finish">To 18:00</button><label>Playback<select id="speed"><option value="5">5 min / second</option><option value="20" selected>20 min / second</option><option value="60">60 min / second</option></select></label><span class="spacer"></span><button id="preset">Replay 26 November 2026</button><button id="restart">Restart B</button></div>
+<div class="policy"><div class="section-line"><h2>Change B while it runs</h2><span id="changeFeedback" role="status">A stays the reference. B starts with two changed rules.</span></div><div class="controls">
+<label>Coding slots<input id="slots" type="number" min="1" max="32" value="12"></label><label>Gate/test slots<input id="gateSlots" type="number" min="1" max="8" value="1"></label>
+<label>Test placement<select id="strategy"><option value="before">Before merge</option><option value="after">After merge</option></select></label>
+<label>Overlap rule<select id="overlap"><option value="off">Off</option><option value="serial">Serialise same area</option></select></label>
+<label>Incoming work<select id="shape"><option value="chains">Three long chains</option><option value="independent">Independent</option></select></label>
+<label>Conflicts<select id="handling"><option value="auto">Automatic round</option><option value="human">Escalate to person</option></select></label>
+<label>Person delay (min)<input id="humanDelay" type="number" min="0" max="300" value="75"></label><label>Arrivals (cards/hour)<input id="arrivalRate" type="number" min="0" max="30" step="0.5" value="0"></label>
+</div><p class="policy-note">Changes take effect at this clock. Existing work finishes; lower slot counts drain. Chain shape applies to future arrivals; Restart B applies it to the 19-card wave. Arrival 0 preserves the replay wave. <span id="drain"></span></p></div>
+<nav class="overview" aria-label="Simulation outline"><a href="#worldA">A · reference</a><a href="#worldB">B · what-if</a><a href="#journey">Card journey</a><a href="#findings">Sensitivity results</a></nav><div class="section-line"><div class="legend"><span>Blue: working</span><span>Orange: rework</span><span>Labelled tint: waiting for a person</span><span>Click a card for its journey</span></div><label>Card detail<select id="detail"><option value="overview">Overview · keys & areas</option><option value="inspect">Inspect · waits & dependencies</option></select></label></div>
+<div class="compare"><article class="world a" id="worldA"><div class="world-head"><span class="mark">A</span><h2>Serialised + human</h2><small>12 coding slots · 1 gate slot · tests before merge · 75 min per answer</small></div><div id="statsA" class="stats"></div><div id="summaryA" class="summary"></div><div id="boardA" class="board"></div><div id="utilA" class="util"></div><div id="quotaA" class="quota"></div><div id="waitA" class="waits"></div></article>
+<article class="world b" id="worldB"><div class="world-head"><span class="mark">B</span><h2 id="titleB">Overlap off + automatic</h2><small id="rulesB">Same arrivals, workloads and seed. Rules can change at any event.</small></div><div id="statsB" class="stats"></div><div id="summaryB" class="summary"></div><div id="boardB" class="board"></div><div id="utilB" class="util"></div><div id="quotaB" class="quota"></div><div id="waitB" class="waits"></div></article></div>
+<div class="forecast"><b>At the 18:00 reset, with these rules held from now</b><div id="forecast"></div><small>Done means post-merge green. Integrated cards can unlock children before tests complete. Quota is synthetic agent-minute units, never tokens or provider points.</small></div>
+<div class="workspace-bottom"><div><h2>Completed deliveries over the day</h2><p class="muted"><small>Solid A · dashed blue B. Visible history only, shared clock and scale.</small></p><svg id="chart" class="plot" viewBox="0 0 600 210" role="img" aria-label="Cumulative completed deliveries, clock hours from 08:00 to 18:00"></svg></div><section id="journey"><h2>Follow a card</h2><div id="cardInfo"></div><ol id="history" class="history" tabindex="0" aria-label="Selected card event history"></ol></section></div>
+<details><summary>Assumed workload controls & quota stress run</summary><div class="controls" style="margin-top:var(--studio-spacing-3)"><label>Run min (min)<input id="runMin" type="number" min="1" max="300" value="25"></label><label>Run mode (min)<input id="runMode" type="number" min="1" max="300" value="60"></label><label>Run max (min)<input id="runMax" type="number" min="2" max="400" value="140"></label><label>Gate duration (min)<input id="gateDuration" type="number" min="1" max="120" value="35"></label><label>Full post-test (min)<input id="postDuration" type="number" min="1" max="120" value="35"></label><label>Review fix share (0–1)<input id="fixShare" type="number" min="0" max="1" step=".01" value=".22"></label><label>Red share (0–1)<input id="redProbability" type="number" min="0" max="1" step=".01" value=".09"></label><label>Quota at next restart<input id="quota" type="number" min="20" max="10000" value="1600"></label></div><p class="policy-note">Triangular coding distribution. Reviews uniform 5–14 min, 7 slots. Rework uniform 10–30 min. Merge 3 min. Pre-tested cards get a 4 min post-merge smoke test at one quarter of the red share.</p><div class="button-row"><button id="stress">Run B with 250 quota units</button><button id="export">Download current run JSON</button><button id="check">Run three invariants</button></div><p id="testResult" class="test-result" role="status"></p></details>
+</section>
+<section class="analysis" id="findings"><h2>Problem: capacity is available, but dependencies cannot move.</h2><p class="reading">The preset has 19 cards in three chains of 7, 6 and 6. Chains A and B touch Runner; C touches Pipeline. A1 is forced to conflict three times. With serialisation, it holds Runner through coding, review, gating and each human wait. The remaining slots cannot shorten that critical path.</p><div class="analysis-grid"><div><h2>Solution to explore: shorten the path to integration.</h2><ol class="findings"><li><strong>Move full tests after merge.</strong> Alone, this raises mean throughput from 0.365 to 0.681 cards/h (+86.6%). Dependencies release earlier. Post-merge reds still require repair; integration and completion are counted separately.</li><li><strong>Turn the overlap rule off.</strong> Alone, mean throughput rises to 0.593 cards/h (+62.5%). B can progress while A1 waits for a person. This accepts more conflict exposure; it does not remove dependency checks.</li><li><strong>Use automatic conflict rounds.</strong> Alone, mean throughput rises to 0.522 cards/h (+43.0%). A1 avoids 225 min of scheduled human waiting. Rework, review and testing still consume time and quota.</li></ol><p class="muted">These are the three largest individual effects among the tested controls, averaged over 200 paired seeds. They interact: applying all three gives 1.239 cards/h (+239.5%), rather than the sum of their individual gains.</p></div><div><h2>200-seed sensitivity, 08:00–18:00</h2><table><thead><tr><th>Only this change</th><th>Done¹</th><th>Mean cards/h</th><th>Δ mean</th><th>Done p10–90²</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>4</td><td>0.365</td><td>+0.0%</td><td>2 to 5</td></tr><tr><th scope="row">Tests after merge</th><td>5</td><td>0.681</td><td>+86.6%</td><td>6 to 8</td></tr><tr><th scope="row">Overlap rule off</th><td>6</td><td>0.593</td><td>+62.5%</td><td>4 to 8</td></tr><tr><th scope="row">Automatic conflict rounds</th><td>5</td><td>0.522</td><td>+43.0%</td><td>4 to 6</td></tr><tr><th scope="row">3 gate slots</th><td>4</td><td>0.415</td><td>+13.8%</td><td>3 to 5</td></tr><tr><th scope="row">24 coding slots</th><td>4</td><td>0.365</td><td>+0.0%</td><td>2 to 5</td></tr><tr><th scope="row">5,000 quota units</th><td>4</td><td>0.365</td><td>+0.0%</td><td>2 to 5</td></tr><tr><th scope="row">Off + automatic</th><td>7</td><td>0.671</td><td>+84.0%</td><td>5 to 8</td></tr><tr><th scope="row">All three levers</th><td>12</td><td>1.239</td><td>+239.5%</td><td>11 to 14</td></tr></tbody></table><small>¹ Display seed 26112026. ² Across seeds 1–200, order-statistic bounds; these are model variation, not confidence intervals. Combined rows explicitly change multiple rules.</small></div></div>
+<p class="reading">Doubling coding slots from 12 to 24 adds <b>zero</b> completed cards across these seeds. Three gate slots improve mean throughput by 13.8%; increasing quota from 1,600 to 5,000 adds zero under the reference. In the display seed, reference coding utilisation is just 6.6%. Removing serialisation and automating conflicts raises it to 13.1%; adding post-merge testing raises it to 20.6% and leaves only 46.7 quota units before reset. The bottleneck moves.</p>
+<details open><summary>What the real product must measure before these numbers guide decisions</summary><ul class="reading"><li><b>Card and dependency events:</b> Ready arrival, dependency integration, claim, every phase start/end, publication and post-merge green. Include stable card/run IDs, project, area, timestamps and all unfinished cards.</li><li><b>Actual pools and waits:</b> time-varying coding/review/gate capacity, occupancy, cross-project contention, admission reason, overlap-lock acquisition/release and head-of-line waits.</li><li><b>Conflict exposure:</b> base commit age, review-to-integration wait, changed files, overlapping card pairs, merge order, attempt number, resolution duration, escalation/answer timestamps and automatic success rate. Fit the hazard by exposure instead of assuming a universal probability.</li><li><b>Review and test loops:</b> duration distributions by run kind, fix-round share, gate/batch/window policy, red attribution, flakes versus regressions, repair scope and time to restored green.</li><li><b>Quota receipts:</b> provider/model usage at run start/end, reservation and refund semantics, reset windows, model fallback and all four token counters. Synthetic agent-minutes cannot be converted to real quota points without those records.</li><li><b>Replay fit:</b> obtain the actual 26 November event trace and measured settings. Compare throughput, queue ages, unfinished-card age, lead-time distribution and usage on multiple held-out days, including cross-project load. The Dossier proposes 15% throughput, 25% median gate-wait and 20% USD tolerances. This prototype has no measured fit.</li></ul></details>
+</section>
+<section class="analysis" id="model"><h2>Model & evidence</h2><p class="reading">This is a research prototype with its own simplified rules. It follows the Dossier's per-card discrete events, phases, first pass, fix round, sync/conflict round, repair, quota window and card journey vocabulary. It does not call or reproduce the production decision library. The Dossier recommends a backend engine on those policies and explicitly says prototype code should not be ported (PS-D1, PS-D12).</p>
+<details><summary>Exact assumptions, metric definitions and live-change semantics</summary><ul class="reading"><li><b>Replay scope:</b> synthetic scenario from the task's supplied constraints, not a historical trace. 19 arrivals at 08:00, no further arrivals, chains by card number modulo three, two coarse code areas. Reset is assumed at 18:00. User-specified facts are 12 slots, 19 cards, three chains and the three-conflict head; all remaining numerical parameters are assumptions inspired by Dossier ranges.</li><li><b>Event engine:</b> the clock jumps between arrival, coding, review, gate, merge, human answer, post-test and reset events. Playback speed changes only presentation. The pure <code>Pipeline.evolve(state, until, patch)</code> returns a new state; <code>simulate(config, seed, horizon, changes)</code> replays a whole run. Counter-based seeded draws are keyed by card, round and purpose to pair the workload across strategies.</li><li><b>Conflict probability:</b> at each integration attempt, <code>min(.85, .035 + .0012 × delivery wait minutes + .11 × (other active same-area cards + same-area merges since the coding base))</code>. Delivery wait begins at the latest review pass. It includes time in gates. A1 overrides this hazard to exactly three conflicts, then succeeds. A human answer schedules a 10–30 min sync round; automatic handling skips that human wait. Each round returns through review and the selected test path.</li><li><b>Reds and repair:</b> full test red probability 9%, independent by attempt. A pre-merge red causes a fix round. A post-merge red sends the same delivery through repair, review and retest. The original integration timestamp stays intact, so children can continue. No project-wide freeze, isolation, batch window, stale-verdict loop, revert or new repair card is modelled.</li><li><b>Overlap lock:</b> from first coding admission until integration, including waits and conflict rounds. Same-area serialisation blocks new coding admissions. Turning it on does not cancel work already in flight. Merged repairs do not acquire a lock. Dependencies only release at integration.</li><li><b>Quota:</b> 1,600 synthetic units per 600 min; coding costs its duration up front and each review costs 2 units. Tests, merges and human waits cost none. Insufficient balance blocks new coding/review admissions; admitted work finishes. Remaining units can be too small to admit the next job. At reset the unused balance is recorded before refill. The forecast reports that balance, even when work starts at reset.</li><li><b>Metrics:</b> throughput = post-merge-green cards / elapsed hours including idle time; lead time = Ready arrival to final green. Median/p90 use linear interpolation over completed cards only. Unfinished counts are shown: those lead-time percentiles are censored and must not be read as the wave's final latency. Utilisation integrates busy slot-minutes / available slot-minutes since 08:00. Gate includes pre- and post-tests. Wait figures are accumulated card-minutes and the three largest primary causes are shown.</li><li><b>Live changes:</b> B changes at the current clock; A stays fixed. Running durations and answers already scheduled do not change. Choosing automatic handling releases current human waits immediately. New placement rules route tests not yet started; a passed pre-test is retained for that round. Lower capacity drains in-flight work before admitting again. Shape affects only future cards; changing arrival rate replaces the next exponential inter-arrival event. Restart B restarts both clocks at 08:00, preserves B controls, and rebuilds the wave. Quota capacity changes only at restart or reset.</li></ul></details>
+<details><summary>Verification and known limits</summary><p id="verificationText">Seeded regression and browser verification are linked below. Tests exercise dependencies, pools and reproducibility across chain, independent, quota, streaming and live-change scenarios. The HTML runs fully offline; supporting files are for audit only.</p><p class="reading">This prototype compresses file overlap into two areas and assumes independent durations and failures. No tokens, currency, historical accuracy or forecast precision are claimed. Automatic resolution is assumed to complete after rework; the model does not measure whether an agent can resolve a real conflict correctly. A stable-horizon throughput gain can coincide with a higher completed-card lead time because more slow cards finish.</p></details>
+<ul class="source-list"><li><a href="status.md">Research findings & calibration plan</a></li><li><a href="source-notes.md">Repository sources & provenance</a></li><li><a href="measurements.json">All measured scenarios</a></li><li><a href="measure.mjs">Measurement script</a></li><li><a href="test.mjs">Invariant test script</a></li><li><a href="test-output.txt">Test results</a></li><li><a href="core.js">Pure simulation source</a></li><li><a href="build.py">Report builder</a></li><li><a href="browser-test.mjs">Browser checks</a></li><li><a href="browser-results.json">Browser results</a></li><li><a href="visual-review.md">Visual review & screenshots</a></li></ul>
+<details><summary>Screenshot evidence, both visual rounds and interactive states</summary><ul class="source-list"><li><a href="visual/round1--mocked-desktop-light.png">round1 desktop light</a></li><li><a href="visual/round1--mocked-desktop-dark.png">round1 desktop dark</a></li><li><a href="visual/round1--mocked-phone-light.png">round1 phone light</a></li><li><a href="visual/round1--mocked-phone-dark.png">round1 phone dark</a></li><li><a href="visual/round1--mocked-capture.json">round1 capture checks</a></li><li><a href="visual/round2--mocked-desktop-light.png">round2 desktop light</a></li><li><a href="visual/round2--mocked-desktop-dark.png">round2 desktop dark</a></li><li><a href="visual/round2--mocked-phone-light.png">round2 phone light</a></li><li><a href="visual/round2--mocked-phone-dark.png">round2 phone dark</a></li><li><a href="visual/round2--mocked-capture.json">round2 capture checks</a></li><li><a href="visual/replay-1440-light--mocked.png">replay-1440-light</a></li><li><a href="visual/replay-1440-dark--mocked.png">replay-1440-dark</a></li><li><a href="visual/replay-phone-light--mocked.png">replay-phone-light</a></li><li><a href="visual/replay-phone-dark--mocked.png">replay-phone-dark</a></li><li><a href="visual/quota-stress-desktop-light--mocked.png">quota-stress-desktop-light</a></li></ul></details><footer>Research: AGT-4064 · 27 November 2026 · No source files changed. No product services, network requests, model calls or runtime dependencies. Open this file directly in a browser.</footer></section></main>
+<script id="simulation-core">/* Research prototype only. Pure seeded model, independent of the DOM and Studio policies. */
+const Pipeline = (() => {
+  const defaults = {slots:12, gateSlots:1, reviewSlots:7, strategy:'before', overlap:'serial', shape:'chains', handling:'human', humanDelay:75, arrivalRate:0, wave:19, runMin:25, runMode:60, runMax:140, reviewMin:5, reviewMax:14, fixShare:.22, gateDuration:35, mergeDuration:3, postDuration:35, redProbability:.09, baseConflict:.035, waitRisk:.0012, areaRisk:.11, quota:1600, reset:600, forcedHead:true};
+  // Counter-based draws preserve the same card's random workload across strategies.
+  function draw(seed, key) {
+    let h=(seed>>>0)^2166136261;
+    for(const c of key) {h^=c.charCodeAt(0); h=Math.imul(h,16777619);}
+    h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;
+    return ((h>>>0)+.5)/4294967296;
+  }
+  function init(config={}, seed=26112026) {
+    const cfg={...defaults,...config};
+    const s={t:0,seed,cfg,cards:[],events:[],serial:0,nextId:0,quota:cfg.quota,quotaAtReset:null,resets:[],merges:[],log:[],audit:[],busy:{code:0,review:0,gate:0,merge:0},capacity:{code:0,review:0,gate:0,merge:0},wait:{},changes:[]};
+    schedule(s,cfg.reset,'reset',null);
+    for(let i=0;i<cfg.wave;i++) arrive(s);
+    nextArrival(s); dispatch(s);return s;
+  }
+  function schedule(s,t,kind,id) {s.events.push({t,kind,id,seq:s.serial++});}
+  function note(s,c,label) {s.log.push({t:s.t,id:c?.id??null,label});}
+  function move(s,c,phase,label) {c.phase=phase;c.since=s.t;c.history.push({t:s.t,phase,label});note(s,c,label);}
+  function arrive(s) {
+    const n=s.nextId++,chain=n%3,position=Math.floor(n/3)+1;
+    const c={id:n,key:String.fromCharCode(65+chain)+position,area:chain===2?'Pipeline':'Runner',dep:s.cfg.shape==='chains'&&n>=3?n-3:null,arrived:s.t,phase:'ready',since:s.t,history:[],round:0,conflicts:0,reviewRound:0,postRound:0,preRound:0,lock:false,integrated:null,done:null,base:s.t,deliveryReady:null,reason:'',workKind:'first pass'};
+    s.cards.push(c);move(s,c,'ready','Arrived in Ready');
+  }
+  function nextArrival(s) {if(s.cfg.arrivalRate>0)schedule(s,s.t-60*Math.log(draw(s.seed,'arrival:'+s.nextId+':'+s.t))/s.cfg.arrivalRate,'arrival',null);}
+  const count=(s,p)=>s.cards.filter(c=>c.phase===p).length;
+  const activeCode=s=>count(s,'coding');
+  const activeGate=s=>count(s,'gate')+count(s,'post');
+  function triangular(s,c) {const {runMin:a,runMode:m,runMax:b}=s.cfg,u=draw(s.seed,c.id+':duration');const f=(m-a)/(b-a);return u<f?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m));}
+  function workDuration(s,c){return c.round===0?triangular(s,c):10+20*draw(s.seed,c.id+':rework:'+c.round);}
+  function codeReason(s,c) {
+    if(c.dep!==null&&s.cards[c.dep].integrated===null)return 'Dependency '+s.cards[c.dep].key+' not integrated';
+    if(s.cfg.overlap==='serial'&&s.cards.some(x=>x.id!==c.id&&x.lock&&x.area===c.area))return 'Same-area lock: '+c.area;
+    if(activeCode(s)>=s.cfg.slots)return 'Coding slot';
+    if(s.quota+1e-8<workDuration(s,c))return 'Quota until reset';
+    return '';
+  }
+  function dispatch(s) {
+    // Rework first, FIFO within each class. Slots lowered below occupancy drain naturally.
+    const queued=s.cards.filter(c=>['ready','rework'].includes(c.phase)).sort((a,b)=>(a.phase==='ready')-(b.phase==='ready')||a.since-b.since||a.id-b.id);
+    for(const c of queued) {
+      c.reason=codeReason(s,c);if(c.reason)continue;
+      const duration=workDuration(s,c);s.quota-=duration;c.lock=c.integrated===null;c.base=s.t;c.start=s.t;c.end=s.t+duration;
+      move(s,c,'coding',c.workKind+' · '+duration.toFixed(1)+' min');schedule(s,c.end,'codeDone',c.id);
+    }
+    for(const c of s.cards.filter(c=>c.phase==='reviewWait')) {
+      c.reason=count(s,'review')>=s.cfg.reviewSlots?'Review slot':s.quota<2?'Quota until reset':'';
+      if(c.reason)continue;s.quota-=2;
+      const duration=s.cfg.reviewMin+(s.cfg.reviewMax-s.cfg.reviewMin)*draw(s.seed,c.id+':reviewDuration:'+c.reviewRound);
+      c.start=s.t;c.end=s.t+duration;move(s,c,'review','Review round '+(c.reviewRound+1));schedule(s,c.end,'reviewDone',c.id);
+    }
+    // Placement changes apply to tests not yet started. A passed pre-test stays valid for this round.
+    for(const c of s.cards.filter(c=>['gateWait','mergeWait'].includes(c.phase))) {
+      if(s.cfg.strategy==='after'&&c.phase==='gateWait')move(s,c,'mergeWait','Pre-merge test skipped by policy');
+      else if(s.cfg.strategy==='before'&&c.phase==='mergeWait'&&!c.prePassed)move(s,c,'gateWait','Pre-merge test required by policy');
+    }
+    for(const c of s.cards.filter(c=>['postWait','gateWait'].includes(c.phase)).sort((a,b)=>a.since-b.since||a.id-b.id)) {
+      c.reason=activeGate(s)>=s.cfg.gateSlots?'Gate/test slot':'';if(c.reason)continue;
+      const post=c.phase==='postWait',duration=post?(c.prePassed?4:s.cfg.postDuration):s.cfg.gateDuration;
+      c.start=s.t;c.end=s.t+duration;move(s,c,post?'post':'gate',post?'Post-merge test':'Pre-merge gate');schedule(s,c.end,post?'postDone':'gateDone',c.id);
+    }
+    if(count(s,'merging')===0) {
+      const c=s.cards.filter(c=>c.phase==='mergeWait').sort((a,b)=>a.since-b.since||a.id-b.id)[0];
+      if(c){c.start=s.t;c.end=s.t+s.cfg.mergeDuration;move(s,c,'merging','Serial integration');schedule(s,c.end,'mergeDone',c.id);}
+    }
+    for(const c of s.cards) {
+      if(c.phase==='mergeWait')c.reason='Serial integration lane';
+      if(c.phase==='human')c.reason='Person answers at minute '+Math.round(c.end);
+    }
+    s.audit.push({t:s.t,code:activeCode(s),codeCapacity:Math.max(s.cfg.slots,activeCode(s)),codeTarget:s.cfg.slots,review:count(s,'review'),reviewCapacity:s.cfg.reviewSlots,gate:activeGate(s),gateCapacity:Math.max(s.cfg.gateSlots,activeGate(s)),gateTarget:s.cfg.gateSlots,merge:count(s,'merging')});
+  }
+  function rework(s,c,kind) {c.round++;c.workKind=kind;c.prePassed=false;move(s,c,'rework',kind+' requested');}
+  function handle(s,e) {
+    const c=e.id===null?null:s.cards[e.id];
+    switch(e.kind) {
+      case 'arrival':arrive(s);nextArrival(s);break;
+      case 'reset':s.quotaAtReset=s.quota;s.resets.push({t:s.t,left:s.quota});s.quota=s.cfg.quota;note(s,null,'Quota reset');schedule(s,s.t+s.cfg.reset,'reset',null);break;
+      case 'codeDone':move(s,c,'reviewWait','Coding complete; waiting for review');break;
+      case 'reviewDone':{
+        const failed=draw(s.seed,c.id+':reviewFix:'+c.reviewRound++)<s.cfg.fixShare;
+        if(failed)rework(s,c,'fix round');
+        else {c.deliveryReady=s.t;move(s,c,s.cfg.strategy==='before'?'gateWait':'mergeWait','Review passed');}break;
+      }
+      case 'gateDone':
+        if(draw(s.seed,c.id+':preRed:'+c.preRound++)<s.cfg.redProbability)rework(s,c,'red gate fix');
+        else {c.prePassed=true;move(s,c,'mergeWait','Gate green');}break;
+      case 'mergeDone':{
+        const others=s.cards.filter(x=>x.id!==c.id&&x.area===c.area&&x.lock).length;
+        const merged=s.merges.filter(x=>x.area===c.area&&x.t>c.base).length;
+        const age=Math.max(0,s.t-c.deliveryReady);
+        let probability=Math.min(.85,s.cfg.baseConflict+s.cfg.waitRisk*age+s.cfg.areaRisk*(others+merged));
+        const forced=s.cfg.forcedHead&&c.id===0;
+        if(forced)probability=c.conflicts<3?1:0;
+        c.lastRisk={probability,age,others,merged};
+        if(draw(s.seed,c.id+':conflict:'+c.conflicts+':'+c.round)<probability) {
+          c.conflicts++;note(s,c,'Conflict '+c.conflicts+' · p='+probability.toFixed(3));
+          if(s.cfg.handling==='human') {c.start=s.t;c.end=s.t+s.cfg.humanDelay;move(s,c,'human','Conflict escalated to a person');schedule(s,c.end,'humanDone',c.id);}
+          else rework(s,c,'automatic conflict round');
+        } else {
+          c.integrated=s.t;c.lock=false;s.merges.push({id:c.id,t:s.t,area:c.area});move(s,c,'postWait','Integrated; post-merge test queued');
+        }break;
+      }
+      case 'humanDone':rework(s,c,'person-assisted conflict round');break;
+      case 'postDone':
+        if(draw(s.seed,c.id+':postRed:'+c.postRound++)<s.cfg.redProbability*(c.prePassed?.25:1)) {c.postRepair=true;rework(s,c,'post-merge repair');}
+        else {c.done=s.t;move(s,c,'done','Post-merge green; Done');}break;
+    }
+    // A merged card's repair is tested again without a second integration/dependency release.
+    if(e.kind==='reviewDone'&&c.postRepair&&['gateWait','mergeWait'].includes(c.phase)) {c.postRepair=false;move(s,c,'postWait','Repair reviewed; retest merged card');}
+  }
+  function accrue(s,to) {
+    const dt=to-s.t;
+    const values={code:activeCode(s),review:count(s,'review'),gate:activeGate(s),merge:count(s,'merging')};
+    const caps={code:Math.max(s.cfg.slots,values.code),review:s.cfg.reviewSlots,gate:Math.max(s.cfg.gateSlots,values.gate),merge:1};
+    for(const k of Object.keys(values)){s.busy[k]+=dt*values[k];s.capacity[k]+=dt*caps[k];}
+    for(const c of s.cards)if(['ready','rework','reviewWait','gateWait','mergeWait','postWait','human'].includes(c.phase)){const reason=c.reason||c.phase;s.wait[reason]=(s.wait[reason]||0)+dt;}
+    s.t=to;
+  }
+  function evolve(input, until, patch=null) {
+    if(until<input.t)throw new Error('Clock cannot go backwards');
+    const s=JSON.parse(JSON.stringify(input));
+    if(patch) {
+      s.cfg={...s.cfg,...patch};s.changes.push({t:s.t,patch});note(s,null,'Rules changed: '+Object.keys(patch).join(', '));
+      if('arrivalRate' in patch){s.events=s.events.filter(e=>e.kind!=='arrival');nextArrival(s);}
+      // A change to human handling affects the current waiting person as well as new conflicts.
+      if(patch.handling==='auto')for(const c of s.cards.filter(c=>c.phase==='human')){s.events=s.events.filter(e=>!(e.id===c.id&&e.kind==='humanDone'));rework(s,c,'automatic conflict round');}
+      dispatch(s);
+    }
+    for(let guard=0;guard<100000;guard++){
+      s.events.sort((a,b)=>a.t-b.t||a.seq-b.seq);
+      if(!s.events.length||s.events[0].t>until)break;
+      const e=s.events.shift();accrue(s,e.t);handle(s,e);dispatch(s);
+      if(guard===99999)throw new Error('Event limit exceeded');
+    }
+    accrue(s,until);return s;
+  }
+  function simulate(config={},seed=26112026,until=600,changes=[]) {
+    let s=init(config,seed);
+    for(const change of changes.slice().sort((a,b)=>a.t-b.t)){if(change.t>until)break;s=evolve(s,change.t);s=evolve(s,s.t,change.patch);}
+    return evolve(s,until);
+  }
+  function percentile(a,p){if(!a.length)return null;const b=a.slice().sort((a,b)=>a-b),x=(b.length-1)*p,i=Math.floor(x);return b[i]+(b[Math.ceil(x)]-b[i])*(x-i);}
+  function metrics(s) {
+    const done=s.cards.filter(c=>c.done!==null),leads=done.map(c=>c.done-c.arrived);
+    return {done:done.length,integrated:s.cards.filter(c=>c.integrated!==null).length,arrived:s.cards.length,throughput:s.t?done.length/(s.t/60):0,p50:percentile(leads,.5),p90:percentile(leads,.9),unfinished:s.cards.length-done.length,conflicts:s.cards.reduce((a,c)=>a+c.conflicts,0),quotaLeft:s.quota,quotaAtReset:s.quotaAtReset,util:Object.fromEntries(Object.keys(s.busy).map(k=>[k,s.capacity[k]?s.busy[k]/s.capacity[k]:0])),wait:s.wait};
+  }
+  return {defaults,init,evolve,simulate,metrics,draw};
+})();
+if(typeof globalThis!=='undefined')globalThis.Pipeline=Pipeline;
+</script>
+<script id="interface">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),P=Pipeline,HORIZON=600,seed=26112026;
+const phases=[['Ready',['ready','rework']],['Coding',['coding']],['Review',['reviewWait','review']],['Gate',['gateWait','gate']],['Integration',['mergeWait','merging','human']],['Post-merge',['postWait','post']],['Done',['done']]];
+const fields=['slots','gateSlots','strategy','overlap','shape','handling','humanDelay','arrivalRate','runMin','runMode','runMax','gateDuration','postDuration','fixShare','redProbability','quota'];
+const numeric=new Set(fields.filter(k=>!['strategy','overlap','shape','handling'].includes(k)));
+let a,b,forecastA,forecastB,playing=false,selected={world:'A',id:0},timer=null;
+const fmt=(v,n=0)=>v===null?'pending':Number(v).toFixed(n),clock=t=>{const m=Math.floor(480+t);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function cfg(){return Object.fromEntries(fields.map(k=>[k,numeric.has(k)?Number($(k).value):$(k).value]));}
+function setControls(c){for(const k of fields)$(k).value=c[k];}
+function pause(){playing=false;$('play').textContent='Play';clearInterval(timer);timer=null;}
+function forecasts(){forecastA=P.evolve(a,HORIZON);forecastB=P.evolve(b,HORIZON);}
+function reset(time=0,custom=null){pause();a=P.init({},seed);b=P.init(custom||{overlap:'off',handling:'auto'},seed);setControls(b.cfg);a=P.evolve(a,time);b=P.evolve(b,time);selected={world:'A',id:0};forecasts();render();}
+function advance(to){to=Math.min(HORIZON,to);a=P.evolve(a,to);b=P.evolve(b,to);if(to>=HORIZON)pause();render();}
+function laneCapacity(s,index){if(index===1)return s.cards.filter(c=>c.phase==='coding').length+'/'+s.cfg.slots+' coding';if(index===2)return s.cards.filter(c=>c.phase==='review').length+'/'+s.cfg.reviewSlots+' review';if(index===3)return s.cards.filter(c=>['gate','post'].includes(c.phase)).length+'/'+s.cfg.gateSlots+' test pool';if(index===4)return s.cards.filter(c=>c.phase==='merging').length+'/1 merge';return '';}
+function primaryWait(c){return c.reason||({ready:'Ready for coding',rework:'Rework queued',gateWait:'Gate/test slot',postWait:'Gate/test slot',reviewWait:'Review slot'}[c.phase])||'';}
+function board(s,key){
+ const owner=$('board'+key);if(!owner.children.length)phases.forEach(([name],i)=>{const row=document.createElement('div');row.className='lane';row.id='lane'+key+i;row.innerHTML='<div class="lane-head"></div><div class="cards"></div>';owner.append(row);});
+ const validIds=new Set(s.cards.map(c=>String(c.id)));for(const el of owner.querySelectorAll('.card'))if(!validIds.has(el.dataset.id))el.remove();
+ const old=new Map([...owner.querySelectorAll('.card')].map(el=>[el.dataset.id,{el,rect:el.getBoundingClientRect()}]));
+ const previousRects=new Map([...old].map(([id,item])=>[id,item.rect]));
+ phases.forEach(([name,list],i)=>{const row=owner.children[i],cards=s.cards.filter(c=>list.includes(c.phase)),target=row.children[1];row.children[0].innerHTML='<b>'+name+' <span class="muted">'+cards.length+'</span></b><small>'+laneCapacity(s,i)+'</small>';
+ target.querySelector('.empty')?.remove();
+ for(const c of cards){let el=old.get(String(c.id))?.el;if(!el){el=document.createElement('button');el.dataset.id=c.id;el.onclick=()=>{selected={world:key,id:c.id};render();};}
+ const wait=primaryWait(c),isActive=['coding','review','gate','post','merging'].includes(c.phase),isRework=c.round>0&&c.phase!=='done';
+ el.className='card'+(isActive?' active':'')+(isRework?' rework':'')+(c.phase==='human'?' human':'')+(c.phase==='done'?' done':'')+(selected.world===key&&selected.id===c.id?' selected':'');
+ const meta=c.phase==='human'?'person':isActive?Math.max(0,c.end-s.t).toFixed(0)+'m':c.phase==='done'?'green':c.dep!==null&&s.cards[c.dep].integrated===null?'←'+s.cards[c.dep].key:'';
+ el.innerHTML='<b>'+c.key+'</b> <span class="area">'+c.area+'</span> <span>'+meta+'</span><span class="detail">'+(c.dep===null?'Independent head':'Needs '+s.cards[c.dep].key)+' · '+(wait||c.workKind)+' · '+fmt(s.t-c.since)+' min</span>';
+ el.title=c.key+' · '+c.area+' · '+c.phase+' · '+(wait||c.workKind)+' · in phase '+fmt(s.t-c.since)+' min';el.setAttribute('aria-label',el.title);target.append(el);
+ }
+ if(!cards.length)target.innerHTML='<span class="empty">No cards</span>';
+ });
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const el of owner.querySelectorAll('.card')){const prev=previousRects.get(el.dataset.id),next=el.getBoundingClientRect();if(prev&&(Math.abs(prev.x-next.x)>1||Math.abs(prev.y-next.y)>1))el.animate([{transform:`translate(${prev.x-next.x}px,${prev.y-next.y}px)`},{transform:'translate(0,0)'}],{duration:200,easing:'ease-out'});}
+}
+function world(s,key,forecast){const m=P.metrics(s);$('stats'+key).innerHTML=[['Done / arrived',m.done+' / '+m.arrived],['Cards / hour',fmt(m.throughput,2)],['Lead p50',m.p50===null?'Pending':fmt(m.p50)+' min'],['Lead p90',m.p90===null?'Pending':fmt(m.p90)+' min']].map(([l,v])=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>').join('');
+ const human=s.cards.filter(c=>c.phase==='human'),blocked=s.cards.filter(c=>['ready','rework'].includes(c.phase)&&primaryWait(c).startsWith('Dependency')).length;
+ $('summary'+key).textContent=m.integrated+' integrated · '+m.unfinished+' unfinished · '+m.conflicts+' conflicts · '+blocked+' waiting on dependencies'+(human.length?' · '+human.map(c=>c.key+' waits for a person ('+fmt(c.end-s.t)+' min)').join(', '):'');
+ board(s,key);$('util'+key).innerHTML=[['Coding','code'],['Review','review'],['Gate/test','gate']].map(([label,k])=>'<div>'+label+' '+fmt(m.util[k]*100,1)+'%<meter min="0" max="1" value="'+m.util[k]+'">'+fmt(m.util[k]*100,1)+'%</meter></div>').join('');
+ const left=P.metrics(forecast).quotaAtReset;$('quota'+key).innerHTML='<b>Quota now: '+fmt(m.quotaLeft,1)+' / '+fmt(s.cfg.quota)+'</b> units · '+fmt(left,1)+' projected unused at 18:00 before reset';
+ const waits={};for(const [reason,n]of Object.entries(m.wait)){const group=reason.startsWith('Dependency')?'Dependencies':reason.startsWith('Same-area')?'Same-area lock':reason.startsWith('Person')?'Person':reason;waits[group]=(waits[group]||0)+n;}
+ $('wait'+key).innerHTML='<b>Largest accumulated waits · card-minutes</b>'+Object.entries(waits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>'<div><span>'+k+'</span><b>'+fmt(n)+'</b></div>').join('');
+}
+function chart(){let svg='';for(let y=0;y<=20;y+=5){const py=175-y*7;svg+='<line class="grid" x1="40" y1="'+py+'" x2="580" y2="'+py+'"/><text x="10" y="'+(py+4)+'">'+y+'</text>';}
+ for(let t=0;t<=600;t+=120)svg+='<text x="'+(40+t*.9)+'" y="200" text-anchor="middle">'+clock(t)+'</text>';
+ for(const [s,cls]of [[a,'linea'],[b,'lineb']]){let n=0,d='M40 175';for(const c of s.cards.filter(c=>c.done!==null).sort((a,b)=>a.done-b.done)){const x=40+c.done*.9;d+=' H'+x+' V'+(175-++n*7);}d+=' H'+(40+s.t*.9);svg+='<path class="'+cls+'" d="'+d+'"/>';}
+ svg+='<text x="40" y="19">Done (cards)</text><text x="580" y="19" text-anchor="end">Clock · 26 Nov 2026</text>';$('chart').innerHTML=svg;}
+function journey(){const s=selected.world==='A'?a:b,c=s.cards[selected.id];if(!c)return;$('cardInfo').innerHTML='<b>'+selected.world+' / '+c.key+' · '+c.area+'</b><br><small>'+(c.dep===null?'Independent head':'Dependency '+s.cards[c.dep].key+' · '+(s.cards[c.dep].integrated===null?'not integrated':'integrated '+clock(s.cards[c.dep].integrated)))+' · '+c.round+' rework rounds · '+c.conflicts+' conflicts'+(c.lastRisk?' · last conflict risk '+fmt(c.lastRisk.probability*100)+'%':'')+'</small><p class="policy-note">Now: '+c.phase+' · '+(primaryWait(c)||c.workKind)+' · '+fmt(s.t-c.since)+' min in phase</p>';$('history').innerHTML=c.history.map(h=>'<li><time>'+clock(h.t)+'</time><span>'+h.label+'</span></li>').join('');$('history').scrollTop=$('history').scrollHeight;}
+function render(){const t=a.t;$('clock').textContent=clock(t);$('clockLabel').textContent='26 Nov 2026 · '+(playing?'running':t>=600?'at reset':'paused')+' · seed '+seed;
+ world(a,'A',forecastA);world(b,'B',forecastB);chart();journey();
+ const ma=P.metrics(forecastA),mb=P.metrics(forecastB);$('forecast').innerHTML='A: <b>'+ma.done+' Done · '+fmt(ma.throughput,2)+' cards/h</b> &nbsp; / &nbsp; B: <b>'+mb.done+' Done · '+fmt(mb.throughput,2)+' cards/h</b> &nbsp; / &nbsp; Δ <b>'+((mb.done-ma.done)>=0?'+':'')+(mb.done-ma.done)+' cards</b>';
+ $('titleB').textContent=(b.cfg.overlap==='off'?'Overlap off':'Serialised')+' + '+(b.cfg.handling==='auto'?'automatic':'human');$('rulesB').textContent=b.cfg.slots+' coding slots · '+b.cfg.gateSlots+' gate/test slots · tests '+b.cfg.strategy+' merge · '+b.changes.length+' live changes';
+ const active=b.cards.filter(c=>c.phase==='coding').length,gate=b.cards.filter(c=>['gate','post'].includes(c.phase)).length;$('drain').textContent=active>b.cfg.slots||gate>b.cfg.gateSlots?'Draining: active work temporarily exceeds the new target. No new work is admitted above the target.':'';
+ for(const id of ['step','jump','finish','play'])$(id).disabled=t>=600;
+}
+for(const key of fields)$(key).addEventListener('change',()=>{
+ if(!$(key).checkValidity()){$(key).reportValidity();return;}const c=cfg();if(!(c.runMin<=c.runMode&&c.runMode<=c.runMax&&c.runMin<c.runMax)){$('changeFeedback').textContent='Run duration must satisfy min ≤ mode ≤ max and min < max.';return;}
+ const patch=['runMin','runMode','runMax'].includes(key)?{runMin:c.runMin,runMode:c.runMode,runMax:c.runMax}:{[key]:c[key]};b=P.evolve(b,b.t,patch);forecasts();$('changeFeedback').textContent=key+' changed at '+clock(b.t)+(key==='quota'?'; balance changes at restart/reset.':'.');render();
+});
+$('play').onclick=()=>{if(playing){pause();render();return;}playing=true;$('play').textContent='Pause';timer=setInterval(()=>advance(a.t+Number($('speed').value)/5),200);render();};
+$('step').onclick=()=>{pause();const next=Math.min(...a.events.map(e=>e.t),...b.events.map(e=>e.t),600);advance(next);};$('jump').onclick=()=>{pause();advance(a.t+30);};$('finish').onclick=()=>{pause();advance(600);};$('preset').onclick=()=>{$('changeFeedback').textContent='Preset restored with the original 19-card wave.';reset();};$('restart').onclick=()=>reset(0,cfg());
+$('stress').onclick=()=>{const c={...cfg(),overlap:'off',handling:'auto',strategy:'after',quota:250,arrivalRate:2};reset(0,c);$('changeFeedback').textContent='Quota stress: B has 250 units and 2 arriving cards/hour. Play to watch admissions stop.';};
+$('theme').onclick=()=>{document.documentElement.dataset.studioTheme=document.documentElement.dataset.studioTheme==='dark'?'light':'dark';};$('detail').onchange=()=>{document.querySelectorAll('.world').forEach(el=>el.classList.toggle('inspect',$('detail').value==='inspect'));};
+$('history').addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();const el=e.currentTarget;el.scrollTop=e.key==='Home'?0:e.key==='End'?el.scrollHeight:el.scrollTop+(e.key==='ArrowUp'?-40:e.key==='ArrowDown'?40:e.key==='PageUp'?-el.clientHeight:el.clientHeight);}});
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({kind:'synthetic-research-run',seed,reference:a,whatIf:b,forecastA:P.metrics(forecastA),forecastB:P.metrics(forecastB)},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='pipeline-research-run.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('check').onclick=()=>{try{let n=0;for(let i=1;i<=12;i++){const c={overlap:i%2?'off':'serial',handling:i%3?'auto':'human',slots:i%4+1,quota:500,strategy:i%2?'after':'before'},s=P.simulate(c,i,600);for(const card of s.cards)for(const h of card.history)if(h.phase==='coding'&&card.dep!==null&&!(s.cards[card.dep].integrated!==null&&s.cards[card.dep].integrated<=h.t))throw Error('Dependency');for(const v of s.audit)if(v.code>v.codeCapacity||v.gate>v.gateCapacity||v.review>v.reviewCapacity||v.merge>1)throw Error('Capacity');if(JSON.stringify(s)!==JSON.stringify(P.simulate(c,i,600)))throw Error('Seed');n++;}$('testResult').textContent='PASS · dependencies, slots and seeded reproducibility · '+n+' scenarios. Full 550-scenario script linked below.';}catch(e){$('testResult').textContent='FAIL · '+e.message;}};
+window.simulator={advance,reset,getState:()=>({a,b}),pause};window.advanceTime=ms=>{pause();advance(Math.min(600,a.t+ms/1000*Number($('speed').value)));};reset(150);
+})();
+</script></body></html>

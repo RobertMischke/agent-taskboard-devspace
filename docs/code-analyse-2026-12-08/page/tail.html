@@ -1,0 +1,47 @@
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="mute">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+<div id="tip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tip=$('#tip');
+addEventListener('scroll',()=>{tip.style.display='none'},{passive:true});
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px'});
+const datei=document.body.dataset.datei;const titel=document.title;const KEY='erklaerseite:'+datei;const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){el.tabIndex=0;if(el.classList.contains('blk')&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}}
+const optionenAus=ref=>{for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')};
+function render(){
+ for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+ const chips=$('#chips');chips.textContent='';
+ for(const [ref,v] of wahl){const c=document.createElement('span');c.className='chip';const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});c.append(s,b);chips.append(c)}
+ const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+ $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+ $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+ try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+const umschalten=el=>{const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()};
+document.addEventListener('click',e=>{
+ const opt=e.target.closest('.option');
+ if(opt){const box=opt.closest('[data-ref]');if(!box)return;const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';optionenAus(ref);if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);render();return}
+ if(e.target.closest('a,button,input,textarea,select,summary,.auswahl,.noref'))return;
+ const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+const text=()=>{const z=[`Bezug auf „${titel}“ (${datei}):`];for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);return z.join('\n')};
+$('#kopieren').addEventListener('click',async()=>{if(!wahl.size&&!kurz($('#notiz').value))return;const t=text(),b=$('#kopieren');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select()}});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}}catch(e){}
+render();
+}
+</script>

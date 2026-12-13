@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Structure · Agent Studio</title>
+  <link rel="stylesheet" href="structure.css">
+  <script src="structure.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" data-icon="brand"></span>Agent Studio</div>
+      <div class="masthead-actions">
+        <span class="installation-label">Self-hosted installation</span>
+        <button class="icon-button theme" id="theme" type="button" aria-label="Switch to light theme" title="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="headline" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Operations <span>/</span> Live topology</div>
+        <h1 id="page-title">Structure<span>.</span></h1>
+      </div>
+      <div class="feed">
+        <div class="feed-text">
+          <span><i class="dot" id="feed-dot"></i><b id="feed-status">Simulation live</b></span>
+          <small id="feed-time">Awaiting sample</small>
+        </div>
+        <button class="icon-button" type="button" id="pause" aria-label="Pause simulation" title="Pause simulation"></button>
+      </div>
+    </section>
+
+    <section class="telemetry" aria-label="Installation telemetry">
+      <div class="telemetry-item">
+        <div class="metric-label"><span data-icon="cpu"></span> CPU load<small>APP HOST</small></div>
+        <div class="metric-value"><b id="summary-cpu"></b><span>%</span><canvas id="trend-cpu" width="148" height="42" aria-hidden="true"></canvas></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="metric-label"><span data-icon="memory"></span> Memory<small>REVIEW VM</small></div>
+        <div class="metric-value"><b id="summary-memory"></b><span> / 50 GB</span><canvas id="trend-memory" width="148" height="42" aria-hidden="true"></canvas></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="metric-label"><span data-icon="slots"></span> Runner slots</div>
+        <div class="metric-value"><b id="summary-slots"></b><span> / 23</span><span id="summary-rack" class="summary-rack" aria-hidden="true"></span></div>
+      </div>
+      <div class="telemetry-item">
+        <div class="metric-label"><span data-icon="queue"></span> Queue</div>
+        <div class="metric-value"><b id="summary-queue"></b><span> waiting</span><canvas id="trend-queue" width="148" height="42" aria-hidden="true"></canvas></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="map-panel" aria-label="Structure canvas">
+        <div class="map-toolbar">
+          <span class="layer-title">Layers</span>
+          <div id="layers" class="layers" role="group" aria-label="Map layers"></div>
+          <span class="toolbar-caption"><i></i>Topology</span>
+        </div>
+        <div class="map-nav">
+          <nav id="breadcrumbs" aria-label="Canvas scope"></nav>
+          <span class="zoom-readout" id="zoom-readout"></span>
+        </div>
+        <div class="viewport" id="viewport" role="region" aria-label="Interactive topology. Drag to pan. Scroll or pinch to zoom. Use plus, minus, arrow keys and Home to navigate." tabindex="0">
+          <div class="world" id="world">
+            <div class="boundary"><span><i></i>Installation boundary</span></div>
+            <canvas id="routes" aria-hidden="true"></canvas>
+            <div id="topology"></div>
+          </div>
+        </div>
+        <div class="zoom-tools" role="group" aria-label="Map controls">
+          <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"></button>
+          <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"></button>
+          <button class="icon-button" id="fit" type="button" aria-label="Fit installation" title="Fit installation"></button>
+        </div>
+        <footer class="map-footer">
+          <div class="map-key" id="map-key"></div>
+          <span class="gesture-help">Drag to pan <i></i> Scroll to zoom</span>
+        </footer>
+      </section>
+
+      <aside class="inspector" aria-labelledby="inspector-title" id="inspector">
+        <div class="inspector-bar">
+          <span><span data-icon="inspect"></span> Inspector</span>
+          <button id="close-inspector" class="icon-button" type="button" aria-label="Close node details" title="Close node details" hidden></button>
+        </div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>Agent Studio <i></i> Installation structure</span><span>Sample installation · Simulated telemetry</span></footer>
+  </main>
+</body>
+</html>

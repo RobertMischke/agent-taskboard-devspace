@@ -1,0 +1,12 @@
+{
+  "number": 1,
+  "producedAtUtc": "2026-11-26T23:34:45.4363543Z",
+  "producer": {
+    "kind": "run-attempt",
+    "label": "run attempt #1",
+    "attempt": "1"
+  },
+  "lane": "3-progress",
+  "statusPath": "results/history/0001-20261126T233445436Z/status.md",
+  "deliverablesPath": "results/history/0001-20261126T233445436Z/deliverables.md"
+}

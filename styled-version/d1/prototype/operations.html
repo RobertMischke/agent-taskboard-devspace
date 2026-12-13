@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Operations | Agent Studio</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="top">
+        <button
+          class="iconbtn mobile"
+          aria-label="Open navigation"
+          title="Open navigation"
+          data-act="nav"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18 M3 12h18 M3 18h18"></path>
+          </svg></button
+        ><a class="brand" href="board.html?project=studio"
+          ><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M3 7 16 0l13 7v6l-13 7-7-4v4l7 4 13-7v6l-13 8-13-8V11l13 7 7-4V10l-7 4z"
+            ></path></svg
+          ><span>Agent Studio</span></a
+        ><span class="crumb wide"><span>/</span> Workspace <span>/</span></span
+        ><button class="picker" data-act="projects" aria-haspopup="menu">
+          <span class="projectmark">AGT</span
+          ><span class="wide">Agent Studio</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="end row">
+          <span class="meta wide">26 Nov 2026 · UTC</span
+          ><button
+            class="iconbtn"
+            aria-label="Open Needs you"
+            title="Open Needs you"
+            data-act="needs"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 16c2-2 2-4 2-7a5 5 0 0 1 10 0c0 3 0 5 2 7z M10 20h4"
+              ></path>
+            </svg></button
+          ><button
+            class="iconbtn"
+            aria-label="Switch theme"
+            title="Switch theme"
+            data-act="theme"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0 M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <aside class="rail">
+        <nav aria-label="Workspace">
+          <div class="raillabel label">Workspace</div>
+          <a class="navitem" href="board.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 4h18v16H3z M9 4v16 M15 4v16 M5.5 8h1 M11.5 8h1 M17.5 8h1"
+              ></path></svg
+            >Task board</a
+          ><a class="navitem" href="needs.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 16c2-2 2-4 2-7a5 5 0 0 1 10 0c0 3 0 5 2 7z M10 20h4"
+              ></path></svg
+            >Needs you<span class="count">4</span></a
+          ><a
+            class="navitem"
+            aria-current="page"
+            href="operations.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12h4l3-7 5 14 3-7h5"></path></svg
+            >Operations</a
+          ><a class="navitem" href="access.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-5"
+              ></path></svg
+            >Access</a
+          >
+        </nav>
+        <nav aria-label="Reference">
+          <div class="raillabel label">Reference</div>
+          <a class="navitem" href="components.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"
+              ></path></svg
+            >Components</a
+          >
+        </nav>
+        <div id="outline">
+          <nav aria-label="Path outline">
+            <div class="raillabel label">Path outline</div>
+            <button
+              class="outline-entry"
+              data-act="node"
+              data-value="source"
+              aria-pressed="false"
+            >
+              <span>Task branch</span
+              ><span class="meta">1 candidate</span></button
+            ><button
+              class="outline-entry"
+              data-act="node"
+              data-value="integration"
+              aria-pressed="false"
+            >
+              <span>Integration</span><span class="meta">6 checks</span></button
+            ><button
+              class="outline-entry"
+              data-act="node"
+              data-value="develop"
+              aria-pressed="true"
+            >
+              <span>Develop</span><span class="meta">42 ms</span></button
+            ><button
+              class="outline-entry"
+              data-act="node"
+              data-value="stable"
+              aria-pressed="false"
+            >
+              <span>Stable</span><span class="meta">36 ms</span>
+            </button>
+          </nav>
+        </div>
+        <div class="railbottom">
+          <div class="row">
+            <span class="status tone-success"
+              ><i class="dot"></i>Connected</span
+            >
+          </div>
+          <div class="meta">Studio · local workspace</div>
+        </div>
+      </aside>
+      <main id="main" class="main" tabindex="-1">
+        <div class="inner" id="view">
+          <header class="head">
+            <div class="bread">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h6l2 2h10v12H3z"></path></svg
+              >Agent Studio<span>/</span>Operations
+            </div>
+            <div class="split">
+              <div class="grow">
+                <h1>Operations</h1>
+                <p>Deployment paths, runtime health and release evidence.</p>
+              </div>
+              <button class="btn primary" data-act="inspect">
+                Inspect environment<svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15 M14 6l6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </header>
+          <section class="band stack" id="path">
+            <div class="sectionhead">
+              <div class="row">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6 5v14 M6 15c9 0 12-2 12-10 M4 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M4 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M16 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0"
+                  ></path>
+                </svg>
+                <h2>Delivery path</h2>
+              </div>
+              <div class="segment" role="group" aria-label="Diagram detail">
+                <button
+                  data-act="opzoom"
+                  data-value="Overview"
+                  aria-pressed="false"
+                >
+                  Overview</button
+                ><button
+                  data-act="opzoom"
+                  data-value="Working"
+                  aria-pressed="true"
+                >
+                  Working</button
+                ><button
+                  data-act="opzoom"
+                  data-value="Detail"
+                  aria-pressed="false"
+                >
+                  Detail
+                </button>
+              </div>
+            </div>
+            <div class="graph">
+              <svg
+                class="wires wide"
+                aria-hidden="true"
+                viewBox="0 0 1000 220"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M165 110H500 M500 110H627Q640 110 640 97V66Q640 53 653 53H835"
+                ></path>
+                <path
+                  class="gated"
+                  d="M640 108V155Q640 168 653 168H835"
+                ></path></svg
+              ><svg
+                class="wires mobile"
+                aria-hidden="true"
+                viewBox="0 0 400 340"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M200 46V144 M200 144V213Q200 225 187 225H112Q100 225 100 237V288"
+                ></path>
+                <path
+                  class="gated"
+                  d="M200 213Q200 225 213 225H288Q300 225 300 237V288"
+                ></path>
+              </svg>
+              <div class="graph-label map-in">reviewed head</div>
+              <button
+                class="node node-source"
+                data-act="node"
+                data-value="source"
+                aria-pressed="false"
+              >
+                <span class="row"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M6 5v14 M6 15c9 0 12-2 12-10 M4 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M4 20a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M16 4a2 2 0 1 0 4 0 2 2 0 0 0-4 0"
+                    ></path></svg
+                  ><strong>Task branch</strong></span
+                ><span class="meta">Worktree · 1 candidate</span></button
+              ><button
+                class="node node-integration"
+                data-act="node"
+                data-value="integration"
+                aria-pressed="false"
+              >
+                <span class="row"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"
+                    ></path></svg
+                  ><strong>Integration</strong></span
+                ><span class="meta">Verification · 6 checks</span></button
+              ><button
+                class="node node-develop"
+                data-act="node"
+                data-value="develop"
+                aria-pressed="true"
+              >
+                <span class="row"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 4h18v7H3z M3 14h18v7H3z M6 7h1 M6 17h1"
+                    ></path></svg
+                  ><strong>Develop</strong></span
+                ><span class="meta">Environment · 42 ms p95</span></button
+              ><button
+                class="node node-stable"
+                data-act="node"
+                data-value="stable"
+                aria-pressed="false"
+              >
+                <span class="row"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 4h18v7H3z M3 14h18v7H3z M6 7h1 M6 17h1"
+                    ></path></svg
+                  ><strong>Stable</strong></span
+                ><span class="meta">Environment · 36 ms p95</span>
+              </button>
+            </div>
+            <div class="sectionhead">
+              <div class="chartlegend">
+                <span class="row small"
+                  ><i class="swatch tone-running"></i>Build path</span
+                ><span class="row small"
+                  ><i class="swatch dashed"></i>Promotion gate</span
+                >
+              </div>
+              <span class="meta">4 nodes · 3 links</span>
+            </div>
+          </section>
+          <div class="deck below">
+            <section class="part">
+              <div class="sectionhead">
+                <h2>Environment health</h2>
+                <span class="meta">Last 30 days</span>
+              </div>
+              <div class="tablewrap">
+                <table class="grid">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="" aria-sort="ascending">
+                        <button data-act="sort" data-value="0">
+                          Environment ↑
+                        </button>
+                      </th>
+                      <th scope="col" class="">
+                        <button data-act="sort" data-value="1">
+                          Response p95 ↕
+                        </button>
+                      </th>
+                      <th scope="col" class="optional">
+                        <button data-act="sort" data-value="2">
+                          Restarts ↕
+                        </button>
+                      </th>
+                      <th scope="col" class="">
+                        <button data-act="sort" data-value="3">State ↕</button>
+                      </th>
+                      <th scope="col"><span class="sr">Row actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="truncate" title="Develop">Develop</span>
+                        </div>
+                      </td>
+                      <td class="">42 ms</td>
+                      <td class="optional">0</td>
+                      <td class="">
+                        <span class="status tone-success"
+                          ><i class="dot"></i>Healthy</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Develop"
+                          data-act="row"
+                          data-kind="env"
+                          data-value="Develop"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="truncate" title="Stable">Stable</span>
+                        </div>
+                      </td>
+                      <td class="">36 ms</td>
+                      <td class="optional">1</td>
+                      <td class="">
+                        <span class="status tone-success"
+                          ><i class="dot"></i>Healthy</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Stable"
+                          data-act="row"
+                          data-kind="env"
+                          data-value="Stable"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section class="part">
+              <div class="split">
+                <h2>Develop</h2>
+                <span class="meta">Selected node</span>
+              </div>
+              <dl class="facts">
+                <div>
+                  <dt>Release head</dt>
+                  <dd>7ad2b8e</dd>
+                </div>
+                <div>
+                  <dt>Response p95</dt>
+                  <dd>42 ms</dd>
+                </div>
+                <div>
+                  <dt>Error rate</dt>
+                  <dd>0.04%</dd>
+                </div>
+                <div>
+                  <dt>Restarts</dt>
+                  <dd>0 in 30 days</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="usage">
+        <span class="label">Usage</span
+        ><button class="" data-act="usage" data-value="Codex">
+          <span class="cli cli-codex"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16"></path></svg
+            >Codex</span
+          >
+          <b>38%</b></button
+        ><button class="" data-act="usage" data-value="Claude">
+          <span class="cli cli-claude"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2v20 M2 12h20 M5 5l14 14 M5 19L19 5 M8 3l8 18 M3 16l18-8"
+              ></path></svg
+            >Claude</span
+          >
+          <b>64%</b></button
+        ><button class="wide" data-act="usage" data-value="Gemini">
+          <span class="cli cli-gemini"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"
+              ></path></svg
+            >Gemini</span
+          >
+          <b>12%</b></button
+        ><button class="wide" data-act="usage" data-value="Copilot">
+          <span class="cli cli-copilot"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 8l7-2 2 4 2-4 7 2-1 6h-5l-3-3-3 3H4z M5 16v3l7 2 7-2v-3"
+              ></path></svg
+            >Copilot</span
+          >
+          <b>21%</b></button
+        ><span class="meta wide">5h window</span
+        ><span class="end meta"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h18v7H3z M3 14h18v7H3z M6 7h1 M6 17h1"></path></svg
+          >1/1 slot</span
+        >
+      </footer>
+    </div>
+    <div id="menu" class="menu" role="menu" hidden=""></div>
+    <dialog id="dialog" class="modal" aria-labelledby="dialogtitle"></dialog>
+    <div id="toast" class="toast live" role="status" hidden=""></div>
+    <script src="data.js"></script>
+    <script src="ui.js"></script>
+    <script src="views.js"></script>
+    <script src="catalog.js"></script>
+    <script src="actions.js"></script>
+  </body>
+</html>

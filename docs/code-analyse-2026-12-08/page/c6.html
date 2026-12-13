@@ -1,0 +1,266 @@
+<section class="band alt" id="tot"><div class="wrap">
+<span class="ebene">Ebene 3 · Befunde: Tot</span>
+<h2>Was tot ist</h2>
+<p>Toter Code im engen Sinn ist wenig. Ganze Module ohne Aufrufer haben zusammen rund 2.400 Zeilen. Von 10.582 C#-Typen benutzt niemand 15. Mehr Gewicht haben ausgelieferte Teile, die in Produktion nicht laufen, und Routen ohne Aufrufer.</p>
+<div class="grid">
+
+<article class="blk befund" id="f-T1" data-ref="T1" data-title="Tote Module in Runner, Backend, Task-Server"><h3>Ganze Module ohne Aufrufer</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K15 K3 K4</span></p><div class="zahl">rund 2.400 Zeilen</div>
+<p><b>Companion</b> (909 Zeilen): Backend-Bereich und Relay für eine Companion-PWA, laut <code>AGENTS.md</code> nur Referenzcode. Der Hosted Service ist trotzdem registriert und startet in jedem Profil außer der öffentlichen Demo. Seine Schleife endet sofort, weil <code>Companion:Enabled</code> aus ist.</p>
+<p><b>Runner</b> (rund 1.070 Zeilen): <code>DeployAdapters/</code> (601), <code>WorkerPriorityBoost.cs</code> (427) und <code>RepositoryCredentialRegistryProjection.cs</code> (35). Nur Tests rufen sie auf.</p>
+<p><b>Task-Server</b> (393 Zeilen): <code>RemoteRunResultCollector.cs</code> mit Collector, Validator, Store und Migration. Nur <code>RemoteRunResultContractTests</code> benutzt die vier Klassen.</p>
+<p class="besser"><b>Besser:</b> je Projekt in einer Löschkarte entfernen, siehe <a href="#s4">S4</a>. Companion vorher mit einem Git-Tag sichern, falls die PWA zurückkommt.</p>
+<p class="mute">Belege: <code>backend/Host/Program.cs:2051-2057</code>; <code>runner/DeployAdapters/</code>; <code>task-server/RemoteRunResultCollector.cs:13, 123, 287, 345</code>. Nicht tot ist <code>tools/dispatch-replay</code>: eine Zeile, die Backend-Code aufruft, beschrieben in <code>docs/dispatcher-personas/replay/README.md</code>.</p></article>
+
+<article class="blk befund" id="f-T2" data-ref="T2" data-title="Ausgeliefert, aber nicht in Produktion"><h3>Ausgeliefert, aber nicht in Produktion</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K4 K11 K12 K13 K14</span></p><div class="zahl">5 Teile</div>
+<p>Fünf Teile stehen in der Solution und laufen in jedem Build und Testlauf mit, laufen aber auf runner-01 nicht: Task-Server (K4), studio-bff (K12), Operations-Server und -Agent (K13), Demo-Replay-Runner (K14) und Update-Service (K11, nur für Entwicklung).</p>
+<p>Die Standard-<code>docker-compose.yml</code> beschreibt die Zielarchitektur mit Task-Server, Engine und BFF als Images, nicht die Produktion. Wer das Repo liest, hält sie für den Ist-Zustand.</p>
+<p>Das ist kein toter Code im engen Sinn: Task-Server und BFF sind das geplante Ziel. Sie kosten aber Build- und Testzeit, und jede Änderung an der v1-API muss sie mitziehen (<a href="#f-D1">D1</a>).</p>
+<p class="besser"><b>Besser:</b> je Projekt einen Status festhalten: Produktion, Ziel, Bibliothek oder Referenz. Für Ziel-Projekte eine Entscheidung mit Datum (<a href="#e1">E1</a>). Eine Compose-Datei, die genau die Produktion beschreibt.</p>
+<p class="mute">Belege: <code>agent-taskboard.sln</code> (26 Projekte); <code>docker-compose.yml:221-272</code>; Produktions-Topologie aus dem Endpunkt-Bericht und dem Rechner-Inventar vom 06.12. Operations-Server und -Agent habe ich nicht auf jedem Rechner geprüft.</p></article>
+
+<article class="blk befund" id="f-T3" data-ref="T3" data-title="Routen ohne Aufrufer"><h3>Routen ohne Aufrufer</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K4</span></p><div class="zahl">114 von 1.922 Routen</div>
+<p>Der Endpunkt-Bericht vom 06.12. hat alle Routen gegen Frontend, Runner, Skripte und Tests gesucht. 114 Routen haben sehr wahrscheinlich keinen Aufrufer.</p>
+<p>Beispiele: 3 von 4 ProjectChat-Routen, 4 Admin-Wartungsrouten, 2 Conversation-Routen, 5 Workspace-Quota-Routen, die nur Tests aufrufen.</p>
+<p>Es gibt keine Zugriffslogs. Ob ein Mensch oder ein externes Skript eine Route aufruft, lässt sich deshalb nicht belegen.</p>
+<p class="besser"><b>Besser:</b> zuerst ein Routen-Zähler in der API, vier Wochen messen, dann die Routen ohne Treffer löschen. Siehe <a href="#s10">S10</a> und <a href="#e5">E5</a>.</p>
+<p class="mute">Belege: devspace <code>docs/endpoint-nutzung/2026-12-06-bericht.md</code> und <code>2026-12-06-alle-routen.csv</code>, Stand <code>53108be9c9</code>.</p></article>
+
+<article class="blk befund" id="f-T4" data-ref="T4" data-title="Kleiner toter C#-Code"><h3>Kleiner toter C#-Code</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">K1 K3 K4</span></p><div class="zahl">15 Typen, 1 .orig-Datei</div>
+<p>15 Typen hat niemand in Benutzung, etwa <code>ISupervisor</code>, <code>PlatformShellCommand</code>, <code>SetGitHubTokenRequest</code>, <code>WatcherClassAcceptanceStats</code>, <code>ExplainBoardDifferenceRequest</code> und <code>ApiTokenPrincipal</code>. 12 weitere benutzen nur Tests.</p>
+<p>Bei Methoden ist die Liste unsicher. Aus einer Stichprobe von 16 waren 12 wirklich tot, zum Beispiel <code>GitService.CheckoutTaskBranch</code>, <code>DetachHead</code>, <code>CountCommitsInShaRange</code>, <code>GetLatestVersionTag</code>, <code>GetMainlineCommitsForScope</code>, drei Methoden in <code>BuildTestGateRunner</code> rund um den Abhängigkeits-Cache und zwei Migrationsmethoden in <code>PipelineExecutionLog</code>.</p>
+<p><code>backend/Features/Pipeline/MergeIntoDevelopRunner.cs.orig</code> (3.205 Zeilen) ist ein Überbleibsel eines Merge-Konflikts.</p>
+<p class="besser"><b>Besser:</b> die .orig-Datei und die 15 Typen sofort löschen. Für Methoden ein Roslyn-Analyzer (IDE0051/IDE0052 und eine Regel für öffentliche Member ohne Aufrufer), statt nach Namen zu suchen. Siehe <a href="#s12">S12</a>.</p>
+<p class="mute">Belege: <code>out/cs-types.csv</code>, <code>out/cs-methods-unreferenced.csv</code> im Analyse-Ordner (siehe Methode). Die Methodensuche geht nach Namen; 4 von 16 Stichproben waren falsche Treffer.</p></article>
+
+<article class="blk befund" id="f-T5" data-ref="T5" data-title="Toter Frontend-Code"><h3>Toter Frontend-Code</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">K2</span></p><div class="zahl">61 Dateien, 2.123 Zeilen</div>
+<p>61 Dateien erreicht kein Einstiegspunkt der App. Die größten: <code>models/timeline-entry.model.ts</code> (175), dazu drei Komponenten, die nur ihr eigener Test lädt: <code>project-git-cleanup</code> (235), <code>project-security-section</code> (145) und <code>hygiene-strip</code> (166).</p>
+<p>41 exportierte Namen benutzt niemand. 19 davon habe ich von Hand geprüft, alle 19 sind tot. Weitere 887 Exporte werden nur in der eigenen Datei benutzt; das <code>export</code> ist überflüssig.</p>
+<p><code>@angular/router</code> steht in <code>package.json</code>, wird aber nur in Mockups und Specs importiert.</p>
+<p class="besser"><b>Besser:</b> löschen in einer Karte (<a href="#s4">S4</a>), danach ein Prüfschritt für ungenutzte Dateien und Exporte, etwa <code>knip</code>, mit Baseline.</p>
+<p class="mute">Belege: <code>out/fe-dead.csv</code>, <code>out/fe-unused-exports.csv</code>. Erreichbarkeit über statische Importe ab <code>main.ts</code>, Mockups und Specs; dynamische Importe sind aufgelöst, Strings in Templates nicht.</p></article>
+
+<article class="blk befund" id="f-T6" data-ref="T6" data-title="Mockup-Apps im Build"><h3>Mockup-Apps im Build</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">U-mockups</span></p><div class="zahl">12 Apps, 9.235 Zeilen</div>
+<p><code>src/mockups/</code> enthält 12 eigenständige Angular-Apps, jede als Projekt in <code>angular.json</code>. 5 haben kein Startskript in <code>package.json</code>.</p>
+<p>Die Mockups liegen unter <code>src/</code>. Typprüfung und Größenprüfung laufen deshalb über sie mit, obwohl sie nie ausgeliefert werden.</p>
+<p class="besser"><b>Besser:</b> Mockups in einen eigenen Ordner außerhalb von <code>src/</code> mit eigener <code>tsconfig</code>, die fünf ohne Startskript löschen oder archivieren. Siehe <a href="#e4">E4</a>.</p></article>
+
+<article class="blk befund" id="f-T7" data-ref="T7" data-title="Überbleibsel im Repo"><h3>Überbleibsel im Repo</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">K22 K23</span></p><div class="zahl">rund 20 Dateien</div>
+<p>In der Wurzel: <code>NEW-I.md</code> und <code>PATHS.md</code> beschreiben ein älteres Produkt, nichts verweist auf sie. <code>status.md</code> hat 295 KB und ist laut <code>.agent-studio</code> ein Altbestand.</p>
+<p><code>results/</code> ist laut <code>.gitignore:159-160</code> ausgeschlossen, enthält aber zwangsweise hinzugefügte Ordner wie <code>AGT-2301</code>.</p>
+<p>In <code>frontend/</code>: 7 lose Einmal-Skripte (<code>_capture-ass1722.mjs</code>, <code>_probe-ra.mjs</code>, <code>_verify-lightbox.mjs</code>, <code>capture-run-activity-*.mjs</code>, <code>tag-manager-screenshots.mjs</code>) und <code>test-results-devserver.pid</code>.</p>
+<p>In <code>scripts/</code>: Einmal-Migrationen wie <code>backfill-agt-2326</code> und <code>migrate-*</code>, Studien, <code>loc.mjs</code>, <code>scripts/wiki/new-problem.sh</code>.</p>
+<p class="besser"><b>Besser:</b> eine Aufräumkarte (<a href="#s11">S11</a>). Einmal-Skripte nach getaner Arbeit löschen; was bleiben soll, bekommt einen Eintrag im Skript-Index.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="verstaendlich"><div class="wrap">
+<span class="ebene">Ebene 3 · Befunde: Verständlichkeit</span>
+<h2>Was schwer zu verstehen ist</h2>
+<p>Die Lesbarkeit leidet an wenigen Stellen sehr stark: acht Klassen mit zusammen 60.170 Zeilen tragen den Kern, und zwei Endpunkt-Methoden haben je rund 3.000 Zeilen. Dazu kommen Namen mit mehreren Bedeutungen und Testrücksichten im Produktcode.</p>
+<div class="grid">
+
+<article class="blk befund" id="f-V1" data-ref="V1" data-title="Gottklassen im Kern"><h3>Gottklassen im Kern</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1</span></p><div class="zahl">8 Klassen, 60.170 Zeilen</div>
+<p>Eine <span class="wort" tabindex="0" data-tip="Eine Klasse, die viele unabhängige Aufgaben an sich zieht. Man muss sie ganz verstehen, um einen Teil sicher zu ändern.">Gottklasse</span> hat viele unabhängige Aufgaben. Wer einen Teil ändert, muss das Ganze kennen. Die Tabelle zeigt die acht größten.</p>
+<div class="scroll"><table class="big">
+<thead><tr><th>Klasse</th><th class="n">Zeilen</th><th class="n">Dateien</th><th>Auffällig</th></tr></thead>
+<tbody>
+<tr><td><code>GitService</code></td><td class="n">12.599</td><td class="n">19</td><td>199 öffentliche Methoden</td></tr>
+<tr><td><code>ProjectRunner</code></td><td class="n">11.165</td><td class="n">1</td><td>59 Konstruktorparameter, 35 davon optional; 226 private Methoden; <code>RunCliAsync</code> rund 1.170 Zeilen, <code>OnCliFinishedAsync</code> rund 1.300</td></tr>
+<tr><td><code>BatchGatePilotService</code></td><td class="n">9.816</td><td class="n">20</td><td>trotz „Pilot“ der Produktionsweg</td></tr>
+<tr><td><code>ReviewDecisionOrchestrator</code></td><td class="n">9.480</td><td class="n">2</td><td>43 Konstruktorparameter; <code>ProcessDoneAsync</code> rund 830 Zeilen</td></tr>
+<tr><td><code>AttemptAuthorityService</code></td><td class="n">5.934</td><td class="n">6</td><td>von Tasks, Pipeline und Runner benutzt</td></tr>
+<tr><td><code>TaskMutationService</code></td><td class="n">4.234</td><td class="n">2</td><td>72 öffentliche Methoden</td></tr>
+<tr><td><code>MergeIntoDevelopRunner</code></td><td class="n">3.507</td><td class="n">1</td><td><code>RunSerializedAsync</code> rund 890 Zeilen; befördert auch nach <code>main</code></td></tr>
+<tr><td><code>TaskTransitionService</code></td><td class="n">3.435</td><td class="n">1</td><td>Übergänge aller Karten</td></tr>
+</tbody></table></div>
+<p><code>ProjectRunner</code> hat sieben Aufgaben: Quota-Zulassung, Worktree-Integration, Orchestrator-Runden, Nutzungsbuchung, CLI-Start, Abschlussbehandlung und Statusmeldung.</p>
+<p class="besser"><b>Besser:</b> an benannten Nähten schneiden. Für <code>ProjectRunner</code>: <code>QuotaAdmission</code>, <code>WorktreeIntegration</code>, <code>OrchestratorTurn</code>, <code>AgentUsageRecorder</code>, <code>RunCompletionHandler</code>. Für <code>GitService</code>: <code>GitReader</code>, <code>GitWriter</code>, <code>IntegrationBranchService</code>, <code>DeveloperCheckoutSync</code>, <code>GitRepoResolver</code>. Siehe <a href="#s6">S6</a>.</p>
+<p class="mute">Belege: <code>backend/Features/Runner/ProjectRunner.cs</code>, <code>Features/Git/GitService*.cs</code>, <code>Features/Pipeline/BatchGate/BatchGatePilotService*.cs</code>, <code>Features/Runner/ReviewDecisionOrchestrator*.cs</code>. Zeilen über alle Teildateien einer Klasse.</p></article>
+
+<article class="blk befund" id="f-V2" data-ref="V2" data-title="Endpunkt-Methoden mit tausenden Zeilen"><h3>Endpunkt-Methoden mit tausenden Zeilen</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1</span></p><div class="zahl">2 Methoden, je rund 3.000 Zeilen</div>
+<p><code>MapLeaseEndpoints</code> reicht von Zeile 146 bis 3725 und registriert 13 Routen. Der Claim-Handler ist ein einziges Lambda von Zeile 538 bis 1951, also rund 1.400 Zeilen.</p>
+<p><code>MapV1ReviewPlaneEndpoints</code> reicht von Zeile 49 bis 3002. Der Report-Handler allein hat rund 1.670 Zeilen.</p>
+<p>Beide Dateien halten veränderbaren statischen Zustand. Ein Lambda dieser Größe lässt sich nicht einzeln testen und nicht im Debugger überblicken.</p>
+<p class="besser"><b>Besser:</b> je Route eine Handler-Klasse mit Konstruktor-Abhängigkeiten. Das Mapping wird eine Liste von Zeilen. Den statischen Zustand in einen registrierten Dienst. Siehe <a href="#s6">S6</a>.</p>
+<p class="mute">Belege: <code>backend/Features/Tasks/LeaseEndpoints.cs</code> (4.299 Zeilen), <code>backend/Features/Runner/V1ReviewPlaneEndpoints.cs</code> (6.352 Zeilen).</p></article>
+
+<article class="blk befund" id="f-V3" data-ref="V3" data-title="Sehr große Dateien und verstreute Teilklassen"><h3>Sehr große Dateien, verstreute Teilklassen</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K3 K4</span></p><div class="zahl">16 Dateien über 3.000 Zeilen</div>
+<p>16 Produktionsdateien in C# haben mehr als 3.000 Zeilen, weitere 29 zwischen 1.500 und 3.000. Darunter <code>TaskServerStore.cs</code> (6.232), <code>runner/RemoteReviewWorkspace.cs</code> (5.374), <code>ProjectDocsService.cs</code> (3.875) und <code>Host/Program.cs</code> (3.049).</p>
+<p>Umgekehrt sind manche Klassen auf viele Dateien verteilt: <code>TaskServerStore</code> auf 103, <code>AccessSecurityStore</code> auf 21, <code>BatchGatePilotService</code> auf 20, <code>GitService</code> auf 19. Eine <span class="wort" tabindex="0" data-tip="Eine C#-Klasse, deren Code auf mehrere Dateien verteilt ist (partial class). Der Compiler setzt sie wieder zusammen.">Partial-Klasse</span> verteilt die Größe, sie teilt sie nicht: alle Teile teilen denselben Zustand.</p>
+<p class="besser"><b>Besser:</b> eine Größenschwelle wie im Frontend auch fürs Backend, mit Baseline, die nur schrumpfen darf. Partial-Dateien nur als Zwischenschritt zu eigenen Klassen.</p>
+<p class="mute">Belege: <code>out/cs-file-sizes.csv</code>, <code>out/cs-partial-spread.json</code>; 3.053 Produktionsdateien in C#.</p></article>
+
+<article class="blk befund" id="f-V4" data-ref="V4" data-title="Namen mit mehreren Bedeutungen"><h3>Namen mit mehreren Bedeutungen</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K3 K8</span></p><div class="zahl">„Orchestrator“: 6 Bedeutungen</div>
+<p><b>Orchestrator</b> heißt: das API-Projekt (<code>OrchestratorApi</code>), die Engine, der Review-Entscheider, der Chat-Orchestrator, die Orchestrator-Runde im Runner und das Setup (<code>AgentOrchestratorSetup</code>).</p>
+<p><b>Runner</b> heißt: der Bereich <code>Features/Runner</code> im Backend, <code>Shared/Runner</code> und das Projekt <code>runner/</code> auf den Rechnern. <b>Quota</b> gibt es dreimal mit verschiedener Bedeutung.</p>
+<p>Ordner und Assembly heißen verschieden: <code>backend</code> → <code>OrchestratorApi</code>, <code>setup</code> → <code>AgentOrchestratorSetup</code>. Im Code heißt es Workbench, im Produkt Dossier. Bereiche wie Registry, Runtime, Management, Areas und State sagen nicht, was in ihnen liegt.</p>
+<p>Übergangswörter sind geblieben: „Legacy“ 449 Treffer, „Shadow“ 265, „Compat“ 102. <code>BatchGatePilotService</code> ist kein Pilot mehr.</p>
+<p class="besser"><b>Besser:</b> ein Namenskatalog in <code>docs/</code> mit einem Namen je Begriff, danach Umbenennungen zusammen mit den Verschiebungen aus <a href="#s5">S5</a>. Übergangswörter bekommen ein Ablaufdatum oder verschwinden.</p></article>
+
+<article class="blk befund" id="f-V5" data-ref="V5" data-title="Testrücksichten im Produktcode"><h3>Testrücksichten im Produktcode</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1</span></p><div class="zahl">91 Treffer *ForTests</div>
+<p>35 Konstruktorparameter von <code>ProjectRunner</code> sind optional, damit alte Test-Fixtures weiter funktionieren. 38 Kommentare sagen das wörtlich („optional so test fixtures keep working“). 91 Stellen heißen <code>*ForTests</code>.</p>
+<p>Für den Leser ist dann unklar, welche Abhängigkeit in Produktion fehlen darf und welche nicht.</p>
+<p class="besser"><b>Besser:</b> Abhängigkeiten in Produktion verpflichtend, Tests bauen über einen Test-Builder in <code>testsupport</code>. <code>*ForTests</code> durch <code>internal</code> plus <code>InternalsVisibleTo</code> oder durch die geschnittenen Klassen aus <a href="#f-V1">V1</a> ersetzen.</p></article>
+
+<article class="blk befund" id="f-V6" data-ref="V6" data-title="Fassade ITaskAccess kaum benutzt"><h3>Fassade ITaskAccess kaum benutzt</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1</span></p><div class="zahl">14 gegen 348 Dateien</div>
+<p>ADR-0024 legt fest, dass Bereiche Karten über <code>ITaskAccess</code> lesen und ändern. Das tun 14 Dateien. <code>TaskScannerService</code> benutzen 348 Dateien direkt, <code>TaskMutationService</code> 104 und <code>TaskTransitionService</code> 71.</p>
+<p>Die Regel steht also im Dokument, nicht im Code. Wer neu liest, weiß nicht, welcher Weg gilt.</p>
+<p class="besser"><b>Besser:</b> entweder die Fassade durchsetzen (Architekturtest, Aufrufer schrittweise umstellen) oder ADR-0024 zurücknehmen. Ich empfehle durchsetzen: ohne Fassade ist der Schnitt nach AGT-4752 bei Tasks nicht möglich.</p>
+<p class="mute">Belege: <code>backend/Features/TaskAccess/ITaskAccess.cs</code>; Zählung der Dateien mit Verweis auf den Typnamen.</p></article>
+
+<article class="blk befund" id="f-V7" data-ref="V7" data-title="Riesige Frontend-Komponenten"><h3>Riesige Frontend-Komponenten</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K2 U-app</span></p><div class="zahl">27 über ihrer Grenze</div>
+<p>27 Komponenten überschreiten eine der Größengrenzen und stehen alle in <code>scripts/component-size-baseline.json</code>. Die größten: <code>project-wiki-section</code> 4.501 Zeilen, <code>app</code> 4.338, <code>studio-shell</code> 3.956, <code>task-detail</code> 3.020, <code>overview-pane</code> 2.843, <code>protocol-pane</code> 2.668, <code>task-card</code> 2.502 (TypeScript, Template und Styles zusammen; Grenze 900).</p>
+<p><code>app.ts</code> ist die <span class="wort" tabindex="0" data-tip="Die Stelle, an der die App ihre Teile zusammensetzt. In Angular normalerweise Router und Provider-Konfiguration.">Composition Root</span> ohne Router: Navigation, Dialoge und beide Layouts liegen dort.</p>
+<p>Unklar ist auch der Zweck mancher Ordner: <code>concept-docs</code> sind Hilfetexte, und Features wie <code>claude</code>, <code>session-events</code> und <code>visible-cli-task</code> enthalten nur Modelle.</p>
+<p class="besser"><b>Besser:</b> erst das alte Layout löschen (<a href="#e2">E2</a>), dann Router-Routen statt Hash-Navigation in <code>app.ts</code>, dann die großen Komponenten nach Teilansichten schneiden und die Baseline senken. Siehe <a href="#s9">S9</a>.</p></article>
+
+<article class="blk befund" id="f-V8" data-ref="V8" data-title="Schalter und Profile ohne Übersicht"><h3>Schalter und Profile ohne Übersicht</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K3</span></p><div class="zahl">keine Gesamtliste</div>
+<p>Verhalten hängt an vielen Schaltern: Connector-Profil, <code>Telemetry:Enabled</code>, Supervisor-Dienste (standardmäßig aus), <code>OrchestrationExecutionMode</code>, <code>standaloneTaskServer</code> im Frontend. Eine Übersicht, welche Kombination in Produktion gilt, gibt es nicht.</p>
+<p>Die Konfigurationsseite im Studio verweist für <code>ReviewDecisionOrchestrator:Enabled</code> auf <code>backend/Services/…</code>, einen Ordner, den es nicht mehr gibt.</p>
+<p class="besser"><b>Besser:</b> eine erzeugte Tabelle aller Schalter mit Standardwert und Produktionswert, und ein Test, der die Quelldatei-Verweise der Konfigurationsseite prüft.</p>
+<p class="mute">Belege: <code>backend/Features/Configuration/OrchestratorConfigService.cs:276</code>.</p></article>
+
+<article class="blk befund" id="f-V9" data-ref="V9" data-title="Einstiegsdokumente zu lang"><h3>Einstiegsdokumente zu lang</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">K22</span></p><div class="zahl">41,7 KB frontend/AGENTS.md</div>
+<p><code>frontend/AGENTS.md</code> hat 41,7 KB, die Wurzel-<code>AGENTS.md</code> 13,3 KB, <code>ROADMAP</code> 82 KB. Jeder Agent liest das zu Beginn.</p>
+<p>Die Regel „jedes Dokument steht im Index“ gilt nur auf Ordnerebene: 306 von 607 Markdown-Dateien und 28 Wurzelordner von <code>docs/</code> stehen in keinem Index.</p>
+<p class="besser"><b>Besser:</b> <code>AGENTS.md</code> auf Regeln kürzen und Erklärungen verlinken; ein Prüfschritt, der neue Dokumente ohne Indexeintrag meldet.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="besser"><div class="wrap">
+<span class="ebene">Ebene 4 · Plan</span>
+<h2>Was ich besser machen würde</h2>
+<p>Zwölf Schritte, nach Reihenfolge. Die ersten vier gehen ohne Konzept und senken sofort die Menge. Die mittleren brauchen je eine Entscheidung. Die letzten sind große Umbauten, die erst nach den Verschiebungen konfliktarm laufen. Aufwand in Karten geschätzt.</p>
+
+<h3>Sofort, ohne Konzept</h3>
+<div class="grid">
+<article class="blk" id="s4" data-ref="S4" data-title="Sicher löschen in drei Karten"><h3>Sicher löschen, drei Karten</h3>
+<p><span class="pill y">3 kleine Karten</span> <span class="pill c">T1 T4 T5</span></p>
+<p>(a) Backend: Companion, die .orig-Datei, die 15 unbenutzten Typen, die geprüften toten Methoden. (b) Runner und Task-Server: DeployAdapters, WorkerPriorityBoost, RepositoryCredentialRegistryProjection, RemoteRunResult-Klassen. (c) Frontend: die 61 Dateien und 41 Exporte.</p>
+<p>Ergebnis: rund 8.000 Zeilen weniger, dazu die Tests der gelöschten Module. Keine Verhaltensänderung.</p></article>
+<article class="blk" id="s2" data-ref="S2" data-title="Verträge zusammenlegen, Inventory-Fehler beheben"><h3>Verträge zusammenlegen</h3>
+<p><span class="pill y">1 Fehlerkarte</span> <span class="pill p">2 bis 3 Karten</span> <span class="pill c">D3 O3</span></p>
+<p>Zuerst eine Fehlerkarte: der Monolith verwirft <code>Inventory</code> aus Claim und Heartbeat des Runners. Danach alle Wire-Typen nach <code>TaskServer.Contracts</code>, Backend und Runner referenzieren nur noch dieses Projekt. Ein Vertragstest prüft, dass der Server jedes Feld liest, das der Runner sendet.</p></article>
+<article class="blk" id="s10" data-ref="S10" data-title="Routen-Zähler, dann ungenutzte Routen löschen"><h3>Routen-Zähler</h3>
+<p><span class="pill y">1 Karte</span> <span class="pill c">T3</span></p>
+<p>Ein Zähler je Route in der API, sichtbar in Operations. Nach vier Wochen eine Löschkarte für Routen ohne Treffer, getrennt nach Backend und Task-Server.</p></article>
+<article class="blk" id="s11" data-ref="S11" data-title="Repo-Hygiene"><h3>Repo-Hygiene</h3>
+<p><span class="pill y">1 Karte</span> <span class="pill c">T7 O14 O15</span></p>
+<p>Wurzel-Altdateien, <code>results/</code>, Einmal-Skripte, die Lint-Kette. Binärartefakte aus <code>docs/</code> nach Entscheidung <a href="#e4">E4</a>.</p></article>
+</div>
+
+<h3>Nach einer Entscheidung</h3>
+<div class="grid">
+<article class="blk" id="s1" data-ref="S1" data-title="Eine Implementierung der v1-API"><h3>Eine v1-API</h3>
+<p><span class="pill p">Konzept + 4 bis 6 Karten</span> <span class="pill c">D1 D2 T2</span></p>
+<p>Nach <a href="#e1">E1</a>: der Task-Server-Code wird die einzige Implementierung, der Monolith bindet ihn als Bibliothek ein. Danach fallen <code>MapsLocalV1</code>, <code>StudioV1LegacyRouteAlias</code>, die acht Adapterpaare und der Frontend-Schalter weg. Dasselbe Muster für <a href="#f-D2">D2</a>: die Engine-Migration mit Datum abschließen.</p></article>
+<article class="blk" id="s3" data-ref="S3" data-title="TaskServer.Core als Bibliothek"><h3>TaskServer.Core</h3>
+<p><span class="pill p">2 Karten</span> <span class="pill c">O2 O3</span></p>
+<p><code>TaskServerStore</code> und was das Backend braucht in eine Bibliothek. Das Backend referenziert sie statt des Task-Server-Webprojekts. Quelldatei-Links durch echte Projektverweise ersetzen. Voraussetzung für S1.</p></article>
+<article class="blk" id="s9" data-ref="S9" data-title="Altes Layout entfernen, Shells zusammenlegen"><h3>Ein Layout, eine Shell</h3>
+<p><span class="pill p">3 bis 4 Karten</span> <span class="pill c">D7 D8 V7</span></p>
+<p>Nach <a href="#e2">E2</a>: altes Layout löschen, app-weiten Zustand nach <code>core/workspace</code>, <code>studio-shell</code> wird <code>shell</code>. Die 41 Shims löschen. Danach die Größen-Baselines senken.</p></article>
+<article class="blk" id="s5" data-ref="S5" data-title="Mechanische Verschiebungen im Backend"><h3>Mechanisch verschieben</h3>
+<p><span class="pill p">4 Karten, nacheinander</span> <span class="pill c">O4 O5 O6 O7 O12</span></p>
+<p>Review aus Runner nach <code>Features/Review</code>, Runner-Protokoll aus Tasks nach <code>RunnerProtocol</code>, Kleinbereiche zusammenlegen, flache Ordner nach Thema teilen. Reine Verschiebungen. Nacheinander, weil sie dieselben Dateien berühren.</p></article>
+</div>
+
+<h3>Große Umbauten</h3>
+<div class="grid">
+<article class="blk" id="s6" data-ref="S6" data-title="Gottklassen und Endpunkt-Methoden schneiden"><h3>Gottklassen schneiden</h3>
+<p><span class="pill n">je Klasse Konzept + 2 bis 4 Karten</span> <span class="pill c">V1 V2 V5</span></p>
+<p>ProjectRunner und GitService an den genannten Nähten, die zwei Endpunkt-Methoden in Handler-Klassen, ReviewDecisionOrchestrator danach. Je Klasse eine Kette, nie parallel an derselben Klasse.</p></article>
+<article class="blk" id="s7" data-ref="S7" data-title="Backend-Schnitt nach AGT-4752 und Testaufteilung"><h3>Backend schneiden</h3>
+<p><span class="pill n">mehrere Wochen</span> <span class="pill c">O1 O8 O13 V6</span></p>
+<p>Der Schichtenschnitt aus AGT-4752 in 17 Projekte, von <code>Shared</code> aufwärts, zusammen mit der Testaufteilung aus AGT-4750 und AGT-4751. Vorher Registrierung je Bereich (<code>AddRunner()</code> usw.) und die Fassade <code>ITaskAccess</code>.</p></article>
+<article class="blk" id="s8" data-ref="S8" data-title="Frontend-Schichten und die fünf Schnitte"><h3>Frontend-Schichten</h3>
+<p><span class="pill n">Konzept + 5 Karten</span> <span class="pill c">O9 O10 O11 D9</span></p>
+<p><code>core/</code> und Domänen-Clients je Feature, die fünf Schnitte gegen den Zyklus, task-detail und project-detail teilen. Eine Lint-Regel verbietet Importe aus Features in gemeinsame Schichten.</p></article>
+<article class="blk" id="s12" data-ref="S12" data-title="Leitplanken gegen Rückfall"><h3>Leitplanken</h3>
+<p><span class="pill p">2 bis 3 Karten, dann laufend</span> <span class="pill c">alle</span></p>
+<p>Architekturtests für die Richtung der Bereiche, eine Prüfung auf ungenutzte Exporte und Dateien im Frontend, Roslyn-Analyzer für ungenutzte Member, eine Größenschwelle im Backend, ein Statusfeld je Projekt. Ohne das wachsen die Befunde nach.</p></article>
+</div>
+<p class="mute">Nicht einzeln aufgeführt: <a href="#f-D4">D4</a>, <a href="#f-D5">D5</a>, <a href="#f-D6">D6</a>, <a href="#f-D10">D10</a>, <a href="#f-D11">D11</a>, <a href="#f-V4">V4</a>, <a href="#f-V8">V8</a> und <a href="#f-V9">V9</a> sind je eine kleine Karte und passen zwischen die Schritte.</p>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<span class="ebene">Offen</span>
+<h2>Entscheidungen</h2>
+<p>Fünf Fragen bestimmen die Reihenfolge. Klick auf eine Option nimmt sie in die Auswahl für den Chat.</p>
+<div class="grid">
+<div class="blk" id="e1" data-ref="E1" data-title="Was passiert mit der doppelten v1-API?"><h3>Was passiert mit der doppelten v1-API?</h3>
+<p>Heute gibt es Monolith-Adapter und Task-Server-Code für dieselben 73 Routen. Nur der Monolith läuft in Produktion.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Task-Server-Code als einzige Implementierung, im Monolithen als Bibliothek">Task-Server-Code als einzige Implementierung<small>empfohlen</small></button><button class="option" type="button" data-wahl="Task-Server einfrieren und aus dem Build nehmen">Task-Server einfrieren</button><button class="option" type="button" data-wahl="So lassen">So lassen</button></div>
+<p class="mute">Empfehlung, weil der Task-Server-Code die neuere Form ist und das Zielbild trägt; der Monolith behält den Prozess, verliert aber die zweite Kopie.</p></div>
+
+<div class="blk" id="e2" data-ref="E2" data-title="Altes Layout entfernen?"><h3>Altes Layout entfernen?</h3>
+<p><code>app.html</code> (818 Zeilen) enthält beide Layouts, das alte in den Zeilen 434 bis 818. Das neue ist Standard, das alte lässt sich per localStorage zurückholen.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Altes Layout jetzt entfernen">Jetzt entfernen<small>empfohlen</small></button><button class="option" type="button" data-wahl="Noch eine Version behalten, dann entfernen">Noch eine Version behalten</button><button class="option" type="button" data-wahl="Beide Layouts behalten">Beide behalten</button></div>
+<p class="mute">Empfehlung, weil jede Änderung an Navigation und Dialogen heute beide Layouts treffen muss.</p></div>
+
+<div class="blk" id="e3" data-ref="E3" data-title="Wie setzen wir um?"><h3>Wie setzen wir um?</h3>
+<p>Der Bericht ändert nichts im Code. Karten sind noch keine angelegt.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Jetzt 3 Löschkarten (S4), 1 Inventory-Fehlerkarte (S2), Konzeptkarten für D1, D3, O9">Löschkarten, Fehlerkarte, drei Konzeptkarten<small>empfohlen</small></button><button class="option" type="button" data-wahl="Erst ein Gesamtkonzept als Dossier">Erst ein Gesamtkonzept</button><button class="option" type="button" data-wahl="Nur Bericht, keine Karten">Nur Bericht</button></div>
+<p class="mute">Empfehlung, weil die Löschungen ohne Risiko sind und die Konzepte für D1, D3 und O9 die übrigen Schritte festlegen.</p></div>
+
+<div class="blk" id="e4" data-ref="E4" data-title="Binärartefakte und Mockups"><h3>Wohin mit Binärartefakten und Mockups?</h3>
+<p><code>docs/</code> hat 112 MB, die Mockups laufen in Typ- und Größenprüfung mit.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Artefakte in eigenes Repo oder Release-Assets, Mockups aus dem Build">Artefakte auslagern, Mockups aus dem Build<small>empfohlen</small></button><button class="option" type="button" data-wahl="Nur Mockups aus dem Build nehmen">Nur Mockups aus dem Build</button><button class="option" type="button" data-wahl="So lassen">So lassen</button></div>
+<p class="mute">Empfehlung, weil jeder Klon und jeder Worktree der Agenten die 112 MB mitträgt.</p></div>
+
+<div class="blk" id="e5" data-ref="E5" data-title="Ungenutzte Routen"><h3>Wie gehen wir mit den 114 Routen um?</h3>
+<p>Es gibt keine Zugriffslogs. Die Liste beruht auf Codesuche.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Erst Routen-Zähler, nach vier Wochen löschen">Erst zählen, dann löschen<small>empfohlen</small></button><button class="option" type="button" data-wahl="Direkt löschen">Direkt löschen</button><button class="option" type="button" data-wahl="So lassen">So lassen</button></div>
+<p class="mute">Empfehlung, weil externe Skripte und Menschen im Code nicht sichtbar sind.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<div class="grid">
+<div class="blk" data-ref="W1" data-title="Bereich"><h3>Bereich</h3><p>Ein Ordner unter <code>backend/Features</code>, dazu <code>Shared</code> und <code>Host</code>. 59 Stück, alle im selben Projekt.</p></div>
+<div class="blk" data-ref="W2" data-title="Zyklus"><h3>Zyklus</h3><p>A benutzt B, B benutzt A, direkt oder über weitere Bereiche. Was in einem Zyklus liegt, lässt sich nicht getrennt bauen, testen oder verstehen.</p></div>
+<div class="blk" data-ref="W3" data-title="Monolith"><h3>Monolith</h3><p>Hier: das Backend-Projekt <code>OrchestratorApi</code>, das in Produktion API, Board, Gates, Review und Runner-Protokoll in einem Prozess bedient.</p></div>
+<div class="blk" data-ref="W4" data-title="Task-Server"><h3>Task-Server</h3><p>Die eigenständige Steuerebene unter <code>task-server/</code>. Sie implementiert die v1-API ein zweites Mal und läuft heute nicht in Produktion.</p></div>
+<div class="blk" data-ref="W5" data-title="Wire-Modell"><h3>Wire-Modell</h3><p>Ein Datentyp, der zwischen Programmen als JSON übertragen wird, etwa zwischen Runner und API. Beide Seiten müssen dieselben Felder kennen.</p></div>
+<div class="blk" data-ref="W6" data-title="Shim"><h3>Shim</h3><p>Eine dünne Datei, die nur weiterleitet, hier dreizeilige Komponenten-Dateien, die auf <code>@studio/ui</code> zeigen.</p></div>
+<div class="blk" data-ref="W7" data-title="Gottklasse"><h3>Gottklasse</h3><p>Eine Klasse mit vielen unabhängigen Aufgaben. Man muss sie ganz verstehen, um einen Teil sicher zu ändern.</p></div>
+<div class="blk" data-ref="W8" data-title="Partial-Klasse"><h3>Partial-Klasse</h3><p>Eine C#-Klasse, deren Code auf mehrere Dateien verteilt ist. Die Dateien teilen sich Zustand und private Methoden.</p></div>
+<div class="blk" data-ref="W9" data-title="Composition Root"><h3>Composition Root</h3><p>Die Stelle, an der ein Programm seine Teile zusammensetzt: im Backend <code>Program.cs</code>, im Frontend <code>app.ts</code>.</p></div>
+<div class="blk" data-ref="W10" data-title="InternalsVisibleTo"><h3>InternalsVisibleTo</h3><p>Eine C#-Angabe, mit der ein Testprojekt interne Klassen sehen darf, ohne dass sie öffentlich werden.</p></div>
+<div class="blk" data-ref="W11" data-title="Quelldatei-Link"><h3>Quelldatei-Link</h3><p>Eine <code>.csproj</code> bindet eine Datei aus einem anderen Projekt direkt ein. Die Klasse existiert dann mehrfach, einmal je Assembly.</p></div>
+<div class="blk" data-ref="W12" data-title="Klonfenster"><h3>Klonfenster</h3><p>10 aufeinanderfolgende sinntragende Zeilen, ohne Leerzeilen, Klammern und Kommentare. Kommt dasselbe Fenster an zwei Stellen vor, zählt es als Kopie.</p></div>
+<div class="blk" data-ref="W13" data-title="Baseline"><h3>Baseline</h3><p>Eine Liste bekannter Verstöße, die eine Prüfung duldet. Sie soll nur schrumpfen.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+<h2>Methode und Quellen</h2>
+<ul>
+<li><b>Stand:</b> <code>origin/develop</code> auf <code>cb5f239d3a</code>, exportiert mit <code>git archive</code> in einen eigenen Ordner. Im Dev-Checkout habe ich nichts geändert, nichts geholt und nichts gepusht.</li>
+<li><b>Bestand:</b> eigene Skripte zählen Dateien, Zeilen, Projekte und Projektverweise (<code>inventory.py</code>), C#-Typen, Methoden, Partial-Klassen und Dateigrößen (<code>csharp.py</code>), gleiche Typen in mehreren Projekten (<code>dupbody.py</code>).</li>
+<li><b>Kopien:</b> <code>clones.py</code> bildet Fenster aus 10 sinntragenden Zeilen und vergleicht ihre Prüfsummen (blake2b). Kopien unter 10 Zeilen zählen nicht mit.</li>
+<li><b>Frontend:</b> <code>frontend.py</code> löst relative Importe und <code>@studio/ui</code> auf, baut den Importgraph und sucht Zyklen mit Tarjan. Erreichbarkeit ab <code>main.ts</code>, Mockups und Specs.</li>
+<li><b>Backend-Abhängigkeiten:</b> die Compiler-genaue Karte aus AGT-4752 (<code>docs/backend-cut-plan/data</code>, gemessen auf <code>2bc014b29d</code> am 06.12.), von mir am 08.12. auf <code>bd7222515b</code> nachgeprüft.</li>
+<li><b>Routen:</b> Endpunkt-Bericht vom 06.12. auf <code>53108be9c9</code>, devspace <code>docs/endpoint-nutzung/</code>.</li>
+<li><b>Durchsicht:</b> fünf Agenten (Sonnet) haben Backend-Kern, Randbereiche, Runner und Task-Server, Frontend sowie Skripte und Doku gelesen. Ihre Aussagen habe ich an den Belegstellen geprüft; eine falsche (verlorene RunSpec-Felder) ist gestrichen, nur <code>Inventory</code> geht wirklich verloren.</li>
+<li><b>Grenzen:</b> Tote Methoden und Exporte sind nach Namen gesucht, bei Methoden waren 4 von 16 Stichproben falsch. Es gibt keine Laufzeitdaten. Die Produktions-Topologie stammt vom 06.12.</li>
+<li><b>Rohdaten:</b> im Devspace unter <code>docs/code-analyse-2026-12-08/</code>: Skripte in <code>tools/</code>, Tabellen in <code>out/</code>, Seitenteile in <code>page/</code>. <code>tools/build.py</code> setzt diese Seite daraus zusammen.</li>
+</ul>
+</div></section>

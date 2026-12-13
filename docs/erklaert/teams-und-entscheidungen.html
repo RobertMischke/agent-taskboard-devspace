@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teams und Entscheidungsspur</title>
+<meta name="claude:search" content="Konzeptseite in einfacher deutscher Sprache zu Teams aus Team-Mitgliedern und Entscheidungsspur in Agent Studio: Hierarchie je Projekt und optional je Workspace, grafischer Team-Editor mit Hierarchie, Kommunikation und Entscheidungsrechten, Team-Katalog mit Versionen, Team-Archiv und Auswertung mit Kennzahlen, ein Datensatz je Entscheidung mit ID, Quellen, Einfluss von Dokumenten und Kosten, Bestand der 12 heutigen Entscheidungsorte, Entscheidungen E28 bis E39 und Entscheidungen E49 bis E51 zum Git-Store für Daten und Konfiguration.">
+<style>
+/* Teams und Entscheidungsspur, Fassung 1 vom 10.12.2026. Basis: rolle-und-persona.html. Stil wie docs/erklaert/dokumente-und-ziele.html (Zeitbericht-Stil mit Klick-Bezügen) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1a33,#e8ecf8);--mute:light-dark(#4a5672,#a9b3cc);--blue:#2c50d0;--blue2:light-dark(#e8edfb,#16214a);--line:light-dark(#d5dbea,#2a3766);--track:light-dark(#eef1f8,#1a2552);--red:light-dark(#c4162a,#ff6b7d);--link:light-dark(#2c50d0,#9fb4ff);--sel:light-dark(#2c50d0,#9fb4ff);
+--kV:light-dark(#257de0,#338ced);--kE:light-dark(#f47230,#e76624);--kL:light-dark(#00b894,#00a888);--kS:light-dark(#f2a600,#d28e05);--kB:light-dark(#ee7fac,#e24d8b);--goal:light-dark(#008a17,#0aac23);--pers:light-dark(#7b5cd6,#a58cff);--card:light-dark(#8a93a5,#7d8699)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:140px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blue);color:#fff}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700;max-width:30ch}
+header p{font-size:18px;max-width:72ch;margin:0 0 8px}
+header .mute{color:#dfe6ff;font-size:14px}
+header code{background:rgba(255,255,255,.18);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:22px}
+.fig1{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
+.fig1 b{display:block;font-size:clamp(26px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig1 span{font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:20px}
+.toc a{color:#fff}
+.kern{font-size:clamp(19px,2.2vw,24px);line-height:1.38;font-weight:600;max-width:64ch;margin:0}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;max-width:48ch}
+h3{font-size:18px;margin:22px 0 8px}
+p,li{max-width:78ch}
+.lead{color:var(--mute);margin:0 0 18px;max-width:78ch}
+.mute{color:var(--mute);font-size:14px}
+a{color:var(--link)}
+.alt{background:var(--blue2)}
+code{font:14px/1.4 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere;background:var(--blue2);padding:1px 4px;border-radius:3px}
+.alt code{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+td.yes{background:color-mix(in srgb,var(--goal) 15%,transparent);font-weight:600}
+td.part{background:color-mix(in srgb,var(--kS) 20%,transparent)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}
+.stk{display:flex;gap:2px;height:34px}
+.stk span{display:flex;align-items:center;padding-left:8px;height:100%;color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.stk span:first-child{border-radius:4px 0 0 4px}.stk span:last-child{border-radius:0 4px 4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.y{color:var(--goal)}.pill.p{color:light-dark(#8a5d00,#f2a600)}.pill.n{color:var(--red)}.pill.c{color:var(--link)}.pill.g{color:var(--mute)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:9px 11px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;font-weight:400}
+/* Bezüge */
+[data-ref]{cursor:pointer}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.blk{position:relative;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.blk h3{margin:0 0 6px;font-size:17px;padding-right:46px}
+.blk p{margin:0 0 6px}.blk p:last-child{margin-bottom:0}
+.blk:hover{border-color:var(--sel)}
+.blk .zahl{display:block;font-size:30px;font-weight:700;line-height:1.1;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:10px;right:10px;font:600 12px/1 Consolas,monospace;padding:4px 7px;border-radius:999px;background:var(--track);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+tr[data-ref]:hover td{background:var(--track)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+td.id{font:600 12px Consolas,monospace;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:14px}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+/* Diagramme */
+figure{margin:0}
+.dia{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:84ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .v{font-size:13px;font-weight:600}
+svg .r{font:600 11px Consolas,monospace;fill:var(--mute)}
+svg .lt{font-size:16px;font-weight:700}
+svg .el{font-size:12.5px;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lane{fill:var(--track)}
+svg rect.k{stroke-width:2;transition:stroke-width .15s}
+svg .kR rect.k{fill:color-mix(in srgb,var(--kV) 13%,var(--bg));stroke:var(--kV)}
+svg .kP rect.k{fill:color-mix(in srgb,var(--pers) 12%,var(--bg));stroke:var(--pers)}
+svg .kJ rect.k{fill:color-mix(in srgb,var(--kE) 12%,var(--bg));stroke:var(--kE)}
+svg .kN rect.k{fill:var(--bg);stroke:var(--line)}
+svg .kG rect.k{fill:color-mix(in srgb,var(--goal) 12%,var(--bg));stroke:var(--goal)}
+svg .kO rect.k{fill:color-mix(in srgb,var(--kS) 14%,var(--bg));stroke:var(--kS)}
+svg g[data-ref]:hover rect.k,svg g.sel rect.k{stroke-width:3.5;stroke:var(--sel)}
+svg g.sel{box-shadow:none}
+svg .pf{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .pf2{stroke:var(--mute);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
+svg .d-role{fill:var(--kV)}svg .d-pers{fill:var(--pers)}svg .d-proj{fill:var(--kE)}
+svg .d-goal{fill:var(--goal)}svg .d-note{fill:var(--kL)}svg .d-dec{fill:var(--kS)}svg .d-log{fill:var(--card)}svg .d-bud{fill:var(--kB)}
+/* Entscheidungen und Auswahlleiste */
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.85;margin-left:6px;font-size:13px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--track);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:110px}
+/* Mockups */
+.mocks{display:grid;gap:26px}
+.mk{position:relative}
+.mk>h3{margin:0 0 4px;padding-right:46px}
+.mk>p{margin:0 0 10px}
+.mk>.ref{top:2px;right:0}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 2px 12px rgb(0 0 0 / .07);font-size:14px;cursor:default}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:6px 12px;background:var(--track);font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line)}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.mock .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock .in{padding:14px 16px}
+.mock table{font-size:13.5px}
+.mock th,.mock td{padding:6px 8px}
+.mh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.mh b.tt{font-size:20px;letter-spacing:-.01em}
+.ch{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.6;background:color-mix(in srgb,var(--k) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--k) 60%,var(--bg));white-space:nowrap;color:var(--ink)}
+.tR{--k:var(--kV)}.tP{--k:var(--pers)}.tJ{--k:var(--kE)}.tG{--k:var(--goal)}.tN{--k:var(--kL)}.tD{--k:var(--kS)}.tL{--k:var(--card)}.tX{--k:var(--red)}
+.btn{display:inline-block;padding:3px 12px;border-radius:999px;border:1px solid var(--blue);color:var(--link);font-weight:600;font-size:13px;white-space:nowrap}
+.btn.f{background:var(--blue);color:#fff}
+.btn.q{border-color:var(--line);color:var(--ink)}
+.right{margin-left:auto}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pers);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle}
+.av.big{width:40px;height:40px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);font-size:13.5px;margin:8px 0 12px}
+.tabs span{padding:6px 11px;color:var(--mute)}
+.tabs .on{color:var(--ink);border-bottom:2px solid var(--blue);font-weight:600}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}}
+.side{border-left:1px solid var(--line);padding-left:16px}
+@media(max-width:860px){.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
+.mock h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:12px 0 6px;font-weight:700}
+.mock h4:first-child{margin-top:0}
+.row2{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row2:last-child{border-bottom:0}
+.mini{height:6px;width:90px;flex:none;background:var(--track);border-radius:3px;position:relative;overflow:hidden;display:inline-block;vertical-align:middle}
+.mini i{position:absolute;inset:0 auto 0 0;background:var(--kV)}
+.mute2{color:var(--mute);font-size:12.5px}
+.ex{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 6px}
+.notes{display:grid;gap:8px}
+.note{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:grid;gap:4px}
+.note.hl{border-color:var(--kE);box-shadow:inset 4px 0 0 var(--kE)}
+.note .nm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);align-items:center}
+.note .acts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--link)}
+.obj{border-left:4px solid var(--pers);background:color-mix(in srgb,var(--pers) 7%,var(--bg));border-radius:6px;padding:10px 12px;display:grid;gap:6px}
+.obj ol{margin:0;padding-left:20px}
+pre.term{margin:0;background:light-dark(#0f1a33,#060b1c);color:#e8ecf8;border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 Consolas,"SFMono-Regular",monospace}
+pre.term .p{color:#9fb4ff}pre.term .c{color:#8b95ad}pre.term .h{color:#7fe3c4}
+footer{color:var(--mute);font-size:14px}
+.blk.done{border-left:5px solid var(--goal)}
+.wahl{font-weight:600;color:var(--goal);margin:8px 0 0!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.op{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.op.no{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}.op.yes{box-shadow:inset 4px 0 0 var(--goal)}
+.quote{border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 16px;font-size:17px;max-width:72ch}
+@media(max-width:600px){body{padding-bottom:200px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.auswahl .hinweis{display:none}.auswahl textarea{flex:1 1 140px}.stk span{font-size:11.5px;padding-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+svg .kB rect.k{fill:color-mix(in srgb,var(--kB) 12%,var(--bg));stroke:var(--kB)}
+svg .st-g{fill:var(--goal)}svg .st-o{fill:var(--kS)}svg .st-r{fill:var(--red)}
+.msec{position:relative;padding-right:44px;margin-bottom:10px}
+.msec>.ref{top:0;right:0}
+.msec:hover{outline:1px dashed var(--sel);outline-offset:3px;border-radius:4px}
+.msec.sel{outline:2px solid var(--sel);outline-offset:3px;border-radius:4px;box-shadow:none}
+#editor .mgrid,#nachher .mgrid{grid-template-columns:minmax(0,1fr) 340px}@media(max-width:860px){#editor .mgrid,#nachher .mgrid{grid-template-columns:1fr}}
+.ok{color:var(--goal)}.warn{color:light-dark(#8a5d00,#f2a600)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/teams-und-entscheidungen.html">
+
+<header class="band"><div class="wrap">
+<h1>Teams frei aufstellen, Entscheidungen im Nachhinein verstehen</h1>
+<p>Konzept zu deinen Vorgaben vom 10.12.2026: Hierarchie je Projekt und optional je Workspace, ein grafischer Team-Editor, ein Team-Katalog mit Auswertung und eine Entscheidungsspur mit Quellen und Kosten.</p>
+<p class="mute">Fassung 2 vom 10.12.2026: E28 bis E39 und E49 bis E51 entschieden, Karten AGT-4955 bis AGT-4965 angelegt, E30 mit eigener Vorgabe (eigener Git-Store für Daten und Konfiguration), neu offen E49 bis E51. Seit 10.12. heißt die Persona Team member (E40). Fassung 1 vom 10.12.2026. Gelesen: Code auf develop <code>503d240fe8</code> (09.12. 22:15Z), Konzeptkarte AGT-4911 (<code>docs/global-personas/decision-authority</code>), <code>backend/Features/Personas</code>, <code>Magazine</code>, <code>Runner/DecisionReceipts</code>, <code>Operator/Decisions</code>, <code>Docs/Dossier</code>, <code>task-server/ModelCalls</code>, <code>frontend/package.json</code>. Vorgängerseite: Rolle und Persona (E1 bis E27). Beispieldaten in Mockups sind als „Beispiel“ markiert.</p>
+<div class="figs">
+<div class="fig1"><b>12</b><span>Orte speichern heute Entscheidungen</span></div>
+<div class="fig1"><b>0</b><span>gemeinsame Entscheidungs-ID</span></div>
+<div class="fig1"><b>2 von 12</b><span>tragen ihre Kosten direkt</span></div>
+<div class="fig1"><b>0</b><span>Team-Vorlagen</span></div>
+<div class="fig1"><b>0 von 19</b><span>Rollen-Dateien mit Beziehungsfeldern</span></div>
+</div>
+<nav class="toc" aria-label="Abschnitte"><a href="#vorgaben">Deine Vorgaben</a><a href="#team">Team</a><a href="#bestand">Bestand</a><a href="#editor">Team-Editor</a><a href="#katalog">Katalog und Auswertung</a><a href="#spur">Entscheidungsspur</a><a href="#nachher">Eine Entscheidung im Nachhinein</a><a href="#kosten">Kosten</a><a href="#agt4911">AGT-4911</a><a href="#entscheidungen">Entscheidungen</a><a href="#schritte">Schritte</a><a href="#begriffe">Begriffe</a></nav>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Ein Team ist eine Aufstellung von Personas mit Hierarchie, Kommunikationswegen und Entscheidungsrechten. Du baust es im Editor, speicherst es als Vorlage und setzt es in Projekten oder Workspaces ein. Jede Entscheidung bekommt eine ID. Karte, Magazin und Dokument zeigen denselben Datensatz mit Ablauf, Quellen und Kosten.</p>
+</div></section>
+
+<section class="band alt" id="vorgaben"><div class="wrap">
+<h2>Deine Vorgaben</h2>
+<p class="quote">„Ich möchte Hierarchien auf Projektebene und optional auf Workspace-Ebene. Ich möchte die Hierarchien und Kommunikation und Entscheidungen frei definieren können, dafür hätte ich gerne eine visuelle GUI. Ich möchte Teams speichern und wiederverwenden können, ich hätte gerne einen Teamkatalog. […] Wichtig ist, auch im Nachhinein zu verstehen, wie Entscheidungen getroffen wurden, und die Kosten der Entscheidungen zu verstehen.“<br><span class="mute">Du, 10.12.2026 (gekürzt)</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Vorgabe</th><th>Was daraus folgt</th><th>Wo</th></tr></thead><tbody>
+<tr data-ref="V1" data-title="Hierarchie je Projekt, optional je Workspace"><td class="id">V1</td><td>Hierarchie je Projekt, optional je Workspace</td><td>Ein Team lebt an einem Ort: Projekt oder Workspace. Eine feste Spitze der Installation entfällt. Beantwortet E16 bis E18 auf der Vorgängerseite.</td><td>Team, E28</td></tr>
+<tr data-ref="V2" data-title="Hierarchie, Kommunikation, Entscheidungen frei im Editor"><td class="id">V2</td><td>Hierarchie, Kommunikation und Entscheidungen frei definieren, im grafischen Editor</td><td>Drei Ebenen auf denselben Personas. Die Plattform prüft nur feste Grenzen. Wer Widersprüche entscheidet, ist eine Beziehung im Editor (E19).</td><td>Team-Editor, E29, E30, E33</td></tr>
+<tr data-ref="V3" data-title="Team-Katalog"><td class="id">V3</td><td>Teams speichern und wiederverwenden</td><td>Team-Vorlagen mit Version im Katalog. Einsetzen legt die Personas an und verbindet sie.</td><td>Katalog, E31</td></tr>
+<tr data-ref="V4" data-title="Teamdaten archivieren und auswerten"><td class="id">V4</td><td>Teamdaten archivieren und auswerten</td><td>Jede Teamversion bleibt mit ihren Entscheidungen und Kennzahlen erhalten. Die Auswertung vergleicht Versionen und Projekte.</td><td>Auswertung, E32, E37</td></tr>
+<tr data-ref="V5" data-title="Entscheidungen an Karte, Magazin, Dokument"><td class="id">V5</td><td>Von Entscheidungen erfährst du an Karten, im Magazin und in Dokumenten, die benutzt wurden und Einfluss hatten</td><td>Ein Datensatz, viele Stellen. Ein Dokument zeigt, welche Entscheidungen es beeinflusst hat. Beantwortet E20.</td><td>Entscheidungsspur, E34, E36</td></tr>
+<tr data-ref="V6" data-title="Bild: wo geschrieben und gelesen wird"><td class="id">V6</td><td>Bild, wie das zusammenhängt und wo geschrieben und gelesen wird</td><td>Hauptbild im Abschnitt Entscheidungsspur, mit dem Stand von heute je Kasten.</td><td>Entscheidungsspur</td></tr>
+<tr data-ref="V7" data-title="Nachträglich verstehen, mit Kosten"><td class="id">V7</td><td>Im Nachhinein verstehen, wie entschieden wurde und was es kostete</td><td>Detailseite je Entscheidung: Ablauf, Quellen, Kosten des Treffens, Wartezeit, Folgekosten, späteres Ergebnis.</td><td>Nachhinein, Kosten, E35</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+<h2>Ein Team: Vorlage, Einsatz, Archiv</h2>
+<p class="lead">Ein Team entsteht aus einer Vorlage oder im Editor. Es arbeitet in einem Projekt, optional mit einem Team im Workspace darüber. Was es entscheidet und berichtet, landet im Archiv. Die Auswertung zeigt, ob eine Änderung am Team etwas verbessert hat.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 300" role="img" aria-label="Von links nach rechts: Team-Katalog, Team im Projekt, Arbeit, Archiv, Auswertung. Über dem Team im Projekt optional ein Workspace-Team. Die Auswertung führt zurück in den Katalog als neue Version.">
+<defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g class="kR" data-ref="P1" data-title="Team-Katalog"><rect class="k" x="10" y="120" width="160" height="76" rx="8"/><text class="t" x="24" y="148">Team-Katalog</text><text class="r" x="160" y="138" text-anchor="end">P1</text><text class="s" x="24" y="170">Vorlagen mit Version</text></g>
+<g class="kN" data-ref="P2" data-title="Workspace-Team (optional)"><rect class="k" x="210" y="14" width="190" height="64" rx="8" style="stroke-dasharray:6 5"/><text class="t" x="224" y="40">Workspace-Team</text><text class="r" x="390" y="32" text-anchor="end">P2</text><text class="s" x="224" y="62">optional, über Projekten</text></g>
+<g class="kP" data-ref="P3" data-title="Team im Projekt"><rect class="k" x="210" y="120" width="190" height="76" rx="8"/><text class="t" x="224" y="148">Team · AGT</text><text class="r" x="390" y="138" text-anchor="end">P3</text><text class="s" x="224" y="170">Version 4, aktiv</text></g>
+<g class="kO" data-ref="P4" data-title="Arbeit des Teams"><rect class="k" x="440" y="120" width="150" height="76" rx="8"/><text class="t" x="454" y="148">Arbeit</text><text class="r" x="580" y="138" text-anchor="end">P4</text><text class="s" x="454" y="168">Entscheidungen,</text><text class="s" x="454" y="188">Berichte</text></g>
+<g class="kN" data-ref="P5" data-title="Team-Archiv"><rect class="k" x="630" y="120" width="140" height="76" rx="8"/><text class="t" x="644" y="148">Archiv</text><text class="r" x="760" y="138" text-anchor="end">P5</text><text class="s" x="644" y="170">je Teamversion</text></g>
+<g class="kG" data-ref="P6" data-title="Team-Auswertung"><rect class="k" x="810" y="120" width="140" height="76" rx="8"/><text class="t" x="824" y="148">Auswertung</text><text class="r" x="940" y="138" text-anchor="end">P6</text><text class="s" x="824" y="168">Version gegen</text><text class="s" x="824" y="188">Version</text></g>
+<line class="pf" x1="172" y1="158" x2="206" y2="158" marker-end="url(#ta)"/><text class="el" x="189" y="112" text-anchor="middle">einsetzen</text>
+<line class="pf2" x1="305" y1="80" x2="305" y2="118"/><text class="el" x="314" y="103">steht darüber</text>
+<line class="pf" x1="402" y1="158" x2="436" y2="158" marker-end="url(#ta)"/>
+<line class="pf" x1="592" y1="158" x2="626" y2="158" marker-end="url(#ta)"/><text class="el" x="609" y="112" text-anchor="middle">schreibt</text>
+<line class="pf" x1="772" y1="158" x2="806" y2="158" marker-end="url(#ta)"/><text class="el" x="789" y="112" text-anchor="middle">liest</text>
+<path class="pf" d="M880 198V262H90V200" marker-end="url(#ta)"/><text class="el" x="485" y="256" text-anchor="middle">verbessern und als neue Version speichern</text>
+<path class="pf2" d="M305 198V232"/><text class="el" x="314" y="226">ändern im Editor ergibt Version 5</text>
+</svg></div>
+<figcaption>Blau: Katalog, violett: Team aus Personas, gelb: Entscheidungen und Berichte, grün: Auswertung. Gestrichelt: optional. Jede Änderung im Editor ergibt eine neue Teamversion; jede Entscheidung nennt die Version, nach der sie fiel (E33).</figcaption></figure>
+
+<h3 style="margin-top:28px">Was ein Team festlegt: drei Ebenen auf denselben Personas</h3>
+<div class="grid">
+<article class="blk" data-ref="P7"><h3><span class="punkt" style="background:var(--ink)"></span>Hierarchie</h3><p>Wer berichtet an wen. Daraus folgt, wohin eine Frage geht, die eine Persona nicht allein entscheiden darf. Oben steht im Projekt ein Lead oder eine andere Rolle, die du wählst. Über allem stehst du mit deinen harten Grenzen.</p></article>
+<article class="blk" data-ref="P8"><h3><span class="punkt" style="background:var(--kL)"></span>Kommunikation</h3><p>Wer wen informiert, was und wann: Bericht, Übergabe, Alarm. Beispiel: Production meldet einen Ausfall sofort an dich und den Lead, Quality schickt einen Wochenbericht an den Lead.</p></article>
+<article class="blk" data-ref="P9"><h3><span class="punkt" style="background:var(--kS)"></span>Entscheidungen</h3><p>Je Persona und Art der Entscheidung: allein, mit Zweitmeinung, nur nach oben oder nur durch dich. Dazu: wer die Zweitmeinung gibt und wer bei Widerspruch entscheidet (E11 bis E13).</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="bestand"><div class="wrap">
+<h2>Was es heute gibt</h2>
+<p class="lead">Stand develop <code>503d240fe8</code>. Vieles existiert, aber verteilt und ohne gemeinsame ID.</p>
+<div class="grid">
+<article class="blk" data-ref="I1"><h3><span class="punkt" style="background:var(--kV)"></span>Rollen-Katalog, kein Team-Katalog</h3><span class="zahl">19</span><p>Rollen-Dateien in <code>backend/Policies/personas</code>, jede wird einzeln aktiviert. Die Seite „Team“ zeigt die Personas eines Workspace. Gespeicherte Teams, Vorlagen oder Pakete aus mehreren Rollen gibt es nicht.</p></article>
+<article class="blk" data-ref="I2"><h3><span class="punkt" style="background:var(--pers)"></span>Keine Beziehungen zwischen Personas</h3><span class="zahl">0</span><p>Felder wie „berichtet an“ oder „Zweitmeinung für“ fehlen in Rolle und Instanz. Die einzige Stufe ist die Art <code>manager</code> mit Autonomie A2: Chief of staff und Budget steward.</p></article>
+<article class="blk" data-ref="I3"><h3><span class="punkt" style="background:var(--goal)"></span>Statistik je Persona</h3><span class="zahl">3 Fenster</span><p><code>PersonaStatsProjection</code> rechnet je Persona über die ganze Laufzeit, 90 und 30 Tage: angenommene und abgelehnte Vorschläge, Ergebnis der Karten, Tokens, Dollar, Kosten je angenommenem Vorschlag, Antwortzeit p50 und p90. Für Teams wird nichts zusammengefasst.</p></article>
+<article class="blk" data-ref="I4"><h3><span class="punkt" style="background:var(--kS)"></span>Entscheidungen an 12 Orten</h3><span class="zahl">12</span><p>Karten-Entscheidungen, Dossier-Entscheidungen, Orchestrator-Belege, Decision Desk, Persona-Items, Brief-Check und weitere. Jeder Ort hat eigene IDs. Liste im Abschnitt Entscheidungsspur.</p></article>
+<article class="blk" data-ref="I5"><h3><span class="punkt" style="background:var(--kB)"></span>Kosten je Modellaufruf, nicht je Entscheidung</h3><span class="zahl">2 von 12</span><p>Orchestrator-Belege und Brief-Check speichern Tokens und Dollar. Das Ledger im Task-Server ordnet jeden Aufruf Karte, Persona und Manifest zu. Eine Entscheidungs-ID trägt es nur bei Review-Entscheidungen.</p></article>
+<article class="blk" data-ref="I6"><h3><span class="punkt" style="background:var(--kV)"></span>Gelesene Dokumente: nur geschätzt</h3><span class="zahl">20</span><p>Jeder Kartenlauf protokolliert seine Werkzeugaufrufe. Daraus schätzt ein Klassifizierer, welche Dokumente gelesen wurden. Je Wiki-Seite bleiben die letzten 20 Lesezugriffe. Keiner ist mit einer Entscheidung verbunden; Orchestrator-Belege lehnen Dateiverweise ab.</p></article>
+<article class="blk" data-ref="I7"><h3><span class="punkt" style="background:var(--kE)"></span>Magazin kennt keine Entscheidungen</h3><span class="zahl">4 Arten</span><p>Artikel sind Digest, Decision brief, Report oder Note, mit Quellen vom Typ Karte, Dossier oder Batch. Orchestrator-Belege erscheinen nur als Link in der Ausgabe der Installation.</p></article>
+<article class="blk" data-ref="I8"><h3><span class="punkt" style="background:var(--card)"></span>Keine Grafik-Bibliothek im Frontend</h3><span class="zahl">0</span><p>Im Frontend gibt es nur <code>@angular/cdk</code> mit Drag and Drop. Gezeichnet wird bisher nur der Git-Graph, von Hand. Für den Editor braucht es eine Bibliothek oder eine eigene Komponente.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="editor"><div class="wrap">
+<h2>Team-Editor</h2>
+<p class="lead">Links die Leinwand mit den Personas des Teams, rechts die Einstellungen der gewählten Persona. Die drei Ebenen lassen sich einzeln ein- und ausblenden. Veröffentlichen schreibt eine neue Teamversion; vorher prüft die Plattform die festen Grenzen.</p>
+<div class="mocks">
+<div class="mk"><div class="mock">
+<div class="bar"><i></i><i></i><i></i><span>Studio · Projekt AGT · Team</span></div>
+<div class="in">
+<div class="msec" data-ref="G6" data-title="Version und Veröffentlichen"><div class="mh"><b class="tt">Team · AGT</b><span class="ch tP">Version 4 aktiv</span><span class="ch tD">Entwurf Version 5</span><span class="ex">Beispiel</span><span class="right"></span><span class="btn q">Aus Katalog laden</span> <span class="btn q">Prüfen</span> <span class="btn q">Als Vorlage speichern</span> <span class="btn f">Veröffentlichen</span></div></div>
+<div class="msec" data-ref="G2" data-title="Ebenen ein- und ausblenden"><div class="mh" style="margin:0"><span class="mute2">Ebenen:</span><span class="ch tL">Hierarchie</span><span class="ch tN">Kommunikation</span><span class="ch tD">Entscheidungen</span><span class="mute2">Workspace-Ebene: aus</span><span class="mute2">Rolle hinzufügen: + Cost · + Security · + Docs</span></div></div>
+<div class="mgrid">
+<div class="msec" data-ref="G1" data-title="Leinwand mit Personas und Beziehungen">
+<svg viewBox="0 0 680 300" style="width:100%;height:auto;display:block;color:var(--ink)" role="img" aria-label="Oben du als Owner. Darunter Lead AGT, daneben Second opinion AGT mit gestrichelter Linie. Unten Card steward, Quality, Review und Production, alle berichten an den Lead. Production meldet Alarme direkt an dich.">
+<defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="gc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--kL)"/></marker></defs>
+<g class="kJ"><rect class="k" x="250" y="8" width="140" height="40" rx="8"/><text class="v" x="264" y="33">Du (Owner)</text></g>
+<g class="kP"><rect class="k" x="210" y="92" width="210" height="52" rx="8"/><text class="v" x="224" y="114">Lead · AGT</text><text class="s" x="224" y="134">entscheidet Widerspruch</text></g>
+<g class="kO"><rect class="k" x="470" y="92" width="170" height="52" rx="8"/><text class="v" x="482" y="114">Second opinion · AGT</text><text class="s" x="482" y="134">für alle im Team</text></g>
+<g class="kP"><rect class="k" x="10" y="226" width="150" height="52" rx="8" style="stroke:var(--blue);stroke-width:3.5"/><text class="v" x="22" y="248">Card steward · AGT</text><text class="s" x="22" y="268">ausgewählt</text></g>
+<g class="kP"><rect class="k" x="172" y="226" width="140" height="52" rx="8"/><text class="v" x="184" y="248">Quality · AGT</text><text class="s" x="184" y="268">zählt Bugs</text></g>
+<g class="kP"><rect class="k" x="324" y="226" width="140" height="52" rx="8"/><text class="v" x="336" y="248">Review · AGT</text><text class="s" x="336" y="268">ohne 2. Meinung</text></g>
+<g class="kP"><rect class="k" x="476" y="226" width="160" height="52" rx="8"/><text class="v" x="488" y="248">Production · AGT</text><text class="s" x="488" y="268">Live-Apps</text></g>
+<path class="pf" d="M85 224V190H556V224M242 224V190M394 224V190"/><line class="pf" x1="315" y1="190" x2="315" y2="148" marker-end="url(#ga)"/><text class="el" x="324" y="176">berichtet an</text>
+<line class="pf" x1="320" y1="90" x2="320" y2="52" marker-end="url(#ga)"/>
+<line class="pf2" x1="422" y1="118" x2="468" y2="118"/><text class="el" x="445" y="84" text-anchor="middle">2. Meinung</text>
+<path d="M638 252H662V28H394" style="stroke:var(--kL);stroke-width:1.8;fill:none" marker-end="url(#gc)"/><text class="el" x="520" y="22" text-anchor="middle">Alarm sofort</text>
+</svg><p class="mute2" style="margin:8px 0 0">Schwarz: berichtet an. Gestrichelt: Zweitmeinung. Türkis: Kommunikation. Ziehen verbindet zwei Personas; die Art der Verbindung wählst du danach.</p></div>
+<div class="side">
+<div class="msec" data-ref="G3" data-title="Beziehungen der gewählten Persona"><h4>Card steward · AGT</h4>
+<div class="row2"><span>Rolle</span><span>card-steward v2</span></div>
+<div class="row2"><span>berichtet an</span><span>Lead · AGT</span></div>
+<div class="row2"><span>Zweitmeinung</span><span>Second opinion · AGT</span></div>
+<div class="row2"><span>Widerspruch</span><span>Lead · AGT</span></div>
+<div class="row2"><span>informiert</span><span>Lead · täglich</span></div></div>
+<div class="msec" data-ref="G4" data-title="Entscheidungsrechte je Art"><h4>Entscheidungsrechte</h4>
+<div class="row2"><span>Brief-Check-Hold freigeben</span><span class="ch tL">allein</span></div>
+<div class="row2"><span>Karte zurück nach Preparation</span><span class="ch tL">allein</span></div>
+<div class="row2"><span>Ausnahme von Projektregel</span><span class="ch tD">mit 2. Meinung</span></div>
+<div class="row2"><span>Brief-Check dauerhaft aus</span><span class="ch tJ">nur du · fest</span></div></div>
+<div class="msec" data-ref="G5" data-title="Prüfung vor dem Veröffentlichen"><h4>Prüfung</h4>
+<div class="row2"><span class="ok">✓ keine Kreise in „berichtet an“</span></div>
+<div class="row2"><span class="ok">✓ niemand entscheidet eigenen Widerspruch</span></div>
+<div class="row2"><span class="ok">✓ Rechte innerhalb card-steward v2</span></div>
+<div class="row2"><span class="warn">! Review · AGT hat keine Zweitmeinung</span></div></div>
+</div></div>
+</div></div></div>
+</div>
+<figcaption style="margin-top:10px">Beispiel. Schwarze Pfeile: Hierarchie. Gestrichelt: Zweitmeinung. Türkis: Kommunikation. „nur du · fest“ kann kein Team ändern, weil es zu deinen harten Grenzen gehört. Eine Warnung hält das Veröffentlichen nicht auf, ein Fehler schon.</figcaption>
+
+<div class="grid2" style="margin-top:18px">
+<article class="blk" data-ref="G7"><h3>Was die Plattform fest prüft</h3><p>Keine Kreise in „berichtet an“ und „eskaliert an“. Niemand entscheidet einen Widerspruch, an dem er selbst beteiligt war. Kein Recht über der Obergrenze der Rolle. Deine harten Grenzen sind nie frei vergebbar. Jede Persona hat höchstens eine Stelle, an die sie berichtet.</p></article>
+<article class="blk" data-ref="G8"><h3>Was du frei festlegst</h3><p>Welche Rollen im Team sind, wer oben steht, wer wem berichtet, wer wen informiert, wer welche Zweitmeinung gibt, wer Widersprüche entscheidet und welche Entscheidung allein, mit Zweitmeinung oder nur nach oben fällt. Mit Empfehlung E29 ohne vorgegebene Muster.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="katalog"><div class="wrap">
+<h2>Team-Katalog und Auswertung</h2>
+<p class="lead">Der Katalog speichert Teams ohne Ort und ohne Memory. Die Auswertung liest das Archiv und vergleicht Teamversionen und Projekte.</p>
+<div class="mocks">
+<div class="mk" data-ref="C1" data-title="Team-Katalog"><h3>Team-Katalog</h3><p>Jede Vorlage hat eine Version und zeigt, wie sie in den Projekten abschneidet, in denen sie läuft.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Workspace · Team-Katalog</span></div><div class="in">
+<div class="mh"><b class="tt">Team-Vorlagen</b><span class="ex">Beispiel</span><span class="right"></span><span class="btn q">Vergleichen</span> <span class="btn f">Einsetzen</span></div>
+<div class="scroll"><table><thead><tr><th>Vorlage</th><th>Version</th><th>Rollen</th><th>läuft in</th><th>Überstimmt je 100</th><th>Kosten je Entscheidung</th></tr></thead><tbody>
+<tr><td><b>Projektteam mit Zweitmeinung</b></td><td>v3</td><td>Lead, Card steward, Quality, Review, Second opinion</td><td>AGT, Website</td><td>1,2</td><td>0,05 $</td></tr>
+<tr><td><b>Kleines Projektteam</b></td><td>v1</td><td>Lead, Card steward, Quality</td><td>Token Economy</td><td>4,8</td><td>0,02 $</td></tr>
+<tr><td><b>Betrieb mit Alarm</b></td><td>v2</td><td>Lead, Production, Second opinion</td><td>Website</td><td>0,9</td><td>0,04 $</td></tr>
+</tbody></table></div></div></div></div>
+
+<div class="mk" data-ref="C2" data-title="Auswertung: Version gegen Version"><h3>Auswertung: Version gegen Version</h3><p>Hier: Team AGT vor und nach einer Änderung im Editor. Version 4 bekam eine Zweitmeinung für Review.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projekt AGT · Team · Auswertung</span></div><div class="in">
+<div class="mh"><b class="tt">Team · AGT</b><span class="ch tP">v3: 14.11. bis 02.12.</span><span class="ch tP">v4: seit 02.12.</span><span class="ex">Beispiel</span></div>
+<div class="scroll"><table><thead><tr><th>Kennzahl</th><th>v3</th><th>v4</th><th>Richtung</th></tr></thead><tbody>
+<tr><td>Zeit bis zur Wirkung, p50</td><td>3 min 10 s</td><td>2 min 40 s</td><td class="yes">besser</td></tr>
+<tr><td>Von dir überstimmt, je 100</td><td>3,0</td><td>1,2</td><td class="yes">besser</td></tr>
+<tr><td>Widerspruch Erst- gegen Zweitmeinung</td><td>18 %</td><td>9 %</td><td class="yes">besser</td></tr>
+<tr><td>Kosten je Entscheidung</td><td>0,04 $</td><td>0,05 $</td><td class="part">teurer</td></tr>
+<tr><td>Später zurückgenommen oder Folgefehler</td><td>4</td><td>1</td><td class="yes">besser</td></tr>
+</tbody></table></div>
+<div class="obj" style="margin-top:12px"><b>Bewertung durch Organisation · Workspace</b><span>Die Zweitmeinung für Review kostet 0,01 $ je Entscheidung mehr und halbiert die Widersprüche. Drei der vier Folgefehler in v3 waren Freigaben ohne Zweitmeinung. Empfehlung: v4 als Vorlage v4 speichern.</span></div>
+</div></div></div>
+</div>
+
+<h3 style="margin-top:28px">Woran man ein Team misst (Vorschlag)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Kennzahl</th><th>Was sie zeigt</th><th>Woher</th><th>Gut, wenn</th></tr></thead><tbody>
+<tr data-ref="Q1"><td class="id">Q1</td><td>Zeit bis zur Wirkung, p50 und p90</td><td>wie lange Arbeit auf eine Entscheidung wartet</td><td>Ablauf der Entscheidung</td><td>kurz und stabil</td></tr>
+<tr data-ref="Q2"><td class="id">Q2</td><td>Von dir überstimmt, je 100 Entscheidungen</td><td>wie oft das Team anders entschied als du</td><td>Überstimmungen im Datensatz</td><td>niedrig</td></tr>
+<tr data-ref="Q3"><td class="id">Q3</td><td>Widerspruch Erst- gegen Zweitmeinung</td><td>wie klar die Regeln sind</td><td>Vergleich nach E12</td><td>weder 0 % noch hoch; 0 % heißt, die Zweitmeinung bringt nichts</td></tr>
+<tr data-ref="Q4"><td class="id">Q4</td><td>Eskalationen nach oben und an dich</td><td>ob die Rechte zur Arbeit passen</td><td>Ablauf</td><td>sinkt mit der Zeit</td></tr>
+<tr data-ref="Q5"><td class="id">Q5</td><td>Kosten je Entscheidung</td><td>Modellaufrufe zum Treffen</td><td>Ledger mit Entscheidungs-ID</td><td>im Budget der Rollen</td></tr>
+<tr data-ref="Q6"><td class="id">Q6</td><td>Folgekosten je Entscheidung</td><td>was sie an Karten und Runden auslöst</td><td>„ausgelöst durch“</td><td>im Verhältnis zum Nutzen</td></tr>
+<tr data-ref="Q7"><td class="id">Q7</td><td>Später zurückgenommen oder Folgefehler</td><td>Qualität der Entscheidungen</td><td>Überstimmungen, Rücknahmen nach Annahme, verknüpfte Bugs (AGT-4921)</td><td>selten</td></tr>
+<tr data-ref="Q8"><td class="id">Q8</td><td>Nicht verfügbare Prüfungen</td><td>wie oft eine Prüfung wegen Fehlern übersprungen wurde (E15)</td><td>Ablauf</td><td>nahe 0</td></tr>
+<tr data-ref="Q9"><td class="id">Q9</td><td>Lage des Projekts</td><td>Status der Abteilungen in derselben Zeit</td><td>Abteilungsberichte (E27)</td><td>gut oder stabil</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="spur"><div class="wrap">
+<h2>Entscheidungsspur: wer schreibt, wer liest, was es kostet</h2>
+<p class="lead">In der Mitte steht ein Datensatz je Entscheidung mit einer ID. Links stehen die, die ihn schreiben, oben das, was sie lesen, unten die Kosten, rechts die Stellen, an denen du ihn siehst. Der Punkt in jedem Kasten zeigt den Stand von heute.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 478" role="img" aria-label="Links fünf Schreiber: Persona, Zweitmeinung, dritte Persona oder Lead, du, Regeln der Engine. Oben sechs Eingaben: Karte und Brief, Dokumente, Projektregeln, Notes, Berichte, frühere Entscheidungen. In der Mitte der Datensatz der Entscheidung mit einer ID. Unten drei Kostenarten: Modellaufrufe, Wartezeit, Folgekosten. Rechts sechs Stellen: Karte, Magazin, Dokument, Persona-Memory, Team-Archiv, Detailseite. Punkte: grün gibt es heute, orange teilweise, rot fehlt.">
+<defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="lane" x="230" y="4" width="520" height="150" rx="10"/><text class="v" x="244" y="22">Was gelesen wird</text>
+<rect class="lane" x="230" y="372" width="520" height="86" rx="10"/><text class="v" x="244" y="390">Was sie kostet</text>
+<text class="v" x="10" y="132">Wer entscheidet</text><text class="v" x="760" y="128">Wo du sie siehst</text>
+<g class="kP" data-ref="S1" data-title="Persona, erste Meinung"><rect class="k" x="10" y="145" width="190" height="50" rx="8"/><circle class="st-o" cx="24" cy="162" r="5"/><text class="v" x="36" y="166">Persona</text><text class="r" x="192" y="160" text-anchor="end">S1</text><text class="s" x="36" y="185">Items, ohne Quellen</text></g>
+<g class="kP" data-ref="S2" data-title="Zweitmeinung"><rect class="k" x="10" y="207" width="190" height="50" rx="8"/><circle class="st-r" cx="24" cy="224" r="5"/><text class="v" x="36" y="228">Zweitmeinung</text><text class="r" x="192" y="222" text-anchor="end">S2</text><text class="s" x="36" y="247">Konzept AGT-4911</text></g>
+<g class="kP" data-ref="S3" data-title="Dritte Persona oder Lead"><rect class="k" x="10" y="269" width="190" height="50" rx="8"/><circle class="st-r" cx="24" cy="286" r="5"/><text class="v" x="36" y="290">Dritte Persona, Lead</text><text class="r" x="192" y="284" text-anchor="end">S3</text><text class="s" x="36" y="309">fehlt</text></g>
+<g class="kJ" data-ref="S4" data-title="Du, Owner"><rect class="k" x="10" y="331" width="190" height="50" rx="8"/><circle class="st-g" cx="24" cy="348" r="5"/><text class="v" x="36" y="352">Du</text><text class="r" x="192" y="346" text-anchor="end">S4</text><text class="s" x="36" y="371">Karten, Dossiers, Desk</text></g>
+<g class="kN" data-ref="S5" data-title="Regeln der Engine"><rect class="k" x="10" y="393" width="190" height="50" rx="8"/><circle class="st-g" cx="24" cy="410" r="5"/><text class="v" x="36" y="414">Regeln der Engine</text><text class="r" x="192" y="408" text-anchor="end">S5</text><text class="s" x="36" y="433">Belege mit Kosten</text></g>
+<g class="kR" data-ref="S6" data-title="Karte und Brief"><rect class="k" x="240" y="32" width="160" height="50" rx="8"/><circle class="st-g" cx="254" cy="49" r="5"/><text class="v" x="266" y="53">Karte und Brief</text><text class="r" x="392" y="47" text-anchor="end">S6</text><text class="s" x="266" y="72">mit Revision</text></g>
+<g class="kR" data-ref="S7" data-title="Dokumente"><rect class="k" x="410" y="32" width="160" height="50" rx="8"/><circle class="st-o" cx="424" cy="49" r="5"/><text class="v" x="436" y="53">Dokumente</text><text class="r" x="562" y="47" text-anchor="end">S7</text><text class="s" x="436" y="72">Lesen nur geschätzt</text></g>
+<g class="kR" data-ref="S8" data-title="Projektregeln"><rect class="k" x="580" y="32" width="160" height="50" rx="8"/><circle class="st-o" cx="594" cy="49" r="5"/><text class="v" x="606" y="53">Projektregeln</text><text class="r" x="732" y="47" text-anchor="end">S8</text><text class="s" x="606" y="72">Version im Beleg</text></g>
+<g class="kR" data-ref="S9" data-title="Notes der Persona"><rect class="k" x="240" y="92" width="160" height="50" rx="8"/><circle class="st-r" cx="254" cy="109" r="5"/><text class="v" x="266" y="113">Notes</text><text class="r" x="392" y="107" text-anchor="end">S9</text><text class="s" x="266" y="132">mit AGT-4907</text></g>
+<g class="kR" data-ref="S10" data-title="Berichte und Kennzahlen"><rect class="k" x="410" y="92" width="160" height="50" rx="8"/><circle class="st-o" cx="424" cy="109" r="5"/><text class="v" x="436" y="113">Berichte</text><text class="r" x="562" y="107" text-anchor="end">S10</text><text class="s" x="436" y="132">SourcesRead</text></g>
+<g class="kR" data-ref="S11" data-title="Frühere Entscheidungen"><rect class="k" x="580" y="92" width="160" height="50" rx="8"/><circle class="st-r" cx="594" cy="109" r="5"/><text class="v" x="606" y="113">Frühere Entsch.</text><text class="r" x="732" y="107" text-anchor="end">S11</text><text class="s" x="606" y="132">keine gemeinsame ID</text></g>
+<g class="kO" data-ref="S12" data-title="Datensatz der Entscheidung"><rect class="k" x="330" y="190" width="300" height="130" rx="10"/><text class="t" x="348" y="216">Entscheidung</text><text class="r" x="620" y="208" text-anchor="end">S12</text><text class="s" x="348" y="240">eine ID, z. B. DEC-AGT-0142</text><text class="s" x="348" y="262">Frage, Optionen, Wahl, Gründe</text><text class="s" x="348" y="284">Einstufung, Teamversion</text><text class="s" x="348" y="306">Ablauf mit Zeitstempeln</text></g>
+<g class="kB" data-ref="S13" data-title="Modellaufrufe"><rect class="k" x="240" y="398" width="160" height="50" rx="8"/><circle class="st-o" cx="254" cy="415" r="5"/><text class="v" x="266" y="419">Modellaufrufe</text><text class="r" x="392" y="413" text-anchor="end">S13</text><text class="s" x="266" y="438">Ledger, ohne Bezug</text></g>
+<g class="kB" data-ref="S14" data-title="Wartezeit"><rect class="k" x="410" y="398" width="160" height="50" rx="8"/><circle class="st-o" cx="424" cy="415" r="5"/><text class="v" x="436" y="419">Wartezeit</text><text class="r" x="562" y="413" text-anchor="end">S14</text><text class="s" x="436" y="438">aus der Timeline</text></g>
+<g class="kB" data-ref="S15" data-title="Folgekosten"><rect class="k" x="580" y="398" width="160" height="50" rx="8"/><circle class="st-r" cx="594" cy="415" r="5"/><text class="v" x="606" y="419">Folgekosten</text><text class="r" x="732" y="413" text-anchor="end">S15</text><text class="s" x="606" y="438">fehlt</text></g>
+<g class="kN" data-ref="S16" data-title="Karte"><rect class="k" x="760" y="138" width="190" height="50" rx="8"/><circle class="st-g" cx="774" cy="155" r="5"/><text class="v" x="786" y="159">Karte</text><text class="r" x="942" y="157" text-anchor="end">S16</text><text class="s" x="786" y="179">Chips, Timeline</text></g>
+<g class="kN" data-ref="S17" data-title="Magazin"><rect class="k" x="760" y="194" width="190" height="50" rx="8"/><circle class="st-o" cx="774" cy="211" r="5"/><text class="v" x="786" y="215">Magazin</text><text class="r" x="942" y="213" text-anchor="end">S17</text><text class="s" x="786" y="235">Artikel, nur Links</text></g>
+<g class="kN" data-ref="S18" data-title="Dokument"><rect class="k" x="760" y="250" width="190" height="50" rx="8"/><circle class="st-o" cx="774" cy="267" r="5"/><text class="v" x="786" y="271">Dokument</text><text class="r" x="942" y="269" text-anchor="end">S18</text><text class="s" x="786" y="291">Dossier-Entscheidungen</text></g>
+<g class="kN" data-ref="S19" data-title="Persona-Memory"><rect class="k" x="760" y="306" width="190" height="50" rx="8"/><circle class="st-r" cx="774" cy="323" r="5"/><text class="v" x="786" y="327">Persona-Memory</text><text class="r" x="942" y="325" text-anchor="end">S19</text><text class="s" x="786" y="347">AGT-4906 in Review</text></g>
+<g class="kN" data-ref="S20" data-title="Team-Archiv"><rect class="k" x="760" y="362" width="190" height="50" rx="8"/><circle class="st-r" cx="774" cy="379" r="5"/><text class="v" x="786" y="383">Team-Archiv</text><text class="r" x="942" y="381" text-anchor="end">S20</text><text class="s" x="786" y="403">fehlt</text></g>
+<g class="kN" data-ref="S21" data-title="Detailseite"><rect class="k" x="760" y="418" width="190" height="50" rx="8"/><circle class="st-o" cx="774" cy="435" r="5"/><text class="v" x="786" y="439">Detailseite</text><text class="r" x="942" y="437" text-anchor="end">S21</text><text class="s" x="786" y="459">Decision Desk</text></g>
+<path class="pf" d="M200 170H215M200 232H215M200 294H215M200 356H215M200 418H215M215 170V418"/><line class="pf" x1="215" y1="255" x2="326" y2="255" marker-end="url(#sa)"/><text class="el" x="272" y="247" text-anchor="middle">schreibt</text>
+<line class="pf" x1="480" y1="156" x2="480" y2="186" marker-end="url(#sa)"/><text class="el" x="490" y="176">liest, zitiert</text>
+<line class="pf" x1="480" y1="322" x2="480" y2="368" marker-end="url(#sa)"/><text class="el" x="490" y="350">verbucht</text>
+<line class="pf" x1="632" y1="255" x2="700" y2="255"/><path class="pf" d="M700 163V443"/><line class="pf" x1="700" y1="163" x2="756" y2="163" marker-end="url(#sa)"/><line class="pf" x1="700" y1="219" x2="756" y2="219" marker-end="url(#sa)"/><line class="pf" x1="700" y1="275" x2="756" y2="275" marker-end="url(#sa)"/><line class="pf" x1="700" y1="331" x2="756" y2="331" marker-end="url(#sa)"/><line class="pf" x1="700" y1="387" x2="756" y2="387" marker-end="url(#sa)"/><line class="pf" x1="700" y1="443" x2="756" y2="443" marker-end="url(#sa)"/><text class="el" x="666" y="247" text-anchor="middle">zeigt</text>
+</svg></div>
+<figcaption>Violett: Personas, orange: du, weiß: Engine und Anzeigestellen, blau: Eingaben, rosa: Kosten, gelb: der Datensatz. Punkt grün: gibt es heute; orange: gibt es teilweise oder ohne Bezug zur Entscheidung; rot: fehlt. Ziel: jede Stelle rechts zeigt denselben Datensatz über seine ID; die Stelle hält keine eigene Kopie.</figcaption></figure>
+
+<h3 style="margin-top:28px">Heute: 12 Orte mit eigenen IDs</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Ort</th><th>Wer schreibt</th><th>Kosten</th><th>Gelesene Quellen</th><th>Gelesen von</th></tr></thead><tbody>
+<tr data-ref="O1" data-title="Karten-Entscheidung"><td class="id">O1</td><td><b>Karten-Entscheidung</b> (<code>DecisionCard</code>, Wiki <code>operations/decisions</code>)</td><td>du</td><td>nein</td><td>nein</td><td>Board-Chips, Entscheidungs-Panel, Decision Desk</td></tr>
+<tr data-ref="O2" data-title="Dossier-Entscheidung"><td class="id">O2</td><td><b>Dossier-Entscheidung</b> (<code>decisions[]</code> im Dossier)</td><td>du, Annahme einer Karte</td><td>nein</td><td>nein, nur Karten-Verweis</td><td>Dossier-Panel, Decision Desk</td></tr>
+<tr data-ref="O3" data-title="Dossier-Gate-Beleg"><td class="id">O3</td><td><b>Dossier-Gate-Beleg</b> (<code>workbench.json</code>)</td><td>du über Prepare und Confirm</td><td>nur Modellname</td><td>Freitext-Links im Kartenentwurf</td><td>Workbench, Wiki-Katalog</td></tr>
+<tr data-ref="O4" data-title="Orchestrator-Beleg"><td class="id">O4</td><td><b>Orchestrator-Beleg</b> (<code>.orchestrator-decisions</code>)</td><td>Engine</td><td><b>ja</b>: Tokens, Preis, Aufruf-IDs</td><td>Fakten mit Quelle, aber keine Dateien</td><td>Entscheidungskette, Regel-Panel, Magazin-Link</td></tr>
+<tr data-ref="O5" data-title="Operator-Entscheidungslog"><td class="id">O5</td><td><b>„Decisions needed“</b> (<code>.operator/decision-events.jsonl</code>)</td><td>Studio</td><td>nein</td><td>Links</td><td>Attention, Decision Desk</td></tr>
+<tr data-ref="O6" data-title="Decision Desk und Operator-Journal"><td class="id">O6</td><td><b>Decision-Desk-Beleg</b> und Operator-Journal</td><td>du, Operator</td><td>nein</td><td>Links, <code>sourceDecisionIds</code></td><td>Verlauf, Beleg-Ansicht</td></tr>
+<tr data-ref="O7" data-title="Persona-Item-Entscheidung"><td class="id">O7</td><td><b>Persona-Item</b> (angenommen, abgelehnt)</td><td>du, Manager-Persona</td><td>indirekt über den Lauf</td><td>Hash der Gründe</td><td>Team-Seite</td></tr>
+<tr data-ref="O8" data-title="Persona-Manager-Beleg"><td class="id">O8</td><td><b>Manager-Beleg</b> (Chief of staff, Budget steward)</td><td>Manager-Persona</td><td>nein</td><td>nein</td><td><code>manager-actions</code></td></tr>
+<tr data-ref="O9" data-title="Brief-Check"><td class="id">O9</td><td><b>Brief-Check</b> mit Freigabe</td><td>Modell, du, Operator</td><td><b>ja</b></td><td>Hash von Kurzfassung und Brief</td><td>Brief-Check-Panel</td></tr>
+<tr data-ref="O10" data-title="Review-Entscheidungslog"><td class="id">O10</td><td><b>Review-Entscheidungen</b> (<code>logs/decisions</code>)</td><td>Review-Orchestrator</td><td>nein, Ledger kennt die ID</td><td>nein</td><td>intern, keine API</td></tr>
+<tr data-ref="O11" data-title="Orchestrator-Aktivitätslog"><td class="id">O11</td><td><b>Orchestrator-Journal</b> (Art Decision)</td><td>Engine</td><td>optional, meist leer</td><td>nein</td><td><code>orchestrator-log</code></td></tr>
+<tr data-ref="O12" data-title="Weitere Vorschläge"><td class="id">O12</td><td><b>Weitere</b>: Projekt-, Watcher- und Tag-Vorschläge, Lieferung aus älterem Brief</td><td>du</td><td>nein</td><td>nein</td><td>eigene Panels</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:8px">Quelle: Code auf develop <code>503d240fe8</code>. Das Magazin (Artikel mit Quellen) und das Aufruf-Ledger (Kosten) sind Leser, keine Entscheidungsorte, und fehlen deshalb in der Liste.</p>
+</div></section>
+
+<section class="band alt" id="nachher"><div class="wrap">
+<h2>Eine Entscheidung im Nachhinein</h2>
+<p class="lead">So könnte die Detailseite aussehen. Du erreichst sie von der Karte, vom Magazin, vom Dokument und von der Persona aus. Das Beispiel nimmt den Fall AGT-4900 vom 09.12. und spielt ihn mit dem Team aus dem Editor durch.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Entscheidung DEC-AGT-0142</span></div><div class="in">
+<div class="mh"><b class="tt">Brief-Check-Hold an AGT-4900 freigeben?</b><span class="ch tD">freigegeben mit Auflage</span><span class="ch tX">sensibel</span><span class="ch tP">Team AGT v4</span><span class="ex">Beispiel</span></div>
+<div class="mgrid">
+<div>
+<div class="msec" data-ref="X1" data-title="Ablauf der Entscheidung"><h4>Ablauf</h4>
+<div class="row2"><span>14:20:57 Hold entsteht, Befund des Brief-Checks</span></div>
+<div class="row2"><span>14:21:03 Card steward stuft ein: <b>sensibel</b>, „könnte eine Projektregel aushebeln“</span></div>
+<div class="row2"><span>14:21:03 Second opinion startet blind</span></div>
+<div class="row2"><span>14:22:10 Card steward: freigeben</span></div>
+<div class="row2"><span>14:22:41 Second opinion: freigeben mit Auflage „Acceptance prüfbar machen“</span></div>
+<div class="row2"><span>14:22:42 Auflage weicht ab, geht an Lead · AGT</span></div>
+<div class="row2"><span>14:23:30 Lead: freigeben mit Auflage, Grund zitiert Projektregel</span></div>
+<div class="row2"><span>14:23:31 Wirkung: Auflage an die Karte, Karte nach Ready</span></div></div>
+<div class="msec" data-ref="X2" data-title="Quellen und Einfluss"><h4>Quellen und Einfluss</h4>
+<div class="scroll"><table><thead><tr><th>Quelle</th><th>Revision</th><th>gelesen von</th><th>Einfluss</th></tr></thead><tbody>
+<tr><td>Brief AGT-4900</td><td><code>a1b2c3</code></td><td>alle drei</td><td><span class="ch tD">entscheidend</span></td></tr>
+<tr><td>Projektregel „Acceptance prüfbar“</td><td>Regeln v12</td><td>Second opinion, Lead</td><td><span class="ch tD">entscheidend</span></td></tr>
+<tr><td>card-writing-guide</td><td>1.0.0</td><td>Card steward, Lead</td><td><span class="ch tL">zitiert</span></td></tr>
+<tr><td>Note „Holds schnell lösen“ (deine Vorliebe)</td><td>07.12.</td><td>Card steward</td><td><span class="ch tL">zitiert</span></td></tr>
+<tr><td>Wochenbericht Quality · AGT</td><td>KW 49</td><td>Lead</td><td>gelesen</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="side">
+<div class="msec" data-ref="X3" data-title="Kosten der Entscheidung"><h4>Kosten</h4>
+<div class="row2"><span>Card steward</span><span>0,021 $</span></div>
+<div class="row2"><span>Second opinion</span><span>0,019 $</span></div>
+<div class="row2"><span>Lead · AGT</span><span>0,011 $</span></div>
+<div class="row2"><b>Treffen</b><b>0,051 $</b></div>
+<div class="row2"><span>Wartezeit der Karte</span><span>2 min 34 s</span></div>
+<div class="row2"><span>Folgen: 1 Runde AGT-4900</span><span>0,42 $</span></div></div>
+<div class="msec" data-ref="X4" data-title="Wo die Entscheidung erscheint"><h4>Hier sichtbar</h4>
+<div class="row2"><span>Karte AGT-4900, Timeline</span></div>
+<div class="row2"><span>Magazin KW 50, Rubrik Entscheidungen</span></div>
+<div class="row2"><span>card-writing-guide: „zitiert in 3 Entscheidungen“</span></div>
+<div class="row2"><span>Memory von 3 Personas</span></div></div>
+<div class="msec" data-ref="X5" data-title="Ergebnis und Überstimmen"><h4>Danach</h4>
+<div class="row2"><span>Karte bestand Review in Runde 1</span></div>
+<div class="row2"><span>kein Bug verknüpft</span></div>
+<p style="margin:8px 0 0"><span class="btn q">Überstimmen</span> <span class="btn q">Lektion schreiben lassen</span></p></div>
+</div></div>
+</div></div>
+<p class="mute" style="margin-top:10px">Beispiel. Echt ist nur der Hold von AGT-4900 um 14:20:57. Am 09.12. kam die Freigabe von Hand um 14:36:22, nach gut 15 Minuten statt der 2 min 34 s im Beispiel. Personas, Auflage, Quellen, die übrigen Zeiten und die Beträge sind erfunden.</p>
+</div></section>
+
+<section class="band" id="kosten"><div class="wrap">
+<h2>Was eine Entscheidung kostet</h2>
+<p class="lead">Drei Teile, alle über die Entscheidungs-ID verbunden. Heute lässt sich nur der erste Teil grob zusammensuchen: über Karte, Persona und Zeitfenster im Ledger.</p>
+<div class="grid">
+<article class="blk" data-ref="F1"><h3><span class="punkt" style="background:var(--kB)"></span>Treffen</h3><p>Alle Modellaufrufe mit derselben Entscheidungs-ID: erste Meinung, Zweitmeinung, dritte Persona. Das Ledger im Task-Server hat schon ein Feld <code>DecisionId</code> am Auslöser eines Aufrufs; bisher füllen es nur Review-Entscheidungen.</p></article>
+<article class="blk" data-ref="F2"><h3><span class="punkt" style="background:var(--kS)"></span>Warten</h3><p>Wie lange Arbeit auf die Entscheidung wartete und wie viele Karten betroffen waren. Kommt aus der Timeline der Karten. Am 09.12. warteten AGT-4900 und AGT-4901 je etwa 15 Minuten auf eine Freigabe von Hand.</p></article>
+<article class="blk" data-ref="F3"><h3><span class="punkt" style="background:var(--red)"></span>Folgen</h3><p>Was die Entscheidung auslöst: Karten, Runden, Deploys. Jede Folge trägt „ausgelöst durch DEC-…“. So siehst du auch, was eine billige Entscheidung später gekostet hat.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="agt4911"><div class="wrap">
+<h2>Was deine Vorgaben für AGT-4911 bedeuten</h2>
+<p class="lead">Die Konzeptkarte AGT-4911 ist geliefert und wartet in Human Review auf dich. Ihr Ablauf für Zweitmeinung und Widerspruch passt zu E10 bis E15. Ihre Hierarchie sieht eine feste Spitze der Installation vor; das ersetzen deine Vorgaben. Ihre offenen Fragen D1 bis D6 ordnen sich so ein:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Frage in AGT-4911</th><th>Vorschlag dort</th><th>Nach deinen Vorgaben</th></tr></thead><tbody>
+<tr data-ref="J1" data-title="D1 Top-Persona"><td class="id">J1</td><td>D1 Wer entscheidet für die ganze Installation?</td><td>eigener Installation Decision Lead mit Vertretung</td><td>entfällt, wenn du E28 wie empfohlen wählst</td></tr>
+<tr data-ref="J2" data-title="D2 Workspace-Lead"><td class="id">J2</td><td>D2 Wer leitet über Projekte eines Workspace?</td><td>Chief of staff mit eigenem Grant</td><td>frei im Editor; Chief of staff ist eine mögliche Besetzung</td></tr>
+<tr data-ref="J3" data-title="D3 Bindung der dritten Persona"><td class="id">J3</td><td>D3 Wie erreicht ein Widerspruch die dritte Persona?</td><td>benannt je Bereich, mit Vertretung</td><td>erledigt: Beziehung „entscheidet Widerspruch“ im Editor, benannt</td></tr>
+<tr data-ref="J4" data-title="D4 Nachträglicher Eingriff"><td class="id">J4</td><td>D4 Wo greifst du nachträglich ein?</td><td>bestehende Belege und Verläufe erweitern</td><td>ein Datensatz, viele Stellen, eine Detailseite: E36</td></tr>
+<tr data-ref="J5" data-title="D5 Erste Delegation"><td class="id">J5</td><td>D5 Welcher Hold wird zuerst delegiert?</td><td>Brief-Check im Shadow, dann Freigaben je Revision</td><td>offen: E38</td></tr>
+<tr data-ref="J6" data-title="D6 Ausweitung"><td class="id">J6</td><td>D6 Wann kommt die nächste Art von Hold dazu?</td><td>eine Art nach der anderen, nach Beobachtung</td><td>offen: E39</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:8px">Empfehlung: AGT-4911 annehmen. Die Folgekarte „authority-relations“ aus AGT-4911 geht im Schritt N9 auf, weil Beziehungen und Rechte dann aus der Teamdefinition kommen.</p>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen E28 bis E39 und E49 bis E51</h2>
+<p class="lead">Die Nummern setzen die Vorgängerseite fort. E28 bis E33 betreffen Teams, E34 bis E37 die Entscheidungsspur, E38 und E39 sind die zwei offenen Fragen aus AGT-4911. Alle hast du am 10.12.2026 entschieden, E30 mit eigener Vorgabe. Daraus folgten E49 bis E51 zum Git-Store, ebenfalls am 10.12. entschieden. E40 bis E48 stehen auf der Seite <a href="https://claude.ai/artifact/YSL4dY234PXq26erLtE5bk">Rolle und Team-Mitglied</a>.</p>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E28" data-title="Gibt es über den Workspaces noch eine Team-Ebene?"><h3>Gibt es über den Workspaces noch eine Team-Ebene?</h3><p>Du hast Projekt und optional Workspace genannt. Empfehlung A: Über den Teams stehst nur du mit harten Grenzen. Personas der Installation wie Fleet operator oder Operations warden arbeiten zu, gehören aber zu keinem Team.</p>
+<p class="wahl">Entschieden am 10.12.2026: Nein, über Projekt- und Workspace-Teams stehe nur ich.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nein, über Projekt- und Workspace-Teams stehe nur ich">Nein, über Projekt- und Workspace-Teams stehe nur ich<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Optional auch ein Team der Installation">Optional auch ein Team der Installation</button><button type="button" class="option" aria-pressed="false" data-wahl="Fester Installation Decision Lead wie in AGT-4911">Fester Installation Decision Lead wie in AGT-4911</button></div></div>
+<div class="blk done" data-ref="E29" data-title="Wie frei ist der Editor?"><h3>Wie frei ist der Editor?</h3><p>Empfehlung A: Du willst frei definieren. Die Plattform hält nur die festen Grenzen aus G7; Muster würden dich auf Formen festlegen, die wir heute noch nicht kennen.</p>
+<p class="wahl">Entschieden am 10.12.2026: Frei: Mitglieder, Beziehungen, Kommunikation, Rechte; Plattform prüft nur feste Grenzen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Frei: Mitglieder, Beziehungen, Kommunikation, Rechte; Plattform prüft nur feste Grenzen">Frei: Mitglieder, Beziehungen, Kommunikation, Rechte; Plattform prüft nur feste Grenzen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Frei innerhalb von Mustern wie Lead mit Fachrollen">Frei innerhalb von Mustern wie „Lead mit Fachrollen“</button><button type="button" class="option" aria-pressed="false" data-wahl="Struktur fest, nur Rechte frei">Struktur fest, nur Rechte frei</button></div></div>
+<div class="blk done" data-ref="E30" data-title="Wo liegt die Teamdefinition?"><h3>Wo liegt die Teamdefinition?</h3><p>Seit 06.12. gilt: Projektregeln sind versionierte Projektdaten. Empfehlung A: Ein Projekt-Team ist eine Datei im Projekt-Git. Veröffentlichen im Editor schreibt einen Commit unter deinem Namen; Personas schlagen Änderungen nur per Karte vor. Ein Workspace-Team liegt im Studio, weil der Workspace kein eigenes Git hat.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: Studio ist das Produkt, das du auslieferst. Daten und Konfiguration brauchen einen eigenen Store außerhalb des Produkts, und Git ist dafür gut. Damit liegt weder ein Workspace-Team im Studio noch ein Projekt-Team im Code-Repo: Für AGT wäre das Projekt-Git das Produkt-Repo. Wie der Git-Store aussieht, fragen E49 bis E51.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Projekt-Team im Projekt-Git, Workspace-Team im Studio, beide versioniert">Projekt-Team im Projekt-Git, Workspace-Team im Studio, beide versioniert<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Alle Teams im Studio, versioniert, mit Export">Alle Teams im Studio, versioniert, mit Export</button></div></div>
+<div class="blk done" data-ref="E31" data-title="Was speichert eine Team-Vorlage?"><h3>Was speichert eine Team-Vorlage?</h3><p>E8 hat für das Kopieren einer Persona entschieden: Rolle, Einstellungen und deine Vorlieben ja, Notes über das Projekt nein. Empfehlung A überträgt das auf Teams.</p>
+<p class="wahl">Entschieden am 10.12.2026: Struktur, Rechte, Kommunikation, Einstellungen und Owner preferences; keine Notes, keine Entscheidungen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Struktur, Rechte, Kommunikation, Einstellungen und Owner preferences; keine Notes, keine Entscheidungen">Struktur, Rechte, Kommunikation, Einstellungen und Owner preferences; keine Notes, keine Entscheidungen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Struktur und Rechte">Nur Struktur und Rechte</button><button type="button" class="option" aria-pressed="false" data-wahl="Alles, auch Notes">Alles, auch Notes</button></div></div>
+<div class="blk done" data-ref="E32" data-title="Woran misst sich ein Team?"><h3>Woran misst sich ein Team?</h3><p>Empfehlung A: Feste Kennzahlen Q1 bis Q9 machen Teams vergleichbar. Zahlen allein sagen nicht, warum eine Version besser ist; das schreibt eine Abteilung „Organisation“ einmal im Monat dazu, so wie die Abteilungen aus E21 bis E27.</p>
+<p class="wahl">Entschieden am 10.12.2026: Feste Kennzahlen je Teamversion plus Monatsbewertung durch eine Abteilung Organisation.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Feste Kennzahlen je Teamversion plus Monatsbewertung durch eine Abteilung Organisation">Feste Kennzahlen je Teamversion plus Monatsbewertung durch eine Abteilung „Organisation“<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur feste Kennzahlen">Nur feste Kennzahlen</button><button type="button" class="option" aria-pressed="false" data-wahl="Kennzahlen frei je Team">Kennzahlen frei je Team</button></div></div>
+<div class="blk done" data-ref="E33" data-title="Wann gilt eine Teamänderung?"><h3>Wann gilt eine Teamänderung?</h3><p>Empfehlung A: Sonst lässt sich nachträglich nicht sagen, nach welchen Regeln eine Entscheidung fiel.</p>
+<p class="wahl">Entschieden am 10.12.2026: Neue Teamversion gilt für neue Entscheidungen; laufende enden auf ihrer Version.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Neue Teamversion gilt für neue Entscheidungen; laufende enden auf ihrer Version">Neue Teamversion gilt für neue Entscheidungen; laufende enden auf ihrer Version<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Sofort für alles, laufende Entscheidungen starten neu">Sofort für alles, laufende Entscheidungen starten neu</button></div></div>
+<div class="blk done" data-ref="E34" data-title="Woran erkennt man, welches Dokument Einfluss hatte?"><h3>Woran erkennt man, welches Dokument Einfluss hatte?</h3><p>Empfehlung A: Die Leseliste zeigt, was geöffnet wurde. Erst das Zitat in den Gründen zeigt, was den Ausschlag gab. Beides zusammen macht „gelesen“, „zitiert“ und „entscheidend“ unterscheidbar, wie in X2.</p>
+<p class="wahl">Entschieden am 10.12.2026: Beides: automatische Leseliste je Lauf plus Zitate mit Gewicht in den Gründen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Beides: automatische Leseliste je Lauf plus Zitate mit Gewicht in den Gründen">Beides: automatische Leseliste je Lauf plus Zitate mit Gewicht in den Gründen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Zitate in den Gründen">Nur Zitate in den Gründen</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur die automatische Leseliste">Nur die automatische Leseliste</button></div></div>
+<div class="blk done" data-ref="E35" data-title="Welche Kosten gehören zu einer Entscheidung?"><h3>Welche Kosten gehören zu einer Entscheidung?</h3><p>Empfehlung A: Nur mit den Folgekosten siehst du, ob eine billige Entscheidung teuer wurde.</p>
+<p class="wahl">Entschieden am 10.12.2026: Treffen, Warten und Folgekosten über ausgelöst durch.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Treffen, Warten und Folgekosten über ausgelöst durch">Treffen, Warten und Folgekosten über „ausgelöst durch“<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Treffen und Warten">Treffen und Warten</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Modellkosten des Treffens">Nur Modellkosten des Treffens</button></div></div>
+<div class="blk done" data-ref="E36" data-title="Wie erscheint eine Entscheidung an den Stellen?"><h3>Wie erscheint eine Entscheidung an Karte, Magazin und Dokument?</h3><p>Heute hält jeder der 12 Orte seine eigene Fassung. Empfehlung A: Ein Datensatz mit einer ID. Karte, Magazin, Dokument und Persona zeigen eine Kurzfassung mit Verweis; Ablauf, Quellen, Kosten und Überstimmen gibt es auf einer Detailseite. Das beantwortet D4 aus AGT-4911.</p>
+<p class="wahl">Entschieden am 10.12.2026: Ein Datensatz mit ID, Kurzfassung an jeder Stelle, eine Detailseite.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Ein Datensatz mit ID, Kurzfassung an jeder Stelle, eine Detailseite">Ein Datensatz mit ID, Kurzfassung an jeder Stelle, eine Detailseite<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Jede Stelle behält ihre Fassung, eine Liste verknüpft sie">Jede Stelle behält ihre Fassung, eine Liste verknüpft sie</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur eine zentrale Entscheidungsliste">Nur eine zentrale Entscheidungsliste</button></div></div>
+<div class="blk done" data-ref="E37" data-title="Wie lange bleiben Teamdaten und Entscheidungen?"><h3>Wie lange bleiben Teamdaten und Entscheidungen?</h3><p>E24 hat die Kennzahlen-Geschichte der Abteilungen unbegrenzt gemacht. Empfehlung A: Entscheidungen, Gründe, Quellen, Kosten und Teamversionen ebenso. Die vollständigen Mitschnitte der Modellaufrufe sind groß; das Wesentliche steht in Gründen und Quellen.</p>
+<p class="wahl">Entschieden am 10.12.2026: Datensätze und Teamversionen unbegrenzt, Mitschnitte der Modellaufrufe 90 Tage.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Datensätze und Teamversionen unbegrenzt, Mitschnitte der Modellaufrufe 90 Tage">Datensätze und Teamversionen unbegrenzt, Mitschnitte der Modellaufrufe 90 Tage<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Alles unbegrenzt, auch Mitschnitte">Alles unbegrenzt, auch Mitschnitte</button><button type="button" class="option" aria-pressed="false" data-wahl="Alles 400 Tage">Alles 400 Tage</button></div></div>
+<div class="blk done" data-ref="E38" data-title="Welcher Hold wird zuerst delegiert? (D5)"><h3>Welcher Hold wird zuerst delegiert? (D5 aus AGT-4911)</h3><p>Empfehlung A wie in AGT-4911: Für den Brief-Check gibt es Vergleichsdaten (107 Befunde in 14 Tagen), und eine Freigabe je Karte und Revision hat eine kleine Wirkung.</p>
+<p class="wahl">Entschieden am 10.12.2026: Brief-Check: erst Shadow in einem Projekt, dann Freigaben je Revision nach Prüfung der Wiederholung.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Brief-Check: erst Shadow in einem Projekt, dann Freigaben je Revision nach Prüfung der Wiederholung">Brief-Check: erst Shadow in einem Projekt, dann Freigaben je Revision nach Prüfung der Wiederholung<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Brief-Check und geparkte Reviews in zwei Projekten beobachten, dann wählen">Brief-Check und geparkte Reviews in zwei Projekten beobachten, dann wählen</button></div></div>
+<div class="blk done" data-ref="E39" data-title="Wann kommt die nächste Art von Hold dazu? (D6)"><h3>Wann kommt die nächste Art von Hold dazu? (D6 aus AGT-4911)</h3><p>Empfehlung A wie in AGT-4911: Die erste Art liefert Daten zu Wartezeit, Fehlern und falscher Einstufung, bevor Rechte mit anderer Wirkung dazukommen.</p>
+<p class="wahl">Entschieden am 10.12.2026: Eine Art nach der anderen, nach einem Beobachtungsfenster und Prüfung von Überstimmungen und Fehlern.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eine Art nach der anderen, nach einem Beobachtungsfenster und Prüfung von Überstimmungen und Fehlern">Eine Art nach der anderen, nach einem Beobachtungsfenster und Prüfung von Überstimmungen und Fehlern<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Verwandte Arten gemeinsam, wenn ihr Mechanismus die Wiederholung besteht">Verwandte Arten gemeinsam, wenn ihr Mechanismus die Wiederholung besteht</button></div></div>
+<div class="blk done" data-ref="E49" data-title="Was kommt in den Git-Store?"><h3>Was kommt in den Git-Store?</h3><p>Git passt für das, was Menschen bearbeiten und prüfen: Unterschiede sehen, Versionen, Vorlagen. Eine Teamversion (E33) ist dann ein Commit. Für Ereignisdaten passt Git schlecht: Jeder Lauf schreibt neue Einträge, und das Workspace-Repository mit den Karten hatte deshalb am 25.07. und 06.09. Push-Sperren. Empfehlung A trennt nach Art.</p>
+<p class="mute">Folge von A: Die Notes (AGT-4907, heute <code>.agent-studio/personas/&lt;handle&gt;/notes.md</code> im Projekt-Repo) und die Goals (Entscheidung vom 07.12.) ziehen um. Für AGT liegen sie heute im Produkt-Repo. Was das Studio sonst unter <code>.agent-studio/</code> ablegt, sortiert die erste Karte.</p>
+<p class="wahl">Entschieden am 10.12.2026: Konfiguration und gepflegtes Wissen in Git: Teams, Vorlagen, Mitglieder, Notes, Owner preferences, Namensstrategie, Regeln für Agenten, Goals. Ereignisdaten (Log, Entscheidungsdatensätze, Kosten) in der Datenbank der Installation, mit Teamversion. Build-Profil, Testbefehle und Produkt-Doku beim Code.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Konfiguration und gepflegtes Wissen in Git: Teams, Vorlagen, Mitglieder, Notes, Owner preferences, Namensstrategie, Regeln für Agenten, Goals. Ereignisdaten (Log, Entscheidungsdatensätze, Kosten) in der Datenbank der Installation, mit Teamversion. Build-Profil, Testbefehle und Produkt-Doku beim Code">Konfiguration und gepflegtes Wissen in Git: Teams, Vorlagen, Mitglieder, Notes, Owner preferences, Namensstrategie, Regeln für Agenten, Goals. Ereignisdaten (Log, Entscheidungsdatensätze, Kosten) in der Datenbank der Installation, mit Teamversion. Build-Profil, Testbefehle und Produkt-Doku beim Code<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Wie A, dazu die Entscheidungsdatensätze als Archiv in Git">Wie A, dazu die Entscheidungsdatensätze als Archiv in Git</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Teams und Vorlagen in Git; Notes, Regeln und Goals bleiben im Projekt-Git">Nur Teams und Vorlagen in Git; Notes, Regeln und Goals bleiben im Projekt-Git</button></div></div>
+<div class="blk done" data-ref="E50" data-title="Wie viele Git-Stores?"><h3>Wie viele Git-Stores?</h3><p>Empfehlung A: Eine Installation gehört einer Organisation. Ein Repo ist einfach zu sichern, zu klonen und zu prüfen. Es ist ein neues, kleines Repo und nicht das Workspace-Repository mit den Karten und Belegen.</p>
+<p class="wahl">Entschieden am 10.12.2026: Eines je Installation, Ordner je Workspace und Projekt.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eines je Installation, Ordner je Workspace und Projekt">Eines je Installation, Ordner je Workspace und Projekt<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Eines je Workspace">Eines je Workspace</button><button type="button" class="option" aria-pressed="false" data-wahl="Eines je Projekt neben dem Code-Repo">Eines je Projekt neben dem Code-Repo</button></div></div>
+<div class="blk done" data-ref="E51" data-title="Wer schreibt in den Git-Store?"><h3>Wer schreibt in den Git-Store?</h3><p>Empfehlung A: Wenn Git sogar gut ist, sollst du dort auch direkt ändern können. Die festen Grenzen (W21) prüft das Studio darum beim Lesen, nicht nur beim Schreiben.</p>
+<p class="wahl">Entschieden am 10.12.2026: Das Studio schreibt Commits (Veröffentlichen im Editor unter deinem Namen, Notes einmal am Tag); Änderungen von Hand übernimmt es beim nächsten Lesen und prüft sie gegen die festen Grenzen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Das Studio schreibt Commits (Veröffentlichen im Editor unter deinem Namen, Notes einmal am Tag); Änderungen von Hand übernimmt es beim nächsten Lesen und prüft sie gegen die festen Grenzen">Das Studio schreibt Commits (Veröffentlichen im Editor unter deinem Namen, Notes einmal am Tag); Änderungen von Hand übernimmt es beim nächsten Lesen und prüft sie gegen die festen Grenzen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur das Studio schreibt, Menschen lesen">Nur das Studio schreibt, Menschen lesen</button><button type="button" class="option" aria-pressed="false" data-wahl="Menschen ändern per Pull Request, das Studio liest nur">Menschen ändern per Pull Request, das Studio liest nur</button></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="schritte"><div class="wrap">
+<h2>Schritte: elf Karten seit 10.12.</h2>
+<p class="lead">Angelegt am 10.12.2026 nach deiner Wahl zu E28 bis E39 und E49 bis E51, alle auf Codex gpt-6.2-sol, in zwei Ketten. Beide Ketten warten auf AGT-4920 und AGT-4922, weil die im selben Code-Bereich arbeiten. Nummern N9 bis N16 und N20 wie bisher.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Karte</th><th>Inhalt</th><th>Wartet auf</th><th>Stufe</th></tr></thead><tbody>
+<tr data-ref="N20" data-title="Git-Store für Daten und Konfiguration"><td class="id">N20</td><td><b>AGT-4961</b> Studio data repository</td><td>Ein Git-Repo je Installation, Ordner je Workspace und Projekt, Lesen mit Commit als Version, Schreiben mit Autor, Prüfung bei Änderungen von Hand. Notes ziehen zur Laufzeit aus den Projekt-Repos um. Inventar aller Pfade unter <code>.agent-studio/</code>.</td><td>AGT-4920, AGT-4922</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N9" data-title="Teamdefinition"><td class="id">N9</td><td><b>AGT-4962</b> Team definition</td><td>Teamdatei je Projekt und Workspace mit Mitgliedern, Beziehungen, Kommunikation und Entscheidungsrechten; feste Prüfungen; Version = Commit; API für Eskalationsweg, Zweitmeinung, Widerspruch und Rechte.</td><td>AGT-4961</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N10" data-title="Team-Editor"><td class="id">N10</td><td><b>AGT-4963</b> Team editor</td><td>Leinwand mit drei Ebenen, Seitenleiste je Mitglied, Prüfung, Veröffentlichen als neue Version; Liste statt Leinwand am Telefon.</td><td>AGT-4962</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N11" data-title="Team-Katalog"><td class="id">N11</td><td><b>AGT-4964</b> Team catalog</td><td>Vorlagen ohne Notes und Entscheidungen, einsetzen in Projekt oder Workspace, Versionen vergleichen.</td><td>AGT-4963</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N16" data-title="Team-Archiv und Auswertung"><td class="id">N16</td><td><b>AGT-4965</b> Team evaluation</td><td>Kennzahlen Q1 bis Q9 je Teamversion, Version gegen Version, Abteilung „Organisation“ mit Monatsbewertung, Mitschnitte 90 Tage.</td><td>AGT-4964, AGT-4958</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N12" data-title="Entscheidungsdatensatz mit ID"><td class="id">N12</td><td><b>AGT-4955</b> Decision record<br><b>AGT-4956</b> übrige Orte</td><td>4955: Datensatz mit ID und API, Schreiber für Karten-, Persona-, Manager- und Brief-Check-Entscheidungen, Kurzfassung an Karte und Team-Mitglied. 4956: die übrigen acht Orte, Magazin-Quelle „decision“, Kurzfassung in Dossiers.</td><td>AGT-4920, AGT-4922; dann AGT-4955</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N13" data-title="Quellen und Einfluss"><td class="id">N13</td><td><b>AGT-4957</b> Sources and influence</td><td>Leseliste je Entscheider mit Revision und Tokens, Zitate mit Gewicht, „zitiert in“ an Dokumenten, Regeln und Notes.</td><td>AGT-4956</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N14" data-title="Kosten je Entscheidung"><td class="id">N14</td><td><b>AGT-4958</b> Decision cost</td><td>Entscheidungs-ID an jedem Modellaufruf, Wartezeit der Karten, Folgekosten über <code>triggeredBy</code>, API mit drei Teilen.</td><td>AGT-4957</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N15" data-title="Detailseite einer Entscheidung"><td class="id">N15</td><td><b>AGT-4959</b> Decision detail page</td><td>Ablauf, Quellen, Kosten, Stellen, danach; Überstimmen schreibt eine Lesson an die beteiligten Mitglieder.</td><td>AGT-4958</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N21" data-title="Brief-Check-Holds im Shadow"><td class="id">N21</td><td><b>AGT-4960</b> Brief-check holds in Shadow</td><td>E38: Card steward in AGT gibt zu jedem Hold ein Urteil ohne Wirkung; deine Entscheidung steht daneben; Übereinstimmung und Zeit je Woche.</td><td>AGT-4958</td><td><span class="pill y">medium</span></td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:10px">Noch anzulegen, wenn die Vorgänger stehen: Goals und Regeln für Agenten in den Git-Store (nach AGT-4961); Entscheidungsablauf aus der Teamdefinition mit Zweitmeinung und Widerspruch (nach AGT-4962); echte Freigaben von Brief-Check-Holds je Revision nach dem Beobachtungsfenster (nach AGT-4960, E38); die nächste Art von Hold (E39).</p>
+</div></section>
+
+<section class="band" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<div class="grid">
+<div class="blk" data-ref="W13"><h3>Team</h3><p>Aufstellung von Personas an einem Ort, Projekt oder Workspace, mit Hierarchie, Kommunikation und Entscheidungsrechten. Versioniert.</p></div>
+<div class="blk" data-ref="W14"><h3>Team-Vorlage</h3><p>Ein Team ohne Ort und ohne Memory, im Katalog, mit eigener Version.</p></div>
+<div class="blk" data-ref="W15"><h3>Teamversion</h3><p>Unveränderlicher Stand eines Teams. Jede Entscheidung nennt die Version, nach der sie fiel.</p></div>
+<div class="blk" data-ref="W16"><h3>Beziehung</h3><p>Gerichtete Verbindung zwischen zwei Personas: berichtet an, Zweitmeinung für, entscheidet Widerspruch, informiert, übergibt.</p></div>
+<div class="blk" data-ref="W17"><h3>Entscheidungsrecht</h3><p>Ob eine Persona eine Art von Entscheidung allein, mit Zweitmeinung, nur nach oben oder gar nicht trifft.</p></div>
+<div class="blk" data-ref="W18"><h3>Entscheidungs-ID</h3><p>Eine Kennung je Entscheidung, die Karte, Magazin, Dokument, Persona-Memory und Ledger teilen.</p></div>
+<div class="blk" data-ref="W19"><h3>Einflussgröße</h3><p>Eine Quelle, die eine Entscheidung gelesen und in ihren Gründen zitiert hat. „Entscheidend“ heißt: Die Gründe stützen sich auf sie.</p></div>
+<div class="blk" data-ref="W20"><h3>Folgekosten</h3><p>Kosten der Arbeit, die eine Entscheidung auslöst, verbunden über „ausgelöst durch“.</p></div>
+<div class="blk" data-ref="W21"><h3>Feste Grenze</h3><p>Was kein Team vergeben kann: deine harten Grenzen und die Obergrenze jeder Rolle.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite am 10.12.2026. Vorgängerseite: Rolle und Persona. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="mute">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

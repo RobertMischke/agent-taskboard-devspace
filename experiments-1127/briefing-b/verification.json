@@ -1,0 +1,171 @@
+{
+  "target": "file:///home/agent/runner-work/tasks/AGT-4063/results/report.html",
+  "checks": [
+    "file URL works offline",
+    "automatic theme follows OS",
+    "theme cycles by keyboard and pointer",
+    "24 h and 7 day quota scenarios update numbers and accessible labels",
+    "all details expanded at four widths in both themes: zero horizontal overflow or clipped controls",
+    "local disagreement adds and removes a draft and does not survive reload",
+    "single main statement and all briefing sections present",
+    "core report readable without JavaScript",
+    "all supporting links resolve and every supporting artifact is linked from report",
+    "no page or console errors",
+    "no HTTP(S) request",
+    "artifact size limits satisfied"
+  ],
+  "errors": [],
+  "networkRequests": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "offline": true,
+      "expandedOverflowPx": 0,
+      "controlsClipped": 0
+    }
+  ],
+  "files": [
+    {
+      "name": "desktop-detail.png",
+      "bytes": 202939
+    },
+    {
+      "name": "phone-bottom.png",
+      "bytes": 69894
+    },
+    {
+      "name": "phone-detail.png",
+      "bytes": 81525
+    },
+    {
+      "name": "preparation-manifest.json",
+      "bytes": 2751
+    },
+    {
+      "name": "report.html",
+      "bytes": 32001
+    },
+    {
+      "name": "round1-capture.json",
+      "bytes": 2800
+    },
+    {
+      "name": "round1-desktop-dark.png",
+      "bytes": 456533
+    },
+    {
+      "name": "round1-desktop-light.png",
+      "bytes": 397482
+    },
+    {
+      "name": "round1-phone-dark.png",
+      "bytes": 1137132
+    },
+    {
+      "name": "round1-phone-light.png",
+      "bytes": 986316
+    },
+    {
+      "name": "round2-capture.json",
+      "bytes": 2802
+    },
+    {
+      "name": "round2-desktop-dark.png",
+      "bytes": 465410
+    },
+    {
+      "name": "round2-desktop-light.png",
+      "bytes": 404947
+    },
+    {
+      "name": "round2-phone-dark.png",
+      "bytes": 1138562
+    },
+    {
+      "name": "round2-phone-light.png",
+      "bytes": 987623
+    },
+    {
+      "name": "status.md",
+      "bytes": 15983
+    },
+    {
+      "name": "verification.json",
+      "bytes": 2
+    },
+    {
+      "name": "visual-review.md",
+      "bytes": 7580
+    }
+  ],
+  "supportingLinks": [
+    "status.md",
+    "visual-review.md",
+    "round1-desktop-light.png",
+    "round1-desktop-dark.png",
+    "round1-phone-light.png",
+    "round1-phone-dark.png",
+    "round1-capture.json",
+    "round2-desktop-light.png",
+    "round2-desktop-dark.png",
+    "round2-phone-light.png",
+    "round2-phone-dark.png",
+    "round2-capture.json",
+    "phone-detail.png",
+    "desktop-detail.png",
+    "phone-bottom.png",
+    "preparation-manifest.json",
+    "verification.json"
+  ],
+  "checkedAt": "2026-11-27T00:51:56.826Z"
+}

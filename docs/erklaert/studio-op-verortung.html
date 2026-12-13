@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studio-op: Ort, Umfang und Zustand</title>
+<style>
+/* VOICE: nüchtern und einfach; kurze Sätze, ein Gedanke pro Satz
+   IDEA: ein Arbeitsblatt, auf dem man Stellen anklickt und als Bezug in den Chat mitnimmt
+   PICTURE: ein Hauptbild, das den Mechanismus zeigt (vorher/nachher, Fluss, Schichten)
+   COLOUR and TYPE: ruhiges Royal-Blau als Kopfband, dunkle Schrift, wenige bunte Punkte; Systemschrift
+   LAYOUT: Kopfband, Kernaussage, Hauptbild, Abschnitte mit anklickbaren Kästen, Auswahlleiste unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1220);--ink:light-dark(#111827,#e7eaf3);--mute:light-dark(#4b5563,#a4adc0);
+--line:light-dark(#d8dde8,#2a3248);--soft:light-dark(#f2f4f9,#161c2d);
+--blue:light-dark(#2c50d0,#8aa2ff);--teal:light-dark(#0e7c7e,#4fd1c5);--orange:light-dark(#b8560f,#ffa55c);
+--red:light-dark(#c02c48,#ff8095);--green:light-dark(#2b8a3e,#6fdc83);--grey:light-dark(#8a93a5,#7d8699);
+--band:#2c50d0;--sel:light-dark(#2c50d0,#9fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:150px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+header.kopf{background:var(--band);color:#fff}
+.kopf h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:750;text-wrap:balance}
+.kopf p{margin:0;max-width:68ch;font-size:18px}
+.kopf .meta{margin-top:16px;font-size:14px;opacity:.85}
+.kern{font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:650;max-width:62ch;margin:0}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.inhalt a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav.inhalt a:hover{border-color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+a{color:var(--blue)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.karten,ol.ablauf,dl.begriffe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.karte{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.karte p,.karte dd{margin:0 0 6px}.karte p:last-child{margin-bottom:0}
+.karte h3,.karte dt,.entscheidung h3{padding-right:52px}
+.karte dt{font-weight:700}
+[data-ref]{position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.karte[data-ref]:hover,.entscheidung:hover{border-color:var(--sel)}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ref{position:absolute;top:12px;right:12px;font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.zahl{display:block;font-size:30px;font-weight:750;line-height:1.1;margin:4px 0}
+.klein{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gut{color:var(--green)}.weg{color:var(--grey)}.pruefen{color:var(--orange)}.wichtig{color:var(--red)}
+.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}.c-red{background:var(--red)}.c-orange{background:var(--orange)}.c-grey{background:var(--grey)}.c-green{background:var(--green)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;font-weight:400}
+figure.bild{margin:0}
+.bild .scroll{overflow-x:auto;padding-bottom:4px}
+.bild svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+.bild figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:70ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .r{font:600 11px ui-monospace,Consolas,monospace;fill:var(--mute)}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+svg .flaeche{fill:var(--soft);stroke:var(--line)}
+svg .gruppe{fill:none;stroke:var(--mute);stroke-dasharray:5 5}
+svg .pfeil{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .f-blue{fill:var(--blue)}svg .f-teal{fill:var(--teal)}svg .f-red{fill:var(--red)}svg .f-orange{fill:var(--orange)}svg .f-grey{fill:var(--grey)}svg .f-green{fill:var(--green)}
+svg g[data-ref]:hover .box,svg g.sel .box{stroke:var(--sel);stroke-width:3}
+svg g.sel{box-shadow:none}
+.entscheidung{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.entscheidung p{margin:0 0 6px}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.8;margin-left:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr[data-ref]:hover td{background:var(--soft)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute);white-space:nowrap}
+footer{color:var(--mute);font-size:14px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:120px}
+@media(max-width:600px){body{padding-bottom:210px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.auswahl textarea{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/studio-op-verortung.html">
+<!-- INHALT START -->
+
+<header class="kopf band"><div class="wrap">
+<h1>studio-op: Ort, Umfang und Zustand</h1>
+<p>Die Operator-Kommandozeile von Agent Studio: wo sie liegt, wie du sie bekommst, was der Code taugt und wie sie ausgeliefert wird.</p>
+<p class="meta">Stand: 06.12.2026, abends, überarbeitet nach deinem Umstieg · Quelle: origin/develop <code>0776923dff</code> (studio-op unverändert seit <code>79fb2bfb41</code>, live auf runner-01 als 0.9.5-79fb2bfb4) · Testlauf auf diesem Rechner (Windows 11, Node 24.18.0) · Code-Review durch einen Opus-Subagenten, fünf Befunde von mir nachgeprüft</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">studio-op ist ein Ordner im Produkt-Repo, kein eigenes Produkt: 3.058 Zeilen JavaScript ohne Abhängigkeiten, 43 Befehle, alle 41 API-Routen sind live. Der Code ist sorgfältig und gut getestet. Schwach sind die Auslieferung, die Doku an sechs Stellen und Windows: Dort prüft niemand die Rechte der Token-Datei, und der Signer verliert Anfragen.</p>
+<nav class="inhalt" aria-label="Abschnitte"><a href="#bild">Überblick</a><a href="#zugang">Zugang</a><a href="#stand">Wo wir stehen</a><a href="#baum">Baum</a><a href="#zahlen">Kennzahlen</a><a href="#geschichte">Geschichte</a><a href="#auslieferung">Auslieferung</a><a href="#doku">Doku-Abgleich</a><a href="#review">Code-Review</a><a href="#tests">Tests</a><a href="#k8s">Mit Kubernetes</a><a href="#schritte">Schritte</a><a href="#entscheidungen">Entscheidungen</a><a href="#begriffe">Begriffe</a><a href="#quellen">Quellen</a></nav>
+</div></section>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Überblick</h2>
+<p class="lead">Woher studio-op kommt, wer es aufruft und mit wem es spricht.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 390" role="img" aria-label="studio-op kommt aus einem Checkout des Produkt-Repos. Eine Agent-Sitzung ruft es auf. Es spricht per HTTPS mit der Studio-API auf runner-01. Nach dem Login signiert ein Signer jede Anfrage; der Owner bestätigt den Login einmal im Studio.">
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g data-ref="O1" data-title="Produkt-Repo"><rect class="box" x="20" y="40" width="260" height="76" rx="10"/><circle class="f-blue" cx="40" cy="63" r="5"/><text class="t" x="54" y="68">Produkt-Repo</text><text class="r" x="268" y="60" text-anchor="end">O1</text><text class="s" x="34" y="98">tools/studio-op, nur develop</text></g>
+<line class="pfeil" x1="282" y1="78" x2="346" y2="78" marker-end="url(#spitze)"/><text class="s" x="314" y="68" text-anchor="middle">klonen</text>
+<g data-ref="O2" data-title="Checkout"><rect class="box" x="350" y="40" width="260" height="76" rx="10"/><circle class="f-blue" cx="370" cy="63" r="5"/><text class="t" x="384" y="68">Checkout</text><text class="r" x="598" y="60" text-anchor="end">O2</text><text class="s" x="364" y="98">hier: keiner aktuell</text></g>
+<line class="pfeil" x1="480" y1="118" x2="480" y2="166" marker-end="url(#spitze)"/><text class="s" x="492" y="147">npm i -g</text>
+<g data-ref="O7" data-title="Agent-Sitzung"><rect class="box" x="20" y="170" width="260" height="76" rx="10"/><circle class="f-teal" cx="40" cy="193" r="5"/><text class="t" x="54" y="198">Agent-Sitzung</text><text class="r" x="268" y="190" text-anchor="end">O7</text><text class="s" x="34" y="228">Claude, Codex, Terminal</text></g>
+<line class="pfeil" x1="282" y1="208" x2="346" y2="208" marker-end="url(#spitze)"/><text class="s" x="314" y="198" text-anchor="middle">ruft auf</text>
+<g data-ref="O3" data-title="studio-op"><rect class="box" x="350" y="170" width="260" height="76" rx="10"/><circle class="f-teal" cx="370" cy="193" r="5"/><text class="t" x="384" y="198">studio-op</text><text class="r" x="598" y="190" text-anchor="end">O3</text><text class="s" x="364" y="228">43 Befehle, Node ≥ 22</text></g>
+<line class="pfeil" x1="612" y1="208" x2="676" y2="208" marker-end="url(#spitze)"/><text class="s" x="644" y="198" text-anchor="middle">HTTPS</text>
+<g data-ref="O5" data-title="Studio-API"><rect class="box" x="680" y="170" width="260" height="76" rx="10"/><circle class="f-orange" cx="700" cy="193" r="5"/><text class="t" x="714" y="198">Studio-API</text><text class="r" x="928" y="190" text-anchor="end">O5</text><text class="s" x="694" y="228">runner-01, 41 Routen</text></g>
+<line class="pfeil" x1="480" y1="248" x2="480" y2="296" marker-end="url(#spitze)"/><text class="s" x="492" y="277">signieren</text>
+<g data-ref="O4" data-title="Signer"><rect class="box" x="350" y="300" width="260" height="76" rx="10"/><circle class="f-teal" cx="370" cy="323" r="5"/><text class="t" x="384" y="328">Signer</text><text class="r" x="598" y="320" text-anchor="end">O4</text><text class="s" x="364" y="358">Schlüssel nur im Speicher</text></g>
+<line class="pfeil" x1="810" y1="298" x2="810" y2="250" marker-end="url(#spitze)"/><text class="s" x="822" y="277">bestätigt</text>
+<g data-ref="O6" data-title="Owner im Studio"><rect class="box" x="680" y="300" width="260" height="76" rx="10"/><circle class="f-grey" cx="700" cy="323" r="5"/><text class="t" x="714" y="328">Owner</text><text class="r" x="928" y="320" text-anchor="end">O6</text><text class="s" x="694" y="358">Login mit 2. Faktor</text></g>
+</svg></div>
+<figcaption>Es gibt kein Paket. studio-op kommt aus einem Checkout auf deinen Rechner. Jede Agent-Sitzung oder du selbst rufst es im Terminal auf. Jeder Aufruf geht per HTTPS an die Studio-API. Nach <code>studio-op login</code> signiert ein Hintergrundprozess jede Anfrage, und der Owner bestätigt den Login einmal im Studio. Farben: blau Code, türkis Prozess auf deinem Rechner, orange Server, grau Mensch.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="zugang"><div class="wrap">
+<h2>Zugang</h2>
+<p class="lead">So kommst du an studio-op heran. Auf diesem Rechner fehlt heute der erste Schritt.</p>
+<div class="karten">
+<article class="karte" data-ref="Z1"><h3><span class="punkt c-blue"></span>Ort im Repo</h3><p>studio-op liegt im Produkt-Repo unter <code>tools/studio-op/</code>. Es hat kein eigenes Repo und keine eigene Versionierung. Es existiert nur auf <code>develop</code>; der erste Commit ist vom 05.11.</p><p class="klein">Ort: <code>agent-taskboard/tools/studio-op</code></p></article>
+<article class="karte" data-ref="Z2"><h3><span class="punkt c-red"></span>Auf diesem Rechner</h3><p>Kein lokaler Checkout enthält den Ordner. <code>agent-taskboard-dev</code> steht auf <code>dcdb196d5f</code> vom 01.11., Stable auf <code>3abd8478a</code> vom 01.11. studio-op ist nicht installiert. Für diese Analyse habe ich die Dateien einzeln aus <code>origin/develop</code> gelesen.</p><p class="klein">Geprüft mit <code>git log</code> und <code>command -v studio-op</code></p></article>
+<article class="karte" data-ref="Z3"><h3><span class="punkt c-blue"></span>Installation</h3><p>Aus einem Checkout, als der Benutzer, der den Operator-Agent ausführt: <code>npm install --global ./tools/studio-op</code>. Ohne Installation geht <code>node tools/studio-op/studio-op.mjs</code>. npm verlinkt dabei den Ordner. Ein <code>git pull</code> im Checkout ändert also das installierte Werkzeug.</p><p class="klein">Ort: <code>docs/operations/setup/studio-op.md</code>, Abschnitt Install</p></article>
+<article class="karte" data-ref="Z4"><h3><span class="punkt c-blue"></span>Konfiguration</h3><p>Die Datei <code>~/.config/agent-studio/studio-op.json</code> nennt <code>url</code>, <code>tokenFile</code>, <code>credential</code> und <code>clientId</code>. <code>--url</code> oder <code>STUDIO_OP_URL</code> überschreiben die Adresse für einen Aufruf. Ohne Angabe gilt <code>http://127.0.0.1:5031</code>.</p><p class="klein">Ort: <code>src/cli.mjs</code>, <code>src/credential.mjs</code></p></article>
+<article class="karte" data-ref="Z5"><h3><span class="punkt c-teal"></span>Anmeldung mit Token-Datei</h3><p>Der Owner legt im Studio ein Operator-Credential an. Das <span class="wort" tabindex="0" data-tip="Ein Schlüssel, den jeder benutzen kann, der ihn besitzt. Er steht im Kopf jeder Anfrage.">Bearer-Token</span> liegt in der Datei <code>operator-token</code>. Ein Token als Argument lehnt studio-op ab. Diese Datei ist langlebig.</p><p class="klein">Ort: <code>studio-op.md</code>, Set up the token</p></article>
+<article class="karte" data-ref="Z6"><h3><span class="punkt c-teal"></span>Anmeldung mit login</h3><p><code>studio-op login --agent &lt;name&gt;</code> zeigt einen Code und einen QR-Code. Der <span class="wort" tabindex="0" data-tip="Der Besitzer der Installation. Nur er bestätigt Anmeldungen und Freigaben im Studio.">Owner</span> bestätigt im Studio mit zweitem Faktor. Danach liegt eine Sitzung in <code>operator-session</code>, und ein <span class="wort" tabindex="0" data-tip="Ein Hintergrundprozess, der einen privaten Schlüssel im Speicher hält und für jede Anfrage einen Beweis unterschreibt.">Signer</span> hält den Schlüssel. Die Laufzeit wählst du beim Login.</p><p class="klein">Ort: <code>src/login.mjs</code>, <code>src/agent.mjs</code></p></article>
+<article class="karte" data-ref="Z7"><h3><span class="punkt c-teal"></span>Skill für Agent-Sitzungen</h3><p>Die Runbooks für Agenten stehen in <code>.agents/skills/operator/SKILL.md</code> (298 Zeilen). Im Repo findet eine Sitzung den Skill über <code>AGENTS.md</code>. Für andere Ordner kopierst du ihn nach <code>~/.claude/skills/operator/</code> oder <code>~/.codex/skills/operator/</code>.</p><p class="klein">Das Devspace-AGENTS.md nennt weder studio-op noch den Skill.</p></article>
+<article class="karte" data-ref="Z8"><h3><span class="punkt c-green"></span>Eingerichtet am 06.12.</h3><p>Dateien in <code>C:\Projects\agent-studio-operator\current</code>, neu holen mit <code>update.sh</code>. Ein normaler Checkout von develop scheitert unter Windows an 4 ungültigen Pfaden (<code>frontend/C:/…</code>); das Skript liest deshalb nur die drei Ordner per <code>git archive</code>. CLI global verlinkt, Skill per Junction für Claude Code und Codex, Konfiguration mit Token-Datei. Zeiger im Devspace-<code>AGENTS.md</code>, nicht committet.</p><p class="klein">Erster Lauf: <code>snap</code> 31 s, <code>create FILE</code> brach am Live-Studio ab (Antwort ohne Kartenschlüssel).</p></article>
+</div>
+</div></section>
+
+<section class="band" id="stand"><div class="wrap">
+<h2>Wo wir stehen</h2>
+<p class="lead">Bewertung in sieben Punkten. Die Belege stehen in den Abschnitten darunter.</p>
+<div class="karten">
+<article class="karte" data-ref="L1"><h3>Funktionsumfang</h3><span class="pill gut">gut</span><p>43 Befehle decken Brett, Karten, Annahme, Routing, Quoten, Watcher, Deploy-Vorbereitung, Host-Drain, Backups und Magazin ab. Alle 41 Routen existieren auf develop.</p></article>
+<article class="karte" data-ref="L2"><h3>Sicherheit im Entwurf</h3><span class="pill gut">gut</span><p>Token nie als Argument, Schwärzung jeder Ausgabe, keine Weiterleitungen, Schlüssel nur im Speicher, Freigaben beim Owner. Die Lücken liegen am Rand: fremde Adresse (C1) und Windows (C2).</p></article>
+<article class="karte" data-ref="L3"><h3>Tests</h3><span class="pill gut">gut</span><p>104 Tests gegen ein nachgebautes Studio, der echte Signer läuft mit. Sie laufen in der Routine-Suite, bei Review-Änderungen unter <code>tools/studio-op</code>, im Release und im Promotion-Gate, aber nicht in der schnellen Integration.</p></article>
+<article class="karte" data-ref="L4"><h3>Windows</h3><span class="pill wichtig">kaputt</span><p>Der Login-Weg ist auf Windows nicht verlässlich: 6 von 7 roten Tests betreffen den Signer. Die Token-Datei wird dort nicht geprüft. Die Doku verspricht Windows ausdrücklich nicht.</p></article>
+<article class="karte" data-ref="L5"><h3>Auslieferung</h3><span class="pill pruefen">schwach</span><p>Nur aus einem Checkout. Die Version steht seit dem 05.11. auf 1.0.0. CLI und Server gleichen ihre Version nicht ab.</p></article>
+<article class="karte" data-ref="L6"><h3>Doku</h3><span class="pill pruefen">teils veraltet</span><p>2.051 Zeilen in vier Dateien, sorgfältig. An sechs Stellen hinkt sie dem Code hinterher. Der Skill nennt einen falschen Exit-Code; ein Agent verzweigt danach falsch.</p></article>
+<article class="karte" data-ref="L7"><h3>Nutzung</h3><span class="pill pruefen">bis 06.12. ungenutzt</span><p>Bis zum 06.12. hat niemand studio-op im Betrieb benutzt. Das Audit des Studios kennt keine Operator-Anmeldung, das Operator-Log ist leer. Die Operator-Routen im Audit riefen meine eigenen Skripte auf, über zwei Service-Account-Tokens (seit 29.11. per API-Token, nicht per Owner-Passwort). Der Code lief nur in Tests: runner-01 hatte 23.638 liegengebliebene Test-Ordner <code>studio-op-home-*</code> in <code>/tmp</code>.</p><p><span class="pill gut">seit 06.12.</span> Meine Operator-Sitzung nutzt studio-op mit Token-Datei.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="baum"><div class="wrap">
+<h2>Baum der Quellen</h2>
+<p class="lead">Alle Dateien von <code>tools/studio-op</code> mit Zeilenzahl und Zweck, darunter die Doku. Der Balken zeigt die Größe relativ zur größten Datei (674 Zeilen). Bei den Testdateien steht das Ergebnis des Windows-Laufs.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Pfad</th><th>Zeilen</th><th>Zweck</th></tr></thead><tbody>
+<tr data-ref="T1" data-title="tools/studio-op/"><td class="id">T1</td><td><code style="white-space:pre"></code><code><strong>tools/studio-op/</strong></code></td><td style="white-space:nowrap"><strong>5.420</strong></td><td>40 Dateien. Der Ordner des Werkzeugs im Produkt-Repo.</td></tr>
+<tr data-ref="T2" data-title="studio-op.mjs"><td class="id">T2</td><td><code style="white-space:pre">├─ </code><code>studio-op.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:2px;height:8px;border-radius:2px"></span>7</td><td>Startdatei. Ruft cli.mjs auf.</td></tr>
+<tr data-ref="T3" data-title="package.json"><td class="id">T3</td><td><code style="white-space:pre">├─ </code><code>package.json</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:3px;height:8px;border-radius:2px"></span>16</td><td>Name, <code>bin</code>-Eintrag, Node ≥ 22, keine Abhängigkeiten, <code>"private": true</code>, Version 1.0.0.</td></tr>
+<tr data-ref="T4" data-title="README.md"><td class="id">T4</td><td><code style="white-space:pre">├─ </code><code>README.md</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:6px;height:8px;border-radius:2px"></span>34</td><td>Kurzüberblick. Stand 28.11., Befehlsliste veraltet.</td></tr>
+<tr data-ref="T5" data-title="tools-contract.mjs"><td class="id">T5</td><td><code style="white-space:pre">├─ </code><code>tools-contract.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:34px;height:8px;border-radius:2px"></span>191</td><td>Testlauf für Gates: 11 Testdateien nacheinander, 60 s je Test.</td></tr>
+<tr data-ref="T6" data-title="tools-contract-reporter.mjs"><td class="id">T6</td><td><code style="white-space:pre">├─ </code><code>tools-contract-reporter.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:2px;height:8px;border-radius:2px"></span>12</td><td>Ausgabeformat dieses Testlaufs.</td></tr>
+<tr data-ref="T7" data-title="src/"><td class="id">T7</td><td><code style="white-space:pre">├─ </code><code><strong>src/</strong></code></td><td style="white-space:nowrap"><strong>3.058</strong></td><td>19 Dateien. Der eigentliche Code.</td></tr>
+<tr data-ref="T8" data-title="cli.mjs"><td class="id">T8</td><td><code style="white-space:pre">│  ├─ </code><code>cli.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:25px;height:8px;border-radius:2px"></span>141</td><td>Zerlegt den Aufruf, liest Konfiguration und Token, setzt den Exit-Code.</td></tr>
+<tr data-ref="T9" data-title="args.mjs"><td class="id">T9</td><td><code style="white-space:pre">│  ├─ </code><code>args.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:9px;height:8px;border-radius:2px"></span>53</td><td>Optionen-Parser.</td></tr>
+<tr data-ref="T10" data-title="commands.mjs"><td class="id">T10</td><td><code style="white-space:pre">│  ├─ </code><code>commands.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:120px;height:8px;border-radius:2px"></span>674</td><td>Betriebsbefehle: login, watch, accept, archive, routing, preflight, deploy plan, host, log, magazine.</td></tr>
+<tr data-ref="T11" data-title="working-set.mjs"><td class="id">T11</td><td><code style="white-space:pre">│  ├─ </code><code>working-set.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:71px;height:8px;border-radius:2px"></span>399</td><td>Brett-Befehle: snap, card, ready, deps, top, why, create, get/post/put. Schreibschutz je Karte.</td></tr>
+<tr data-ref="T12" data-title="studio.mjs"><td class="id">T12</td><td><code style="white-space:pre">│  ├─ </code><code>studio.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:26px;height:8px;border-radius:2px"></span>148</td><td>HTTP-Client: Bearer, DPoP, 30 s Zeitlimit, folgt keinen Weiterleitungen.</td></tr>
+<tr data-ref="T13" data-title="credential.mjs"><td class="id">T13</td><td><code style="white-space:pre">│  ├─ </code><code>credential.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:23px;height:8px;border-radius:2px"></span>129</td><td>Token aus benannter Variable oder Datei, Rechteprüfung, nie als Argument.</td></tr>
+<tr data-ref="T14" data-title="output.mjs"><td class="id">T14</td><td><code style="white-space:pre">│  ├─ </code><code>output.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:11px;height:8px;border-radius:2px"></span>64</td><td>Einzige Ausgabestelle. Schwärzt jedes Token.</td></tr>
+<tr data-ref="T15" data-title="exit-codes.mjs"><td class="id">T15</td><td><code style="white-space:pre">│  ├─ </code><code>exit-codes.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:15px;height:8px;border-radius:2px"></span>83</td><td>Feste Exit-Codes, 20–29 für Watcher-Ereignisse.</td></tr>
+<tr data-ref="T16" data-title="login.mjs"><td class="id">T16</td><td><code style="white-space:pre">│  ├─ </code><code>login.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:33px;height:8px;border-radius:2px"></span>187</td><td>Anmeldung aus dem Terminal. Der Owner bestätigt im Studio.</td></tr>
+<tr data-ref="T17" data-title="qr.mjs"><td class="id">T17</td><td><code style="white-space:pre">│  ├─ </code><code>qr.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:54px;height:8px;border-radius:2px"></span>302</td><td>Eigener QR-Encoder für den Bestätigungslink, statt eines Pakets.</td></tr>
+<tr data-ref="T18" data-title="agent.mjs"><td class="id">T18</td><td><code style="white-space:pre">│  ├─ </code><code>agent.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:40px;height:8px;border-radius:2px"></span>226</td><td>Signer: hält den Schlüssel im Speicher, signiert DPoP, erneuert den Schlüssel.</td></tr>
+<tr data-ref="T19" data-title="agent-socket.mjs"><td class="id">T19</td><td><code style="white-space:pre">│  ├─ </code><code>agent-socket.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:9px;height:8px;border-radius:2px"></span>49</td><td>Linux und macOS: privater Unix-Socket für den Signer.</td></tr>
+<tr data-ref="T20" data-title="agent-pipe.ps1"><td class="id">T20</td><td><code style="white-space:pre">│  ├─ </code><code>agent-pipe.ps1</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:4px;height:8px;border-radius:2px"></span>22</td><td>Windows: Named Pipe für den Signer, über PowerShell.</td></tr>
+<tr data-ref="T21" data-title="device-key.mjs"><td class="id">T21</td><td><code style="white-space:pre">│  ├─ </code><code>device-key.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:23px;height:8px;border-radius:2px"></span>130</td><td>Hardware-Schlüssel (TPM, Secure Enclave). Standardmäßig aus.</td></tr>
+<tr data-ref="T22" data-title="watch.mjs"><td class="id">T22</td><td><code style="white-space:pre">│  ├─ </code><code>watch.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:32px;height:8px;border-radius:2px"></span>182</td><td>Entscheidungs-Watcher: einer je Rechner, Lease beim Server.</td></tr>
+<tr data-ref="T23" data-title="sse.mjs"><td class="id">T23</td><td><code style="white-space:pre">│  ├─ </code><code>sse.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:9px;height:8px;border-radius:2px"></span>49</td><td>Parser für den Ereignisstrom des Studios.</td></tr>
+<tr data-ref="T24" data-title="accept-policy.mjs"><td class="id">T24</td><td><code style="white-space:pre">│  ├─ </code><code>accept-policy.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:15px;height:8px;border-radius:2px"></span>87</td><td>Annahme nur mit grünen Belegen und ohne offene Entscheidung (OA-D5).</td></tr>
+<tr data-ref="T25" data-title="batches.mjs"><td class="id">T25</td><td><code style="white-space:pre">│  ├─ </code><code>batches.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:7px;height:8px;border-radius:2px"></span>41</td><td>Sammelaufträge, die der Owner im Studio bestätigt.</td></tr>
+<tr data-ref="T26" data-title="magazine.mjs"><td class="id">T26</td><td><code style="white-space:pre">│  └─ </code><code>magazine.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:16px;height:8px;border-radius:2px"></span>92</td><td>Magazin-Artikel aus Markdown veröffentlichen.</td></tr>
+<tr data-ref="T27" data-title="native/"><td class="id">T27</td><td><code style="white-space:pre">├─ </code><code><strong>native/</strong></code></td><td style="white-space:nowrap"><strong>72</strong></td><td>3 Dateien, davon eine <code>.gitignore</code> mit 1 Zeile.</td></tr>
+<tr data-ref="T28" data-title="device-key.ps1"><td class="id">T28</td><td><code style="white-space:pre">│  ├─ </code><code>device-key.ps1</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:6px;height:8px;border-radius:2px"></span>32</td><td>Windows: Schlüssel im TPM über CNG.</td></tr>
+<tr data-ref="T29" data-title="device-key.swift"><td class="id">T29</td><td><code style="white-space:pre">│  └─ </code><code>device-key.swift</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:7px;height:8px;border-radius:2px"></span>39</td><td>macOS: Schlüssel in der Secure Enclave.</td></tr>
+<tr data-ref="T30" data-title="test/"><td class="id">T30</td><td><code style="white-space:pre">└─ </code><code><strong>test/</strong></code></td><td style="white-space:nowrap"><strong>2.030</strong></td><td>13 Dateien: 12 Testdateien und ein nachgebautes Studio.</td></tr>
+<tr data-ref="T31" data-title="cli.test.mjs"><td class="id">T31</td><td><code style="white-space:pre">   ├─ </code><code>cli.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:76px;height:8px;border-radius:2px"></span>429</td><td>Windows: grün, 1 übersprungen.</td></tr>
+<tr data-ref="T32" data-title="working-set.test.mjs"><td class="id">T32</td><td><code style="white-space:pre">   ├─ </code><code>working-set.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:64px;height:8px;border-radius:2px"></span>357</td><td>Windows: 1 rot, liegt an meinem Export (fehlende Server-Datei).</td></tr>
+<tr data-ref="T33" data-title="fake-studio.mjs"><td class="id">T33</td><td><code style="white-space:pre">   ├─ </code><code>fake-studio.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:44px;height:8px;border-radius:2px"></span>249</td><td>Nachgebautes Studio. Spielt das Token zurück, damit Tests die Schwärzung prüfen.</td></tr>
+<tr data-ref="T34" data-title="login.test.mjs"><td class="id">T34</td><td><code style="white-space:pre">   ├─ </code><code>login.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:40px;height:8px;border-radius:2px"></span>223</td><td>Windows: 4 rot (Signer-Pipe nicht erreichbar).</td></tr>
+<tr data-ref="T35" data-title="renewal.test.mjs"><td class="id">T35</td><td><code style="white-space:pre">   ├─ </code><code>renewal.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:27px;height:8px;border-radius:2px"></span>154</td><td>Windows: 1 rot (Signer-Pipe), 3 übersprungen (Unix-Socket).</td></tr>
+<tr data-ref="T36" data-title="agent.test.mjs"><td class="id">T36</td><td><code style="white-space:pre">   ├─ </code><code>agent.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:26px;height:8px;border-radius:2px"></span>144</td><td>Windows: hängt, nach 300 s abgebrochen.</td></tr>
+<tr data-ref="T37" data-title="credential.test.mjs"><td class="id">T37</td><td><code style="white-space:pre">   ├─ </code><code>credential.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:22px;height:8px;border-radius:2px"></span>122</td><td>Windows: grün, 3 übersprungen (Dateirechte gibt es dort nicht).</td></tr>
+<tr data-ref="T38" data-title="accept-policy.test.mjs"><td class="id">T38</td><td><code style="white-space:pre">   ├─ </code><code>accept-policy.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:15px;height:8px;border-radius:2px"></span>86</td><td>Windows: grün.</td></tr>
+<tr data-ref="T39" data-title="device-key.test.mjs"><td class="id">T39</td><td><code style="white-space:pre">   ├─ </code><code>device-key.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:14px;height:8px;border-radius:2px"></span>77</td><td>Windows: grün.</td></tr>
+<tr data-ref="T40" data-title="watch-policy.test.mjs"><td class="id">T40</td><td><code style="white-space:pre">   ├─ </code><code>watch-policy.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:11px;height:8px;border-radius:2px"></span>61</td><td>Windows: grün.</td></tr>
+<tr data-ref="T41" data-title="routing-drill.test.mjs"><td class="id">T41</td><td><code style="white-space:pre">   ├─ </code><code>routing-drill.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:10px;height:8px;border-radius:2px"></span>55</td><td>Nicht im Gate-Testlauf. Windows: grün.</td></tr>
+<tr data-ref="T42" data-title="qr.test.mjs"><td class="id">T42</td><td><code style="white-space:pre">   ├─ </code><code>qr.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:8px;height:8px;border-radius:2px"></span>43</td><td>Windows: grün, 1 übersprungen (Vergleichspaket fehlt).</td></tr>
+<tr data-ref="T43" data-title="batches.test.mjs"><td class="id">T43</td><td><code style="white-space:pre">   └─ </code><code>batches.test.mjs</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:5px;height:8px;border-radius:2px"></span>30</td><td>Windows: grün.</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Doku außerhalb des Ordners</h3>
+<table class="stack"><thead><tr><th>ID</th><th>Pfad</th><th>Zeilen</th><th>Inhalt</th></tr></thead><tbody>
+<tr data-ref="T44" data-title="SKILL.md"><td class="id">T44</td><td><code>.agents/skills/operator/SKILL.md</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:53px;height:8px;border-radius:2px"></span>298</td><td>Runbooks für Agent-Sitzungen. Produkt-AGENTS.md:60 verweist darauf.</td></tr>
+<tr data-ref="T45" data-title="studio-op.md"><td class="id">T45</td><td><code>docs/operations/setup/studio-op.md</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:88px;height:8px;border-radius:2px"></span>497</td><td>Installation, Token, Befehle, Exit-Codes, Prüfung.</td></tr>
+<tr data-ref="T46" data-title="operator-agent.md"><td class="id">T46</td><td><code>docs/operations/setup/operator-agent.md</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:134px;height:8px;border-radius:2px"></span>753</td><td>Operator-Agent einrichten: eigener Benutzer, Hardware-Schlüssel, Break-Glass.</td></tr>
+<tr data-ref="T47" data-title="operator-api.md"><td class="id">T47</td><td><code>docs/operations/operator-api.md</code></td><td style="white-space:nowrap"><span class="punkt c-blue" style="width:90px;height:8px;border-radius:2px"></span>503</td><td>Referenz der Operator-API.</td></tr>
+</tbody></table>
+<p class="klein" style="margin-top:12px">Nicht gezählt: der Server-Teil im Backend (Operator-Routen, Anmeldung, Katalog, Audit) und die E2E-Spec <code>frontend/e2e/operator/studio-op-operator-cli.spec.ts</code>.</p>
+</div></section>
+
+<section class="band" id="zahlen"><div class="wrap">
+<h2>Kennzahlen</h2>
+<p class="lead">Gezählt mit <code>wc -l</code> auf den Dateien von <code>origin/develop</code>.</p>
+<div class="karten">
+<article class="karte" data-ref="K1"><h3><span class="punkt c-blue"></span>Code</h3><span class="zahl">3.058</span><p>Zeilen in <code>src/</code>, 19 Dateien. Dazu 71 Zeilen native Helfer und 7 Zeilen Startdatei. Der ganze Ordner hat 5.420 Zeilen in 40 Dateien.</p></article>
+<article class="karte" data-ref="K2"><h3><span class="punkt c-teal"></span>Tests</h3><span class="zahl">2.030</span><p>Zeilen in 13 Dateien, davon 249 für das nachgebaute Studio. Auf 1 Zeile Code kommen 0,66 Zeilen Test. Der Lauf zählt 104 Tests.</p></article>
+<article class="karte" data-ref="K3"><h3><span class="punkt c-green"></span>Abhängigkeiten</h3><span class="zahl">0</span><p>Nur Module von Node selbst. Selbst der QR-Encoder ist eigener Code (302 Zeilen). Das hält die Angriffsfläche klein.</p></article>
+<article class="karte" data-ref="K4"><h3><span class="punkt c-blue"></span>Befehle</h3><span class="zahl">43</span><p>Einträge in <code>studio-op --help</code>. Im Code sind es 47 Namen, weil einige Befehle Varianten haben.</p></article>
+<article class="karte" data-ref="K5"><h3><span class="punkt c-orange"></span>API-Routen</h3><span class="zahl">41</span><p>Paare aus Methode und Pfad. Alle sind auf develop registriert. Keine Route prüft die Version der CLI.</p></article>
+<article class="karte" data-ref="K6"><h3><span class="punkt c-grey"></span>Größte Datei</h3><span class="zahl">22 %</span><p><code>commands.mjs</code> mit 674 Zeilen trägt gut ein Fünftel des Codes. Keine Datei ist unübersichtlich groß.</p></article>
+<article class="karte" data-ref="K7"><h3><span class="punkt c-grey"></span>Doku</h3><span class="zahl">2.051</span><p>Zeilen in Skill, Setup, Operator-Agent und API-Referenz. Das sind zwei Drittel der Code-Menge.</p></article>
+<article class="karte" data-ref="K8"><h3><span class="punkt c-grey"></span>Änderungen</h3><span class="zahl">37</span><p>Commits vom 05.11. bis 03.12., aus 14 Karten. Seit dem 03.12. ist der Ordner unverändert.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="geschichte"><div class="wrap">
+<h2>Geschichte</h2>
+<p class="lead">Karten, die studio-op geändert haben. Alle 14 sind auf develop integriert. Die Titel stammen aus dem Studio und aus Commit-Texten, gekürzt.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Datum</th><th>Karte</th><th>Inhalt</th></tr></thead><tbody>
+<tr data-ref="H1" data-title="Erster Stand"><td class="id">H1</td><td>05.11.</td><td>ohne Karte im Text</td><td>Erster Stand (Commit <code>681de2ffe8</code>). Seitdem steht die Version auf 1.0.0.</td></tr>
+<tr data-ref="H2" data-title="AGT-3574 Backups"><td class="id">H2</td><td>09.11.</td><td>AGT-3574</td><td>Geplante, geprüfte und ausgelagerte Backups. Daraus kommt <code>backups</code>.</td></tr>
+<tr data-ref="H3" data-title="AGT-3647, AGT-3694"><td class="id">H3</td><td>10.11.</td><td>AGT-3647, AGT-3694</td><td>Deploy ohne Arbeitsverlust (Drain vor dem Neustart); Fallback ohne Gate-Budget.</td></tr>
+<tr data-ref="H4" data-title="AGT-3734"><td class="id">H4</td><td>11.11.</td><td>AGT-3734</td><td>Ein wiederhergestelltes Studio zeigt, woraus es stammt.</td></tr>
+<tr data-ref="H5" data-title="AGT-3681, 3682, 3695"><td class="id">H5</td><td>12.11.</td><td>AGT-3681, AGT-3682, AGT-3695</td><td>Batch-Wiederherstellung und -Anzeige; Veröffentlichung neuer Dossiers.</td></tr>
+<tr data-ref="H6" data-title="AGT-3792"><td class="id">H6</td><td>16.11.</td><td>AGT-3792</td><td>Batch-Gate bei unerreichbarem Gate-Host.</td></tr>
+<tr data-ref="H7" data-title="AGT-4013 Login"><td class="id">H7</td><td>23.11.</td><td>AGT-4013</td><td>Anmeldung aus dem Terminal mit Bestätigung durch den Owner. Daraus kommt <code>login</code>.</td></tr>
+<tr data-ref="H8" data-title="AGT-4014 DPoP"><td class="id">H8</td><td>24.11.</td><td>AGT-4014</td><td>Bindung der Sitzung an einen Schlüssel (Proof of Possession). Daraus kommt der Signer.</td></tr>
+<tr data-ref="H9" data-title="AGT-4016 Laufzeit"><td class="id">H9</td><td>26.11.</td><td>AGT-4016</td><td>Laufzeit beim Login wählen, Erneuerung, Liste erhöhter Sitzungen.</td></tr>
+<tr data-ref="H10" data-title="AGT-4066 Brett-Befehle"><td class="id">H10</td><td>27.11.</td><td>AGT-4066</td><td>Operator-Kommandozeile im Repo für Brett und Karte. Daraus kommt <code>working-set.mjs</code>.</td></tr>
+<tr data-ref="H11" data-title="AGT-4336"><td class="id">H11</td><td>28.11.</td><td>AGT-4336</td><td>Das Produkt zeigt einen roten Integrationszweig.</td></tr>
+<tr data-ref="H12" data-title="AGT-4209 routing drill"><td class="id">H12</td><td>29.11.</td><td>AGT-4209</td><td>Der Parser kann <code>routing drill</code> wählen.</td></tr>
+<tr data-ref="H13" data-title="Letzte Änderung"><td class="id">H13</td><td>01.–03.12.</td><td>Integrationen</td><td>Drei Integrations-Commits, zuletzt <code>f4aeb85e76</code> am 03.12. Dieser Stand ist im Deploy vom 06.12.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="auslieferung"><div class="wrap">
+<h2>Auslieferung</h2>
+<p class="lead">Der Server-Teil kommt automatisch mit jedem Deploy. Die CLI kommt nur von Hand.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 230" role="img" aria-label="Oben der Server-Teil: Commit, Gates, Deploy, Studio-API live. Unten die CLI: Commit, kein Paket, Checkout und npm install, studio-op meldet immer 1.0.0. Zwischen CLI und Server gibt es keinen Versionsabgleich.">
+<defs><marker id="spitze2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="s" x="20" y="26">Server-Teil: automatisch</text>
+<rect class="box" x="20" y="38" width="200" height="64" rx="10"/><circle class="f-green" cx="40" cy="60" r="5"/><text class="t" x="54" y="65">Commit</text><text class="s" x="34" y="90">auf develop</text>
+<line class="pfeil" x1="222" y1="70" x2="256" y2="70" marker-end="url(#spitze2)"/>
+<rect class="box" x="260" y="38" width="200" height="64" rx="10"/><circle class="f-green" cx="280" cy="60" r="5"/><text class="t" x="294" y="65">Gates</text><text class="s" x="274" y="90">Routine, Release</text>
+<line class="pfeil" x1="462" y1="70" x2="496" y2="70" marker-end="url(#spitze2)"/>
+<rect class="box" x="500" y="38" width="200" height="64" rx="10"/><circle class="f-green" cx="520" cy="60" r="5"/><text class="t" x="534" y="65">Deploy</text><text class="s" x="514" y="90">runner-01</text>
+<line class="pfeil" x1="702" y1="70" x2="736" y2="70" marker-end="url(#spitze2)"/>
+<rect class="box" x="740" y="38" width="200" height="64" rx="10"/><circle class="f-green" cx="760" cy="60" r="5"/><text class="t" x="774" y="65">Studio-API</text><text class="s" x="754" y="90">live seit 06.12.</text>
+<text class="s" x="20" y="136">CLI: von Hand</text>
+<rect class="box" x="20" y="148" width="200" height="64" rx="10"/><circle class="f-orange" cx="40" cy="170" r="5"/><text class="t" x="54" y="175">Commit</text><text class="s" x="34" y="200">auf develop</text>
+<line class="pfeil" x1="222" y1="180" x2="256" y2="180" marker-end="url(#spitze2)"/>
+<rect class="box" x="260" y="148" width="200" height="64" rx="10"/><circle class="f-red" cx="280" cy="170" r="5"/><text class="t" x="294" y="175">Kein Paket</text><text class="s" x="274" y="200">kein Download</text>
+<line class="pfeil" x1="462" y1="180" x2="496" y2="180" marker-end="url(#spitze2)"/>
+<rect class="box" x="500" y="148" width="200" height="64" rx="10"/><circle class="f-orange" cx="520" cy="170" r="5"/><text class="t" x="534" y="175">Checkout</text><text class="s" x="514" y="200">npm install -g</text>
+<line class="pfeil" x1="702" y1="180" x2="736" y2="180" marker-end="url(#spitze2)"/>
+<rect class="box" x="740" y="148" width="200" height="64" rx="10"/><circle class="f-orange" cx="760" cy="170" r="5"/><text class="t" x="774" y="175">studio-op</text><text class="s" x="754" y="200">meldet immer 1.0.0</text>
+<line class="gruppe" x1="840" y1="104" x2="840" y2="146"/><text class="s" x="852" y="130">kein Abgleich</text>
+</svg></div>
+<figcaption>Farben: grün läuft automatisch, orange ist Handarbeit, rot fehlt. Die gestrichelte Linie markiert die fehlende Prüfung, ob CLI und Server zusammenpassen.</figcaption></figure>
+<div class="karten" style="margin-top:18px">
+<article class="karte" data-ref="D1"><h3><span class="punkt c-red"></span>Kein Paket</h3><p><code>package.json</code> sagt <code>"private": true</code>. Es gibt kein <code>npm publish</code>, kein Release-Artefakt und keinen Download aus dem Studio. Release-Skripte importieren nur <code>studio.mjs</code> und <code>credential.mjs</code> aus dem Checkout.</p></article>
+<article class="karte" data-ref="D2"><h3><span class="punkt c-orange"></span>Version steht fest</h3><p><code>package.json</code> und <code>cli.mjs</code> sagen 1.0.0. Gesetzt am 05.11., seitdem über 30 Commits. <code>studio-op --version</code> sagt deshalb nichts darüber, was die CLI kann.</p></article>
+<article class="karte" data-ref="D3"><h3><span class="punkt c-orange"></span>Kein Versionsabgleich</h3><p>Die CLI sendet keine Version, der Server prüft keine. Eine alte CLI gegen ein neues Studio merkst du erst an einem Fehler.</p></article>
+<article class="karte" data-ref="D4"><h3><span class="punkt c-green"></span>Server-Teil ist live</h3><p>Der Deploy vom 06.12. (0.9.5-79fb2bfb4) enthält den letzten studio-op-Commit <code>f4aeb85e76</code>. Alle Routen, die die CLI ruft, laufen auf runner-01.</p></article>
+<article class="karte" data-ref="D5"><h3><span class="punkt c-green"></span>Tests in den Gates</h3><p><code>tools-contract.mjs</code> läuft in der <span class="wort" tabindex="0" data-tip="Die vollständige Testsuite. Die schnelle Integration nach jedem Merge fährt nur die kleinere Basis-Suite.">Routine-Suite</span>, im Review bei Änderungen unter <code>tools/studio-op</code>, in <code>release.yml:83</code>, in <code>promotion-full-gate.sh:151</code> und in <code>lint:ci</code>. Nicht in der Basis-Suite der schnellen Integration.</p></article>
+<article class="karte" data-ref="D6"><h3><span class="punkt c-orange"></span>Nur Linux geprüft</h3><p>Die <span class="wort" tabindex="0" data-tip="Automatische Prüfstation: Build und Tests müssen grün sein, bevor Code weitergeht.">Gates</span> laufen auf Linux. Die E2E-Spec läuft nur im eigenen Profil <code>operator-cli</code>. <code>operator-agent.md:186</code> sagt offen: Windows und macOS sind nicht zugesagt.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="doku"><div class="wrap">
+<h2>Doku-Abgleich</h2>
+<p class="lead">Ein Subagent hat jede Doku-Aussage gegen Code und Routen auf develop geprüft. Ergebnis: im Kern aktuell, an sechs Stellen nicht.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Aussage</th><th>Befund</th><th>Status</th></tr></thead><tbody>
+<tr data-ref="A1" data-title="Routen"><td class="id">A1</td><td>Alle Befehle rufen bestehende Routen</td><td>Alle 41 Routen sind mit der richtigen Methode registriert.</td><td><span class="pill gut">stimmt</span></td></tr>
+<tr data-ref="A2" data-title="Node und Abhängigkeiten"><td class="id">A2</td><td>Node 22, keine Abhängigkeiten</td><td><code>engines: &gt;=22</code>, nur <code>node:*</code>-Module.</td><td><span class="pill gut">stimmt</span></td></tr>
+<tr data-ref="A3" data-title="set-step --all"><td class="id">A3</td><td><code>operator-api.md:31</code>: <code>routing set-step … --all</code></td><td>Die Option <code>--all</code> gibt es nicht (<code>commands.mjs:463</code>).</td><td><span class="pill wichtig">falsch</span></td></tr>
+<tr data-ref="A4" data-title="Exit-Code accept"><td class="id">A4</td><td><code>SKILL.md</code>: accept lehnt mit Exit 7 ab</td><td>Tatsächlich 4, weil <code>cli.mjs:127-130</code> umbiegt. Ein Agent nach Skill verzweigt falsch. Siehe C7.</td><td><span class="pill wichtig">falsch</span></td></tr>
+<tr data-ref="A5" data-title="Befehlstabelle"><td class="id">A5</td><td>Befehlstabelle in <code>studio-op.md</code></td><td>Es fehlen <code>archive --batch</code>, <code>accept --batch</code>, <code>routing drill|receipt|extend|undo</code>, <code>--version</code> und <code>agent</code>.</td><td><span class="pill pruefen">lückenhaft</span></td></tr>
+<tr data-ref="A6" data-title="set-step Optionen"><td class="id">A6</td><td>Optionen von <code>routing set-step</code></td><td>Die Tabelle nennt 4 Optionen; der Code kennt dazu <code>--model</code>, <code>--thinking</code>, <code>--pin-mode</code>, <code>--pipeline-type</code>.</td><td><span class="pill pruefen">lückenhaft</span></td></tr>
+<tr data-ref="A7" data-title="Exit-Code-Tabelle"><td class="id">A7</td><td>Exit-Code-Tabelle</td><td>Code 7 fehlt; <code>batch.running-without-gate</code> → 24 fehlt.</td><td><span class="pill pruefen">lückenhaft</span></td></tr>
+<tr data-ref="A8" data-title="README"><td class="id">A8</td><td><code>tools/studio-op/README.md</code> (28.11.)</td><td>Befehlsliste ohne <code>eject</code>, <code>host</code>, <code>archive</code>, <code>agent</code>, <code>routing receipt|apply|extend|undo</code>.</td><td><span class="pill pruefen">veraltet</span></td></tr>
+<tr data-ref="A9" data-title="Auffindbarkeit"><td class="id">A9</td><td>Wer findet studio-op</td><td>Produkt-<code>AGENTS.md:60</code> verweist auf den Skill. Das Devspace-<code>AGENTS.md</code>, mit dem meine Sitzungen starten, nennt nichts davon.</td><td><span class="pill pruefen">Lücke</span></td></tr>
+<tr data-ref="A10" data-title="Windows-Aussage"><td class="id">A10</td><td>Plattformen</td><td><code>operator-agent.md:186</code> sagt: Windows und macOS nicht zugesagt. Das passt zum Testlauf.</td><td><span class="pill gut">stimmt</span></td></tr>
+</tbody></table>
+<p class="klein" style="margin-top:12px">Letzte Änderung: <code>commands.mjs</code> 03.12., <code>working-set.mjs</code> 02.12., <code>studio-op.md</code> 02.12., <code>operator-api.md</code> 03.12., <code>SKILL.md</code> 30.11., <code>README.md</code> 28.11.</p>
+</div></section>
+
+<section class="band" id="review"><div class="wrap">
+<h2>Code-Review</h2>
+<p class="lead">Ein Opus-Subagent hat den Code auf Sicherheit, Korrektheit, Windows, Tests und Wartbarkeit gelesen. Ich habe C1 bis C4 und C6 im Code nachgeprüft, C6 auch durch Ausführen.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Befund</th><th>Ort</th><th>Schwere</th><th>Nachgeprüft</th></tr></thead><tbody>
+<tr data-ref="C1" data-title="Token geht an jede HTTPS-Adresse"><td class="id">C1</td><td><strong>Token geht an jede HTTPS-Adresse.</strong> <code>--url</code> und <code>STUDIO_OP_URL</code> überschreiben die Adresse, geprüft wird nur das Protokoll. Schiebt ein Prompt einem Agenten <code>--url https://fremd.example</code> unter, geht das langlebige <code>api.</code>-Token mit. Bei einer login-Sitzung fehlt dem Empfänger der Schlüssel für DPoP. Abhilfe: Adresse zusammen mit dem Credential speichern und andere ablehnen.</td><td><code>cli.mjs:96, studio.mjs:30-47</code></td><td><span class="pill wichtig">hoch</span></td><td>ja, im Code</td></tr>
+<tr data-ref="C2" data-title="Windows prüft die Token-Datei nicht"><td class="id">C2</td><td><strong>Windows prüft die Token-Datei nicht.</strong> Unter Windows gelten „nur für den Besitzer“ und „gehört dem Benutzer“ immer als erfüllt. Liegt <code>tokenFile</code> etwa unter <code>C:\Projects</code>, können andere Benutzer sie lesen oder ersetzen, und <code>auth status</code> meldet trotzdem „owner-only“. Der Standardpfad im Benutzerprofil ist geschützt.</td><td><code>credential.mjs:97-98</code></td><td><span class="pill wichtig">hoch</span></td><td>ja, im Code</td></tr>
+<tr data-ref="C3" data-title="Loopback-Prüfung per Textanfang"><td class="id">C3</td><td><strong>Loopback-Prüfung per Textanfang.</strong> Jeder Name, der mit <code>127.</code> beginnt, gilt als lokal, auch <code>127.fremd.example</code>. Dann geht das Token per HTTP ohne Verschlüsselung.</td><td><code>studio.mjs:19-20</code></td><td><span class="pill pruefen">mittel</span></td><td>ja, im Code</td></tr>
+<tr data-ref="C4" data-title="Windows-Signer verliert Anfragen"><td class="id">C4</td><td><strong>Windows-Signer verliert Anfragen.</strong> Die Pipe hat eine Instanz und wird nach jeder Nachricht neu gebaut. Parallele Signaturen treffen die Lücke; <code>snap</code> signiert vier gleichzeitig. Der Fehler wird verschluckt, die Anfrage geht ohne DPoP raus, Studio antwortet 401. Ein Fehler in einer Verbindung beendet das PowerShell-Skript und damit die Sitzung.</td><td><code>agent-pipe.ps1, agent.mjs:63-69</code></td><td><span class="pill pruefen">mittel</span></td><td>ja, passt zu 5 roten Tests</td></tr>
+<tr data-ref="C5" data-title="Schlüsselwechsel ohne Karenz"><td class="id">C5</td><td><strong>Schlüsselwechsel ohne Karenz.</strong> Geht die Antwort auf die Erneuerung verloren, kennt der Server den neuen Schlüssel und der Signer den alten. Die Sitzung endet, ein neuer Login braucht deinen zweiten Faktor.</td><td><code>agent.mjs:162-177</code></td><td><span class="pill pruefen">mittel</span></td><td>nein</td></tr>
+<tr data-ref="C6" data-title="Option vor dem Befehl meldet Erfolg"><td class="id">C6</td><td><strong>Option vor dem Befehl meldet Erfolg.</strong> <code>studio-op --json accept AGT-1</code> zeigt die Hilfe und endet mit Exit 0. Ein Skript hält das für eine erfolgreiche Annahme.</td><td><code>cli.mjs:23-25, 84-86</code></td><td><span class="pill pruefen">mittel</span></td><td>ja, ausgeführt</td></tr>
+<tr data-ref="C7" data-title="Exit-Codes der Brett-Befehle"><td class="id">C7</td><td><strong>Exit-Codes der Brett-Befehle.</strong> Jeder HTTP-Fehler wird 3 oder 4. Ein 401 (Sitzung beendet) wird 4, ein 404 wird 3 wie ein Credential-Fehler. Der Skill erwartet 7, 11 und 12, die nicht mehr vorkommen. Sein Hinweis „watch neu starten“ startet den Brett-Watcher statt des Entscheidungs-Watchers.</td><td><code>cli.mjs:127-129, SKILL.md:73-81</code></td><td><span class="pill pruefen">mittel</span></td><td>teilweise</td></tr>
+<tr data-ref="C8" data-title="login wirkt nicht bei tokenFile"><td class="id">C8</td><td><strong>login wirkt nicht bei tokenFile.</strong> login schreibt <code>credential: operator-session</code> in die Konfiguration. Steht dort schon <code>tokenFile</code>, gewinnt <code>tokenFile</code>. Die neue Sitzung wird nie benutzt, obwohl login es meldet.</td><td><code>login.mjs:49-53, credential.mjs:75</code></td><td><span class="pill pruefen">mittel</span></td><td>teilweise</td></tr>
+<tr data-ref="C9" data-title="Sitzungsdatei vor attach geschrieben"><td class="id">C9</td><td><strong>Sitzungsdatei vor attach geschrieben.</strong> Scheitert die Übergabe an den Signer (etwa durch C4), ist die alte Sitzungsdatei schon überschrieben.</td><td><code>login.mjs:158-163</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C10" data-title="Heartbeat kennt nur 409"><td class="id">C10</td><td><strong>Heartbeat kennt nur 409.</strong> Bei 401, 403 oder 5xx läuft der Watcher weiter, obwohl seine Lease weg ist. Ein zweiter Watcher kann sie dann übernehmen.</td><td><code>watch.mjs:109-113</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C11" data-title="Brett-Watch verbindet nicht neu"><td class="id">C11</td><td><strong>Brett-Watch verbindet nicht neu.</strong> Ein Studio-Neustart oder eine 5xx-Antwort beendet die Nachtwache.</td><td><code>working-set.mjs:240-274</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C12" data-title="create kann doppelt anlegen"><td class="id">C12</td><td><strong>create kann doppelt anlegen.</strong> Läuft ein POST in die Zeitgrenze, meldet <code>create</code> „unreachable“, obwohl die Karte entstanden sein kann. Ohne Idempotenz-Schlüssel legt ein neuer Versuch sie doppelt an.</td><td><code>working-set.mjs:149-157</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C13" data-title="Falsches JSON endet mit Exit 1"><td class="id">C13</td><td><strong>Falsches JSON endet mit Exit 1.</strong> Fehlerhaftes JSON in <code>--operator-request</code> wirft einen SyntaxError und endet mit 1 statt 2.</td><td><code>commands.mjs:532</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C14" data-title="Testlücken"><td class="id">C14</td><td><strong>Testlücken.</strong> Ungetestet: Windows-Dateiprüfung, Pipe unter Last, <code>--url</code>, verlorene Erneuerung, Heartbeat-401, Wiederverbinden des Entscheidungs-Watchers, Option vor Befehl, login mit <code>tokenFile</code>.</td><td><code>test/</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+<tr data-ref="C15" data-title="Zwei Befehlstabellen"><td class="id">C15</td><td><strong>Zwei Befehlstabellen.</strong> <code>working-set.mjs</code> umhüllt continue, move, accept, create und watch aus <code>commands.mjs</code>; <code>cli.mjs</code> biegt danach Exit-Codes um. Der Entscheidungsmodus wird zweimal und unterschiedlich erkannt. <code>snap</code> liest nacheinander statt gebündelt.</td><td><code>working-set.mjs, cli.mjs:127</code></td><td><span class="pill">niedrig</span></td><td>nein</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Was hält</h3>
+<div class="karten">
+<article class="karte" data-ref="G1"><h3>Keine Token-Träger</h3><p>Token als Argument oder in fremden Variablen lehnt studio-op ab. Auch Prompt-, Titel- und Log-Texte werden auf Token-Formen geprüft.</p></article>
+<article class="karte" data-ref="G2"><h3>Schwärzung</h3><p>Jede Ausgabe läuft durch eine Stelle, die das Token schwärzt. Ein Test lässt das nachgebaute Studio das Token zurückspielen.</p></article>
+<article class="karte" data-ref="G3"><h3>Keine Weiterleitungen</h3><p>Jeder Aufruf setzt <code>redirect: manual</code>. Das Token folgt keiner Weiterleitung.</p></article>
+<article class="karte" data-ref="G4"><h3>Token-Datei auf Linux</h3><p>Kein Link, reguläre Datei, Modus 600, eigener Benutzer. Fehlermeldungen enthalten das Token nie.</p></article>
+<article class="karte" data-ref="G5"><h3>Signer</h3><p>Der Schlüssel verlässt den Prozess nie. Er signiert nur für die angemeldete Adresse. Ein nicht beendeter Login räumt sich nach 11 Minuten ab.</p></article>
+<article class="karte" data-ref="G6"><h3>Schreiben ohne Wiederholung</h3><p>Schreibende Aufrufe wiederholt studio-op nie selbst. Kartenschreiben nutzt eine Attention-Lease und <code>If-Match</code>.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="tests"><div class="wrap">
+<h2>Tests auf diesem Rechner</h2>
+<p class="lead">Lauf mit <code>node --test test/*.test.mjs</code> auf dem Export von develop, Windows 11, Node 24.18.0, Abbruch nach 300 s.</p>
+<div class="karten">
+<article class="karte" data-ref="X1"><h3><span class="punkt c-orange"></span>Ergebnis</h3><span class="zahl">89 / 104</span><p>89 grün, 7 rot, 8 übersprungen. Ein Testfile hing bis zum Abbruch.</p></article>
+<article class="karte" data-ref="X2"><h3><span class="punkt c-red"></span>Signer-Test hängt</h3><p><code>agent.test.mjs</code> lief 300 s bis zum Abbruch. Er startet den echten Signer, unter Windows mit der PowerShell-Pipe.</p></article>
+<article class="karte" data-ref="X3"><h3><span class="punkt c-red"></span>Pipe nicht erreichbar</h3><p>4 Login-Tests und 1 Erneuerungs-Test enden mit <code>connect ENOENT \\.\pipe\studio-op-…</code>. Das ist die Lücke aus C4.</p></article>
+<article class="karte" data-ref="X4"><h3><span class="punkt c-grey"></span>Ein Fehler von mir</h3><p>Ein Test liest <code>contracts/TaskServer.Contracts/TaskStates.cs</code>. Die Datei war nicht in meinem Export. Kein Produktfehler.</p></article>
+<article class="karte" data-ref="X5"><h3><span class="punkt c-grey"></span>Übersprungen</h3><p>7 Tests gelten nur für Linux und macOS (Dateirechte, Unix-Socket). 1 QR-Vergleich braucht ein Paket aus <code>frontend/node_modules</code>.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="k8s"><div class="wrap">
+<h2>Mit Kubernetes</h2>
+<p class="lead">Du hast heute entschieden: Richtung Kubernetes (k3s). Für studio-op ändert sich wenig. 37 der 43 Befehle sprechen nur mit der Studio-API. 6 Befehle für Hosts, Deploy und Backups bekommen einen anderen Unterbau oder eine andere Rolle. Dazu ändert sich der Weg der Host-Operationen.</p>
+<div class="karten">
+<article class="karte" data-ref="U1"><h3><span class="punkt c-green"></span>App-Befehle bleiben</h3><span class="zahl">37</span><p>Brett, Karten, Annahme, Routing, Quoten, Watcher, Log, Magazin, Sicherheitsansicht. Sie sprechen nur mit der Studio-API.</p><span class="pill gut">bleibt</span></article>
+<article class="karte" data-ref="U2"><h3><span class="punkt c-green"></span>preflight</h3><p>Bleibt und wird Pflicht vor jedem Rollout. Kubernetes weiß nichts von offenen Pushes oder Karten mitten im Commit.</p><span class="pill gut">bleibt</span></article>
+<article class="karte" data-ref="U3"><h3><span class="punkt c-orange"></span>host drain, status, resume</h3><p>Der App-Drain bleibt nötig. <code>kubectl drain</code> kennt keine geleasten Läufe. Neu: Ein <span class="wort" tabindex="0" data-tip="Ein Befehl, den Kubernetes ausführt, bevor es einen Pod beendet. So kann der Pod geordnet aufhören.">preStop-Hook</span> des Runner-Pods kann den Drain selbst auslösen.</p><span class="pill pruefen">wird automatisch</span></article>
+<article class="karte" data-ref="U4"><h3><span class="punkt c-orange"></span>deploy plan</h3><p>Reihenfolge und Bereitschaft übernimmt Kubernetes (Readiness-Probes, Rollout). Der Plan schrumpft auf: preflight, Drain, Image-Tag ändern, Rollout abwarten.</p><span class="pill pruefen">wird kleiner</span></article>
+<article class="karte" data-ref="U5"><h3><span class="punkt c-red"></span>Host-Operationen</h3><p>Heute: typisierte Operationen über Operations-Server und -Agent, in der Praxis oft Root-SSH auf runner-01. Mit Kubernetes werden daraus Aufrufe der Kubernetes-API: Neustart, Skalieren, Logs. Wer diese Rechte hält, ist neu zu entscheiden (E5).</p><span class="pill wichtig">neu entscheiden</span></article>
+<article class="karte" data-ref="U6"><h3><span class="punkt c-orange"></span>backups</h3><p>Der Befehl bleibt. Die Quelle ändert sich: Volumes und k3s-Snapshots statt Dateien auf dem Host. Die Studio-Route muss die neue Quelle lesen.</p><span class="pill pruefen">Quelle ändert sich</span></article>
+<article class="karte" data-ref="U7"><h3><span class="punkt c-orange"></span>Not-Aus und Break-Glass</h3><p>Der Kill-Switch im Studio bleibt. Dazu kommt eine zweite Ebene: Pods auf 0 skalieren, Netz sperren. Break-Glass wird eine Admin-Zugangsdatei für Kubernetes, die offline liegt.</p><span class="pill pruefen">zweite Ebene</span></article>
+<article class="karte" data-ref="U8"><h3><span class="punkt c-green"></span>Entwicklung und Live getrennt</h3><p>Auf deinem Entwicklungs-Cluster darfst du direkt <code>kubectl</code> nutzen. Auf Live geht alles über das Studio. Damit trennen sich die zwei SysOps-Fälle, die auf runner-01 heute zusammenfallen.</p><span class="pill gut">wird einfacher</span></article>
+<article class="karte" data-ref="U9"><h3><span class="punkt c-grey"></span>Windows-Notebooks</h3><p>studio-op läuft auf dem Notebook als Werkzeug, egal ob dort k3s in WSL2 läuft. C2 und C4 bleiben deshalb wichtig.</p><span class="pill pruefen">bleibt relevant</span></article>
+</div>
+</div></section>
+
+<section class="band alt" id="schritte"><div class="wrap">
+<h2>Schritte</h2>
+<p class="lead">Vorschlag. Nichts davon ist angelegt; Karten entstehen erst nach deinem Wort.</p>
+<ol class="ablauf">
+<li class="karte" data-ref="S1"><h3>Token an die Adresse binden</h3><p>Adresse beim Credential speichern, abweichende <code>--url</code> ablehnen (C1). Loopback exakt prüfen (C3).</p><p class="klein">Ergebnis: Ein Token geht nur an das Studio, für das es ausgestellt ist.</p><span class="pill wichtig">klein, zuerst</span></li>
+<li class="karte" data-ref="S2"><h3>Windows reparieren</h3><p>Token-Datei per ACL prüfen (C2). Pipe mit mehreren Instanzen und Fehlerbehandlung (C4). Einen Windows-Testlauf in ein Gate aufnehmen.</p><p class="klein">Ergebnis: Die 6 Signer-Tests sind auf Windows grün.</p><span class="pill pruefen">mittel</span></li>
+<li class="karte" data-ref="S3"><h3>CLI-Fehler beheben</h3><p>Option vor dem Befehl (C6), Exit-Codes (C7), login mit <code>tokenFile</code> (C8), Erneuerung mit Karenz auf dem Server (C5), dazu die niedrigen Befunde.</p><p class="klein">Ergebnis: Skripte und Agenten können sich auf Exit-Codes verlassen.</p><span class="pill pruefen">mittel</span></li>
+<li class="karte" data-ref="S4"><h3>Doku nachziehen</h3><p>Skill-Exit-Codes und Watch-Hinweis, <code>--all</code>, fehlende Tabellenzeilen, README auf einen Verweis kürzen (A3 bis A8).</p><p class="klein">Ergebnis: Doku und Code stimmen überein.</p><span class="pill gut">klein</span></li>
+<li class="karte" data-ref="S5"><h3>Version zählen und abgleichen</h3><p>Version aus dem Build-Commit. Die CLI sendet sie mit, das Studio meldet eine Mindestversion.</p><p class="klein">Ergebnis: Eine zu alte CLI meldet sich mit klarer Ansage statt mit einem Fehler.</p><span class="pill pruefen">mittel</span></li>
+<li class="karte" data-ref="S6"><h3>Auslieferung festlegen</h3><p>Nach E1. Empfehlung: Das Studio liefert die CLI seines eigenen Commits aus.</p><p class="klein">Ergebnis: CLI und Server passen immer zusammen.</p><span class="pill pruefen">mittel</span></li>
+<li class="karte" data-ref="S7"><h3>Contract-Tests in die Basis-Suite</h3><p>Ohne den hängenden Signer-Test dauern sie Sekunden. Vorher die Laufzeit auf Linux messen.</p><p class="klein">Ergebnis: Jede Integration prüft studio-op.</p><span class="pill gut">klein</span></li>
+<li class="karte" data-ref="S8"><h3>Kubernetes-Punkte ins Konzept</h3><p>U3 bis U7 und E5 als Teil des Kubernetes-Konzepts (AGT-4731), über die andere Sitzung.</p><p class="klein">Ergebnis: Ops-Bedarf unter Kubernetes ist mitgeplant.</p><span class="pill gut">klein</span></li>
+<li class="karte" data-ref="S9"><h3>Devspace-Zeiger und Umstieg</h3><p>Eine Zeile im Devspace-<code>AGENTS.md</code> auf studio-op und den Skill. Ein aktueller Worktree von develop. Danach mein Umstieg nach E4.</p><p class="klein">Ergebnis: Meine Sitzungen finden und nutzen das Produktwerkzeug.</p><span class="pill gut">klein</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen</h2>
+<div class="entscheidung" data-ref="E1" data-title="Wie kommt studio-op zu dir?"><h3>Wie kommt studio-op zu dir?</h3><p>Heute nur aus einem Checkout. Die Empfehlung koppelt CLI und Server an denselben Commit; ein Abgleich wird dann trivial.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Studio liefert die passende Version aus">Studio liefert die passende Version aus<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Privates npm-Paket je Release">Privates npm-Paket je Release</button><button type="button" class="option" aria-pressed="false" data-wahl="Im Studio-Image, Operator läuft als Pod">Im Studio-Image, Operator läuft als Pod</button><button type="button" class="option" aria-pressed="false" data-wahl="Weiter aus dem Checkout">Weiter aus dem Checkout</button></div></div>
+<div class="entscheidung" data-ref="E2" data-title="Soll studio-op unter Windows voll laufen?"><h3>Soll studio-op unter Windows voll laufen?</h3><p>Du arbeitest auf Windows, und die Notebooks laufen vermutlich auch damit. Deshalb empfehle ich volle Unterstützung mit Gate.</p>
+<p class="klein"><span class="pill gut">entschieden 06.12.</span> Du: Schwachpunkte fixen, insbesondere Windows. Umgesetzt in AGT-4732.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Ja, mit Windows-Testlauf im Gate">Ja, mit Windows-Testlauf im Gate<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nein, Windows nur über WSL">Nein, Windows nur über WSL</button></div></div>
+<div class="entscheidung" data-ref="E3" data-title="Was passiert mit den Befunden?"><h3>Was passiert mit den Befunden?</h3><p>C1 bis C4 sind Fehler, keine Ideen. Nach deiner Regel werden Fehler direkt behoben.</p>
+<p class="klein"><span class="pill gut">entschieden 06.12.</span> Du: fixen. Drei Karten als Kette: AGT-4732 Windows, AGT-4733 Adresse und Loopback, AGT-4734 CLI-Fehler und Doku. AGT-4732 läuft.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Drei Karten nacheinander: S1, S2, S3+S4">Drei Karten nacheinander: S1, S2, S3+S4<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur S1 jetzt, Rest später">Nur S1 jetzt, Rest später</button><button type="button" class="option" aria-pressed="false" data-wahl="Erst nach meiner Durchsicht">Erst nach meiner Durchsicht</button></div></div>
+<div class="entscheidung" data-ref="E4" data-title="Wann steigt diese Sitzung auf studio-op um?"><h3>Wann steigt diese Sitzung auf studio-op um?</h3><p>Der Login-Weg ist sicherer als das Owner-Passwort, scheitert auf Windows aber an C4. Die Token-Datei ginge sofort, ist aber langlebig und von C1 betroffen.</p>
+<p class="klein"><span class="pill gut">entschieden 06.12.</span> Du: umstellen. Sofort mit Token-Datei; der Login-Weg folgt, sobald AGT-4732 integriert ist und die Windows-Tests hier grün sind.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nach den Windows-Fixes, mit login">Nach den Windows-Fixes, mit login<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Sofort mit Token-Datei">Sofort mit Token-Datei</button><button type="button" class="option" aria-pressed="false" data-wahl="Vorerst bei den eigenen Skripten bleiben">Vorerst bei den eigenen Skripten bleiben</button></div></div>
+<div class="entscheidung" data-ref="E5" data-title="Wer hält auf Live die Kubernetes-Rechte?"><h3>Wer hält auf Live die Kubernetes-Rechte?</h3><p>Die Empfehlung hält Freigaben, Audit und Not-Aus an einer Stelle. Der Operator bekommt dann auf Live keine Zugangsdatei für Kubernetes.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nur das Studio, Operator geht über den Katalog T0–T2">Nur das Studio, Operator geht über den Katalog T0–T2<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Operator mit eigener, eng begrenzter Kubernetes-Rolle">Operator mit eigener, eng begrenzter Kubernetes-Rolle</button><button type="button" class="option" aria-pressed="false" data-wahl="Volle Admin-Rechte wie heute Root-SSH">Volle Admin-Rechte wie heute Root-SSH</button></div></div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<dl class="begriffe">
+<div class="karte" data-ref="W1"><dt>Bearer-Token</dt><dd>Ein Schlüssel, den jeder benutzen kann, der ihn besitzt. Er steht im Kopf jeder Anfrage.</dd></div>
+<div class="karte" data-ref="W2"><dt>DPoP</dt><dd>Demonstration of Proof-of-Possession. Jede Anfrage trägt zusätzlich eine Unterschrift mit einem privaten Schlüssel. Ein gestohlenes Token allein reicht dann nicht.</dd></div>
+<div class="karte" data-ref="W3"><dt>Signer</dt><dd>Ein Hintergrundprozess von studio-op. Er hält den privaten Schlüssel nur im Speicher und unterschreibt auf Anfrage.</dd></div>
+<div class="karte" data-ref="W4"><dt>Named Pipe</dt><dd>Ein lokaler Kanal zwischen zwei Prozessen unter Windows. Unter Linux und macOS übernimmt das ein Unix-Socket.</dd></div>
+<div class="karte" data-ref="W5"><dt>Owner</dt><dd>Der Besitzer der Installation. Nur er bestätigt Anmeldungen und Freigaben im Studio.</dd></div>
+<div class="karte" data-ref="W6"><dt>Gate</dt><dd>Automatische Prüfstation. Build und Tests müssen grün sein, bevor Code weitergeht.</dd></div>
+<div class="karte" data-ref="W7"><dt>Routine- und Basis-Suite</dt><dd>Die Routine-Suite ist die vollständige Testsuite. Die schnelle Integration nach jedem Merge fährt nur die kleinere Basis-Suite.</dd></div>
+<div class="karte" data-ref="W8"><dt>Exit-Code</dt><dd>Die Zahl, mit der ein Programm endet. 0 heißt Erfolg. Skripte und Agenten verzweigen danach.</dd></div>
+<div class="karte" data-ref="W9"><dt>Lease</dt><dd>Eine befristete Reservierung beim Server. Sie verhindert, dass zwei Watcher gleichzeitig arbeiten.</dd></div>
+<div class="karte" data-ref="W10"><dt>TPM, Secure Enclave</dt><dd>Sicherheitschips in Windows-PCs und Macs. Ein Schlüssel darin lässt sich nicht kopieren. In studio-op ist das standardmäßig aus.</dd></div>
+<div class="karte" data-ref="W11"><dt>Checkout, Worktree</dt><dd>Ein lokaler Stand eines Git-Repos. Ein Worktree ist ein weiterer Checkout desselben Repos in einem eigenen Ordner.</dd></div>
+<div class="karte" data-ref="W12"><dt>Kubernetes, k3s</dt><dd>Kubernetes verteilt Container auf Rechner und hält sie am Laufen. k3s ist eine schlanke Ausgabe für einzelne Rechner.</dd></div>
+<div class="karte" data-ref="W13"><dt>preStop-Hook</dt><dd>Ein Befehl, den Kubernetes ausführt, bevor es einen Pod beendet. So kann der Pod geordnet aufhören.</dd></div>
+<div class="karte" data-ref="W14"><dt>Rollout, Readiness-Probe</dt><dd>Ein Rollout tauscht Pods schrittweise gegen eine neue Version. Die Readiness-Probe meldet, wann ein neuer Pod bereit ist.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="quellen"><div class="wrap">
+<h2>Quellen</h2>
+<ul>
+<li>Produkt-Repo, <code>origin/develop</code> <code>0776923dff</code>: <code>tools/studio-op/**</code>, <code>.agents/skills/operator/SKILL.md</code>, <code>docs/operations/setup/studio-op.md</code>, <code>docs/operations/setup/operator-agent.md</code>, <code>docs/operations/operator-api.md</code>, <code>AGENTS.md</code>. Für studio-op identisch mit <code>79fb2bfb41</code>.</li>
+<li>Routen geprüft in <code>TaskCrudEndpoints.cs</code>, <code>OperatorEndpoints.cs</code>, <code>OperatorAdmissionEndpoints.cs</code>, <code>OperatorSessionEndpoints.cs</code>, <code>ClientEndpoints.cs</code>, <code>DeployPreflightEndpoints.cs</code>, <code>MagazineEndpoints.cs</code>, <code>SecurityPostureEndpoints.cs</code>.</li>
+<li>Gates: <code>.agent-studio/project.yml</code>, <code>V1ReviewPlaneEndpoints.cs:3632-3643</code>, <code>release.yml:83</code>, <code>promotion-full-gate.sh:151</code>, <code>frontend/package.json:39</code>, <code>playwright.config.ts:133</code>.</li>
+<li>Geschichte: <code>git log origin/develop -- tools/studio-op</code>, Kartentitel aus dem Studio.</li>
+<li>Testlauf: <code>C:\Users\rmisc\AppData\Local\Temp\claude\s\650258777198\scratchpad\studio-op-tests.log</code>.</li>
+<li>Kubernetes-Richtung: deine Entscheidung vom 06.12. aus der anderen Sitzung; Konzeptkarte AGT-4731.</li>
+</ul>
+</div></section>
+
+<footer class="band alt"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+<!-- INHALT ENDE -->
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="klein">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

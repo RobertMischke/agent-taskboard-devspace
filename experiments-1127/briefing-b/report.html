@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Research: Tagesbriefing · 26. November 2026</title>
+<style>
+/* Copied and resolved Studio semantic tokens, including both themes. */
+:root {color-scheme:dark;
+  --studio-bg-titlebar: #181825;
+  --studio-bg-editor: #0f0f1a;
+  --studio-bg-surface: #0f0f1a;
+  --studio-bg-elevated: #1e1e2e;
+  --studio-surface-muted: color-mix(in srgb, #94a3b8 7%, #1e1e2e);
+  --studio-bg-hover: rgba(255, 255, 255, 0.04);
+  --studio-border: rgba(255, 255, 255, 0.06);
+  --studio-border-strong: rgba(255, 255, 255, 0.10);
+  --studio-fg: #e2e8f0;
+  --studio-fg-strong: #f8fafc;
+  --studio-fg-dim: #94a3b8;
+  --studio-fg-muted: #8b9bb0;
+  --studio-accent-3-strong: #93c5fd;
+  --studio-accent-success-strong: #86efac;
+  --studio-accent-warn-strong: #fcd34d;
+  --studio-accent-6-strong: #fda4af;
+  --studio-card-pill-height: 22px;
+  --studio-card-pill-radius: 7px;
+  --studio-card-pill-padding-x: 8px;
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-6: 32px;
+  --studio-spacing-7: 48px;
+}
+:root[data-studio-theme="light"] {color-scheme:light;
+  --studio-bg-titlebar: #f3f3f3;
+  --studio-bg-editor: #ffffff;
+  --studio-bg-surface: #ffffff;
+  --studio-bg-elevated: #ececec;
+  --studio-surface-muted: color-mix(in srgb, #626262 6%, #ffffff);
+  --studio-bg-hover: rgba(0, 0, 0, 0.05);
+  --studio-border: #d4d4d4;
+  --studio-border-strong: #b4b4b4;
+  --studio-fg: #333333;
+  --studio-fg-strong: #1a1a1a;
+  --studio-fg-dim: #555555;
+  --studio-fg-muted: #626262;
+  --studio-accent-3-strong: #1d4ed8;
+  --studio-accent-success-strong: #15803d;
+  --studio-accent-warn-strong: #7b3d08;
+  --studio-accent-6-strong: #b91c1c;
+  --studio-card-pill-height: 22px;
+  --studio-card-pill-radius: 7px;
+  --studio-card-pill-padding-x: 8px;
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-6: 32px;
+  --studio-spacing-7: 48px;
+}
+@media(prefers-color-scheme:light){:root:not([data-studio-theme="dark"]){color-scheme:light;
+  --studio-bg-titlebar: #f3f3f3;
+  --studio-bg-editor: #ffffff;
+  --studio-bg-surface: #ffffff;
+  --studio-bg-elevated: #ececec;
+  --studio-surface-muted: color-mix(in srgb, #626262 6%, #ffffff);
+  --studio-bg-hover: rgba(0, 0, 0, 0.05);
+  --studio-border: #d4d4d4;
+  --studio-border-strong: #b4b4b4;
+  --studio-fg: #333333;
+  --studio-fg-strong: #1a1a1a;
+  --studio-fg-dim: #555555;
+  --studio-fg-muted: #626262;
+  --studio-accent-3-strong: #1d4ed8;
+  --studio-accent-success-strong: #15803d;
+  --studio-accent-warn-strong: #7b3d08;
+  --studio-accent-6-strong: #b91c1c;
+  --studio-card-pill-height: 22px;
+  --studio-card-pill-radius: 7px;
+  --studio-card-pill-padding-x: 8px;
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-6: 32px;
+  --studio-spacing-7: 48px;
+}}
+*{box-sizing:border-box}html{scroll-padding-top:var(--studio-spacing-5)}body{margin:0;background:var(--studio-bg-surface);color:var(--studio-fg);font:var(--studio-font-size-lg)/1.55 var(--font-ui);font-variant-numeric:tabular-nums}a{color:var(--studio-accent-3-strong);text-underline-offset:3px}button,select{font:inherit;color:inherit}button,select,summary,a{touch-action:manipulation}button,select{border:1px solid var(--studio-border-strong);border-radius:var(--studio-card-pill-radius);background:var(--studio-bg-surface);padding:var(--studio-spacing-2) var(--studio-spacing-3);min-height:40px}button{cursor:pointer}button:hover,summary:hover,nav a:hover{background:var(--studio-bg-hover)}:focus-visible{outline:2px solid var(--studio-accent-3-strong);outline-offset:3px}p,h1,h2,h3,figure,dl,dd{margin:0}p+p{margin-top:var(--studio-spacing-2)}h1,h2,h3,strong{color:var(--studio-fg-strong)}h1{font-size:calc(var(--studio-font-size-2xl) + var(--studio-spacing-2));line-height:1.3;font-weight:600;max-width:80ch}h2{font-size:var(--studio-font-size-xl);font-weight:600;line-height:1.4}h3{font-size:var(--studio-font-size-lg);font-weight:600}small,.small{font-size:var(--studio-font-size-sm)}code{font:var(--studio-font-size-sm)/1.5 var(--font-mono);overflow-wrap:anywhere} .muted{color:var(--studio-fg-dim)}.topbar{display:flex;justify-content:space-between;gap:var(--studio-spacing-3);align-items:center;padding:var(--studio-spacing-3) var(--studio-spacing-6);background:var(--studio-bg-titlebar);border-bottom:1px solid var(--studio-border)}.identity{display:flex;align-items:baseline;gap:var(--studio-spacing-3);flex-wrap:wrap}.identity strong{font-weight:600}.identity span{color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm)}main{padding:var(--studio-spacing-5) var(--studio-spacing-6) var(--studio-spacing-6)}.intro{padding-bottom:var(--studio-spacing-5)}.date{display:flex;gap:var(--studio-spacing-3);align-items:center;flex-wrap:wrap;margin-bottom:var(--studio-spacing-3);color:var(--studio-fg-dim);font-size:var(--studio-font-size-md)}.state{display:inline-flex;gap:var(--studio-spacing-1);align-items:center;color:var(--studio-accent-warn-strong);font-size:var(--studio-font-size-sm);font-weight:600}.state::before{content:'!';font-weight:700}.intro>p{margin-top:var(--studio-spacing-3);color:var(--studio-fg-dim);max-width:100ch}.outline{display:flex;flex-wrap:wrap;gap:var(--studio-spacing-2) var(--studio-spacing-5);padding:var(--studio-spacing-3) 0;border-top:1px solid var(--studio-border);border-bottom:1px solid var(--studio-border)}.outline a{text-decoration:none;font-size:var(--studio-font-size-md);padding:var(--studio-spacing-1) 0}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);column-gap:var(--studio-spacing-6);align-items:start}.section{padding:var(--studio-spacing-5) 0;border-bottom:1px solid var(--studio-border);min-width:0}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--studio-spacing-3);margin-bottom:var(--studio-spacing-4)}.section-head>span{color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm)}.primary-column,.secondary-column{min-width:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--studio-spacing-4);margin-bottom:var(--studio-spacing-4)}.stats dt{font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}.stats dd{font-size:var(--studio-font-size-2xl);color:var(--studio-fg-strong);font-weight:600}.stats small{display:block;font-weight:400;color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm)}.shipment{display:grid;grid-template-columns:90px minmax(0,1fr);gap:var(--studio-spacing-3);padding:var(--studio-spacing-3) 0;border-top:1px solid var(--studio-border)}.tag{display:inline-flex;align-items:center;gap:var(--studio-spacing-1);border:1px solid var(--studio-border-strong);border-radius:var(--studio-card-pill-radius);min-height:var(--studio-card-pill-height);padding:0 var(--studio-card-pill-padding-x);font-size:var(--studio-font-size-sm);white-space:nowrap;width:fit-content;background:var(--studio-bg-surface);color:var(--studio-fg-dim)}.tag.warn{color:var(--studio-accent-warn-strong);background:color-mix(in srgb,var(--studio-accent-warn-strong) 8%,var(--studio-bg-surface));border-color:color-mix(in srgb,var(--studio-accent-warn-strong) 35%,var(--studio-bg-surface))}.tag.bad{color:var(--studio-accent-6-strong);background:color-mix(in srgb,var(--studio-accent-6-strong) 8%,var(--studio-bg-surface));border-color:color-mix(in srgb,var(--studio-accent-6-strong) 35%,var(--studio-bg-surface))}.shipment p{font-size:var(--studio-font-size-md)}.shipment time{font:var(--studio-font-size-sm)/1.6 var(--font-mono);color:var(--studio-fg-dim);display:block;margin-top:var(--studio-spacing-1)}.note{color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm);margin-top:var(--studio-spacing-3)}.attention-note{margin-bottom:var(--studio-spacing-3);color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm)}.decision{padding:var(--studio-spacing-4) 0;border-top:1px solid var(--studio-border)}.decision-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--studio-spacing-3);margin-bottom:var(--studio-spacing-2)}.decision p{font-size:var(--studio-font-size-md)}.decision .consequence{margin-top:var(--studio-spacing-2);color:var(--studio-fg-dim)}details{margin-top:var(--studio-spacing-2)}summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:var(--studio-spacing-2);font-size:var(--studio-font-size-md);color:var(--studio-accent-3-strong);list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:'›';color:var(--studio-fg-muted);font-size:var(--studio-font-size-xl);display:inline-block;transform-origin:center}details[open]>summary::before{transform:rotate(90deg)}.detail-body{padding:var(--studio-spacing-3) var(--studio-spacing-4);background:var(--studio-surface-muted);font-size:var(--studio-font-size-md)}.detail-body button{margin-top:var(--studio-spacing-3)}.detail-body output{display:block;color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm);margin-top:var(--studio-spacing-2)}.entry{display:grid;grid-template-columns:75px minmax(0,1fr);gap:var(--studio-spacing-3);padding:var(--studio-spacing-3) 0;border-top:1px solid var(--studio-border);font-size:var(--studio-font-size-md)}.entry>span{font:var(--studio-font-size-sm)/1.6 var(--font-mono);color:var(--studio-fg-dim)}.entry p{color:var(--studio-fg-dim)}.slot{display:flex;align-items:baseline;gap:var(--studio-spacing-2);margin-bottom:var(--studio-spacing-1)}.slot strong{font-size:var(--studio-font-size-2xl)}.capacity .subsection{padding-top:var(--studio-spacing-4);margin-top:var(--studio-spacing-4);border-top:1px solid var(--studio-border)}.capacity h3{margin-bottom:var(--studio-spacing-2)}.chart{margin-top:var(--studio-spacing-4)}.legend{display:flex;flex-wrap:wrap;gap:var(--studio-spacing-3);font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}.legend span{display:flex;align-items:center;gap:var(--studio-spacing-1)}.square{width:9px;height:9px;background:var(--studio-accent-3-strong);display:inline-block}.tick{width:2px;height:12px;background:var(--studio-fg-dim);display:inline-block}.chart-row{margin-top:var(--studio-spacing-4)}.chart-label{display:flex;justify-content:space-between;font-size:var(--studio-font-size-md);margin-bottom:var(--studio-spacing-2)}.track{position:relative;height:16px;border-bottom:1px solid var(--studio-border-strong);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--studio-border) calc(25% - 1px),var(--studio-border) 25%)}.used{position:absolute;left:0;top:4px;height:8px;width:var(--used);background:var(--studio-accent-3-strong)}.elapsed{position:absolute;top:0;height:16px;width:2px;left:var(--elapsed);background:var(--studio-fg-dim)}.axis{display:flex;justify-content:space-between;color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm);margin-top:var(--studio-spacing-1)}.chart-caption{font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim);margin-top:var(--studio-spacing-3)}.forecast{display:grid;grid-template-columns:1fr auto;gap:var(--studio-spacing-1) var(--studio-spacing-3);font-size:var(--studio-font-size-md);margin-top:var(--studio-spacing-3)}.forecast dd{color:var(--studio-fg-strong);font-weight:600;text-align:right}.forecast dt{color:var(--studio-fg-dim)}.scenario{margin-top:var(--studio-spacing-3);display:flex;align-items:center;gap:var(--studio-spacing-2);font-size:var(--studio-font-size-sm);flex-wrap:wrap}.scenario select{font-size:var(--studio-font-size-sm)}.risk{padding:var(--studio-spacing-3) 0;border-top:1px solid var(--studio-border)}.risk-head{display:flex;justify-content:space-between;gap:var(--studio-spacing-3);align-items:center}.risk p{font-size:var(--studio-font-size-md);color:var(--studio-fg-dim);margin-top:var(--studio-spacing-1)}.research{padding-top:var(--studio-spacing-5)}.research>p{font-size:var(--studio-font-size-md);color:var(--studio-fg-dim);max-width:100ch}.evidence-links{display:flex;flex-wrap:wrap;gap:var(--studio-spacing-2) var(--studio-spacing-4);margin-top:var(--studio-spacing-3);font-size:var(--studio-font-size-sm)}.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--studio-spacing-4);margin-top:var(--studio-spacing-3)}.proof-grid h3{margin-bottom:var(--studio-spacing-2)}.proof-grid a{display:block;min-height:32px}.noscript{padding:var(--studio-spacing-4);background:var(--studio-surface-muted)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.section{grid-column:1;grid-row:auto}.capacity{order:4}.risks{order:5}.operator{order:3}.needs{order:2}.since{order:1}.topbar{padding:var(--studio-spacing-3) var(--studio-spacing-4)}main{padding:var(--studio-spacing-5) var(--studio-spacing-4)}h1{font-size:var(--studio-font-size-2xl)}.outline{gap:0 var(--studio-spacing-4)}.outline a{min-height:44px;display:flex;align-items:center}.section-head{align-items:start;flex-wrap:wrap;gap:var(--studio-spacing-1)}.stats{grid-template-columns:1fr 1fr;row-gap:var(--studio-spacing-4)}.decision-head{align-items:start;flex-wrap:wrap;gap:var(--studio-spacing-1)}.proof-grid{grid-template-columns:1fr}button,select,summary{min-height:44px}.evidence-links a{display:flex;align-items:center;min-height:44px}.shipment{grid-template-columns:84px minmax(0,1fr)}.identity{gap:0 var(--studio-spacing-2)}.identity span{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.topbar button,.outline,.scenario,.research details{display:none}main{padding:0}.layout{display:block}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="identity"><strong>Research: Tagesbriefing</strong><span>Agent Studio · Eigentümeransicht · High</span></div><button type="button" id="theme" aria-label="Farbschema wechseln">Darstellung: Auto</button></header>
+<main>
+<div class="intro">
+<div class="date"><time datetime="2026-11-26">Donnerstag, 26. November 2026</time><span>Abendstand · 20:40 UTC / 21:40 Berlin</span><span class="state">Eingeschränkter Betrieb</span></div>
+<h1>Die Flotte arbeitet wieder mit bis zu zehn Karten gleichzeitig; rote Tests auf develop und Abnahmen ohne sichtbare Prüfgründe verhindern einen verlässlichen Abschluss.</h1>
+<p>Deploy 61 hat die zweitägige Flottenblockade um 10:47 UTC gelöst. Der Layout-Fix ist integriert, aber weiterhin nicht live.</p>
+</div>
+<nav class="outline" aria-label="Abschnitte des Tagesbriefings"><a href="#lieferstand">Lieferstand</a><a href="#entscheidungen">Braucht dich</a><a href="#operator">In deinem Auftrag</a><a href="#kapazitaet">Kapazität &amp; Quota</a><a href="#risiken">Risiken</a></nav>
+<div class="layout"><div class="primary-column">
+<section class="section since" id="lieferstand" aria-labelledby="delivery-title"><div class="section-head"><h2 id="delivery-title">Seit deinem letzten Besuch</h2><span>Beispielzeitraum: heute ab 00:00 UTC</span></div>
+<dl class="stats"><div><dt>Abgeschlossen</dt><dd>unbekannt<small>Gesamtzahl nicht überliefert</small></dd></div><div><dt>Abgenommen</dt><dd>13<small>durch den Operator</small></dd></div><div><dt>Integriert</dt><dd>≥ 1<small>AGT-4034 belegt</small></dd></div><div><dt>Bereitgestellt</dt><dd>1 Deploy<small>Nr. 61 belegt</small></dd></div></dl>
+<div class="shipment"><div><span class="tag">Live</span><time datetime="2026-11-26T10:47:00Z">10:47 UTC</time></div><div><h3>Deploy 61 · Überlappungsprüfung korrigiert</h3><p>Die Prüfung hatte die gesamte Flotte zwei Tage gehalten. Nach der Umstellung auf beratend liefen fünf Karten parallel statt einer.</p></div></div>
+<div class="shipment"><div><span class="tag warn">Nicht live</span><time datetime="2026-11-26T11:06:00Z">11:06 UTC</time></div><div><h3>AGT-4034 · Layout-Korrektur</h3><p>In develop integriert. Beim Fehlerbericht um 20:40 UTC noch nicht ausgeliefert: <strong>9 h 34 min Wartezeit</strong>. Der gemeldete Fehler kann deshalb weiterhin sichtbar sein.</p></div></div>
+<p class="note">Letzter Besuch nicht bekannt; Tagesbeginn ist eine Annahme. Die Stufen sind keine addierbaren Kartensummen. 13 Abnahmen belegen weder 13 neue Integrationen noch 13 live gegangene Karten; weitere Lieferungen sind nicht vollständig überliefert.</p>
+</section>
+<section class="section needs" id="entscheidungen" aria-labelledby="needs-title"><div class="section-head"><h2 id="needs-title">Braucht dich</h2><span>Vorgeschlagene Eigentümerentscheidungen</span></div>
+<p class="attention-note">Nach belegter Reichweite geordnet: 15 betroffen, 4 Reparaturkarten, 2 wartend, 1 Fix. Eine vollständige Zahl nachgelagerter Karten fehlt; die Gruppen können sich überschneiden.</p>
+<article class="decision"><div class="decision-head"><h3>Abnahmeregel klären lassen</h3><span class="tag warn">15 Karten betroffen</span></div><p>Vor weiteren Abnahmen die konkreten Bedenken sichtbar machen lassen. Die Meldung allein reicht für deine Bewertung nicht aus.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Die Ablehnung bleibt ungeklärt; erneute Versuche können wieder am selben Urteil enden.</p><details><summary>Begründung und Vorschlag</summary><div class="detail-body"><p>Das System verweigerte 15 Karten mit <code>requirement-fit verdict was concerns</code>, ohne die Bedenken zu zeigen. Ob alle 15 abends noch warten, ist nicht belegt.</p><p><strong>Deine Entscheidung:</strong> Soll die Nachvollziehbarkeit der Abnahmen vor weiteren Abnahmeversuchen Vorrang haben? Vorschlag: ja. Kein pauschales Übergehen des Urteils.</p><button class="decision-draft" type="button" aria-pressed="false">Einwand lokal vormerken</button><output aria-live="polite"></output></div></details></article>
+<article class="decision"><div class="decision-head"><h3>Reparatur vor neuer Arbeit priorisieren</h3><span class="tag bad">4 Reparaturkarten</span></div><p>develop ist seit zwölf Stunden rot, acht Tests schlagen fehl. Vier Reparaturkarten stehen ungestartet in Preparation.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Es gibt keine bestätigte Priorität für die Reparatur; der rote Stand bleibt ungeklärt, während neue Arbeit läuft.</p><details><summary>Prioritätsentscheidung ansehen</summary><div class="detail-body"><p><strong>Deine Entscheidung:</strong> Sollen die vier Reparaturen nach Vorbereitung die nächsten verfügbaren Ausführungsslots bekommen? Vorschlag: Vorrang vor neuen Funktionskarten. Die technische Reparatur übernimmt der Operator.</p><p>Wie viele weitere Karten am roten Stand hängen, ist nicht bekannt. Vier ist die Zahl der Reparaturkarten, keine gemessene Warteschlange.</p><button class="decision-draft" type="button" aria-pressed="false">Einwand lokal vormerken</button><output aria-live="polite"></output></div></details></article>
+<article class="decision"><div class="decision-head"><h3>AGT-4011 umpriorisieren lassen</h3><span class="tag warn">2 Karten warten</span></div><p>Drei Integrationskonflikte bei derselben Karte. Der Operator soll die Ursache lösen und abhängige Arbeit neu ordnen.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Die zwei nachgelagerten Karten bleiben gehalten; ein weiterer unveränderter Versuch bringt keine belegte Verbesserung.</p><details><summary>Abwägung ansehen</summary><div class="detail-body"><p><strong>Deine Entscheidung:</strong> Darf die Konfliktklärung andere Arbeit verdrängen? Vorschlag: ja, wegen der zwei gehaltenen Karten. Die Wahl des technischen Lösungswegs ist keine Eigentümerentscheidung.</p><button class="decision-draft" type="button" aria-pressed="false">Einwand lokal vormerken</button><output aria-live="polite"></output></div></details></article>
+<article class="decision"><div class="decision-head"><h3>Nächste Auslieferung festlegen</h3><span class="tag">1 bekannter Fix</span></div><p>AGT-4034 beim nächsten geprüften Deploy ausliefern lassen; zuerst den roten develop-Stand klären.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Für den bereits integrierten Layout-Fix bleibt der Liefertermin offen; die laufende Oberfläche enthält ihn weiter nicht.</p><details><summary>Lieferentscheidung ansehen</summary><div class="detail-body"><p><strong>Deine Entscheidung:</strong> Soll die Korrektur nach erfolgreicher Prüfung Vorrang im nächsten Deploy bekommen? Vorschlag: ja. Ein gesonderter Hotfix wäre eine eigene Abwägung mit eigener Prüfung.</p><button class="decision-draft" type="button" aria-pressed="false">Einwand lokal vormerken</button><output aria-live="polite"></output></div></details></article>
+<p class="note">Diese Entscheidungsfragen sind aus dem Tagesbericht abgeleitete Vorschläge. Es werden keine bestehenden Freigabesperren oder bereits erteilten Mandate behauptet.</p>
+</section>
+<section class="section operator" id="operator" aria-labelledby="operator-title"><div class="section-head"><h2 id="operator-title">In deinem Auftrag</h2><span>Handlung · Begründung · Wirkung</span></div>
+<div class="entry"><span>Tagsüber</span><div><h3>13 Karten abgenommen</h3><p>Der Operator hat den Abschluss freigegeben. Einzelbegründungen und Kartenliste fehlen im Tagesbericht; die Güte der 13 Freigaben ist hier nicht nachprüfbar.</p></div></div>
+<div class="entry"><span>Abends</span><div><h3>15 neue Karten angelegt</h3><p>Danach liefen zehn gleichzeitig. Warum diese Arbeit Vorrang bekam, während vier Reparaturen ungestartet blieben, ist nicht dokumentiert.</p></div></div>
+<div class="entry"><span>Regel</span><div><h3>Überlappungsprüfung auf beratend gestellt</h3><p>Die zweitägige Blockade wurde gelöst; zunächst fünf parallele Karten. Ein striktes Verbot bei Überschneidungen entfiel. Wer die Einstellung änderte und wie lange sie gelten soll, ist nicht überliefert.</p></div></div>
+<div class="entry"><span>Runden</span><div><h3>Keine belastbare Zahl überliefert</h3><p>Gesendete Runden, Anweisungen und Gründe müssen aus dem Journal ergänzt werden. Die 15 Systemablehnungen sind keine 15 belegten Runden.</p></div></div>
+<details><summary>Dem Operator widersprechen</summary><div class="detail-body"><p>Für jede Handlung braucht die echte Ansicht Urheber, Zeitpunkt, Grund, betroffene Karten und den vorherigen Zustand. Ein Einwand muss sich auf diese Handlung beziehen können.</p><button class="decision-draft" type="button" aria-pressed="false">Einwand zur Priorisierung lokal vormerken</button><output aria-live="polite"></output></div></details>
+</section>
+</div><aside class="secondary-column" aria-label="Kapazität und Betriebsrisiken"><section class="section capacity" id="kapazitaet" aria-labelledby="capacity-title"><div class="section-head"><h2 id="capacity-title">Kapazität &amp; Quota</h2><span>Abendstand</span></div>
+<div class="slot"><strong>10</strong><span>Karten gleichzeitig in Ausführung</span></div><p class="small muted">Am Abend beobachtet. Gesamtzahl verfügbarer Ausführungsslots unbekannt; Gate-Slots nicht überliefert. Keine Auslastungsquote ableitbar.</p>
+<div class="subsection"><h3>Kontingent im Verhältnis zur Zeit</h3><p class="small muted">Codex: 30 % verbraucht, Reset in 23 h.<br>Claude: 13 % verbraucht, Reset in 5 Tagen.</p>
+<figure class="chart" aria-labelledby="quota-caption"><div class="legend"><span><i class="square" aria-hidden="true"></i>Kontingent verbraucht</span><span><i class="tick" aria-hidden="true"></i>Zeit im Fenster verstrichen</span></div>
+<div class="chart-row"><div class="chart-label"><strong>Codex</strong><span id="codex-label">30 % / 86,3 % Zeit*</span></div><div class="track" role="img" aria-label="Codex: 30 Prozent Kontingent verbraucht; 86,3 Prozent Zeit verstrichen unter der Siebentageannahme." id="codex-track" style="--used:30%;--elapsed:86.3095%"><span class="used"></span><span class="elapsed"></span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Claude</strong><span>13 % / 28,6 % Zeit*</span></div><div class="track" role="img" aria-label="Claude: 13 Prozent Kontingent verbraucht; 28,6 Prozent Zeit verstrichen unter der Siebentageannahme." style="--used:13%;--elapsed:28.5714%"><span class="used"></span><span class="elapsed"></span></div></div>
+<div class="axis" aria-label="Achse von null bis einhundert Prozent"><span>0 %</span><span>25</span><span>50</span><span>75</span><span>100 %</span></div><figcaption class="chart-caption" id="quota-caption">* Rechenmodell: beide Fenster 7 Tage lang. Die Fensterlängen fehlen im Tagesbericht; Zeitanteile und Prognose sind Annahmen, keine Messwerte.</figcaption></figure>
+<div class="scenario"><label for="window">Codex-Fenster im Rechenmodell</label><select id="window"><option value="168">7 Tage (Annahme)</option><option value="24">24 Stunden (Gegenprobe)</option></select></div>
+</div>
+<div class="subsection"><h3>Was bleibt unmittelbar vor dem Reset?</h3><dl class="forecast"><dt>Jetzt frei · Codex / Claude</dt><dd>70 % / 87 %</dd><dt>Modell · Codex</dt><dd id="codex-forecast">65,2 % übrig</dd><dt>Modell · Claude</dt><dd>54,5 % übrig</dd></dl><p class="note" id="forecast-note">Bei unverändertem Durchschnitt seit Fensterbeginn: Codex 34,8 % und Claude 45,5 % Verbrauch bis zum Reset. Keine gemessene Verbrauchsrate; zehn parallele Karten können den Verlauf verändern.</p></div>
+</section>
+<section class="section risks" id="risiken" aria-labelledby="risk-title"><div class="section-head"><h2 id="risk-title">Risiken</h2><span>Offen und ungeprüft</span></div>
+<div class="risk"><div class="risk-head"><h3>develop seit 12 h rot</h3><span class="tag bad">8 Tests</span></div><p>Vier Reparaturkarten ungestartet. Zuerst Reparatur priorisieren, dann den Stand erneut prüfen.</p></div>
+<div class="risk"><div class="risk-head"><h3>Wiederholung bei AGT-4011</h3><span class="tag warn">3 Konflikte</span></div><p>Zwei Karten gehalten. Ursache klären, bevor derselbe Integrationsversuch erneut läuft.</p></div>
+<div class="risk"><div class="risk-head"><h3>Hosts</h3><span class="tag">Nicht belegt</span></div><p>Keine Tageswerte zu Erreichbarkeit, Heartbeats oder Versionsabweichungen. Kein Entwarnungssignal möglich.</p></div>
+<div class="risk"><div class="risk-head"><h3>Speicherplatz</h3><span class="tag">Nicht belegt</span></div><p>Keine freien GiB oder Trends überliefert. Vor dem nächsten Deploy prüfen lassen.</p></div>
+</section>
+</aside></div>
+<footer class="research" id="research"><h2>Research: Einordnung und Belege</h2><p>Problem: Abnahme, Integration und Live-Stand sind getrennte Zustände, die heute von Hand zu einer Lage zusammengeführt werden. Der Prototyp stellt diese Zustände und die Folgen offener Entscheidungen nebeneinander. Alle Tagesfakten stammen aus dem Aufgabenbrief vom 26. November 2026; es wurden keine Betriebsdaten abgefragt. Kein Anschluss an die Anwendung.</p><p>Vorschläge, Fensterlängen und der Besuchszeitpunkt sind ausdrücklich markiert. Lokale Vormerkungen dienen nur der Interaktionsprobe, werden nicht gespeichert und verschwinden beim Neuladen.</p>
+<div class="evidence-links"><a href="status.md">Datenquellen und Umsetzungsschnitte</a><a href="visual-review.md">Entwurf und visuelle Prüfung</a></div>
+<details><summary>Screenshot-Belege und technische Prüfung</summary><div class="detail-body"><div class="proof-grid"><div><h3>Erster Entwurf</h3><a href="round1-desktop-light.png">Desktop · hell</a><a href="round1-desktop-dark.png">Desktop · dunkel</a><a href="round1-phone-light.png">Telefon · hell</a><a href="round1-phone-dark.png">Telefon · dunkel</a><a href="round1-capture.json">Capture-Protokoll 1</a></div><div><h3>Überarbeiteter Entwurf</h3><a href="round2-desktop-light.png">Desktop · hell</a><a href="round2-desktop-dark.png">Desktop · dunkel</a><a href="round2-phone-light.png">Telefon · hell</a><a href="round2-phone-dark.png">Telefon · dunkel</a><a href="round2-capture.json">Capture-Protokoll 2</a><a href="phone-detail.png">Telefon · Entscheidung geöffnet</a><a href="desktop-detail.png">Desktop · Entscheidung geöffnet</a><a href="phone-bottom.png">Telefon · Ende des Berichts</a><a href="preparation-manifest.json">Laufkontext der Plattform</a><a href="verification.json">Interaktion, Offline-Betrieb und Dateiprüfung</a></div></div></div></details>
+</footer>
+<noscript><p class="noscript">Das Briefing ist vollständig lesbar. Nur Theme-Wechsel, Modellumschaltung und lokale Vormerkung benötigen JavaScript.</p></noscript>
+</main>
+<script>
+(()=>{
+ const theme=document.getElementById('theme');let selection='auto';
+ const choices=['auto','light','dark'];const names={auto:'Auto',light:'Hell',dark:'Dunkel'};
+ theme.addEventListener('click',()=>{selection=choices[(choices.indexOf(selection)+1)%choices.length];if(selection==='auto')delete document.documentElement.dataset.studioTheme;else document.documentElement.dataset.studioTheme=selection;theme.textContent='Darstellung: '+names[selection];});
+ document.querySelectorAll('.decision-draft').forEach(button=>button.addEventListener('click',()=>{const marked=button.getAttribute('aria-pressed')==='true';button.setAttribute('aria-pressed',String(!marked));button.textContent=marked?'Einwand lokal vormerken':'Lokale Vormerkung entfernen';button.nextElementSibling.textContent=marked?'Vormerkung entfernt.':'Nur lokal vorgemerkt. Nichts gesendet oder gespeichert.';}));
+ const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
+ document.getElementById('window').addEventListener('change',event=>{const hours=Number(event.target.value),elapsed=100*(hours-23)/hours,projected=30*100/elapsed;document.getElementById('codex-label').textContent='30 % / '+fmt(elapsed)+' % Zeit*';const track=document.getElementById('codex-track');track.style.setProperty('--elapsed',elapsed+'%');track.setAttribute('aria-label','Codex: 30 Prozent Kontingent verbraucht; '+fmt(elapsed)+' Prozent Zeit verstrichen unter der gewählten Fensterannahme.');document.getElementById('codex-forecast').textContent=projected>=100?'0 % · vorher erschöpft':fmt(100-projected)+' % übrig';document.getElementById('forecast-note').textContent=projected>=100?'Gegenprobe mit 24 h: Rechnerisch 720 % Bedarf im ganzen Fenster, also vor dem Reset erschöpft. Ohne bestätigte Fensterlänge ist keine belastbare Prognose möglich. Claude bleibt im Siebentagemodell bei 45,5 % Verbrauch.':'Bei unverändertem Durchschnitt seit Fensterbeginn: Codex '+fmt(projected)+' % und Claude 45,5 % Verbrauch bis zum Reset. Keine gemessene Verbrauchsrate; zehn parallele Karten können den Verlauf verändern.';});
+})();
+</script>
+</body></html>

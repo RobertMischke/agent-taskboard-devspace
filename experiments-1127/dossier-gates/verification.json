@@ -1,0 +1,390 @@
+{
+  "status": "passed",
+  "repositorySha": "772fc4c0d793e57e9b4a7b7f079060d60470ffd7",
+  "command": "python3 /home/agent/runner-work/tasks/AGT-4153/results/validate-results.py",
+  "scope": "Document and artifact validation only; not product testing or visual browser validation.",
+  "checks": {
+    "htmlDocuments": 3,
+    "localLinksChecked": 603,
+    "sourceExcerpts": 58,
+    "stopPathFamilies": 38,
+    "implementationCards": 18,
+    "ownerDecisions": 7,
+    "manifestShape": "checked against observed Dossier conventions, not a formal JSON Schema validator",
+    "dependencyGraph": "acyclic",
+    "publicationContentEquivalent": true,
+    "sourceWorktreeStatus": "clean",
+    "noExternalRuntimeDependencies": true,
+    "buildsRun": false,
+    "productTestsRun": false,
+    "browserOrScreenshotRun": false
+  },
+  "agt4077Discovery": {
+    "command": "git grep -n AGT-4077 HEAD -- docs backend runner task-server orchestration-decisions contracts .agents",
+    "exitCode": 1,
+    "matches": "",
+    "interpretation": "No tracked matching result in searched repository areas; external task results were not queried."
+  },
+  "errors": [],
+  "artifactBytesExcludingVerification": 658020,
+  "artifactHashesExcludeThisSelfReferentialFile": true,
+  "artifacts": [
+    {
+      "path": "body.txt",
+      "bytes": 52977,
+      "sha256": "47b72a6e2a57f8ece46e3d17d830fa3955a97fb50b96556df4ec14fd32d3f3e4"
+    },
+    {
+      "path": "build-research.py",
+      "bytes": 33115,
+      "sha256": "b88dcb205157b03fb9587b9c718fe49314a1a63aea8da60af4ccd2e5d75e1496"
+    },
+    {
+      "path": "dossier/decisions.json",
+      "bytes": 4746,
+      "sha256": "8110204675bc1635012f158f8ccc4702530eddd54a76a7525998099ea28b9602"
+    },
+    {
+      "path": "dossier/index.html",
+      "bytes": 94456,
+      "sha256": "1b4793d95fdd3e53c9e4987304e8c1e0e20340984251af43a4feb346867ca86a"
+    },
+    {
+      "path": "dossier/sources.html",
+      "bytes": 313581,
+      "sha256": "5298f7acc1c7942d9d0912f9143d24534767e38d2522d4efcf9761f048d3dee4"
+    },
+    {
+      "path": "dossier/stop-census.csv",
+      "bytes": 9844,
+      "sha256": "4039f0f150f5f692ac0ee9fe7c92231a8a4fc172fb8f481980971b444bc598a9"
+    },
+    {
+      "path": "dossier/workbench.json",
+      "bytes": 29938,
+      "sha256": "9acc2d686228fce56437c1c22e030b91376f2f384d620e0848f8958d347b8935"
+    },
+    {
+      "path": "preparation-manifest.json",
+      "bytes": 2750,
+      "sha256": "b2d9a836f287a8ff9c81a288b9831580b2d3e8a8d4fe20f8fc0163ff3796edf8"
+    },
+    {
+      "path": "prompt.md",
+      "bytes": 4357,
+      "sha256": "110458ba52a2affd1fcae207565d7e9fbd7fb2c1d93b0b9f70e823a0ac2f1ee5"
+    },
+    {
+      "path": "report.html",
+      "bytes": 96372,
+      "sha256": "83935c8d938d3f7d5042e4bfbcf1fceb11f6dba4337754412d89527091525d6d"
+    },
+    {
+      "path": "status.md",
+      "bytes": 1730,
+      "sha256": "3ffed294e7ab39549f6fa649c52bca477f455a00727ab817c59064cd9d6002a2"
+    },
+    {
+      "path": "style.txt",
+      "bytes": 5729,
+      "sha256": "918a1f09f001728a2e7f77183d368282db64684188b19016f9e91fdd6aa0ee57"
+    },
+    {
+      "path": "validate-results.py",
+      "bytes": 8425,
+      "sha256": "63099f78ab6e1e39185d09f8268d2032f57ae954fc312f454f59365688d809ed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "path": "backend/Features/Runner/RemoteReviewPlanBuilder.cs",
+      "sha256": "f65131c7e8777027115ff65b05bdd9f8298edfbb5527d85fc06f2632bf38401d"
+    },
+    {
+      "id": "S02",
+      "path": "contracts/TaskServer.Contracts/DeliveryFailureDiagnosis.cs",
+      "sha256": "093f3ff8d8ad0bf9c49740d4d2382347ad1249d382f491d10a7c82a595014b3f"
+    },
+    {
+      "id": "S03",
+      "path": "runner/RemoteReviewWorkspace.cs",
+      "sha256": "f2274607d2735e3ecf656f478b9fda75a4caf4b41d1ef74d81609ab62b1e5448"
+    },
+    {
+      "id": "S04",
+      "path": "orchestration-decisions/RemoteDeliveryIntegrationPolicy.cs",
+      "sha256": "4488381d7662f2b8658206db171136314a75e305106c522dc489ebf3eb32e88e"
+    },
+    {
+      "id": "S05",
+      "path": "runner/ReviewVerifyResultCache.cs",
+      "sha256": "6f55cc473d33505f16d2ec85d677e16f359ac6ba265d159851444e97b1930372"
+    },
+    {
+      "id": "S06",
+      "path": "runner/ReviewBaselineResultCache.cs",
+      "sha256": "14b7aadd296c3cf15b5244880991e3cdbe00e4655e21daf9f460ae6143610c27"
+    },
+    {
+      "id": "S07",
+      "path": "contracts/TaskServer.Contracts/ReviewCachedBaselinePolicy.cs",
+      "sha256": "0faa8be5610ad3462c510959a232abfd8d5fa3167d98e9a5243968d55f6a5869"
+    },
+    {
+      "id": "S08",
+      "path": "backend/Features/Runner/AttemptAuthorityService.cs",
+      "sha256": "fa3ce0d824cd1be6029093d2b544d2208386f7069d04a03817ed857ca29cbba7"
+    },
+    {
+      "id": "S09",
+      "path": "backend/Features/Tasks/Acceptance/CompletionContentEvidence.cs",
+      "sha256": "14bf5b64ae2f1677cda55663ec88a14053c06e44376783b1b11ecf9b572bfb68"
+    },
+    {
+      "id": "S10",
+      "path": "backend/Features/Tasks/Acceptance/CompletionContentPolicy.cs",
+      "sha256": "5080216843fdca241f454ef37828c0ab31f842827251ed2d5dab611de74d289e"
+    },
+    {
+      "id": "S11",
+      "path": "orchestration-decisions/AcceptanceRailDecisionPolicy.cs",
+      "sha256": "90b705146b6f598db3380bb20600a8d56b824c5da4fa10bb8d27d20acfc3e68b"
+    },
+    {
+      "id": "S12",
+      "path": "backend/Features/Tasks/Acceptance/AcceptanceRailHostedService.cs",
+      "sha256": "4548187dcdeeb83c117079bd3291927c7f7c17c78b676bcc5350fcf7cb913a89"
+    },
+    {
+      "id": "S13",
+      "path": "backend/Features/Pipeline/PostMerge/MergeIntoDevelopRunner.PostMergeTrain.cs",
+      "sha256": "148bd69070af4fe326073622af88b8b08321b149623d3242d1d9878bdd519728"
+    },
+    {
+      "id": "S14",
+      "path": "backend/Features/Pipeline/PostMerge/PostMergeIntegrationPolicy.cs",
+      "sha256": "87fd1feea3f061bf534d193ecaea6d9a18a242cfb088587bf7e7c0f8acb170ff"
+    },
+    {
+      "id": "S15",
+      "path": "orchestration-decisions/IntegrationConflictPolicy.cs",
+      "sha256": "9225617881505bdcda83d50f86512ea0a99f1bfab3a7908fda123e284efbcca6"
+    },
+    {
+      "id": "S16",
+      "path": "backend/Features/Pipeline/IntegrationContinuationPrompt.cs",
+      "sha256": "eecf351899a5c0cafe9fbafd309a93381d26605dfbe27e3b36afa26b2cb5c9e0"
+    },
+    {
+      "id": "S17",
+      "path": "runner/GitWorkspace.cs",
+      "sha256": "367a0cf85fa38a98ffee0abff7398e3c3e1d018c11a809fc0ba41acb06c2029c"
+    },
+    {
+      "id": "S18",
+      "path": "orchestration-decisions/IntegrationResultPolicy.cs",
+      "sha256": "76fb7c42a404a5c13027767c58f1536123edfe3fcac8a00615e8d686cafd5005"
+    },
+    {
+      "id": "S19",
+      "path": "backend/Features/Pipeline/PostMerge/PostMergeGateScheduler.cs",
+      "sha256": "6d0b6027796d6fd0a93724cf8836d68d17db2a66b962f1053d6ea3afaa98b6d6"
+    },
+    {
+      "id": "S20",
+      "path": "orchestration-decisions/PostMergeSchedulingPolicy.cs",
+      "sha256": "20e9a79acb4350a2fbfa601e7be82503d18564b2ea85f881508ecb3cdc3c0e73"
+    },
+    {
+      "id": "S21",
+      "path": "runner/PostMergeRunPlan.cs",
+      "sha256": "bbd86e25eb70575d6455cd2f47d8ec90b3c4b216ce601f8b31334ba70a921b5f"
+    },
+    {
+      "id": "S22",
+      "path": "orchestration-decisions/RedTestTriagePolicy.cs",
+      "sha256": "0efbed9495789cd1e0c399d0dc23c1c5d65386557b6b92480d47922e58465f97"
+    },
+    {
+      "id": "S23",
+      "path": "orchestration-decisions/HoldScopePolicy.cs",
+      "sha256": "cce38e4c6890da7d8bb2178a265ecec12df75a2620cafac6978d8a577df7f9ca"
+    },
+    {
+      "id": "S24",
+      "path": "orchestration-decisions/TestQuarantineLifecyclePolicy.cs",
+      "sha256": "4b93868881c0a23054f0fe73d94535bb4cd650866d8455fb32f741e9ecb52a04"
+    },
+    {
+      "id": "S25",
+      "path": "orchestration-decisions/RedDevelopRepairPolicy.cs",
+      "sha256": "5e30c8c548a443c4a93f64e9a0d995679fbfc4c9ad1d506863714bec79f204cf"
+    },
+    {
+      "id": "S26",
+      "path": "backend/Features/Pipeline/PostMerge/PostMergeIncidentService.Triage.cs",
+      "sha256": "43d2f2e10038bd3bf1a1900a4d0f9cefb8b3a92dfa0815254b2d10699bdd8148"
+    },
+    {
+      "id": "S27",
+      "path": "backend/Features/Personas/LineGuardianStore.cs",
+      "sha256": "c8d49fc3e609842e0ad11d4f087b7cd0525e328e3a9636f9cdf6d288767ab630"
+    },
+    {
+      "id": "S28",
+      "path": "orchestration-decisions/LineGuardianPolicy.cs",
+      "sha256": "85c180f606d6d7e5ff786701269f173bceb38f472f94b88eb716ab5d97eb5621"
+    },
+    {
+      "id": "S29",
+      "path": "backend/Features/Pipeline/BatchGate/BatchGatePilotService.PublicationCoordinator.cs",
+      "sha256": "77d25cfde9724d3c0d6d03676f47ec6e731b2e832c8917b1dcfdf5de131530a6"
+    },
+    {
+      "id": "S30",
+      "path": "backend/Features/Pipeline/BatchGate/BatchGatePilotService.Settlement.cs",
+      "sha256": "b4325f36e8cc7d99f754d96c0b275d6c03e8733aeda9e0e37f386c3dd248f66b"
+    },
+    {
+      "id": "S31",
+      "path": ".agent-studio/project.yml",
+      "sha256": "5f57dcbcae9413365bef36bd5a28d715287f0356f045de92211d4e04dd0312bf"
+    },
+    {
+      "id": "S32",
+      "path": "backend/Features/Tasks/TaskTransitionService.cs",
+      "sha256": "dc623ecaa88221af5ff31f77095c0d186250fe6c269d5e849ba6c9c0a3eb469e"
+    },
+    {
+      "id": "S33",
+      "path": "backend/Features/Tasks/Acceptance/CompletionContractPolicy.cs",
+      "sha256": "a718bf443bffe74f4eb7eccb6b18d4b8b54836dc201f03b7bbb072c5de360eb1"
+    },
+    {
+      "id": "S34",
+      "path": "backend/Features/Pipeline/PostMerge/PostMergeModeService.cs",
+      "sha256": "feef8f81820aee2e7215e89955c6d7c91729ee65123e41d4bef0e644ed679e9b"
+    },
+    {
+      "id": "S35",
+      "path": "orchestration-decisions/GateQueueStallPolicy.cs",
+      "sha256": "d935f2e68091cc6b8ca909f98816fb6904cdb72d31e116854921d4be5293e1c4"
+    },
+    {
+      "id": "S36",
+      "path": "orchestration-decisions/GateEnvironmentRetryPolicy.cs",
+      "sha256": "157d697f399715c957e2aa0f667e25adfe8d02e0539dea8dc2abdad9d6bfef30"
+    },
+    {
+      "id": "S37",
+      "path": "orchestration-decisions/ReviewBudgetPolicy.cs",
+      "sha256": "4cc2884984d6d4282d423bf4fba9907c39c6c79ca4cb964b99a23791f763c013"
+    },
+    {
+      "id": "S38",
+      "path": "docs/system/domains/pipeline.md",
+      "sha256": "527535c9229a0cca0aed95a4a36903ac310581579d00d29f5298bfab81c69813"
+    },
+    {
+      "id": "S39",
+      "path": "docs/system/domains/review.md",
+      "sha256": "6eedcf07572004b7ba9ad763d716d9203de74785679c0900789d215133021e59"
+    },
+    {
+      "id": "S40",
+      "path": "docs/red-test-isolation/index.html",
+      "sha256": "796d659f37176b4dc38cacbc1bd5a9aff2a2ec035977fb4a18c85b19f7870434"
+    },
+    {
+      "id": "S41",
+      "path": "docs/operations/gates/index.html",
+      "sha256": "266eae50c5f7dc237ad0290e076c310c12d8274a7c38f47d33e3a3d853fafe2a"
+    },
+    {
+      "id": "S42",
+      "path": "runner/RemoteIntegrationDaemon.cs",
+      "sha256": "0d2f08661c6e007ecebd9d68307012180a24530c1d3fd4c5884fb44ec290542a"
+    },
+    {
+      "id": "S43",
+      "path": "contracts/TaskServer.Contracts/ReviewUnattributedTestFailurePolicy.cs",
+      "sha256": "4ed748956f914626f1cb00a6ea4cb21ea8fce3e6cd64c66ae7711f38536903f2"
+    },
+    {
+      "id": "S44",
+      "path": "runner/ReviewTestFailureAttribution.cs",
+      "sha256": "62a95b96bef95f7c883446719ebebdfad0b255b75104bb6cdbe073e8ac845bd1"
+    },
+    {
+      "id": "S45",
+      "path": "task-server/TaskServerGateStore.cs",
+      "sha256": "1c89a554d64dff8529e60d1bedebf95e8036186a54f9b23896832ba7b718627a"
+    },
+    {
+      "id": "S46",
+      "path": "backend/Features/Pipeline/IntegrationConflictRecovery.cs",
+      "sha256": "0c86be0e650a9aeecaca328416597ab91539e889ecf8334164c7fa10545ab791"
+    },
+    {
+      "id": "S47",
+      "path": "backend/Features/Pipeline/IntegrationAgentRoundService.cs",
+      "sha256": "fbaf07a468a27b8d1f3dbf7a478d132b1d23c292a057d39b2da1c3d49b77b63b"
+    },
+    {
+      "id": "S48",
+      "path": "backend/Features/Pipeline/BuildTestGateRunner.cs",
+      "sha256": "c9d02067914d7a37bb146b805beb105795c12f2a79955233fb6c7f1f1fce2f2a"
+    },
+    {
+      "id": "S49",
+      "path": "docs/system/contracts/orchestration-decisions.md",
+      "sha256": "d3b5d140d5c1cbc70a7937c71911034633885ebf8f913a9f2566f031f0643115"
+    },
+    {
+      "id": "S50",
+      "path": "docs/operations/research-deliverables/index.html",
+      "sha256": "15cf7f7fe93bc1cc2e89682711a146f8be27a676af38fde3e4536b6f6f1b2766"
+    },
+    {
+      "id": "S51",
+      "path": "docs/start/contribution-and-style-guide.html",
+      "sha256": "0d2b34ec978a471794a1351dac1ddb29eda18566db6ab96e6b45b9ac16b80982"
+    },
+    {
+      "id": "S52",
+      "path": "docs/start/README.md",
+      "sha256": "2912c65240fa7f1b72384eb36499a501acd853f34a5167e45578ff3bcb56a596"
+    },
+    {
+      "id": "S53",
+      "path": "backend/Features/Runner/CauseBreaker/CauseBreakerPolicy.cs",
+      "sha256": "2061cc6b82a3f156dc22e3d14a56e1c7020968ab023b452996b3ab3a8b5e5f18"
+    },
+    {
+      "id": "S54",
+      "path": "backend/Features/Tasks/Acceptance/AcceptanceReadinessService.cs",
+      "sha256": "6eed10dc398853c3756aba68a5fa55e4bd7857115f57adca64fb876cf5f0c968"
+    },
+    {
+      "id": "S55",
+      "path": "backend/Features/Runner/RemoteDeliveryFailure.cs",
+      "sha256": "f0e62e57857304717c223fc09086c204d5a44254729a84d29b4a176a95bddee7"
+    },
+    {
+      "id": "S56",
+      "path": "task-server/TaskServerReviewLoopStore.cs",
+      "sha256": "a41065d74e51dcc0c58d6fd44fea88d44774e996cca9a95c852e0f072c9b72d7"
+    },
+    {
+      "id": "S57",
+      "path": "backend/Features/Pipeline/PreMainTestGate.cs",
+      "sha256": "30e66ea367fba371f871a733427cf66458cd35f6593128c3125cb3d4564c5d19"
+    },
+    {
+      "id": "S58",
+      "path": "contracts/TaskServer.Contracts/TestEnvelope.cs",
+      "sha256": "2fa2731a97bab82efcf5a1c778b81fc956186a582e17f1f8679fcee7abddaccb"
+    }
+  ]
+}

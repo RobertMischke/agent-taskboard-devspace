@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "adding-coding-hosts",
+  "title": "Research: adding coding hosts to a Studio installation",
+  "summary": "Owner-controlled coding-role enrollment, canonical provider-account admission, physical-host budgets and measured placement, starting with the idle 24-core machine.",
+  "entrypoint": "index.html",
+  "status": "decision-pending",
+  "phase": "research-draft",
+  "pattern": "concept",
+  "updatedAt": "2026-11-27T07:09:41.748928Z",
+  "sourceTaskKeys": [
+    "AGT-4152"
+  ],
+  "implementationTasks": [
+    {
+      "id": "H0",
+      "title": "Record the two-host readiness and capacity baseline",
+      "dependsOn": [],
+      "section": "slices",
+      "decisionId": "Owner evidence; measurement plan",
+      "promptMarkdown": "# H0: Record the two-host readiness and capacity baseline\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nAdd one bounded export of existing per-role readiness, physical-parent mapping, effective quotas/capacity versions, account bindings, project pins, queue ages and per-phase timings. Use metadata only. Record which deployed profile owns each fact.\n\n## One-card boundary\nAn evidence export and matched baseline; no enrollment or scheduling change.\n\n## Acceptance\nThe export distinguishes supplied P1/P2 from newly captured observations; every reported role and container can be mapped without assuming a container is a physical host. Capture a matched low-concurrency build profile and queue baseline. No credentials or active-work mutations.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nOwner evidence; measurement plan.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Record the two-host readiness and capacity baseline"
+      }
+    },
+    {
+      "id": "H1",
+      "title": "Require owner step-up for coding-role authorization",
+      "dependsOn": [
+        "H0"
+      ],
+      "section": "slices",
+      "decisionId": "D1",
+      "promptMarkdown": "# H1: Require owner step-up for coding-role authorization\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nApply one shared owner and recent single-use second-factor check to coding-role join issuance and privilege addition. Reuse the existing passkey/TOTP and enrollment authorities; operators may inspect but cannot mint or upgrade the role. Bind the operation to installation, host and role.\n\n## One-card boundary\nAuthorization for role addition only; no new identity store or credential transport.\n\n## Acceptance\nOwner without step-up and operator with step-up are denied; valid owner can issue one role-bound expiring code. Replays, wrong installation and concurrent issuance retain the existing one-time behavior. Audit metadata contains no secret.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD1.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Require owner step-up for coding-role authorization"
+      }
+    },
+    {
+      "id": "H2",
+      "title": "Add a coding role to an already observed machine",
+      "dependsOn": [
+        "H1"
+      ],
+      "section": "slices",
+      "decisionId": "D2",
+      "promptMarkdown": "# H2: Add a coding role to an already observed machine\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nExtend the existing join/installer path for an existing physical machine. Create a distinct coding principal, home, state/work roots and generated role configuration under that machine. Reuse the existing supervision profile and preserve review/gate services. Resume by enrollment operation rather than minting a second identity.\n\n## One-card boundary\nExisting-machine role attachment; no new general package manager or scheduler.\n\n## Acceptance\nAn interrupted join resumes or exposes explicit recovery; repeat install cannot create duplicate coding daemons or change a review credential. The new role and existing children resolve to the same approved physical envelope. Wrong target identity stops installation.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD2.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Add a coding role to an already observed machine"
+      }
+    },
+    {
+      "id": "H3",
+      "title": "Project coding readiness into the host screen",
+      "dependsOn": [
+        "H2"
+      ],
+      "section": "slices",
+      "decisionId": "D2",
+      "promptMarkdown": "# H3: Project coding readiness into the host screen\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nCompose existing join, project Git setup, provider device-login and named-model proof into one readiness view for the selected coding runner. Show the smallest missing owner action and stale/unknown proofs. Reuse central UI components and existing Owner-only routes.\n\n## One-card boundary\nReadiness projection and action links; does not replace provider login or Git issuance adapters.\n\n## Acceptance\nAn Owner sees role-specific actions; an operator sees metadata only. A review-only proof never opens coding. Failed repository or provider proof keeps claims closed. Future UI implementation supplies relevant Playwright evidence and light/dark screenshots.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD2/D3.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Project coding readiness into the host screen"
+      }
+    },
+    {
+      "id": "H4",
+      "title": "Calibrate one coding canary on the 24-core machine",
+      "dependsOn": [
+        "H3"
+      ],
+      "section": "slices",
+      "decisionId": "D2",
+      "promptMarkdown": "# H4: Calibrate one coding canary on the 24-core machine\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nAfter owner authorization, run one existing eligible project through coding on B with explicit fixed gate/review reserves. Preserve containment policy. Compare one and then two sessions, while draining A to the proposed safe profile. Save per-phase timing, quota and result-ref evidence. No runtime changes are authorized by this research card itself.\n\n## One-card boundary\nOne project and two coding sessions on B; no fleet-wide policy activation.\n\n## Acceptance\nAt least twenty comparable builds per accepted profile; p90 at most four minutes, no sustained swap, no lost/duplicate lease or failed result publication, review/gate p90 within ten percent of matched baseline. If the executor/provider boundary cannot run securely, remain at readiness-blocked and record the dependency; do not weaken containment. Rollback closes new coding claims and drains.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD2/D5/D6.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Calibrate one coding canary on the 24-core machine"
+      }
+    },
+    {
+      "id": "H5",
+      "title": "Bind each role login to a canonical provider account",
+      "dependsOn": [
+        "H0"
+      ],
+      "section": "slices",
+      "decisionId": "D3",
+      "promptMarkdown": "# H5: Bind each role login to a canonical provider account\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nAdd a non-secret account-binding record joining host/role/provider, observed account digest, generation and confidence. Reuse quota identity and credential registry evidence. Require Owner confirmation for ambiguous aliases or unknown identity; retain conservative provider-wide grouping until resolved.\n\n## One-card boundary\nAccount identity metadata only; no quota policy or secret broker.\n\n## Acceptance\nTwo hosts on the same account join one quota window; credential refresh preserves account binding. Unknown identity cannot create a fresh per-host allowance. Two distinct confirmed accounts remain separate and no token/login file or raw account identity is returned.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD3.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Bind each role login to a canonical provider account"
+      }
+    },
+    {
+      "id": "H6",
+      "title": "Select quota by the bound account during admission",
+      "dependsOn": [
+        "H5"
+      ],
+      "section": "slices",
+      "decisionId": "D3",
+      "promptMarkdown": "# H6: Select quota by the bound account during admission\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nExtend the existing model-selection/admission request and quota lookup with the canonical account binding. Use that account snapshot and existing class reserves, pins and equivalence floors. Keep remote reads outside claim transactions; return a typed wait for unresolved or stale account evidence.\n\n## One-card boundary\nAccount-scoped admission and receipt, not token prediction or a new routing engine.\n\n## Acceptance\nExhausted shared account blocks coding on both hosts; a second eligible account is evaluated independently. Multiple snapshots cannot become unlimited capacity through a null provider-wide lookup. Hard pins and continuation constraints survive. No running call is interrupted.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD3.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Select quota by the bound account during admission"
+      }
+    },
+    {
+      "id": "H7",
+      "title": "Conserve weighted reservations across every physical-host role",
+      "dependsOn": [
+        "H0"
+      ],
+      "section": "slices",
+      "decisionId": "D2",
+      "promptMarkdown": "# H7: Conserve weighted reservations across every physical-host role\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nNormalize the existing enrollment/runtime/gate occupancy facts into one versioned physical-host reservation decision in the established pure decision boundary. Charge coding, review, post and claimed gates in half-core units, retain role caps and recognize active/process-unknown attempts. Include a fixed bridge-gate reserve until its adapter participates.\n\n## One-card boundary\nAuthority-side reservation accounting only; no host executor rewrite or new transition rules in adapters.\n\n## Acceptance\nConcurrent coding/review/gate claims cannot exceed the same physical CPU budget; two-core and six-core jobs consume different amounts. A stale allocation is refused, sibling container host IDs cannot spend the parent twice, and lowering a ceiling leaves active reservations intact.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD2/D6.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Conserve weighted reservations across every physical-host role"
+      }
+    },
+    {
+      "id": "H8",
+      "title": "Apply the shared reservation at host launch",
+      "dependsOn": [
+        "H7"
+      ],
+      "section": "slices",
+      "decisionId": "D2",
+      "promptMarkdown": "# H8: Apply the shared reservation at host launch\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nWire the authority reservation into existing role/container/cgroup launch enforcement and physical-host telemetry. Apply CPU/memory/process ceilings within the owner profile, acknowledge the exact version and retain already-admitted grants. Use static exclusion for an unconverted SSH gate.\n\n## One-card boundary\nGrant enforcement through existing adapters, not adaptive retuning or gate transport conversion.\n\n## Acceptance\nObserved live launch limits and summed reservations reconcile. Failed apply closes new claims with a reason. Restart inventory includes process-unknown work; release occurs after fenced terminal cleanup. Capture actual effective cgroup limits and throttling under coding plus review plus gate load.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD2/D6.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Apply the shared reservation at host launch"
+      }
+    },
+    {
+      "id": "H9",
+      "title": "Make coding-role drain and removal resumable",
+      "dependsOn": [
+        "H2"
+      ],
+      "section": "slices",
+      "decisionId": "D4",
+      "promptMarkdown": "# H9: Make coding-role drain and removal resumable\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nCompose the existing role drain, enrollment update and principal revocation into an Owner-controlled removal operation for a coding role. Preserve sibling review/gate roles. Track upstream credential retirement, provider sign-out where available and host file deletion as separate receipts using existing adapters.\n\n## One-card boundary\nOne-role lifecycle composition; no secure-wipe promise or new upstream credential issuer.\n\n## Acceptance\nGraceful removal waits for zero live/process-unknown attempts and durable results. Emergency removal fences immediately. Retry after each step is idempotent; unreachable host remains cleanup-pending. Operator can drain within delegated authority but cannot revoke sibling credentials or mint replacements.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD4.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Make coding-role drain and removal resumable"
+      }
+    },
+    {
+      "id": "H10",
+      "title": "Enable bounded warm-cache placement for a small cohort",
+      "dependsOn": [
+        "H6",
+        "H8"
+      ],
+      "section": "slices",
+      "decisionId": "D6",
+      "promptMarkdown": "# H10: Enable bounded warm-cache placement for a small cohort\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nUse existing shadow receipts to enable the placement canary for two enrolled hosts and one project cohort. Define freshness, validate hard requirement vocabulary and measure preference age from eligible queue entry. A warm host is preferred only while healthy and available; let cold eligible hosts claim after the bounded window.\n\n## One-card boundary\nOne placement cohort using the existing claim authority; no new scheduler or distributed writable cache.\n\n## Acceptance\nA stale, full or account-blocked warm host cannot hold a cold host indefinitely. A previously old card newly entering Ready receives the intended bounded policy. Pins and per-project concurrency remain authoritative. Explain every claim or refusal and compare shadow versus admitted placement.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD6.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Enable bounded warm-cache placement for a small cohort"
+      }
+    },
+    {
+      "id": "H11",
+      "title": "Prove one provider account across isolated execution homes",
+      "dependsOn": [
+        "H5"
+      ],
+      "section": "slices",
+      "decisionId": "D3",
+      "promptMarkdown": "# H11: Prove one provider account across isolated execution homes\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nFor one selected provider and owner-approved account, perform a bounded credential feasibility study using two isolated authorized host/attempt contexts and a third canary after refresh. Record generation changes, renewal/cancellation and supported delivery choices without exposing material. Choose independent native sessions, a supported short-lived adapter or separate accounts/API mode based on evidence.\n\n## One-card boundary\nOne-provider feasibility proof, not a universal OAuth proxy or shared login distribution service.\n\n## Acceptance\nCross-host refresh and revocation behavior is documented with safe receipts; no copied writable login home. If the provider cannot support fresh-container access under the chosen terms and interface, record that failure and keep container rollout closed. A second provider needs its own card and proof.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD3.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Prove one provider account across isolated execution homes"
+      }
+    },
+    {
+      "id": "H12",
+      "title": "Connect the proven provider adapter to the existing container executor",
+      "dependsOn": [
+        "H8",
+        "H11"
+      ],
+      "section": "slices",
+      "decisionId": "D3",
+      "promptMarkdown": "# H12: Connect the proven provider adapter to the existing container executor\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nFor the one provider proved in H11, connect its supported host-owned or short-lived delivery adapter to the existing contained coding executor. Keep repository read material separate from platform result-push material. Reuse exact-SHA checks, private attempt storage, lease fencing and credential cleanup; never mount a shared writable provider home.\n\n## One-card boundary\nOne-provider contained execution integration; no new container runtime, Git publisher or central provider vault.\n\n## Acceptance\nA real coding canary can authenticate, build and return a platform-published result. Lease loss/refresh/cancel produce no stale publication; secret material is absent from logs and result artifacts. Measure launch/cold-cache overhead against H4; missing capability keeps admission closed. One provider only.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD3.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Connect the proven provider adapter to the existing container executor"
+      }
+    },
+    {
+      "id": "H13",
+      "title": "Publish fleet calibration and controlled rollout verdict",
+      "dependsOn": [
+        "H4",
+        "H9",
+        "H10",
+        "H12"
+      ],
+      "section": "slices",
+      "decisionId": "D5",
+      "promptMarkdown": "# H13: Publish fleet calibration and controlled rollout verdict\n\nSource: Research Dossier AGT-4152, results/report.html, sections 3 to 9. Read AGENTS.md and the runner, pipeline and orchestration-decision domain contracts before implementation. Resolve all dependencies to delivered cards. Use recorded owner decisions; the Dossier defaults are working assumptions only. Preserve Task Server leases/fences, platform-owned Git and default per-project sequential execution. Owner authorization of identities/provider/repository credentials is a separate human boundary; an operator cannot substitute for it.\n\n## Deliver\nMeasure the four-session recommended profile, then optionally a six-session candidate, across matched project mixes and queue windows. Report build/preparation time, delivered cards, quota consumption, rework and review/gate backlog. Produce an owner-reviewable go/no-go receipt and bounded rollout/rollback settings.\n\n## One-card boundary\nCalibration and rollout evidence only; no automatic owner decision or broad architecture migration.\n\n## Acceptance\nUse the declared canary thresholds and report sample counts, p50/p90, cold versus warm and uncertainty. Reject gains that merely grow review/gate queues or consume the same account window faster. One failed profile does not trigger unbounded slot increases. Removal/restart drill leaves no duplicate or unowned attempt.\n\n## Verification\nRun meaningful focused checks appropriate to the implementation. For any UI change, include relevant Playwright coverage and light/dark evidence. For a live canary, obtain the already required owner authorization and provider budget before executing; preserve safe receipts and no secrets. Do not infer authorization from this research prompt. Record actual observations and limits.\n\n## Decisions\nD5/D6.\n",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "Publish fleet calibration and controlled rollout verdict"
+      }
+    }
+  ]
+}

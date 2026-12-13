@@ -1,0 +1,38 @@
+<section class="band alt" id="backend"><div class="wrap">
+<span class="ebene">Ebene 2 · Backend-Bereiche (K1)</span>
+<h2>Das Backend: 59 Bereiche in einem Projekt, 8 davon tragen 61 % der Zeilen</h2>
+<p>Ein <span class="wort" tabindex="0" data-tip="Ein Ordner unter backend/Features, dazu backend/Shared und backend/Host. So definiert in der Abhängigkeitskarte von AGT-4752.">Bereich</span> ist ein Ordner unter <code>backend/Features</code>, dazu <code>Shared</code> und <code>Host</code>. Alle 59 liegen im selben Projekt. Der Compiler erzwingt deshalb keine Richtung: jeder Bereich darf jeden anderen benutzen, und fast alle tun es.</p>
+
+<h3>Zeilen nach Gruppe (531.559 Zeilen)</h3>
+<div class="stk" role="img" aria-label="531.559 Zeilen: 324.676 in den 8 Kernbereichen des Zyklus, 24.966 in Shared und Host, 181.917 in den übrigen 49 Bereichen">
+<span style="flex:324.7;background:var(--kV)">8 Kernbereiche 324.676</span><span style="flex:25.0;background:var(--kS);color:#1a1a1a"></span><span style="flex:181.9;background:var(--kL)">49 übrige Bereiche 181.917</span>
+</div>
+<div class="legend"><span><i class="sw" style="background:var(--kV)"></i>Kern: Runner, Pipeline, Tasks, Git, Projects, Operator, Review, Tokens (zyklisch schon ab 10 verweisenden Dateien je Kante)</span><span><i class="sw" style="background:var(--kS)"></i>Shared und Host, 24.966</span><span><i class="sw" style="background:var(--kL)"></i>Übrige 49 Bereiche</span></div>
+
+<div>
+<h3>Wie fest der Zyklus ist</h3>
+<p>Eine Kante zählt, wenn mindestens so viele Dateien des einen Bereichs den anderen benutzen. Auch bei 30 Dateien je Kante bleiben Runner, Pipeline und Tasks ein Zyklus mit 240.384 Zeilen.</p>
+<div class="scroll"><table class="big">
+<thead><tr><th class="n">ab Dateien</th><th class="n">Bereiche im Zyklus</th><th class="n">Zeilen</th><th>Anteil am Backend</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="n">58</td><td class="n">515.039</td><td><div class="track"><i style="width:99.9%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">2</td><td class="n">48</td><td class="n">509.355</td><td><div class="track"><i style="width:98.8%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">3</td><td class="n">37</td><td class="n">498.650</td><td><div class="track"><i style="width:96.7%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">5</td><td class="n">20</td><td class="n">426.428</td><td><div class="track"><i style="width:82.7%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">10</td><td class="n">8</td><td class="n">315.193</td><td><div class="track"><i style="width:61.1%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">20</td><td class="n">4</td><td class="n">260.234</td><td><div class="track"><i style="width:50.5%;background:var(--kV)"></i></div></td></tr>
+<tr><td class="n">30</td><td class="n">3</td><td class="n">240.384</td><td><div class="track"><i style="width:46.6%;background:var(--kV)"></i></div></td></tr>
+</tbody></table></div>
+<p class="mute">Gemessen mit dem Compiler (Roslyn) auf <code>2bc014b29d</code> am 06.12., nachgeprüft am 08.12. auf <code>bd7222515b</code>: Bereiche um 2 % gewachsen, alle 36 Shared-Verweise noch da. Quelle: <code>docs/backend-cut-plan/data/cycles.json</code>.</p>
+</div>
+<div>
+<h3>Wer wen benutzt: die 13 größten Bereiche</h3>
+<p>Zeile benutzt Spalte, Zahl = verweisende Dateien. Je dunkler, desto enger. Orange umrandet: beide Richtungen mit mindestens 10 Dateien, also ein harter Zyklus.</p>
+{{MATRIX}}
+<p class="mute">Quelle: <code>edges.csv</code> der Abhängigkeitskarte. Shared wird von 925 Dateien benutzt; dass Shared 36-mal in Feature-Bereiche zeigt, steht in <a href="#f-O7">O7</a>. Bereiche benutzen Host (Spalte Host), obwohl Host sie zusammensetzt.</p>
+</div>
+
+<h3>Alle 59 Bereiche</h3>
+<p>Zeilen und Dateien der <code>.cs</code>-Dateien auf <code>cb5f239d3a</code>; Rolle, Ein- und Ausgänge sowie Karten der letzten vier Wochen aus der Abhängigkeitskarte (06.12.). „Eingehend“ = Dateien anderer Bereiche, die diesen benutzen. Klick auf eine Zeile wählt sie für den Chat.</p>
+{{AREAS}}
+</div></section>

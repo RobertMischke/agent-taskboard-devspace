@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weniger und schneller bauen: Umbau des Backends</title>
+<style>
+/* VOICE: nüchtern und einfach; kurze Sätze, ein Gedanke pro Satz
+   IDEA: ein Arbeitsblatt, auf dem man Stellen anklickt und als Bezug in den Chat mitnimmt
+   PICTURE: ein Hauptbild, das den Mechanismus zeigt (vorher/nachher, Fluss, Schichten)
+   COLOUR and TYPE: ruhiges Royal-Blau als Kopfband, dunkle Schrift, wenige bunte Punkte; Systemschrift
+   LAYOUT: Kopfband, Kernaussage, Hauptbild, Abschnitte mit anklickbaren Kästen, Auswahlleiste unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1220);--ink:light-dark(#111827,#e7eaf3);--mute:light-dark(#4b5563,#a4adc0);
+--line:light-dark(#d8dde8,#2a3248);--soft:light-dark(#f2f4f9,#161c2d);
+--blue:light-dark(#2c50d0,#8aa2ff);--teal:light-dark(#0e7c7e,#4fd1c5);--orange:light-dark(#b8560f,#ffa55c);
+--red:light-dark(#c02c48,#ff8095);--green:light-dark(#2b8a3e,#6fdc83);--grey:light-dark(#8a93a5,#7d8699);
+--band:#2c50d0;--sel:light-dark(#2c50d0,#9fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:150px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+header.kopf{background:var(--band);color:#fff}
+.kopf h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:750;text-wrap:balance}
+.kopf p{margin:0;max-width:68ch;font-size:18px}
+.kopf .meta{margin-top:16px;font-size:14px;opacity:.85}
+.kern{font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:650;max-width:62ch;margin:0}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.inhalt a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav.inhalt a:hover{border-color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+a{color:var(--blue)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.karten,ol.ablauf,dl.begriffe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.karte{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.karte p,.karte dd{margin:0 0 6px}.karte p:last-child{margin-bottom:0}
+.karte h3,.karte dt,.entscheidung h3{padding-right:52px}
+.karte dt{font-weight:700}
+[data-ref]{position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.karte[data-ref]:hover,.entscheidung:hover{border-color:var(--sel)}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ref{position:absolute;top:12px;right:12px;font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.zahl{display:block;font-size:30px;font-weight:750;line-height:1.1;margin:4px 0}
+.klein{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gut{color:var(--green)}.weg{color:var(--grey)}.pruefen{color:var(--orange)}.wichtig{color:var(--red)}
+.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}.c-red{background:var(--red)}.c-orange{background:var(--orange)}.c-grey{background:var(--grey)}.c-green{background:var(--green)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;font-weight:400}
+figure.bild{margin:0}
+.bild .scroll{overflow-x:auto;padding-bottom:4px}
+.bild svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+.bild figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:70ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .r{font:600 11px ui-monospace,Consolas,monospace;fill:var(--mute)}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+svg .flaeche{fill:var(--soft);stroke:var(--line)}
+svg .gruppe{fill:none;stroke:var(--mute);stroke-dasharray:5 5}
+svg .pfeil{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .f-blue{fill:var(--blue)}svg .f-teal{fill:var(--teal)}svg .f-red{fill:var(--red)}svg .f-orange{fill:var(--orange)}svg .f-grey{fill:var(--grey)}svg .f-green{fill:var(--green)}
+svg g[data-ref]:hover .box,svg g.sel .box{stroke:var(--sel);stroke-width:3}
+svg g.sel{box-shadow:none}
+.entscheidung{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.entscheidung p{margin:0 0 6px}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.8;margin-left:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr[data-ref]:hover td{background:var(--soft)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute);white-space:nowrap}
+footer{color:var(--mute);font-size:14px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:120px}
+@media(max-width:600px){body{padding-bottom:210px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.auswahl textarea{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/bauen-umbau-und-cache.html">
+<header class="kopf band"><div class="wrap">
+<h1>Weniger und schneller bauen: Umbau des Backends</h1>
+<p>Wie AGT heute gebaut wird, warum das teuer ist, und wie Aufteilen, Cache und schnelleres Linting helfen.</p>
+<p class="meta">Stand: 06.12.2026, 23 Uhr · Quelle: develop 2bc014b29d (06.12. 19:57 UTC), Prüfläufe 29.11.–06.12. aus den Kartenordnern auf runner-01, Prozessliste runner-01 06.12. 22:50</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Eine typische Karte übersetzt rund eine Million Zeilen C# neu, weil Backend und Backend-Tests je ein einziges Projekt sind. Die Tests lassen sich teilen, ohne den Produktcode anzufassen. Das Backend selbst braucht mehr Arbeit, denn 16 seiner Bereiche verweisen im Kreis aufeinander.</p>
+<nav class="inhalt" aria-label="Abschnitte"><a href="#bild">Überblick</a><a href="#bestand">Bestand</a><a href="#compiler">Compiler-Fund</a><a href="#umbau">Umbau</a><a href="#cache">Cache</a><a href="#doppelt">Doppelt bauen</a><a href="#linting">Linting</a><a href="#andere">Andere</a><a href="#entscheidungen">Entscheidungen</a><a href="#begriffe">Begriffe</a><a href="#quellen">Quellen</a></nav>
+</div></section>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Was eine Änderung neu übersetzt</h2>
+<p class="lead">Die Balken zeigen, wie viele Zeilen C# der Compiler nach einer Änderung neu übersetzen muss: heute, nach dem Teilen der Tests und nach dem Abtrennen eines Bereichs.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 330" role="img" aria-label="Heute übersetzt eine Änderung in Backend und Tests 966.000 Zeilen. Nach dem Teilen der Tests sind es rund 570.000. Nach dem Abtrennen eines losen Bereichs wie Personas rund 22.000.">
+<g data-ref="A1" data-title="Heute: Backend und Tests ändern sich">
+<text class="t" x="20" y="28">Heute: Änderung in Backend und Tests</text>
+<rect class="f-blue" x="20" y="38" width="447" height="36" rx="4"/>
+<rect class="f-orange" x="469" y="38" width="393" height="36" rx="4"/>
+<text class="t" x="872" y="62">966.000</text>
+<text class="s" x="20" y="94">Backend 514.000</text>
+<text class="s" x="469" y="94">Backend-Tests 452.000</text>
+</g>
+<g data-ref="A2" data-title="Nach S1: Tests geteilt">
+<text class="t" x="20" y="134">Nach S1: Tests geteilt, Änderung im Runner-Bereich</text>
+<rect class="f-blue" x="20" y="144" width="447" height="36" rx="4"/>
+<rect class="f-orange" x="469" y="144" width="49" height="36" rx="4"/>
+<text class="t" x="528" y="168">rund 570.000</text>
+<text class="s" x="20" y="200">Backend 514.000</text>
+<text class="s" x="469" y="200">Runner-Tests 56.000</text>
+</g>
+<g data-ref="A3" data-title="Nach S3: loser Bereich abgetrennt">
+<text class="t" x="20" y="240">Nach S3: Änderung im abgetrennten Bereich Personas</text>
+<rect class="f-blue" x="20" y="250" width="10" height="36" rx="3"/>
+<rect class="f-orange" x="32" y="250" width="5" height="36" rx="2"/>
+<rect class="f-grey" x="39" y="250" width="5" height="36" rx="2"/>
+<text class="t" x="54" y="274">rund 22.000</text>
+<text class="s" x="20" y="306">Personas 11.600, Personas-Tests 5.500, Host 5.200</text>
+</g>
+</svg></div>
+<figcaption>Blau ist Produktcode, orange sind Tests, grau ist der Host, der alle Bereiche verdrahtet. Ein Balken von 840 Punkten entspricht 966.000 Zeilen. Zeilen sind eine Näherung für die Arbeit des Compilers. Eine Karte ändert meist Code und Tests zusammen. Ändern sich nur Methodenrümpfe, übersetzt MSBuild die abhängigen Projekte heute schon nicht neu (<span class="wort" tabindex="0" data-tip="Eine schlanke Fassung einer DLL, die nur die Schnittstellen enthält. Ändert sie sich nicht, übersetzt MSBuild abhängige Projekte nicht neu.">Referenz-Assembly</span>). Die Zahlen von S1 und S3 sind Schätzungen aus der Größe der Bereiche, nicht gemessen.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="bestand"><div class="wrap">
+<h2>Bestand</h2>
+<p class="lead">Was heute ist. Zahlen aus develop vom 06.12. und aus den Prüfläufen vom 29.11. bis 06.12.</p>
+<div class="karten">
+<article class="karte" data-ref="B1"><h3><span class="punkt c-blue"></span>Größe</h3><span class="zahl">1,3 Mio.</span><p>Zeilen C# in rund 25 Projekten. Dazu kommen rund 0,4 Mio. Zeilen im Frontend (TypeScript, HTML, SCSS, Stand 27.11.).</p><p class="klein">Ort: <code>agent-taskboard.sln</code>, <code>frontend/src</code></p></article>
+<article class="karte" data-ref="B2"><h3><span class="punkt c-red"></span>Zuschnitt</h3><span class="zahl">74 %</span><p>des C#-Codes stecken in zwei <span class="wort" tabindex="0" data-tip="Eine .csproj-Datei. Der Compiler übersetzt ein Projekt immer ganz.">Projekten</span>: Backend mit 514.000 Zeilen und Backend-Tests mit 452.000 Zeilen.</p><p class="klein">Ort: <code>backend/OrchestratorApi.csproj</code>, <code>backend.Tests/OrchestratorApi.Tests.csproj</code></p></article>
+<article class="karte" data-ref="B3"><h3><span class="punkt c-orange"></span>Wachstum</h3><span class="zahl">+161.000</span><p>Zeilen C# netto vom 27.11. bis 06.12. Davon entfallen 110.000 auf Backend und Backend-Tests. Ohne Umbau wächst die Bauzeit mit.</p><p class="klein">Quelle: <code>git diff --shortstat 4468e612b6 2bc014b29d</code></p></article>
+<article class="karte" data-ref="B4"><h3><span class="punkt c-blue"></span>Häufigkeit</h3><span class="zahl">59 %</span><p>der Commits auf develop seit 29.11. ändern das Backend: 179 von 302. Jede dieser Änderungen trifft das große Projekt.</p><p class="klein">Quelle: <code>git log --first-parent origin/develop</code></p></article>
+<article class="karte" data-ref="B5"><h3><span class="punkt c-orange"></span>Bauzeit</h3><span class="zahl">10 min</span><p>Median für einen erfolgreichen Build der ganzen Lösung in einem Coding-Lauf. Der erste Build einer Karte dauert so lange wie jeder weitere (83 und 462 Läufe). Inkrementelles Bauen bringt heute also nichts. KORI baut dieselbe Lösung mit 2 Kernen in 3,4 min.</p><p class="klein">1.522 Builds in 323 Karten, 409 Stunden in 7 Tagen</p></article>
+<article class="karte" data-ref="B6"><h3><span class="punkt c-grey"></span>Tests ohne Ordnung nach Bereichen</h3><span class="zahl">437.000</span><p>der 452.000 Zeilen Backend-Tests liegen direkt im Wurzelordner, nicht nach Bereichen sortiert. 897 von 1.466 Testdateien (61 %) nutzen überwiegend einen Bereich.</p><p class="klein">Näherung über Typnamen, siehe Quellen</p></article>
+<article class="karte" data-ref="B7"><h3><span class="punkt c-red"></span>Testprojekte hängen über Kreuz</h3><span class="zahl">689</span><p>Testdateien in Runner-Tests (262) und Task-Server-Tests (427) nutzen Typen des Backends. Die Backend-Tests verweisen auf fast alle anderen Projekte. Deshalb übersetzt eine Änderung im Runner auch die Backend-Tests neu.</p><p class="klein">Ort: <code>ProjectReference</code> in den Testprojekten</p></article>
+</div>
+</div></section>
+
+<section class="band" id="compiler"><div class="wrap">
+<h2>Fund: ein Compiler für alle Coding-Läufe</h2>
+<p class="lead">Beim Messen aufgefallen. Er erklärt vermutlich einen Teil der langen Bauzeiten auf runner-01.</p>
+<div class="karten">
+<article class="karte" data-ref="C1"><h3><span class="punkt c-red"></span>Geteilter Compiler-Server</h3><span class="zahl">1,6 Kerne</span><p>Auf runner-01 übersetzt ein einziger <span class="wort" tabindex="0" data-tip="VBCSCompiler: ein Hintergrundprozess, der den C#-Compiler warm hält. Alle Builds desselben Benutzers mit demselben Temp-Ordner teilen ihn.">Compiler-Server</span> für alle Coding-Läufe. Er steckt in der <span class="wort" tabindex="0" data-tip="cgroup: Linux begrenzt damit, wie viel CPU eine Gruppe von Prozessen bekommt. Jeder Lauf hat eine eigene mit 1,6 Kernen.">CPU-Grenze</span> des Laufs, der ihn gestartet hat: 1,6 Kerne.</p><p>Dieser Lauf wurde in 1.759 von 11.030 Messintervallen gebremst (16 %). Endet er, endet auch der Compiler-Server der anderen.</p><p class="klein">Review-Läufe haben je einen eigenen Temp-Ordner und damit eigene Compiler-Server. Wie viel Bauzeit das kostet, ist nicht gemessen.</p><span class="pill wichtig">Karte AGT-4745, vorn in Ready</span></article>
+</div>
+</div></section>
+
+<section class="band alt" id="umbau"><div class="wrap">
+<h2>Umbau in Schritten</h2>
+<p class="lead">Das Bild zeigt den Kern des Backends. Fünf der 16 Bereiche, die im Kreis aufeinander verweisen.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 420" role="img" aria-label="Runner, Pipeline, Tasks, Git und Shared verweisen gegenseitig aufeinander. Runner nutzt Pipeline in 239 Dateien, Pipeline nutzt Runner in 147. Shared nutzt Runner, Pipeline, Tasks und Git, obwohl Shared von niemandem abhängen sollte.">
+<line class="pfeil" x1="240" y1="62" x2="720" y2="62"/><text class="s" x="480" y="50" text-anchor="middle">239 ⇄ 147</text>
+<line class="pfeil" x1="140" y1="94" x2="140" y2="320"/><text class="s" x="128" y="212" text-anchor="end">94 ⇄ 85</text>
+<line class="pfeil" x1="820" y1="94" x2="820" y2="320"/><text class="s" x="832" y="212">73 ⇄ 24</text>
+<line class="pfeil" x1="240" y1="352" x2="720" y2="352"/><text class="s" x="480" y="378" text-anchor="middle">52 ⇄ 20</text>
+<line class="pfeil" x1="240" y1="94" x2="380" y2="180"/><text class="s" x="318" y="118">142 ⇄ 28</text>
+<line class="pfeil" x1="720" y1="94" x2="580" y2="180"/><text class="s" x="642" y="118" text-anchor="end">143 ⇄ 23</text>
+<line class="pfeil" x1="240" y1="320" x2="380" y2="239"/><text class="s" x="318" y="306">149 ⇄ 12</text>
+<line class="pfeil" x1="720" y1="320" x2="580" y2="239"/><text class="s" x="642" y="306" text-anchor="end">21 ⇄ 12</text>
+<g data-ref="N1" data-title="Runner"><rect class="box" x="40" y="30" width="200" height="64" rx="10"/><circle class="f-blue" cx="60" cy="54" r="5"/><text class="t" x="74" y="59">Runner</text><text class="r" x="228" y="48" text-anchor="end">N1</text><text class="s" x="56" y="82">97.000 Zeilen</text></g>
+<g data-ref="N2" data-title="Pipeline"><rect class="box" x="720" y="30" width="200" height="64" rx="10"/><circle class="f-blue" cx="740" cy="54" r="5"/><text class="t" x="754" y="59">Pipeline</text><text class="r" x="908" y="48" text-anchor="end">N2</text><text class="s" x="736" y="82">82.000 Zeilen</text></g>
+<g data-ref="N3" data-title="Tasks"><rect class="box" x="40" y="320" width="200" height="64" rx="10"/><circle class="f-blue" cx="60" cy="344" r="5"/><text class="t" x="74" y="349">Tasks</text><text class="r" x="228" y="338" text-anchor="end">N3</text><text class="s" x="56" y="372">61.000 Zeilen</text></g>
+<g data-ref="N4" data-title="Git"><rect class="box" x="720" y="320" width="200" height="64" rx="10"/><circle class="f-blue" cx="740" cy="344" r="5"/><text class="t" x="754" y="349">Git</text><text class="r" x="908" y="338" text-anchor="end">N4</text><text class="s" x="736" y="372">29.000 Zeilen</text></g>
+<g data-ref="N5" data-title="Shared"><rect class="box" x="380" y="175" width="200" height="64" rx="10"/><circle class="f-red" cx="400" cy="199" r="5"/><text class="t" x="414" y="204">Shared</text><text class="r" x="568" y="193" text-anchor="end">N5</text><text class="s" x="396" y="227">18.000 Zeilen</text></g>
+</svg></div>
+<figcaption>Jede Linie trägt zwei Zahlen. Die erste zählt die Dateien des linken oder oberen Bereichs, die den anderen nutzen. Die zweite zählt die Gegenrichtung. Bei Shared steht zuerst der Bereich, dann Shared. Rot markiert Shared: Gemeinsamer Code sollte von keinem Bereich abhängen, nutzt aber Runner, Pipeline, Tasks und Git. Nicht gezeichnet ist Pipeline ⇄ Tasks mit 89 und 73 Dateien. Die Zahlen sind eine Näherung über Typnamen, nicht über den Compiler.</figcaption></figure>
+
+<ol class="ablauf" style="margin-top:22px">
+<li class="karte" data-ref="S1"><h3>Backend-Tests teilen</h3><p>Die 452.000 Zeilen Tests ziehen in etwa acht Testprojekte nach Bereich: Pipeline (83.000), Runner (56.000), Tasks (36.000), Security (27.000), Cli und Git (40.000), Übergreifendes und Shared (88.000), Rest. Architektur- und Guard-Tests bekommen ein eigenes kleines Projekt.</p><p>Der Produktcode bleibt unverändert. Gemeinsame Test-Helfer ziehen nach <code>testsupport</code>.</p><p class="klein">Ergebnis: Eine Teständerung übersetzt einen Testteil statt 452.000 Zeilen (Bild A2). Guards laufen ohne die großen Testassemblies.</p><span class="pill gut">zuerst · Aufwand mittel</span></li>
+<li class="karte" data-ref="S2"><h3>Fremde Testprojekte lösen</h3><p>Die 689 Dateien in Runner-Tests und Task-Server-Tests, die Backend-Typen nutzen, ziehen in die Backend-Testprojekte oder nutzen nur noch die Contracts.</p><p class="klein">Ergebnis: Eine Änderung im Runner übersetzt keine Backend-Tests mehr, eine im Backend keine Runner-Tests.</p><span class="pill gut">Aufwand mittel</span></li>
+<li class="karte" data-ref="S3"><h3>Lose Bereiche abtrennen</h3><p>41 Bereiche mit zusammen 91.000 Zeilen hängen nur schwach am Kern, zum Beispiel Personas (11.600), Drift (7.100), Watcher (5.700) und Supervisor (4.000). Jeder wird ein eigenes Projekt.</p><p class="klein">Ergebnis: Eine Änderung dort übersetzt nur noch das kleine Projekt (Bild A3).</p><span class="pill gut">Aufwand klein je Bereich</span></li>
+<li class="karte" data-ref="S4"><h3>Kern entwirren</h3><p>16 Bereiche mit 423.000 Zeilen verweisen im Kreis aufeinander. Zuerst kommt die falsche Richtung weg: Shared nutzt Bereiche. Danach folgt das stärkste Paar, Runner und Pipeline. Schnittstellen ziehen dafür in ein kleines Vertragsprojekt.</p><p class="klein">Vorher misst eine Konzeptkarte das genaue Abhängigkeitsnetz mit dem Compiler statt über Typnamen.</p><span class="pill pruefen">Aufwand groß, über Wochen</span></li>
+<li class="karte" data-ref="S5"><h3>Cache einschalten</h3><p>Ab S1 wirkt ein warmer Arbeitsplatz je Slot (K1), ab S3 ein Bau-Cache je Projekt (K3). Das Ergebnis je Code-Stand (K2) wirkt sofort und braucht den Umbau nicht.</p><p class="klein">Siehe Abschnitt Cache.</p><span class="pill gut">parallel möglich</span></li>
+</ol>
+<p class="klein" style="margin-top:16px">Mehrere Agenten arbeiten parallel im selben Code. Verschiebe-Karten laufen deshalb nacheinander, je Bereich eine Karte. Andere Karten im selben Bereich warten so lange, damit keine Merge-Konflikte entstehen.</p>
+</div></section>
+
+<section class="band" id="cache"><div class="wrap">
+<h2>Cache</h2>
+<p class="lead">MSBuild übersetzt nur, was sich geändert hat. Das wirkt nur, wenn die alten Ergebnisse noch da sind. Eine frische Kopie je Karte hat keine. Es gibt drei Arten von Cache.</p>
+<div class="karten">
+<article class="karte" data-ref="K1"><h3><span class="punkt c-teal"></span>Warmer Arbeitsplatz je Slot</h3><p>Jeder Coding-Platz behält ein festes Verzeichnis mit seinen Bau-Ergebnissen. Eine neue Karte wechselt dort mit Git den Stand, statt neu auszuchecken. Git fasst nur Dateien an, die sich unterscheiden, und MSBuild übersetzt nur deren Projekte.</p><p>Fertig vorhanden: Das ist MSBuild selbst. CI-Systeme mit festen Build-Rechnern arbeiten so.</p><p class="klein">Haken: Der Pfad muss gleich bleiben, weil die obj-Dateien absolute Pfade enthalten. Zeitstempel künstlich zu setzen ist unsicher. Nach einem unerklärlichen Fehler wird einmal sauber neu gebaut. Lohnt sich erst nach S1, weil heute fast jede Änderung die zwei großen Projekte trifft.</p></article>
+<article class="karte" data-ref="K2"><h3><span class="punkt c-green"></span>Ergebnis je Code-Stand</h3><p>Der Schlüssel ist der <span class="wort" tabindex="0" data-tip="Git berechnet aus allen Dateien eines Stands einen Hash. Gleicher Hash heißt: Jede Datei ist gleich.">Tree-Hash</span> plus Name der Prüfung plus SDK-Version. War genau dieser Stand schon grün, übernimmt die nächste Stufe das Ergebnis und baut nicht.</p><p>Fertig vorhanden: CI-Systeme überspringen schon geprüfte Commits, Merge-Queues prüfen den einzuspielenden Stand genau einmal. Bei uns bindet der Pilot für Prüfungen auf KORI Ergebnisse schon an einen Fingerabdruck.</p><p class="klein">Wirkt sofort, ohne Umbau. Beantwortet „derselbe Stand wird mehrfach gebaut“.</p></article>
+<article class="karte" data-ref="K3"><h3><span class="punkt c-blue"></span>Bau-Cache je Projekt</h3><p>Je Projekt wird ein Hash über alle Eingaben gebildet: Quellen, Verweise, Einstellungen. Gibt es dazu schon Ausgaben, kopiert MSBuild sie, statt zu übersetzen. Das gilt über Kopien und Rechner hinweg.</p><p>Fertig vorhanden: MSBuildCache von Microsoft, noch Vorabversion, Speicher lokal oder in Azure. Größer ist BuildXL. Bazel und Buck2 wären ein neues Bausystem, für diese Lösung unrealistisch.</p><p class="klein">Lohnt sich erst nach S3. Heute ändert sich das große Projekt fast immer, der Cache träfe selten.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="doppelt"><div class="wrap">
+<h2>Derselbe Stand wird mehrfach gebaut</h2>
+<p class="lead">Ein Code-Stand X durchläuft drei Stationen. Heute baut jede ihn selbst. Mit dem Ergebnis je Code-Stand (K2) baut ihn nur die erste.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 250" role="img" aria-label="Heute bauen Agent, Review und Integration den Stand X je selbst. Mit Ergebnis je Code-Stand baut ihn nur der Agent oder die Fertig-Prüfung, Review und Integration übernehmen das Ergebnis.">
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g data-ref="D1" data-title="Heute: dreimal bauen">
+<text class="t" x="20" y="26">Heute</text>
+<rect class="box" x="20" y="38" width="260" height="70" rx="10"/><circle class="f-orange" cx="40" cy="62" r="5"/><text class="t" x="54" y="67">Agent</text><text class="s" x="34" y="94">baut X, oft mehrmals</text>
+<line class="pfeil" x1="282" y1="73" x2="346" y2="73" marker-end="url(#spitze)"/>
+<rect class="box" x="350" y="38" width="260" height="70" rx="10"/><circle class="f-orange" cx="370" cy="62" r="5"/><text class="t" x="384" y="67">Review auf KORI</text><text class="s" x="364" y="94">baut X neu: 7,5 + 7,1 min</text>
+<line class="pfeil" x1="612" y1="73" x2="676" y2="73" marker-end="url(#spitze)"/>
+<rect class="box" x="680" y="38" width="260" height="70" rx="10"/><circle class="f-orange" cx="700" cy="62" r="5"/><text class="t" x="714" y="67">Integration</text><text class="s" x="694" y="94">baut X plus develop: 7 min</text>
+</g>
+<g data-ref="D2" data-title="Mit Ergebnis je Code-Stand">
+<text class="t" x="20" y="152">Mit Ergebnis je Code-Stand (K2)</text>
+<rect class="box" x="20" y="164" width="260" height="70" rx="10"/><circle class="f-green" cx="40" cy="188" r="5"/><text class="t" x="54" y="193">Fertig-Prüfung</text><text class="s" x="34" y="220">baut X einmal</text>
+<line class="pfeil" x1="282" y1="199" x2="346" y2="199" marker-end="url(#spitze)"/>
+<rect class="box" x="350" y="164" width="260" height="70" rx="10"/><circle class="f-green" cx="370" cy="188" r="5"/><text class="t" x="384" y="193">Review</text><text class="s" x="364" y="220">übernimmt, prüft mit Modell</text>
+<line class="pfeil" x1="612" y1="199" x2="676" y2="199" marker-end="url(#spitze)"/>
+<rect class="box" x="680" y="164" width="260" height="70" rx="10"/><circle class="f-green" cx="700" cy="188" r="5"/><text class="t" x="714" y="193">Integration</text><text class="s" x="694" y="220">übernimmt, wenn develop gleich</text>
+</g>
+</svg></div>
+<figcaption>Orange heißt: Diese Station baut selbst. Grün heißt: Sie baut einmal oder übernimmt ein vorhandenes Ergebnis. In 7 Tagen liefen 1.000 Reviews und 332 Integrationsprüfungen. Wie oft der letzte Build des Agenten genau den Stand traf, den das Review prüft, ist nicht gemessen. AGT-4740 zählt künftig die Builds je Karte und Stufe.</figcaption></figure>
+</div></section>
+
+<section class="band" id="linting"><div class="wrap">
+<h2>Linting</h2>
+<p class="lead">Gelintet wird im Angular-Frontend. In .NET gibt es keinen eigenen Linter. Dort laufen Analyzer im Compiler und die „guards“ als Tests.</p>
+<div class="karten">
+<article class="karte" data-ref="L1"><h3><span class="punkt c-orange"></span>Angular: eine lange Kette</h3><span class="zahl">166 h</span><p>in 7 Tagen, 778 Läufe, Median 10,5 min, 179 Zeitabbrüche. <code>npm run lint</code> startet nacheinander:</p><p>ESLint über rund 2.640 Dateien (1.297 TypeScript, 755 Specs, 589 HTML-Vorlagen) mit den Angular-Regeln, Stylelint über alle SCSS-Dateien, sieben Node-Prüfungen und Testsuiten, dann ESLint und Stylelint noch einmal für die UI-Bibliothek.</p><p class="klein">Die Node-Testsuiten brauchten in einem Lauf am 06.12. zusammen 37 s. Der Rest geht vermutlich an ESLint und Stylelint (nicht einzeln gemessen). ESLint nutzt keine Typinformation.</p></article>
+<article class="karte" data-ref="L2"><h3><span class="punkt c-blue"></span>.NET: Analyzer und Guards</h3><span class="zahl">72 h</span><p>„guards“ in 7 Tagen, 474 Läufe, Median 8,4 min. Das sind Architektur- und Guard-Tests, die über <code>dotnet test</code> in vier Testprojekten laufen.</p><p><span class="wort" tabindex="0" data-tip="Zusatzregeln, die der C#-Compiler beim Übersetzen prüft. Sie kosten Bauzeit, sind aber kein eigener Lauf.">Analyzer</span> laufen beim Build mit: die eingebauten .NET-Analyzer und der eigene SilentCatchAnalyzer. Code-Style im Build ist aus.</p><p class="klein">Die Guard-Zeit geht vermutlich an Start und Laden der großen Testassemblies, nicht an die Prüfungen. S1 gibt den Guards ein eigenes kleines Projekt.</p></article>
+<article class="karte" data-ref="L3"><h3><span class="punkt c-teal"></span>Schnellerer Linter: Oxlint</h3><p>Oxlint (Projekt oxc, in Rust geschrieben) bringt über 650 Regeln mit, darunter die allgemeinen ESLint- und typescript-eslint-Regeln. Angular-Vorlagen (.html) kann es noch nicht prüfen, dafür bleibt ESLint.</p><p>Das Plugin eslint-plugin-oxlint schaltet in ESLint ab, was Oxlint schon prüft. Der Ablauf heißt dann <code>oxlint &amp;&amp; eslint</code>.</p><p class="klein">Angular-Regeln für TypeScript über JS-Plugins in Oxlint sind im Alpha-Stadium (März 2026). Den Zeitgewinn für unsere Dateien misst erst eine Karte.</p></article>
+<article class="karte" data-ref="L4"><h3><span class="punkt c-green"></span>Schneller ohne neues Werkzeug</h3><p>Während der Arbeit prüft der Agent nur geänderte Dateien. ESLint und Stylelint laufen mit Cache (<code>--cache</code>), dann prüfen sie unveränderte Dateien nicht erneut. Die Node-Testsuiten ziehen aus „lint“ zu den Tests um, denn sie sind Tests und keine Lint-Regeln.</p><p class="klein">Die volle Kette läuft einmal bei der Fertig-Prüfung.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="andere"><div class="wrap">
+<h2>Wie andere das machen</h2>
+<table class="stack"><thead><tr><th>ID</th><th>Wer</th><th>Wie</th><th>Bezug</th></tr></thead><tbody>
+<tr data-ref="R1" data-title="Teams aus Menschen"><td class="id">R1</td><td>Teams aus Menschen</td><td>Der Editor übersetzt inkrementell in Sekunden. Die volle Prüfung läuft einmal je Pull Request in der CI.</td><td>Unsere Agenten bauen die ganze Lösung im Median 4-mal je Karte, in frischer Kopie.</td></tr>
+<tr data-ref="R2" data-title="Google und Meta"><td class="id">R2</td><td>Google, Meta</td><td>Bazel und Buck2 bauen viele kleine Einheiten. Ein gemeinsamer Cache liefert jede unveränderte Einheit einmal für alle, getestet wird nur Betroffenes.</td><td>Vorbild für S1 bis S5 und K3</td></tr>
+<tr data-ref="R3" data-title=".NET bei Microsoft"><td class="id">R3</td><td>.NET bei Microsoft</td><td>MSBuildCache als Projekt-Cache für MSBuild, BuildXL für sehr große Builds.</td><td>K3</td></tr>
+<tr data-ref="R4" data-title="Merge-Queue"><td class="id">R4</td><td>GitHub Merge-Queue</td><td>Sie prüft den Stand, der eingespielt wird, zusammen mit den Änderungen davor. Fällt einer durch, wird ohne ihn neu gebaut.</td><td>Integration und K2</td></tr>
+<tr data-ref="R5" data-title="Frontend-Teams"><td class="id">R5</td><td>Frontend-Teams</td><td>Oxlint läuft vor ESLint. ESLint prüft nur noch, was Oxlint nicht kann.</td><td>L3</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen</h2>
+<div class="entscheidung" data-ref="E1" data-title="Womit beginnt der Umbau?"><h3>Womit beginnt der Umbau?</h3><p>Das Teilen der Tests ändert keinen Produktcode und wirkt sofort auf jede Karte, die Tests ändert. Der Kern braucht vorher eine genaue Messung.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="S1 Tests teilen, parallel Konzeptkarte für den Kern">S1 Tests teilen, parallel Konzeptkarte für den Kern<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Erst nur die Konzeptkarte">Erst nur die Konzeptkarte</button><button type="button" class="option" aria-pressed="false" data-wahl="S4 Kern zuerst">S4 Kern zuerst</button></div></div>
+<div class="entscheidung" data-ref="E2" data-title="Welcher Cache zuerst?"><h3>Welcher Cache zuerst?</h3><p>K2 wirkt ohne Umbau und spart das doppelte Bauen. K1 lohnt sich nach S1, K3 nach S3.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="K2 Ergebnis je Code-Stand">K2 Ergebnis je Code-Stand<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="K1 Warmer Arbeitsplatz je Slot">K1 Warmer Arbeitsplatz</button><button type="button" class="option" aria-pressed="false" data-wahl="K3 MSBuildCache erproben">K3 MSBuildCache erproben</button></div></div>
+<div class="entscheidung" data-ref="E3" data-title="Wie wird Linting schneller?"><h3>Wie wird Linting schneller?</h3><p>L4 braucht kein neues Werkzeug und trifft den häufigsten Fall, den Lauf während der Arbeit. Oxlint lohnt sich, wenn danach die volle Kette noch zu langsam ist.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="L4 zuerst, messen, dann über Oxlint entscheiden">L4 zuerst, dann messen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="L3 Oxlint sofort zusätzlich">Oxlint sofort zusätzlich</button><button type="button" class="option" aria-pressed="false" data-wahl="Erst messen, wo die 10 Minuten bleiben">Erst messen</button></div></div>
+<div class="entscheidung" data-ref="E4" data-title="Wie laufen die Verschiebe-Karten?"><h3>Wie laufen die Verschiebe-Karten?</h3><p>Das Verschieben vieler Dateien kollidiert mit Karten, die im selben Bereich arbeiten.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nacheinander, andere Karten im Bereich warten">Nacheinander, Bereich wartet<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Parallel zum normalen Betrieb">Parallel zum Betrieb</button></div></div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<dl class="begriffe">
+<div class="karte" data-ref="W1"><dt>Projekt</dt><dd>Eine .csproj-Datei. Der C#-Compiler übersetzt ein Projekt immer als Ganzes.</dd></div>
+<div class="karte" data-ref="W2"><dt>Lösung</dt><dd>Die .sln-Datei, die alle Projekte zusammenfasst. <code>agent-check.sh build</code> baut die ganze Lösung.</dd></div>
+<div class="karte" data-ref="W3"><dt>Inkrementeller Build</dt><dd>MSBuild vergleicht Zeitstempel und übersetzt nur Projekte, deren Eingaben neuer sind als ihre Ausgaben.</dd></div>
+<div class="karte" data-ref="W4"><dt>Referenz-Assembly</dt><dd>Eine schlanke DLL nur mit Schnittstellen. Ändert sie sich nicht, bleiben abhängige Projekte unübersetzt.</dd></div>
+<div class="karte" data-ref="W5"><dt>Compiler-Server</dt><dd>VBCSCompiler hält den C#-Compiler warm. Alle Builds eines Benutzers mit demselben Temp-Ordner teilen ihn.</dd></div>
+<div class="karte" data-ref="W6"><dt>CPU-Grenze</dt><dd>Linux begrenzt mit einer cgroup die CPU einer Prozessgruppe. Jeder Coding-Lauf hat 1,6 Kerne.</dd></div>
+<div class="karte" data-ref="W7"><dt>Analyzer</dt><dd>Zusatzregeln, die der C#-Compiler beim Übersetzen prüft.</dd></div>
+<div class="karte" data-ref="W8"><dt>Linter</dt><dd>Ein Werkzeug, das Quelltext ohne Ausführen auf Regeln prüft, etwa ESLint oder Stylelint.</dd></div>
+<div class="karte" data-ref="W9"><dt>Tree-Hash</dt><dd>Ein Git-Hash über alle Dateien eines Stands. Gleicher Hash heißt: jede Datei gleich.</dd></div>
+<div class="karte" data-ref="W10"><dt>Merge-Queue</dt><dd>Eine Warteschlange, die Änderungen vor dem Einspielen zusammen mit dem Zielzweig prüft.</dd></div>
+<div class="karte" data-ref="W11"><dt>Kreisabhängigkeit</dt><dd>Bereich A nutzt B und B nutzt A. Dann lassen sich beide nicht in getrennte Projekte legen, ohne den Kreis zu lösen.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="quellen"><div class="wrap">
+<h2>Quellen</h2>
+<ul>
+<li>Größen und Abhängigkeiten: eigene Auswertung von develop 2bc014b29d auf runner-01. Ein Verweis zählt, wenn eine Datei einen Typnamen nutzt, der nur in einem anderen Bereich deklariert ist. Das ist eine Näherung und kann generische Namen überzählen.</li>
+<li>Prüfläufe: <code>logs/cli-output.log</code> der Karten vom 29.11. bis 06.12., 5.645 Läufe von <code>scripts/agent-check.sh</code>. Bericht: <a href="https://claude.ai/artifact/CTFWHiBiS2CyHCzkCKENdB">Zeitbericht Laufzeiten</a>.</li>
+<li>Compiler-Server: <code>ps</code>, <code>/proc/&lt;pid&gt;/cgroup</code> und <code>cpu.stat</code> auf runner-01, 06.12. 22:50.</li>
+<li><a href="https://github.com/microsoft/MSBuildCache">microsoft/MSBuildCache</a></li>
+<li><a href="https://oxc.rs/compatibility">Oxlint: Kompatibilität</a>, <a href="https://oxc.rs/blog/2026-03-11-oxlint-js-plugins-alpha">Oxlint JS-Plugins Alpha</a>, <a href="https://www.npmjs.com/package/eslint-plugin-oxlint">eslint-plugin-oxlint</a></li>
+<li><a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request-with-a-merge-queue">GitHub: Merge-Queue</a></li>
+<li><a href="https://bazel.build/remote/caching">Bazel: Remote Caching</a></li>
+</ul>
+</div></section>
+
+<footer class="band alt"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+
+<!-- INHALT ENDE -->
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="klein">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

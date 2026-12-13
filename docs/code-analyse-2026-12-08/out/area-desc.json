@@ -1,0 +1,371 @@
+{
+"AdHoc": [
+"Haiku-CLI-Aufruf (`AdHocClaudeInvoker`) plus JSONL-Log der Aufrufe (`AdHocUsageRecorder`)",
+"377",
+"Ja. 1 Route `/api/adhoc-usage`, vom Frontend (`tokens-api.service.ts`) genutzt. 3 Typen, alle used.",
+"Tokens, Telemetry, Prompts (`PromptCallTelemetryService`)"
+],
+"Admin": [
+"Prompt-Admin-Routen und 4 Wartungsrouten (`/api/maintenance/*`)",
+"166",
+"Ja für Prompts (11 used). Die 4 Wartungsrouten sind `no-reference` oder `docs-or-catalog-only`.",
+"Prompts (die Logik liegt dort, `Admin` ist nur Routing), Configuration"
+],
+"Analysis": [
+"Berichts-Store plus 3 LLM-Prüfungen (RoadmapAlignment, SteeringDocsSummaryDrift, RecurringOutputPattern)",
+"3.663",
+"Registriert (3 Host-Registrierungen). 10 Routen, davon 4 `server-internal`, 1 `tests-only`. Kein eigenes Frontend-Feature gefunden.",
+"Drift (spiegelt Contract, Paths, Store, Validator), Docs"
+],
+"Areas": [
+"Area-Taxonomie, Glossar, `GET /tags`",
+"831",
+"Ja. `area-glossary.component.ts` nutzt 3 Routen.",
+"Tags (`GET /api/projects/{p}/tags` liegt in `AreaEndpoints.cs:98`, `TagFilter.cs`)"
+],
+"Bus": [
+"Agent-Message-Bus: JSONL-Store, Bridge (1.599 Zeilen), Aggregation",
+"2.578",
+"Ja. 5 Routen used, `workspace-banner.ts:140` und das Observability-Panel rufen `/api/bus` auf.",
+"Conversation, ProjectChat, Operator-Log"
+],
+"Cli": [
+"CLI-Ausführung (Claude, Codex), Quota-Sonden, Routing, Repair, Pty",
+"21.358",
+"Ja. 21 Routen used, 10 `used-weak`. Frontend-Feature `cli`.",
+"Quota (Name), Tokens"
+],
+"Clients": [
+"Client- und Host-Identitäten, Host-Telemetrie, `ClientIdentityMiddleware`",
+"2.113",
+"Ja. 18 Routen used, Frontend `remote-hosts`.",
+"Registry, Management (Runner-Links), Runner"
+],
+"Companion": [
+"Sync zu einem Relay (PWA), Snapshot und Kommando-Dispatch",
+"583",
+"Nein, praktisch tot. `Companion:Enabled=false` (`appsettings.json:50`, Default `false` in `CompanionSyncOptions.cs:13`). AGENTS.md:113 nennt es \"reference code only\". Kein Frontend, keine Route im Backend. Der HostedService wird trotzdem registriert (`Program.cs:2057`).",
+"keine"
+],
+"Configuration": [
+"`WorkspaceManagementService`, `OrchestratorConfigService`, `ProjectKeyPrefixService`",
+"1.129",
+"Ja (Admin-Config-Routen nutzen es).",
+"Registry (`WorkspaceRegistry`, `WorkspaceSettingsService`), Admin"
+],
+"Connector": [
+"\"Connector\"-Profil: Proxy, Upstream, Credential, Route-Whitelist, Dev-Seat-Kompatibilität",
+"2.191",
+"Nur mit `OrchestratorApi:Profile=connector` (`ConnectorOptions.cs:214-219`). 0 eingehende Abhängigkeiten. 5 `used-weak`, 2 `tests-only`. Nicht der Produktionsbetrieb auf runner-01 (unverified, ob dort das Profil gesetzt ist).",
+"Security (eigene `ConnectorSecurityMiddleware`), Secrets"
+],
+"Conversation": [
+"2 Routen (`GET /api/tasks/{id}/conversation`, `.../invalidate`)",
+"47",
+"Fraglich. Im Frontend finde ich keinen REST-Aufruf, nur Direktiven und Komponenten. Der Live-Pfad ist per `ConversationProjection:BackendEnabled=false` aus (`appsettings.json:60`). Projector und Cache liegen in `Projection`.",
+"Projection, Bus, ProjectChat"
+],
+"DemoReplay": [
+"Eine Route `POST /api/runner/replay/events` für die öffentliche Demo (signierte Replay-Frames)",
+"325",
+"Nur für die Public-Demo. `Enabled` default `false` (`DemoReplayOptions.cs:15`). Die Route ist `used`, weil `demo-replay-runner/ReplayEgressLock.cs` sie ruft. Kein Frontend.",
+"Security (`PublicDemo*`, `AccessSecurityMiddleware`)"
+],
+"Deploy": [
+"Deploy-Service (2.064 Zeilen), Releases, Runbooks, Instance-Deploy, Reconciler",
+"8.720",
+"Ja. 13 used, 25 `used-weak`, 6 `tests-only`. Frontend `deployments`, `studio-releases`.",
+"Publishing, Projects (`ProjectDeploymentCompiler`), Operator (`DeployPreflight`), Management"
+],
+"Design": [
+"UX/UI-Panel: Evidence, Council, Screenshot-Critique",
+"908",
+"Ja. 8 Routen `used-weak`, `uxui-panel` im Frontend.",
+"Proposals (selber Task-Server-Vertrag `StudioP2DesignEndpoints.cs`), Docs"
+],
+"Diagnostics": [
+"Logger, Crash-Recorder, Memory-Census, Host-Timeline, Route-Usage, Event-Journal",
+"4.354",
+"Ja. 315 eingehende Dateien, 10 Routen used.",
+"Telemetry, Runtime (Event-Store)"
+],
+"Docs": [
+"Wiki, Konzept-Docs, Workbench/Dossier, Steering-Docs, Style-Guide, Grading",
+"15.162",
+"Ja. 7 used, 38 `used-weak`, 28 Host-Registrierungen. Frontend im `project-detail`.",
+"Design, Publishing, GeneratedFiles, Magazine"
+],
+"Drift": [
+"5 Drift-Analysen (ADR/Code, Spec/Task, Docs/Marketing, Architecture, CodePattern), Report-Store, Post-Step",
+"7.150",
+"Registriert (8). Von 14 Routen 4 `server-internal` und 2 `tests-only`. Kein eigenes Frontend-Feature.",
+"Analysis, QualityStudio, RegressionRadar"
+],
+"ExecutionPreparation": [
+"`ProjectDefinitionProposalService`: aus Stack-Erkennung eine Karte mit Execution-Definition erzeugen",
+"317",
+"Ja. Das Frontend hat `project-execution-definition`.",
+"Proposals (Name), Registry"
+],
+"GeneratedFiles": [
+"Sidecar `.metadata/files.json` für Herkunft generierter Markdown-Dateien",
+"195",
+"Ja (8 eingehende Dateien), aber keine Route.",
+"Docs, Publishing"
+],
+"GitHubApp": [
+"GitHub-App-Credentials, Inventar, Lifecycle-Monitor, Receipts",
+"1.164",
+"Ja. 5 used, Frontend `github-app` und `credentials`.",
+"Secrets (`SecretProviderGitHubAppVault`), Security, Connector"
+],
+"HostSetup": [
+"Eine Datei `HostSetupEndpoints.cs`",
+"151",
+"Ja (13 Routen used).",
+"Management, Readiness"
+],
+"Magazine": [
+"Magazin/Wochenausgabe, Daily Lead, PresenterDeck, ModelCallUsage-Berichte",
+"4.656",
+"Ja. Frontend `magazine` und `persona-team/weekly-issue-view`. 14 Host-Registrierungen. 5 used, 2 `server-internal`.",
+"Personas, Docs, Tokens (`ModelCallUsage*`)"
+],
+"Management": [
+"Provider-Sign-in (Claude, Codex), Backups, Runner-Links (`LinkSupervisor`), Konnektivität",
+"13.466",
+"Ja. 21 used. Wenige Eingänge (12), also Konsument.",
+"Clients, Registry, Secrets, Security"
+],
+"Operator": [
+"Decision Desk, Batch-Triage, Admission, Capacity, Watcher-Lease, Operator-Log",
+"10.195",
+"Ja. 16 used, 38 Host-Registrierungen. Frontend `operator-attention`.",
+"Personas (Fleet Operator, Steering), Security/Iam (`Operator*`)"
+],
+"Personas": [
+"Persona-Katalog, Aktivierung, Scheduling, Steering Case Cards, Line Guardian, FleetOperator",
+"11.626",
+"Ja. 14 used, 18 `used-weak`, 3 `no-reference`. Frontend `persona-team`.",
+"Operator, Magazine"
+],
+"ProjectChat": [
+"Lese-Oberfläche für Projekt-Chat (Suche, Turn, Stats, Scroll) plus Migration",
+"1.330",
+"Nur teilweise live. Von 4 Routen sind 3 `no-reference` (`chat/search`, `chat/turn`, `chat/stats`). Nur `chat/scroll` hat einen Aufrufer.",
+"Conversation, Bus"
+],
+"ProjectGraph": [
+"Projekt-Graph-Discovery (976 Zeilen)",
+"1.092",
+"Ja. `project-graph.component`, 1 used, 1 `used-weak`.",
+"Registry"
+],
+"Projects": [
+"Projekt-Settings (2.280 Zeilen Endpoints, 2.167 Service), Environments, Cycle-Time, Health-Checks, Hosted Data",
+"19.850",
+"Ja. 70 used, 57 `used-weak`.",
+"Registry, Deploy"
+],
+"Prompts": [
+"Prompt-Verwaltung, Runtime-Prompts, Review, Coverage, Enhancement",
+"2.717",
+"Ja.",
+"Admin, AdHoc"
+],
+"Proposals": [
+"UX-Vorschläge (Finding, Screenshot, Aufwand, Entscheidung) aus `docs/concepts/proposals`",
+"567",
+"Ja. 7 used, `project-proposals-panel` im Frontend.",
+"Design, Persona-Proposals (`PersonaProposalLifecycle`), Tag-Proposals"
+],
+"Publishing": [
+"Publish-Targets, Workflow-Parser, GitHub-Publish-Client, Input-Change-Tracker",
+"2.611",
+"Ja. `project-publish-panel`, 5 `used-weak`.",
+"Deploy, Docs"
+],
+"QualityStudio": [
+"Verbindung zu einem externen \"Quality Studio\" (JWKS, Token, Outbox, Verdict)",
+"961",
+"Ja, wenn konfiguriert. 7 Routen used, Frontend-Settings vorhanden.",
+"Registry (`QualityStudioRegistrationService`), Pipeline (`QualityStudioAnalysisCoreAdapter`)"
+],
+"Quota": [
+"Workspace-Quota (Tokens, Compute-Stunden, Hosting-Slots, Budget)",
+"1.244",
+"Frontend `quota`. Von 11 Routen 5 `tests-only`.",
+"Cli/Quota (zweites \"Quota\"), Tokens"
+],
+"Readiness": [
+"Server-Readiness (Git-Identität, Locks, Branch)",
+"1.215",
+"Ja. 3 used, Frontend `server-readiness`.",
+"Diagnostics, HostSetup"
+],
+"Registry": [
+"Projekt-Registry, Workspace-Registry, Provisioning, Project-URL-Prozesse und Preview",
+"7.858",
+"Ja. 23 used, 22 Host-Registrierungen.",
+"Projects, Clients, Configuration"
+],
+"RegressionRadar": [
+"Spec-Änderungen pro Task klassifizieren (intended, at-risk, drift), deterministisch",
+"465",
+"Ja, aber schwach. 1 Route `used-weak`. Frontend `regression-radar`.",
+"Drift"
+],
+"Runtime": [
+"Skill-Readiness, Build-Identity, Runtime-Event-Store",
+"1.309",
+"Ja. 5 used. `RuntimeEventWriter` ist nur durch Tests referenziert.",
+"Diagnostics"
+],
+"Search": [
+"Globale Suche: Index, Stream, Repository-Suche",
+"879",
+"Ja. 3 used, `global-search.service.ts`.",
+"Docs (`WikiSearchService`)"
+],
+"Secrets": [
+"Secret-Provider (Built-in, 1Password, Vault), Bindings, Audit",
+"3.661",
+"Ja. 7 used, 9 `tests-only`. Frontend `secrets`.",
+"Security, GitHubApp, Connector"
+],
+"Security": [
+"Access-Middleware (2.103 Zeilen), IAM, Operator-Sign-in, Audit, KillSwitch, BreakGlass, Posture, SecurityReview, Public-Demo",
+"19.482",
+"Ja. 53 used, 232 eingehende Dateien.",
+"Operator, Secrets, DemoReplay, Connector"
+],
+"Tags": [
+"Tag-Registry, `AutoTaggingService` (935 Zeilen), Receipts",
+"2.765",
+"Ja.",
+"Areas, Prompts"
+],
+"Telemetry": [
+"OTLP-Intake (Protobuf, JSON), Store, Query, Export",
+"4.220",
+"Teilweise. `Telemetry:Enabled=false` schaltet den Reader ab (`Program.cs:896`). Das Frontend `environment-health` nutzt es. 3 OTLP-Routen used.",
+"Tokens, Diagnostics"
+],
+"TestRuns": [
+"Test-Run-Store, `TaskScopedTestEvidenceReader`",
+"1.374",
+"Ja. Frontend `test-evidence`. 2 Routen `used-weak`.",
+"Pipeline"
+],
+"Tokens": [
+"Token-Aggregation, Ledger, Pricing, Cockpit, Model-Calls, Review-Statistik",
+"7.164",
+"Ja. 11 used. Frontend `tokens`, `token-analysis`, `usage-cockpit`.",
+"Quota, Telemetry, AdHoc, Magazine"
+],
+"Runner": [
+"Lauf-Lifecycle pro Projekt, Remote-Claim- und Lease-Protokoll, **die gesamte Review-Entscheidungs- und Review-Plane-Logik** (rund 41.000 Zeilen, siehe O4), Orchestrator-Chat, Watchdogs, Monolith/Engine-Rollout",
+"`ProjectRunner`, `ReviewDecisionOrchestrator`, `V1ReviewPlaneEndpoints`, `AttemptAuthorityService`, `TaskRunnerService`, `OrchestratorChat`",
+"Shared 146, Tasks 89, Pipeline 62",
+"Pipeline 77, Tasks 58, Operator 27",
+"100.1k"
+],
+"Pipeline": [
+"Gate-Ausführung lokal und remote, Batch-Gate, Integration-Merge/Push-Queues, Post-Steps (Wiki, Concept, TaskSpawner), Step-Katalog und -Kosten",
+"`BatchGatePilotService`, `BuildTestGateRunner`, `MergeIntoDevelopRunner`, `PipelineCatalogue`, `RemoteDeliveryIntegration`",
+"Shared 154, Tasks 87, Diagnostics 83",
+"Runner 62, Tasks 40, Git 17",
+"83.7k"
+],
+"Tasks": [
+"Task-Persistenz auf Platte (Scanner, Index, State Machine), Mutation, Transition, Acceptance, Board-Quelle, CRUD-Endpoints, **Runner-Claim- und Completion-Endpoints**",
+"`TaskScannerService`, `TaskMutationService`, `TaskTransitionService`, `LeaseEndpoints`, `TaskIndexCache`",
+"Shared 156, Runner 58, Git 45",
+"Runner 89, Pipeline 87, Operator 24",
+"63.1k"
+],
+"Git": [
+"`git`-Prozess-Wrapper (Lesen, Commit, Push, Worktree, Integration-Branch), Git-Fakt-Index, Branch-Retention, Stale-Locks",
+"`GitService` (12.6k mit Partials), `GitStateIndexService`, `GitBranchRetention`",
+"Shared 25, Diagnostics 24, Tasks 18",
+"Pipeline 66, Tasks 45, Runner 22",
+"30.0k"
+],
+"Host": [
+"Composition Root, Endpoint-Mapping, Task-Server-Proxy, Legacy-Route-Alias",
+"`Program`, `EndpointMapping`, `TaskServerPlaneProxy`, `StudioV1LegacyRouteAlias`",
+"Registry 9, Security 7, Tasks 7",
+"Pipeline 8, Operator 5, Runner 5",
+"5.3k"
+],
+"Shared": [
+"Domänenmodell (`TaskInfo`, `ProjectSettings`, Requests), Lease-Wire-Modelle, File-Utilities, **Run-Policies** (`Shared/Runner`, 3k)",
+"`TaskInfo`, `ProjectSettings` (1519 Zeilen), `AgentOutcomeAnalyzer`",
+"Tasks 4, Pipeline 3, Runner 3",
+"Tasks 156, Pipeline 154, Runner 146",
+"19.6k"
+],
+"Review": [
+"Code-Review-Grade, Summary-Generierung, Result-Finalization, Review-Packages, Observations, Baseline",
+"`CodeReviewStepService`, `SummaryGenerationService`, `ReviewProjection`",
+"Shared 21, Tasks 15, Pipeline 13",
+"Runner 10, Tasks 9, Operator 5",
+"8.1k"
+],
+"Watcher": [
+"Detektor-Probes, Fälle, Proposal-Drafting; nur beobachtend (laut Doc-Kommentar \"Shadow mode\")",
+"`WatcherCaseEngine`, `WatcherHostedService`, `OperationalStallDetector`",
+"Shared 10, Runner 9, Tasks 9",
+"Personas 5, Runner 3, Host 2",
+"5.7k"
+],
+"Supervisor": [
+"Advisory-Zyklen (Hard-Check, Soft-Reasoning, Meta-Cycle, Auto-Intervention), Notizen",
+"`MetaCycleHostedService`, `SupervisorInterventionService`",
+"Shared 9, Runner 8, Diagnostics 6",
+"State 3, Host 2, Runner 2",
+"4.0k"
+],
+"Dispatch": [
+"Wave-Planung, Recut, Lease-Scheduler, Touch-Forecast",
+"`DispatchStore` (partial), `DispatchWaveService`, `DispatchRecutService`",
+"Shared 16, Runner 12, Registry 9",
+"Tasks 5, Git 3, Host 2",
+"3.4k"
+],
+"Orchestrator": [
+"globale Orchestrator-Sessions, Context-Envelope/Digest, Turn-Service, Chat-Persistenz-Interface",
+"`OrchestratorTurnService`, `OrchestratorSessionRegistry`, `IOrchestratorChatPersistence`",
+"Runner 6, Shared 4, Prompts 3",
+"Runner 3, Host 2",
+"3.2k"
+],
+"TaskAccess": [
+"Fassade `ITaskAccess` (ADR-0024) über Task-Lesen, -Mutation und -Transition",
+"`TaskAccessService`, `ITaskAccess`",
+"Shared 3, Diagnostics 1, Tasks 1",
+"Runner 7, Host 1, Projects 1",
+"1.3k"
+],
+"Projection": [
+"Conversation-Projektion aus Event-Quellen mit mtime-Cache",
+"`ConversationProjector`, `SourceWatcher`",
+"Shared 8, Cli 3, Tasks 2",
+"Diagnostics 2, Host 2",
+"1.1k"
+],
+"State": [
+"**kein \"State\"**: `InMemoryStore&lt;T&gt;`-Basisklasse für Report-Stores (Analysis, Drift, Supervisor) plus `LocalStateStartup`",
+"`InMemoryStore&lt;T&gt;`, `SupervisorInterventionStore`",
+"Supervisor 3",
+"Drift 6, Analysis 5, Host 1",
+"0.6k"
+],
+"Persistence": [
+"`AtomicJsonFileWriter`, `DurableJsonlProjection`",
+"`AtomicJsonFileWriter`",
+"keine",
+"Runner 15, Pipeline 9, Docs 7",
+"0.6k"
+]
+}

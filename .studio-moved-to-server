@@ -1,0 +1,4 @@
+status=moved
+server=agent-runner-root:/srv/agent-studio
+since=20261101T205742Z
+lift=docs/operations/setup/move-studio-to-server.md#rollback

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "subjectSha": "62e7c3310c7048ee20daf57682dc895d6b56a7f5",
+  "definitionSha256": "5f57dcbcae9413365bef36bd5a28d715287f0356f045de92211d4e04dd0312bf",
+  "startedAtUtc": "2026-11-27T00:33:03.834069+00:00",
+  "completedAtUtc": "2026-11-27T00:34:00.4828052+00:00",
+  "durationMs": 56648,
+  "succeeded": true,
+  "command": ".agent-studio/prepare",
+  "toolVersions": {
+    "node": "v22.23.1",
+    "dotnetSdk": "10.0.301"
+  },
+  "lockfileHashes": {
+    "frontend/package-lock.json": "fe817e8cce4250e8a3e8a794de8e5d84ad3c2af4211e15e4e22ea11ff71e1fce",
+    "project-templates/container-service/package-lock.json": "41b8ea5853044ce1c42be4d2d82c64bbca8e9ff7aec18f9726eab2720fd24462",
+    "project-templates/static-web/package-lock.json": "9f35c1f47565b3587067aa7505e1e9c49b9589c77683d4eae3d8a9f071fc3188",
+    "backend/packages.lock.json": "1f8fcacf4f6e1de5214e01e8e6053554ff4345f79d5be8901369a83b45d9450b"
+  },
+  "caches": [
+    {
+      "block": "npm",
+      "key": "625d75a4c4b1dd23ed90a78d2a45038a555857e0a82eff5231e40ad3106fe6ba",
+      "state": "hit",
+      "entryPath": "/home/agent/runner-work/PROJ-002/caches/preparation/entries/npm/625d75a4c4b1dd23ed90a78d2a45038a555857e0a82eff5231e40ad3106fe6ba",
+      "inputs": [
+        ".nvmrc",
+        "frontend/package-lock.json",
+        "project-templates/container-service/package-lock.json",
+        "project-templates/static-web/package-lock.json"
+      ],
+      "contentBytes": 157710516,
+      "unusedRunCount": 0,
+      "warning": null,
+      "recovery": null
+    },
+    {
+      "block": "nuget",
+      "key": "718774619751ce834a25cd53fb77ae9cee70517f031f27fcfdaa22e383860c7c",
+      "state": "hit",
+      "entryPath": "/home/agent/runner-work/PROJ-002/caches/preparation/entries/nuget/718774619751ce834a25cd53fb77ae9cee70517f031f27fcfdaa22e383860c7c",
+      "inputs": [
+        "backend/packages.lock.json",
+        "global.json"
+      ],
+      "contentBytes": 532692328,
+      "unusedRunCount": 0,
+      "warning": null,
+      "recovery": null
+    },
+    {
+      "block": "playwright",
+      "key": "729ebc58c5750b8a70b809d2ccffd4308cb7835a6e23cabeed5f2250029ca5cd",
+      "state": "hit",
+      "entryPath": "/home/agent/runner-work/PROJ-002/caches/preparation/entries/playwright/729ebc58c5750b8a70b809d2ccffd4308cb7835a6e23cabeed5f2250029ca5cd",
+      "inputs": [
+        ".nvmrc",
+        "frontend/package-lock.json",
+        "project-templates/container-service/package-lock.json",
+        "project-templates/static-web/package-lock.json"
+      ],
+      "contentBytes": 658600745,
+      "unusedRunCount": 0,
+      "warning": null,
+      "recovery": null
+    }
+  ],
+  "failureKind": "None",
+  "failureSignature": null,
+  "failureReason": null,
+  "failureOutputTail": null
+}

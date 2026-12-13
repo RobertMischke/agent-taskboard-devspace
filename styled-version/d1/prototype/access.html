@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Access | Agent Studio</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+      <header class="top">
+        <button
+          class="iconbtn mobile"
+          aria-label="Open navigation"
+          title="Open navigation"
+          data-act="nav"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18 M3 12h18 M3 18h18"></path>
+          </svg></button
+        ><a class="brand" href="board.html?project=studio"
+          ><svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M3 7 16 0l13 7v6l-13 7-7-4v4l7 4 13-7v6l-13 8-13-8V11l13 7 7-4V10l-7 4z"
+            ></path></svg
+          ><span>Agent Studio</span></a
+        ><span class="crumb wide"><span>/</span> Workspace <span>/</span></span
+        ><button class="picker" data-act="projects" aria-haspopup="menu">
+          <span class="projectmark">AGT</span
+          ><span class="wide">Agent Studio</span
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="end row">
+          <span class="meta wide">26 Nov 2026 · UTC</span
+          ><button
+            class="iconbtn"
+            aria-label="Open Needs you"
+            title="Open Needs you"
+            data-act="needs"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 16c2-2 2-4 2-7a5 5 0 0 1 10 0c0 3 0 5 2 7z M10 20h4"
+              ></path>
+            </svg></button
+          ><button
+            class="iconbtn"
+            aria-label="Switch theme"
+            title="Switch theme"
+            data-act="theme"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0 M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M4 20l2-2 M18 6l2-2"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <aside class="rail">
+        <nav aria-label="Workspace">
+          <div class="raillabel label">Workspace</div>
+          <a class="navitem" href="board.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 4h18v16H3z M9 4v16 M15 4v16 M5.5 8h1 M11.5 8h1 M17.5 8h1"
+              ></path></svg
+            >Task board</a
+          ><a class="navitem" href="needs.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 16c2-2 2-4 2-7a5 5 0 0 1 10 0c0 3 0 5 2 7z M10 20h4"
+              ></path></svg
+            >Needs you<span class="count">4</span></a
+          ><a class="navitem" href="operations.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12h4l3-7 5 14 3-7h5"></path></svg
+            >Operations</a
+          ><a
+            class="navitem"
+            aria-current="page"
+            href="access.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3l8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-5"
+              ></path></svg
+            >Access</a
+          >
+        </nav>
+        <nav aria-label="Reference">
+          <div class="raillabel label">Reference</div>
+          <a class="navitem" href="components.html?project=studio"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"
+              ></path></svg
+            >Components</a
+          >
+        </nav>
+        <div id="outline">
+          <nav aria-label="Directory">
+            <div class="raillabel label">Directory</div>
+            <button
+              class="outline-entry"
+              data-act="group"
+              data-value="People"
+              aria-pressed="true"
+            >
+              <span>People</span><span class="meta">4</span></button
+            ><button
+              class="outline-entry"
+              data-act="group"
+              data-value="Groups"
+              aria-pressed="false"
+            >
+              <span>Groups</span><span class="meta">2</span></button
+            ><button
+              class="outline-entry"
+              data-act="group"
+              data-value="Service accounts"
+              aria-pressed="false"
+            >
+              <span>Service accounts</span><span class="meta">2</span></button
+            ><button
+              class="outline-entry"
+              data-act="group"
+              data-value="API tokens"
+              aria-pressed="false"
+            >
+              <span>API tokens</span><span class="meta">1</span></button
+            ><button
+              class="outline-entry"
+              data-act="group"
+              data-value="Runners"
+              aria-pressed="false"
+            >
+              <span>Runners</span><span class="meta">2</span>
+            </button>
+          </nav>
+        </div>
+        <div class="railbottom">
+          <div class="row">
+            <span class="status tone-success"
+              ><i class="dot"></i>Connected</span
+            >
+          </div>
+          <div class="meta">Studio · local workspace</div>
+        </div>
+      </aside>
+      <main id="main" class="main" tabindex="-1">
+        <div class="inner" id="view">
+          <header class="head">
+            <div class="bread">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h6l2 2h10v12H3z"></path></svg
+              >Workspace<span>/</span>Access
+            </div>
+            <div class="split">
+              <div class="grow">
+                <h1>Access</h1>
+                <p>
+                  Workspace identities, role bindings and effective permissions.
+                </p>
+              </div>
+              <button class="btn primary" data-act="invite">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v16 M4 12h16"></path></svg
+                >Invite person
+              </button>
+            </div>
+          </header>
+          <div class="tabs" role="tablist" aria-label="Views">
+            <button
+              id="tab-directory"
+              role="tab"
+              aria-controls="tabcontent"
+              tabindex="0"
+              aria-selected="true"
+              data-act="access-tab"
+              data-value="Directory"
+            >
+              Directory</button
+            ><button
+              id="tab-authority"
+              role="tab"
+              aria-controls="tabcontent"
+              tabindex="-1"
+              aria-selected="false"
+              data-act="access-tab"
+              data-value="Authority"
+            >
+              Authority
+            </button>
+          </div>
+          <section
+            id="tabcontent"
+            role="tabpanel"
+            aria-labelledby="tab-directory"
+            class="below stack"
+          >
+            <div class="sectionhead">
+              <div class="row">
+                <h2>People</h2>
+                <span class="count">4</span>
+              </div>
+              <div class="actions">
+                <label class="search"
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0 M15 15l6 6"
+                    ></path></svg
+                  ><input
+                    id="access-search"
+                    type="search"
+                    aria-label="Find identity"
+                    placeholder="Find identity"
+                    value="" /></label
+                ><button class="btn" data-act="access-menu">
+                  Directory index<svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="access-grid">
+              <div class="tablewrap">
+                <table class="grid">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="" aria-sort="ascending">
+                        <button data-act="sort" data-value="0">Person ↑</button>
+                      </th>
+                      <th scope="col" class="">
+                        <button data-act="sort" data-value="1">Role ↕</button>
+                      </th>
+                      <th scope="col" class="optional">
+                        <button data-act="sort" data-value="2">Scope ↕</button>
+                      </th>
+                      <th scope="col" class="">
+                        <button data-act="sort" data-value="3">Status ↕</button>
+                      </th>
+                      <th scope="col"><span class="sr">Row actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="avatar">JB</span
+                          ><span class="truncate" title="Jon Bell"
+                            >Jon Bell</span
+                          >
+                        </div>
+                      </td>
+                      <td class="">Developer</td>
+                      <td class="optional">Agent Studio</td>
+                      <td class="">
+                        <span class="status tone-success"
+                          ><i class="dot"></i>Active</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Jon Bell"
+                          data-act="row"
+                          data-kind="person"
+                          data-value="Jon Bell"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="avatar">LO</span
+                          ><span class="truncate" title="Lena Ortiz"
+                            >Lena Ortiz</span
+                          >
+                        </div>
+                      </td>
+                      <td class="">Viewer</td>
+                      <td class="optional">Agent Studio</td>
+                      <td class="">
+                        <span class="status tone-success"
+                          ><i class="dot"></i>Active</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Lena Ortiz"
+                          data-act="row"
+                          data-kind="person"
+                          data-value="Lena Ortiz"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="avatar">MC</span
+                          ><span class="truncate" title="Mira Chen"
+                            >Mira Chen</span
+                          >
+                        </div>
+                      </td>
+                      <td class="">Owner</td>
+                      <td class="optional">Workspace</td>
+                      <td class="">
+                        <span class="status tone-success"
+                          ><i class="dot"></i>Active</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Mira Chen"
+                          data-act="row"
+                          data-kind="person"
+                          data-value="Mira Chen"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="">
+                        <div class="identity">
+                          <span class="avatar">SR</span
+                          ><span class="truncate" title="Sasha Reed"
+                            >Sasha Reed</span
+                          >
+                        </div>
+                      </td>
+                      <td class="">Viewer</td>
+                      <td class="optional">Runner tools</td>
+                      <td class="">
+                        <span class="status tone-warning"
+                          ><i class="dot"></i>Invited</span
+                        >
+                      </td>
+                      <td>
+                        <button
+                          class="iconbtn"
+                          aria-label="Actions for Sasha Reed"
+                          data-act="row"
+                          data-kind="person"
+                          data-value="Sasha Reed"
+                        >
+                          <svg
+                            class="icon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M4 12h2 M11 12h2 M18 12h2"></path>
+                          </svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="hint">
+              Effective roles include direct and group bindings. Select a row
+              action to inspect its scope.
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer class="usage">
+        <span class="label">Usage</span
+        ><button class="" data-act="usage" data-value="Codex">
+          <span class="cli cli-codex"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16"></path></svg
+            >Codex</span
+          >
+          <b>38%</b></button
+        ><button class="" data-act="usage" data-value="Claude">
+          <span class="cli cli-claude"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2v20 M2 12h20 M5 5l14 14 M5 19L19 5 M8 3l8 18 M3 16l18-8"
+              ></path></svg
+            >Claude</span
+          >
+          <b>64%</b></button
+        ><button class="wide" data-act="usage" data-value="Gemini">
+          <span class="cli cli-gemini"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"
+              ></path></svg
+            >Gemini</span
+          >
+          <b>12%</b></button
+        ><button class="wide" data-act="usage" data-value="Copilot">
+          <span class="cli cli-copilot"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 8l7-2 2 4 2-4 7 2-1 6h-5l-3-3-3 3H4z M5 16v3l7 2 7-2v-3"
+              ></path></svg
+            >Copilot</span
+          >
+          <b>21%</b></button
+        ><span class="meta wide">5h window</span
+        ><span class="end meta"
+          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h18v7H3z M3 14h18v7H3z M6 7h1 M6 17h1"></path></svg
+          >1/1 slot</span
+        >
+      </footer>
+    </div>
+    <div id="menu" class="menu" role="menu" hidden=""></div>
+    <dialog id="dialog" class="modal" aria-labelledby="dialogtitle"></dialog>
+    <div id="toast" class="toast live" role="status" hidden=""></div>
+    <script src="data.js"></script>
+    <script src="ui.js"></script>
+    <script src="views.js"></script>
+    <script src="catalog.js"></script>
+    <script src="actions.js"></script>
+  </body>
+</html>

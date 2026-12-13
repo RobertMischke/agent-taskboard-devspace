@@ -1,0 +1,88 @@
+{
+  "environment": "Local file URLs in Chromium, browser context offline. Illustrative static fixture.",
+  "matrix": {
+    "pages": [
+      "shell",
+      "board",
+      "card",
+      "needs",
+      "operations",
+      "releases",
+      "access",
+      "components"
+    ],
+    "viewport_width_px": [
+      1440,
+      1024,
+      390
+    ],
+    "viewport_height_px": [
+      900,
+      900,
+      844
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "full_page_screenshots": 60,
+    "additional_states": [
+      "Compact, Human review lane",
+      "Cards, Human review lane"
+    ]
+  },
+  "capture_findings": {
+    "horizontal_overflow": 0,
+    "console_errors": 0,
+    "uncaught_page_errors": 0,
+    "http_requests": 0
+  },
+  "accessibility": {
+    "engine": "axe-core from the prepared frontend installation",
+    "rules": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ],
+    "page_configurations": 48,
+    "violations": [],
+    "selected_token_contrast_ratios": {
+      "white_on_royal": 6.63,
+      "chart_metadata_on_royal": 5.72,
+      "light_metadata": 6.1,
+      "light_minimum_status_text_on_8_percent_tint": 5.66,
+      "dark_metadata": 7.37,
+      "dark_minimum_status_text_on_8_percent_tint": 6.19
+    },
+    "scope": "Automated rules and sampled keyboard paths in Chromium."
+  },
+  "interaction_checks": [
+    "1440px: lane filter, card zoom, long owner/key containment, inspected card, host, grant, release membership, palette search and navigation, theme persistence, component state",
+    "1024px: lane filter, card zoom, long owner/key containment, inspected card, host, grant, release membership, palette search and navigation, theme persistence, component state",
+    "390px: lane filter, card zoom, long owner/key containment, inspected card, host, grant, release membership, palette search and navigation, theme persistence, component state"
+  ],
+  "focused_state_checks": [
+    [
+      1440,
+      "light",
+      "Focus return, palette search, accessible Cards view"
+    ],
+    [
+      1440,
+      "dark",
+      "Focus return, palette search, accessible Cards view"
+    ],
+    [
+      390,
+      "light",
+      "Focus return, palette search, accessible Cards view, mobile host inspector"
+    ],
+    [
+      390,
+      "dark",
+      "Focus return, palette search, accessible Cards view, mobile host inspector"
+    ]
+  ],
+  "svg_label_bounds_findings": []
+}

@@ -1,0 +1,38 @@
+{
+  "transport": "file:// with browser offline",
+  "checks": [
+    "opens offline at the synthetic replay fork",
+    "one primary Research heading",
+    "all eight requested controls apply without rewinding",
+    "future arrivals honour changed chain shape",
+    "preset restores same seed and original wave",
+    "rules can change during active playback",
+    "play, pause and in-flight rule change retain the clock",
+    "display seed reproduces reference 4 and comparison 7 Done",
+    "A1 has exactly three conflicts and three human waits",
+    "end of day records pre-refill quota balance",
+    "third lever reproduces 12 Done and 14 integrated",
+    "in-page invariant check passes",
+    "quota stress stops admissions with nonnegative residual",
+    "reset removes streaming cards from the DOM",
+    "restart rebuilds independent wave and preserves B rules",
+    "automatic handling clears existing person waits",
+    "card details expose dependencies and selected journey",
+    "inspect view fits 390px",
+    "inspect view fits 768px",
+    "inspect view fits 1440px",
+    "every report supporting link resolves",
+    "all visible lane counts reconcile after resets and controls",
+    "zero console/page errors",
+    "zero network requests while offline"
+  ],
+  "errors": [],
+  "networkRequests": [],
+  "screenshots": [
+    "visual/quota-stress-desktop-light--mocked.png",
+    "visual/replay-1440-light--mocked.png",
+    "visual/replay-1440-dark--mocked.png",
+    "visual/replay-phone-light--mocked.png",
+    "visual/replay-phone-dark--mocked.png"
+  ]
+}

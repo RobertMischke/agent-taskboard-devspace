@@ -1,0 +1,1528 @@
+{
+  "environment": "Repository Playwright Chromium, file URLs, offline mode",
+  "checks": [
+    "Palette opens a matching card offline",
+    "Human decision queues integration",
+    "Undo restores review decision",
+    "Integration tab shows target branch",
+    "Filter updates card and map counts",
+    "Flow zoom contains four stage rows",
+    "Detail zoom adds history to execution cards",
+    "Card context menu opens from keyboard",
+    "Keyboard resizes inspector",
+    "Project switch changes the dataset",
+    "Create adds a board card",
+    "New card survives opening its detail",
+    "Grid reports descending sort",
+    "Row action selects person",
+    "No-match state",
+    "Invite preview updates directory",
+    "Undo removes invitation",
+    "Diagram selects gate host",
+    "Context menu skips disabled items",
+    "Toast is announced",
+    "Tooltip appears on focus",
+    "Long service account preserves the whole key at 1440",
+    "index fits 1440px",
+    "detail fits 1440px",
+    "operations fits 1440px",
+    "access fits 1440px",
+    "attention fits 1440px",
+    "components fits 1440px",
+    "Long service account preserves the whole key at 1024",
+    "index fits 1024px",
+    "detail fits 1024px",
+    "operations fits 1024px",
+    "access fits 1024px",
+    "attention fits 1024px",
+    "components fits 1024px",
+    "Long service account preserves the whole key at 390",
+    "Phone inspector opens with complete identity",
+    "Escape returns to phone canvas",
+    "index fits 390px",
+    "detail fits 390px",
+    "operations fits 390px",
+    "access fits 390px",
+    "attention fits 390px",
+    "components fits 390px",
+    "light semantic text, field and focus pairs pass AA",
+    "dark semantic text, field and focus pairs pass AA",
+    "All offline interactions ran without a browser error or network URL"
+  ],
+  "errors": [],
+  "network": [],
+  "contrast": [
+    {
+      "theme": "light",
+      "pairs": [
+        {
+          "foreground": "fg-strong",
+          "background": "bg-surface",
+          "fg": [
+            26,
+            26,
+            26
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 17.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-editor",
+          "fg": [
+            26,
+            26,
+            26
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 17.4,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-elevated",
+          "fg": [
+            26,
+            26,
+            26
+          ],
+          "bg": [
+            248,
+            248,
+            248
+          ],
+          "ratio": 16.39,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "surface-muted",
+          "fg": [
+            26,
+            26,
+            26
+          ],
+          "bg": [
+            243,
+            243,
+            243
+          ],
+          "ratio": 15.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-selected",
+          "fg": [
+            26,
+            26,
+            26
+          ],
+          "bg": [
+            241,
+            245,
+            249
+          ],
+          "ratio": 15.89,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-surface",
+          "fg": [
+            51,
+            51,
+            51
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 12.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-editor",
+          "fg": [
+            51,
+            51,
+            51
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 12.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-elevated",
+          "fg": [
+            51,
+            51,
+            51
+          ],
+          "bg": [
+            248,
+            248,
+            248
+          ],
+          "ratio": 11.9,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "surface-muted",
+          "fg": [
+            51,
+            51,
+            51
+          ],
+          "bg": [
+            243,
+            243,
+            243
+          ],
+          "ratio": 11.39,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-selected",
+          "fg": [
+            51,
+            51,
+            51
+          ],
+          "bg": [
+            241,
+            245,
+            249
+          ],
+          "ratio": 11.53,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-surface",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.46,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-editor",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.46,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-elevated",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            248,
+            248,
+            248
+          ],
+          "ratio": 7.02,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "surface-muted",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            243,
+            243,
+            243
+          ],
+          "ratio": 6.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-selected",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            241,
+            245,
+            249
+          ],
+          "ratio": 6.81,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "running",
+          "background": "chip tint",
+          "fg": [
+            29,
+            78,
+            216
+          ],
+          "bg": [
+            239,
+            243,
+            252
+          ],
+          "ratio": 6.03,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "running",
+          "background": "surface",
+          "fg": [
+            29,
+            78,
+            216
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 6.7,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "warning",
+          "background": "chip tint",
+          "fg": [
+            123,
+            61,
+            8
+          ],
+          "bg": [
+            246,
+            241,
+            238
+          ],
+          "ratio": 7.45,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "warning",
+          "background": "surface",
+          "fg": [
+            123,
+            61,
+            8
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 8.36,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "danger",
+          "background": "chip tint",
+          "fg": [
+            185,
+            28,
+            28
+          ],
+          "bg": [
+            250,
+            239,
+            239
+          ],
+          "ratio": 5.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "danger",
+          "background": "surface",
+          "fg": [
+            185,
+            28,
+            28
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 6.47,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "success",
+          "background": "chip tint",
+          "fg": [
+            17,
+            100,
+            50
+          ],
+          "bg": [
+            238,
+            244,
+            241
+          ],
+          "ratio": 6.51,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "success",
+          "background": "surface",
+          "fg": [
+            17,
+            100,
+            50
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.26,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "info",
+          "background": "chip tint",
+          "fg": [
+            12,
+            98,
+            92
+          ],
+          "bg": [
+            238,
+            244,
+            244
+          ],
+          "ratio": 6.47,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "info",
+          "background": "surface",
+          "fg": [
+            12,
+            98,
+            92
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.2,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "neutral",
+          "background": "chip tint",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            243,
+            243,
+            243
+          ],
+          "ratio": 6.72,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "neutral",
+          "background": "surface",
+          "fg": [
+            85,
+            85,
+            85
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.46,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "review",
+          "background": "chip tint",
+          "fg": [
+            109,
+            40,
+            217
+          ],
+          "bg": [
+            245,
+            240,
+            252
+          ],
+          "ratio": 6.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "review",
+          "background": "surface",
+          "fg": [
+            109,
+            40,
+            217
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Codex",
+          "background": "chip tint",
+          "fg": [
+            3,
+            105,
+            161
+          ],
+          "bg": [
+            237,
+            245,
+            248
+          ],
+          "ratio": 5.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Codex",
+          "background": "surface",
+          "fg": [
+            3,
+            105,
+            161
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 5.93,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Claude",
+          "background": "chip tint",
+          "fg": [
+            168,
+            71,
+            45
+          ],
+          "bg": [
+            249,
+            242,
+            240
+          ],
+          "ratio": 5.27,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Claude",
+          "background": "surface",
+          "fg": [
+            168,
+            71,
+            45
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 5.83,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Gemini",
+          "background": "chip tint",
+          "fg": [
+            109,
+            40,
+            217
+          ],
+          "bg": [
+            245,
+            240,
+            252
+          ],
+          "ratio": 6.34,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Gemini",
+          "background": "surface",
+          "fg": [
+            109,
+            40,
+            217
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 7.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "on-primary",
+          "background": "action-primary",
+          "fg": [
+            255,
+            255,
+            255
+          ],
+          "bg": [
+            44,
+            80,
+            208
+          ],
+          "ratio": 6.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "rail-ink",
+          "background": "sidebar",
+          "fg": [
+            203,
+            213,
+            225
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 11.82,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-surface",
+          "fg": [
+            29,
+            78,
+            216
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 6.7,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-editor",
+          "fg": [
+            29,
+            78,
+            216
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 6.7,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-elevated",
+          "fg": [
+            29,
+            78,
+            216
+          ],
+          "bg": [
+            248,
+            248,
+            248
+          ],
+          "ratio": 6.31,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-surface",
+          "fg": [
+            110,
+            110,
+            110
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 5.1,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-editor",
+          "fg": [
+            110,
+            110,
+            110
+          ],
+          "bg": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 5.1,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-elevated",
+          "fg": [
+            110,
+            110,
+            110
+          ],
+          "bg": [
+            248,
+            248,
+            248
+          ],
+          "ratio": 4.8,
+          "required": 3,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "pairs": [
+        {
+          "foreground": "fg-strong",
+          "background": "bg-surface",
+          "fg": [
+            248,
+            250,
+            252
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 15.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-editor",
+          "fg": [
+            248,
+            250,
+            252
+          ],
+          "bg": [
+            15,
+            15,
+            26
+          ],
+          "ratio": 18.19,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-elevated",
+          "fg": [
+            248,
+            250,
+            252
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 16.78,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "surface-muted",
+          "fg": [
+            248,
+            250,
+            252
+          ],
+          "bg": [
+            37,
+            37,
+            55
+          ],
+          "ratio": 14.35,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-strong",
+          "background": "bg-selected",
+          "fg": [
+            248,
+            250,
+            252
+          ],
+          "bg": [
+            49,
+            50,
+            68
+          ],
+          "ratio": 12.02,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-surface",
+          "fg": [
+            226,
+            232,
+            240
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 13.3,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-editor",
+          "fg": [
+            226,
+            232,
+            240
+          ],
+          "bg": [
+            15,
+            15,
+            26
+          ],
+          "ratio": 15.44,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-elevated",
+          "fg": [
+            226,
+            232,
+            240
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 14.24,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "surface-muted",
+          "fg": [
+            226,
+            232,
+            240
+          ],
+          "bg": [
+            37,
+            37,
+            55
+          ],
+          "ratio": 12.18,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg",
+          "background": "bg-selected",
+          "fg": [
+            226,
+            232,
+            240
+          ],
+          "bg": [
+            49,
+            50,
+            68
+          ],
+          "ratio": 10.2,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-surface",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 7.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-editor",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            15,
+            15,
+            26
+          ],
+          "ratio": 8.55,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-elevated",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 7.89,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "surface-muted",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            37,
+            37,
+            55
+          ],
+          "ratio": 6.75,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "fg-dim",
+          "background": "bg-selected",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            49,
+            50,
+            68
+          ],
+          "ratio": 5.65,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "running",
+          "background": "chip tint",
+          "fg": [
+            147,
+            197,
+            253
+          ],
+          "bg": [
+            38,
+            42,
+            60
+          ],
+          "ratio": 7.87,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "running",
+          "background": "surface",
+          "fg": [
+            147,
+            197,
+            253
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 9.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "warning",
+          "background": "chip tint",
+          "fg": [
+            252,
+            211,
+            77
+          ],
+          "bg": [
+            46,
+            43,
+            48
+          ],
+          "ratio": 9.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "warning",
+          "background": "surface",
+          "fg": [
+            252,
+            211,
+            77
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 11.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "danger",
+          "background": "chip tint",
+          "fg": [
+            253,
+            164,
+            175
+          ],
+          "bg": [
+            46,
+            39,
+            55
+          ],
+          "ratio": 7.6,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "danger",
+          "background": "surface",
+          "fg": [
+            253,
+            164,
+            175
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 8.67,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "success",
+          "background": "chip tint",
+          "fg": [
+            134,
+            239,
+            172
+          ],
+          "bg": [
+            37,
+            45,
+            55
+          ],
+          "ratio": 9.91,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "success",
+          "background": "surface",
+          "fg": [
+            134,
+            239,
+            172
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 11.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "info",
+          "background": "chip tint",
+          "fg": [
+            148,
+            226,
+            213
+          ],
+          "bg": [
+            38,
+            44,
+            58
+          ],
+          "ratio": 9.38,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "info",
+          "background": "surface",
+          "fg": [
+            148,
+            226,
+            213
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 11.01,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "neutral",
+          "background": "chip tint",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            40,
+            40,
+            57
+          ],
+          "ratio": 6.49,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "neutral",
+          "background": "surface",
+          "fg": [
+            166,
+            173,
+            200
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 7.37,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "review",
+          "background": "chip tint",
+          "fg": [
+            196,
+            181,
+            253
+          ],
+          "bg": [
+            42,
+            41,
+            60
+          ],
+          "ratio": 7.68,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "review",
+          "background": "surface",
+          "fg": [
+            196,
+            181,
+            253
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 8.88,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Codex",
+          "background": "chip tint",
+          "fg": [
+            137,
+            180,
+            250
+          ],
+          "bg": [
+            37,
+            40,
+            60
+          ],
+          "ratio": 6.89,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Codex",
+          "background": "surface",
+          "fg": [
+            137,
+            180,
+            250
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 7.79,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Claude",
+          "background": "chip tint",
+          "fg": [
+            250,
+            179,
+            135
+          ],
+          "bg": [
+            45,
+            40,
+            52
+          ],
+          "ratio": 8.1,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Claude",
+          "background": "surface",
+          "fg": [
+            250,
+            179,
+            135
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 9.27,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Gemini",
+          "background": "chip tint",
+          "fg": [
+            203,
+            166,
+            247
+          ],
+          "bg": [
+            42,
+            40,
+            60
+          ],
+          "ratio": 7.05,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "Gemini",
+          "background": "surface",
+          "fg": [
+            203,
+            166,
+            247
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 8.07,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "on-primary",
+          "background": "action-primary",
+          "fg": [
+            255,
+            255,
+            255
+          ],
+          "bg": [
+            44,
+            80,
+            208
+          ],
+          "ratio": 6.63,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "rail-ink",
+          "background": "sidebar",
+          "fg": [
+            203,
+            213,
+            225
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 11.82,
+          "required": 4.5,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-surface",
+          "fg": [
+            147,
+            197,
+            253
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 9.1,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-editor",
+          "fg": [
+            147,
+            197,
+            253
+          ],
+          "bg": [
+            15,
+            15,
+            26
+          ],
+          "ratio": 10.55,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "focus",
+          "background": "bg-elevated",
+          "fg": [
+            147,
+            197,
+            253
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 9.74,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-surface",
+          "fg": [
+            147,
+            153,
+            178
+          ],
+          "bg": [
+            30,
+            30,
+            46
+          ],
+          "ratio": 5.81,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-editor",
+          "fg": [
+            147,
+            153,
+            178
+          ],
+          "bg": [
+            15,
+            15,
+            26
+          ],
+          "ratio": 6.74,
+          "required": 3,
+          "pass": true
+        },
+        {
+          "foreground": "field-border",
+          "background": "bg-elevated",
+          "fg": [
+            147,
+            153,
+            178
+          ],
+          "bg": [
+            24,
+            24,
+            37
+          ],
+          "ratio": 6.22,
+          "required": 3,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

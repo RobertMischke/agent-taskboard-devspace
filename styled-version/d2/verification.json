@@ -1,0 +1,977 @@
+{
+  "mode": "Local file URLs with HTTP(S) blocked",
+  "checks": [
+    "All six working-set keys have reserved space at each width. Enter reveals the complete account, and Escape restores focus.",
+    "Board list, sorting, lane map and review detail are linked.",
+    "All 14 card links select the corresponding detail.",
+    "Project switch works from the desktop rail and phone navigation, including an empty project.",
+    "Diagram levels add and remove record facts. Node selection updates the inspector.",
+    "Access directory tabs, role disclosure, menu keyboard navigation, inspection, invitation and count feedback work.",
+    "Component tabs, dialog, toast, focus tooltip and persistent theme toggle work."
+  ],
+  "axes": [
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "page": "components",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "page": "components",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "page": "components",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "page": "components",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "page": "components",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "board",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "detail",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "operations",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "access",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "attention",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "page": "components",
+      "violations": []
+    }
+  ],
+  "identities": [
+    {
+      "width": 1440,
+      "rows": [
+        {
+          "key": "AGT-2034",
+          "keyWidth": 56,
+          "chipWidth": 99,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2684",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3060",
+          "keyWidth": 56,
+          "chipWidth": 160.40625,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2816",
+          "keyWidth": 56,
+          "chipWidth": 92,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3072",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2410",
+          "keyWidth": 56,
+          "chipWidth": 160.40625,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "rows": [
+        {
+          "key": "AGT-2034",
+          "keyWidth": 56,
+          "chipWidth": 99,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2684",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3060",
+          "keyWidth": 56,
+          "chipWidth": 271,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2816",
+          "keyWidth": 56,
+          "chipWidth": 92,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3072",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2410",
+          "keyWidth": 56,
+          "chipWidth": 271,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "rows": [
+        {
+          "key": "AGT-2034",
+          "keyWidth": 56,
+          "chipWidth": 99,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2684",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3060",
+          "keyWidth": 56,
+          "chipWidth": 238,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2816",
+          "keyWidth": 56,
+          "chipWidth": 92,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-3072",
+          "keyWidth": 56,
+          "chipWidth": 106,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        },
+        {
+          "key": "AGT-2410",
+          "keyWidth": 56,
+          "chipWidth": 238,
+          "clippedKey": false,
+          "keyOutside": false,
+          "overlap": false,
+          "chipOutside": false
+        }
+      ]
+    }
+  ],
+  "externalRequests": [],
+  "contrast": {
+    "light": [
+      {
+        "name": "Statement / editor",
+        "foreground": [
+          26,
+          26,
+          26
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 17.4
+      },
+      {
+        "name": "Body / editor",
+        "foreground": [
+          51,
+          51,
+          51
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 12.63
+      },
+      {
+        "name": "Muted / surface",
+        "foreground": [
+          85,
+          85,
+          85
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 7.46
+      },
+      {
+        "name": "Muted / sidebar",
+        "foreground": [
+          85,
+          85,
+          85
+        ],
+        "background": [
+          248,
+          248,
+          248
+        ],
+        "ratio": 7.02
+      },
+      {
+        "name": "Action / royal",
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          44,
+          80,
+          208
+        ],
+        "ratio": 6.63
+      },
+      {
+        "name": "Active link / selection",
+        "foreground": [
+          29,
+          78,
+          216
+        ],
+        "background": [
+          237,
+          241,
+          252
+        ],
+        "ratio": 5.93
+      },
+      {
+        "name": "Tooltip / tooltip surface",
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          26,
+          26,
+          26
+        ],
+        "ratio": 17.4
+      },
+      {
+        "name": "Focus ring / surface",
+        "foreground": [
+          29,
+          78,
+          216
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 6.7
+      },
+      {
+        "name": "Input border / surface",
+        "foreground": [
+          98,
+          98,
+          98
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 6.1
+      },
+      {
+        "name": "Running / chip tint",
+        "foreground": [
+          29,
+          78,
+          216
+        ],
+        "background": [
+          239,
+          243,
+          252
+        ],
+        "ratio": 6.03
+      },
+      {
+        "name": "Waiting / chip tint",
+        "foreground": [
+          123,
+          61,
+          8
+        ],
+        "background": [
+          246,
+          241,
+          238
+        ],
+        "ratio": 7.45
+      },
+      {
+        "name": "Parked / chip tint",
+        "foreground": [
+          123,
+          61,
+          8
+        ],
+        "background": [
+          246,
+          241,
+          238
+        ],
+        "ratio": 7.45
+      },
+      {
+        "name": "Escalated / chip tint",
+        "foreground": [
+          185,
+          28,
+          28
+        ],
+        "background": [
+          250,
+          239,
+          239
+        ],
+        "ratio": 5.75
+      },
+      {
+        "name": "Pass / chip tint",
+        "foreground": [
+          21,
+          128,
+          61
+        ],
+        "background": [
+          239,
+          246,
+          241
+        ],
+        "ratio": 4.57
+      },
+      {
+        "name": "Info / chip tint",
+        "foreground": [
+          15,
+          118,
+          110
+        ],
+        "background": [
+          238,
+          245,
+          245
+        ],
+        "ratio": 4.96
+      },
+      {
+        "name": "Archived / chip tint",
+        "foreground": [
+          85,
+          85,
+          85
+        ],
+        "background": [
+          243,
+          243,
+          243
+        ],
+        "ratio": 6.72
+      },
+      {
+        "name": "Claude / card surface",
+        "foreground": [
+          194,
+          65,
+          12
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 5.18
+      },
+      {
+        "name": "Codex / card surface",
+        "foreground": [
+          3,
+          105,
+          161
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 5.93
+      },
+      {
+        "name": "Gemini / card surface",
+        "foreground": [
+          109,
+          40,
+          217
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 7.1
+      },
+      {
+        "name": "Copilot / card surface",
+        "foreground": [
+          71,
+          85,
+          105
+        ],
+        "background": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 7.58
+      }
+    ],
+    "dark": [
+      {
+        "name": "Statement / editor",
+        "foreground": [
+          248,
+          250,
+          252
+        ],
+        "background": [
+          15,
+          15,
+          26
+        ],
+        "ratio": 18.19
+      },
+      {
+        "name": "Body / editor",
+        "foreground": [
+          226,
+          232,
+          240
+        ],
+        "background": [
+          15,
+          15,
+          26
+        ],
+        "ratio": 15.44
+      },
+      {
+        "name": "Muted / surface",
+        "foreground": [
+          148,
+          163,
+          184
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 6.85
+      },
+      {
+        "name": "Muted / sidebar",
+        "foreground": [
+          148,
+          163,
+          184
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 6.85
+      },
+      {
+        "name": "Action / royal",
+        "foreground": [
+          255,
+          255,
+          255
+        ],
+        "background": [
+          44,
+          80,
+          208
+        ],
+        "ratio": 6.63
+      },
+      {
+        "name": "Active link / selection",
+        "foreground": [
+          147,
+          197,
+          253
+        ],
+        "background": [
+          34,
+          38,
+          54
+        ],
+        "ratio": 8.33
+      },
+      {
+        "name": "Tooltip / tooltip surface",
+        "foreground": [
+          24,
+          24,
+          37
+        ],
+        "background": [
+          248,
+          250,
+          252
+        ],
+        "ratio": 16.78
+      },
+      {
+        "name": "Focus ring / surface",
+        "foreground": [
+          147,
+          197,
+          253
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 9.74
+      },
+      {
+        "name": "Input border / surface",
+        "foreground": [
+          166,
+          173,
+          200
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 7.89
+      },
+      {
+        "name": "Running / chip tint",
+        "foreground": [
+          147,
+          197,
+          253
+        ],
+        "background": [
+          33,
+          36,
+          52
+        ],
+        "ratio": 8.52
+      },
+      {
+        "name": "Waiting / chip tint",
+        "foreground": [
+          252,
+          211,
+          77
+        ],
+        "background": [
+          40,
+          37,
+          40
+        ],
+        "ratio": 10.51
+      },
+      {
+        "name": "Parked / chip tint",
+        "foreground": [
+          252,
+          211,
+          77
+        ],
+        "background": [
+          40,
+          37,
+          40
+        ],
+        "ratio": 10.51
+      },
+      {
+        "name": "Escalated / chip tint",
+        "foreground": [
+          253,
+          164,
+          175
+        ],
+        "background": [
+          40,
+          34,
+          47
+        ],
+        "ratio": 8.17
+      },
+      {
+        "name": "Pass / chip tint",
+        "foreground": [
+          134,
+          239,
+          172
+        ],
+        "background": [
+          32,
+          39,
+          46
+        ],
+        "ratio": 10.75
+      },
+      {
+        "name": "Info / chip tint",
+        "foreground": [
+          148,
+          226,
+          213
+        ],
+        "background": [
+          33,
+          38,
+          49
+        ],
+        "ratio": 10.17
+      },
+      {
+        "name": "Archived / chip tint",
+        "foreground": [
+          148,
+          163,
+          184
+        ],
+        "background": [
+          33,
+          34,
+          47
+        ],
+        "ratio": 6.14
+      },
+      {
+        "name": "Claude / card surface",
+        "foreground": [
+          250,
+          179,
+          135
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 9.92
+      },
+      {
+        "name": "Codex / card surface",
+        "foreground": [
+          137,
+          180,
+          250
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 8.34
+      },
+      {
+        "name": "Gemini / card surface",
+        "foreground": [
+          203,
+          166,
+          247
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 8.64
+      },
+      {
+        "name": "Copilot / card surface",
+        "foreground": [
+          203,
+          213,
+          225
+        ],
+        "background": [
+          24,
+          24,
+          37
+        ],
+        "ratio": 11.82
+      }
+    ]
+  },
+  "pageErrors": []
+}

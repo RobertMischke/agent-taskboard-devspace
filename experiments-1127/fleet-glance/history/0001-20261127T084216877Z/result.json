@@ -1,0 +1,11 @@
+{
+  "number": 1,
+  "producedAtUtc": "2026-11-27T08:42:16.8771645Z",
+  "producer": {
+    "kind": "scaffold",
+    "label": "scaffold"
+  },
+  "lane": "4-auto-review",
+  "statusPath": "results/history/0001-20261127T084216877Z/status.md",
+  "deliverablesPath": "results/history/0001-20261127T084216877Z/deliverables.md"
+}

@@ -1,0 +1,360 @@
+/* Illustrative local snapshot. Each card owns its state, evidence and next step. */
+const snapshot = "26 Nov 2026";
+const lanes = {
+  ready: ["Ready", "neutral", "Queued for pickup"],
+  progress: ["In Progress", "running", "Runner-owned work"],
+  escalated: ["Escalated", "danger", "Operator intervention"],
+  review: ["Human review", "review", "Awaiting a decision"],
+};
+const coreLanes = Object.keys(lanes);
+Object.assign(lanes, {
+  backlog: ["Backlog", "neutral", "Captured for later"],
+  preparation: ["Preparation", "neutral", "Intake and scoping"],
+  intake: ["Orchestrator Prep", "info", "Checks before pickup"],
+  failed: ["Failed pickup", "danger", "Run could not start"],
+  incomplete: ["Code not complete", "warning", "Stopped before review"],
+  post: ["Post Processing", "info", "Automated review gates"],
+  accepted: ["Accepted", "success", "Integrated and accepted"],
+  archive: ["Archive", "neutral", "Outside the active workflow"],
+});
+const laneOrder = [
+  "backlog",
+  "preparation",
+  "intake",
+  "ready",
+  "progress",
+  "failed",
+  "incomplete",
+  "post",
+  "escalated",
+  "review",
+  "accepted",
+  "archive",
+];
+const account = "svc-studio-integration-verification-automation";
+const cards = [
+  [
+    "4064",
+    "ready",
+    "Preserve the task key on narrow board cards",
+    "Codex",
+    "Queued",
+    "Next pickup",
+    "Operator",
+    "Layout",
+    "09:56",
+    "Reserve the key column before measuring the owner chip.",
+  ],
+  [
+    "4059",
+    "ready",
+    "Recheck post-merge coverage after the gate opens",
+    "Claude",
+    "Waiting",
+    "Gate slot occupied",
+    account,
+    "Pipeline",
+    "09:48",
+    "The integration branch is holding the only gate slot. Retry on release.",
+  ],
+  [
+    "4053",
+    "progress",
+    "Resume remote review after quota reset",
+    "Gemini",
+    "Parked",
+    "Quota resets at 12:00",
+    "Review service",
+    "Review",
+    "09:32",
+    "The quota window has closed. Automatic pickup resumes at 12:00 UTC.",
+  ],
+  [
+    "4061",
+    "progress",
+    "Reconcile runner slot usage across project views",
+    "Codex",
+    "Running",
+    "Verification · 16 min",
+    account,
+    "Runner",
+    "10:26",
+    "Compare the board count with the admitted run and isolated worktree.",
+  ],
+  [
+    "4058",
+    "escalated",
+    "Release a busy worktree after bounded retries",
+    "Claude",
+    "Blocked",
+    "5 of 5 attempts",
+    "Operator",
+    "Worktree",
+    "10:17",
+    "Inspect the busy path and release the holder before retrying preparation.",
+  ],
+  [
+    "4060",
+    "review",
+    "Keep review evidence attached to the selected run",
+    "Claude",
+    "Pass",
+    "Ready to accept",
+    "Review service",
+    "Evidence",
+    "10:34",
+    "Remote Review passed. The reviewed head matches the staged integration candidate.",
+  ],
+  [
+    "4057",
+    "review",
+    "Expose the environment behind each delivery",
+    "Gemini",
+    "Pass with notes",
+    "1 advisory note",
+    "Operator",
+    "Delivery",
+    "10:12",
+    "All checks passed. Review the advisory about missing telemetry on older deployments.",
+  ],
+  [
+    "4055",
+    "review",
+    "Align usage windows in the Studio footer",
+    "Copilot",
+    "Changes requested",
+    "1 blocking finding",
+    "Operator",
+    "Usage",
+    "09:58",
+    "The five-hour window is correct. The weekly reset label needs a timezone.",
+  ],
+].map(([id, lane, title, cli, state, reason, owner, area, time, note]) => ({
+  id,
+  lane,
+  title,
+  cli,
+  state,
+  reason,
+  owner,
+  area,
+  time,
+  note,
+  project: "studio",
+}));
+[
+  [
+    "4049",
+    "backlog",
+    "Index archived runs in project history",
+    "Gemini",
+    "Captured",
+    "Unscheduled",
+    "History",
+    "08:42",
+    "The backlog preserves the request until intake begins.",
+  ],
+  [
+    "4050",
+    "preparation",
+    "Scope the enrollment audit for remote hosts",
+    "Claude",
+    "Scoping",
+    "Draft acceptance criteria",
+    "Enrollment",
+    "09:14",
+    "Confirm which enrolled hosts belong in the audit.",
+  ],
+  [
+    "4051",
+    "intake",
+    "Validate the default CLI before task pickup",
+    "Codex",
+    "Checking",
+    "Model routing preflight",
+    "Routing",
+    "10:08",
+    "The orchestrator is resolving eligible CLI profiles.",
+  ],
+  [
+    "4052",
+    "failed",
+    "Recover a missing runner enrollment",
+    "Codex",
+    "Pickup failed",
+    "Runner enrollment expired",
+    "Enrollment",
+    "09:52",
+    "Renew the host enrollment before requesting pickup again.",
+  ],
+  [
+    "4054",
+    "incomplete",
+    "Restore a protocol interrupted during execution",
+    "Claude",
+    "Incomplete",
+    "CLI exited before review",
+    "Protocol",
+    "10:01",
+    "Inspect the partial protocol before reissuing the run.",
+  ],
+  [
+    "4056",
+    "post",
+    "Verify the results inventory against the branch diff",
+    "Copilot",
+    "Reviewing",
+    "Remote Review in progress",
+    "Evidence",
+    "10:38",
+    "The automated reviewer is checking the submitted evidence.",
+  ],
+  [
+    "4048",
+    "accepted",
+    "Record the accepted integration head",
+    "Codex",
+    "Integrated",
+    "Accepted on develop",
+    "Integration",
+    "09:21",
+    "The accepted commit is present on the integration branch.",
+  ],
+  [
+    "4047",
+    "archive",
+    "Retain the previous batch verification record",
+    "Gemini",
+    "Archived",
+    "Protocol retained",
+    "Retention",
+    "08:16",
+    "The accepted result and its protocol remain available in history.",
+  ],
+].forEach(([id, lane, title, cli, state, reason, area, time, note]) =>
+  cards.push({
+    id,
+    lane,
+    title,
+    cli,
+    state,
+    reason,
+    owner: "Operator",
+    area,
+    time,
+    note,
+    project: "studio",
+  }),
+);
+cards.push({
+  id: "118",
+  lane: "ready",
+  title: "Report remote host enrollment after restart",
+  cli: "Codex",
+  state: "Queued",
+  reason: "Next pickup",
+  owner: "Runner service",
+  area: "Enrollment",
+  time: "10:05",
+  note: "Verify the host reconnects with its existing enrollment.",
+  project: "runner",
+});
+const projects = {
+  studio: ["Agent Studio", "AGT", "PROJ-002"],
+  runner: ["Runner tools", "RUN", "PROJ-009"],
+};
+const key = (c) => projects[c.project][1] + "-" + c.id;
+const stateTone = (s) =>
+  ({
+    Queued: "neutral",
+    Waiting: "warning",
+    Parked: "neutral",
+    Running: "running",
+    Blocked: "danger",
+    Pass: "success",
+    "Pass with notes": "warning",
+    "Changes requested": "danger",
+    Active: "success",
+    Invited: "warning",
+    Healthy: "success",
+    Pending: "warning",
+    Closed: "neutral",
+    Captured: "neutral",
+    Checking: "info",
+    Scoping: "neutral",
+    "Pickup failed": "danger",
+    Incomplete: "warning",
+    Reviewing: "info",
+    Integrated: "neutral",
+    Archived: "neutral",
+  })[s] || "neutral";
+const groups = {
+  People: [
+    ["Mira Chen", "Owner", "Workspace", "Active"],
+    ["Jon Bell", "Developer", "Agent Studio", "Active"],
+    ["Lena Ortiz", "Viewer", "Agent Studio", "Active"],
+    ["Sasha Reed", "Viewer", "Runner tools", "Invited"],
+  ],
+  Groups: [
+    ["Release engineering", "Developer", "Agent Studio", "Active"],
+    ["Observers", "Viewer", "Workspace", "Active"],
+  ],
+  "Service accounts": [
+    [account, "Developer", "Agent Studio", "Active"],
+    ["svc-review-evidence", "Viewer", "Agent Studio", "Active"],
+  ],
+  "API tokens": [["CLI usage reader", "Viewer", "Workspace", "Active"]],
+  Runners: [
+    ["runner-linux-01", "Runner", "Agent Studio", "Active"],
+    ["runner-linux-02", "Runner", "Runner tools", "Active"],
+  ],
+  "Role bindings": [
+    ["Release engineering", "Developer", "Agent Studio", "Active"],
+    ["Observers", "Viewer", "Workspace", "Active"],
+    ["Mira Chen", "Owner", "Workspace", "Active"],
+  ],
+  "Elevated sessions": [],
+  "Approval requests": [],
+};
+const pages = {
+  board: ["Task board", "board"],
+  operations: ["Operations", "pulse"],
+  needs: ["Needs you", "bell"],
+  access: ["Access", "shield"],
+  components: ["Components", "layers"],
+  detail: ["Task detail", "file"],
+};
+const route = location.pathname.split("/").pop().split(".")[0] || "board";
+const page = pages[route] ? route : "board";
+const qs = new URLSearchParams(location.search);
+const project = projects[qs.get("project")] ? qs.get("project") : "studio";
+const jobs = cards.filter((c) => c.project === project);
+const selected =
+  jobs.find((c) => c.id === qs.get("task")) ||
+  jobs.find((c) => c.id === "4060") ||
+  jobs[0];
+const needs = jobs.filter((c) => ["review", "escalated"].includes(c.lane));
+const sections = [
+  "Buttons",
+  "Chips",
+  "Data grid",
+  "Context menu",
+  "Dialog",
+  "Form fields",
+  "Tabs",
+  "Outline",
+  "Empty state",
+  "Toast",
+  "Tooltip",
+];
+const url = (dest, params = {}) =>
+  dest + ".html?" + new URLSearchParams({ project, ...params });
+const taskUrl = (c) => url("detail", { task: c.id });
+const esc = (v) =>
+  String(v).replace(
+    /[&<>"']/g,
+    (k) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        k
+      ],
+  );

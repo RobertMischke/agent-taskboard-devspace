@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "view": "capacity",
+  "blocks": [
+    {
+      "type": "headline",
+      "source": "flow.rates",
+      "verdict": "Deliveries outpace integration.",
+      "attribution": {
+        "author": "Reliability engineer",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-27T09:00:00Z",
+        "sources": [
+          "flow.rates",
+          "flow.queues"
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "source": "flow.rates"
+    },
+    {
+      "type": "assessment",
+      "source": "flow.rates",
+      "text": "Even the slowest delivery rate exceeded the fastest merge rate by two cards an hour. A second coding host would feed that queue. Reserve time on the review host for the post-merge suite before adding slots.",
+      "attribution": {
+        "author": "Reliability engineer",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-27T09:00:00Z",
+        "sources": [
+          "flow.rates",
+          "fleet.hosts",
+          "flow.queues"
+        ]
+      }
+    },
+    {
+      "type": "factTable",
+      "source": "fleet.hosts"
+    },
+    {
+      "type": "comparison",
+      "source": "quota.window"
+    },
+    {
+      "type": "factTable",
+      "source": "flow.queues"
+    },
+    {
+      "type": "factTable",
+      "source": "run.outcomes"
+    }
+  ]
+}

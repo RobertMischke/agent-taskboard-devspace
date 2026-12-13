@@ -1,0 +1,72 @@
+<header class="band"><div class="wrap">
+<span class="ebene">Code-Analyse AGT dev · origin/develop cb5f239d3a</span>
+<h1>Wenig toter Code, aber vieles doppelt: zwei Architekturen laufen nebeneinander, und 58 von 59 Backend-Bereichen bilden einen Zyklus</h1>
+<p>Der Stand trägt zwei Architekturen zugleich. Der Monolith läuft in Produktion. Der Task-Server läuft nicht, wird aber in Code, Tests, Verträgen und Frontend mitgepflegt. Daher kommt der größte Teil der Doppelungen.</p>
+<p>Toter Code im engeren Sinn ist selten: 15 von 10.582 C#-Typen haben keinen Verweis. Schwerer wiegen Größe und Verknotung. Wenige Klassen mit 5.000 bis 12.600 Zeilen tragen den Kern, Review lebt im Runner-Bereich, und im Frontend zeigen die Basisschichten auf die Features.</p>
+<p class="mute">Stand 08.12.2026. Code <code>origin/develop</code> <code>cb5f239d3a</code> (05:02 UTC), per <code>git archive</code> gelesen; der lokale Dev-Checkout (Stand 01.11.) blieb unberührt. Gemessen mit eigenen Skripten, der Compiler-Abhängigkeitskarte aus AGT-4752 und dem Endpunkt-Bericht vom 06.12. Fünf Prüf-Agenten haben Stichproben im Code gegengelesen. Details unter <a href="#methode" style="color:#fff">Methode</a>.</p>
+<div class="figs">
+<div class="fig1"><b>935.000</b><span>Zeilen Produktcode (C# 744.000, TypeScript 191.000), dazu 878.000 Zeilen Tests</span></div>
+<div class="fig1"><b>58 von 59</b><span>Backend-Bereiche in einem Abhängigkeitszyklus (O1)</span></div>
+<div class="fig1"><b>73 Routen</b><span>doppelt definiert, in Monolith und Task-Server (D1)</span></div>
+<div class="fig1"><b>54 Typen</b><span>zu mindestens 90 % gleich in zwei Projekten kopiert (D3)</span></div>
+<div class="fig1"><b>28 von 50</b><span>Frontend-Features in einem Importzyklus (O10)</span></div>
+<div class="fig1"><b>15 von 10.582</b><span>C#-Typen ohne jeden Verweis (T4)</span></div>
+</div>
+<nav class="toc"><a href="#ueberblick">Ebene 0: System</a><a href="#top">Wichtigste Befunde</a><a href="#komponenten">Ebene 1: Komponenten</a><a href="#backend">Ebene 2: Backend-Bereiche</a><a href="#frontend">Ebene 2: Frontend</a><a href="#doppelt">Ebene 3: Doppelt</a><a href="#organisation">Organisation</a><a href="#tot">Tot</a><a href="#verstaendlich">Verständlichkeit</a><a href="#besser">Was ich besser machen würde</a><a href="#entscheidungen">Entscheidungen</a><a href="#begriffe">Begriffe</a><a href="#methode">Methode</a></nav>
+</div></header>
+
+<section class="band" id="ueberblick"><div class="wrap">
+<span class="ebene">Ebene 0 · System und Projekte</span>
+<h2>Was läuft, was ausgeliefert wird, was nur mitgeschleppt wird</h2>
+<p>Jeder Kasten ist ein Projekt des Repos. Die Farbe zeigt, ob es in Produktion läuft. Rote Pfeile sind Verbindungen in die falsche Richtung oder Kopien; die rote Plakette nennt den Befund dazu.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 680" role="img" aria-label="Fünf Schichten. In Produktion laufen Frontend, Backend, Runner und Engine. Ausgeliefert, aber nicht in Betrieb sind Task-Server, studio-bff, Operations, Demo-Replay und Update-Service. Darunter Bibliotheken, Tests und tote Module. Das Backend referenziert den Task-Server, der Runner kompiliert Backend-Dateien mit, und Backend und Runner haben kopierte Wire-Modelle.">
+<defs>
+<marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="spr" class="mkr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+<marker id="spb" class="mkb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<text class="rowh" x="20" y="24">Läuft in Produktion</text>
+<g class="kn fL" data-ref="K2" data-title="Frontend (Angular)"><rect x="20" y="36" width="200" height="74" rx="8"/><text class="t" x="34" y="60">Frontend</text><text class="s" x="34" y="80">Angular, 191.000 Z.</text><text class="s" x="34" y="98">281.000 Z. Tests</text></g>
+<g class="kn fL" data-ref="K1" data-title="Backend OrchestratorApi (Monolith)"><rect x="270" y="36" width="210" height="74" rx="8"/><text class="t" x="284" y="60">Backend</text><text class="s" x="284" y="80">OrchestratorApi</text><text class="s" x="284" y="98">532.000 Z., 59 Bereiche</text></g>
+<g class="kn fL" data-ref="K3" data-title="Runner (agent-host)"><rect x="530" y="36" width="200" height="74" rx="8"/><text class="t" x="544" y="60">Runner</text><text class="s" x="544" y="80">agent-host</text><text class="s" x="544" y="98">78.000 Z.</text></g>
+<g class="kn fL" data-ref="K8" data-title="orchestrator-engine"><rect x="770" y="36" width="170" height="74" rx="8"/><text class="t" x="784" y="60">Engine</text><text class="s" x="784" y="80">orchestrator-engine</text><text class="s" x="784" y="98">1.900 Z.</text></g>
+<path class="ar ok" d="M222 73H266" marker-end="url(#spb)"/><text class="s" x="229" y="66">HTTP</text>
+<path class="ar bad" d="M486 80H526" marker-start="url(#spr)" marker-end="url(#spr)"/>
+<g class="badge" data-ref="D3" data-title="Wire-Modelle kopiert, schon auseinander"><rect x="490" y="50" width="32" height="20" rx="10"/><text x="497" y="65">D3</text></g>
+<path class="ar bad dash" d="M630 36C630 8 380 8 380 32" marker-end="url(#spr)"/>
+<g class="badge" data-ref="O3" data-title="Quelldateien in mehrere Assemblies kompiliert"><rect x="489" y="2" width="32" height="20" rx="10"/><text x="496" y="17">O3</text></g>
+
+<text class="rowh" x="20" y="152">Ausgeliefert, nicht in Betrieb</text>
+<g class="kn fE" data-ref="K12" data-title="studio-bff"><rect x="20" y="164" width="200" height="74" rx="8"/><text class="t" x="34" y="188">studio-bff</text><text class="s" x="34" y="208">Gateway, 250 Z.</text><text class="s" x="34" y="226">nur Zielarchitektur</text></g>
+<g class="kn fE" data-ref="K4" data-title="Task-Server"><rect x="270" y="164" width="210" height="74" rx="8"/><text class="t" x="284" y="188">Task-Server</text><text class="s" x="284" y="208">65.000 Z.</text><text class="s" x="284" y="226">47.000 Z. Tests</text></g>
+<g class="kn fE" data-ref="K13" data-title="operations-server und operations-agent"><rect x="530" y="164" width="130" height="74" rx="8"/><text class="t" x="544" y="188">Operations</text><text class="s" x="544" y="208">Server, Agent</text><text class="s" x="544" y="226">1.900 Z.</text></g>
+<g class="kn fE" data-ref="K14" data-title="demo-replay-runner"><rect x="670" y="164" width="130" height="74" rx="8"/><text class="t" x="684" y="188">Demo-Replay</text><text class="s" x="684" y="208">Public Demo</text><text class="s" x="684" y="226">500 Z.</text></g>
+<g class="kn fE" data-ref="K11" data-title="update-service"><rect x="810" y="164" width="130" height="74" rx="8"/><text class="t" x="824" y="188">Update</text><text class="s" x="824" y="208">nur Dev-Skript</text><text class="s" x="824" y="226">4.800 Z.</text></g>
+<path class="ar bad" d="M375 112V160" marker-end="url(#spr)"/>
+<g class="badge" data-ref="O2" data-title="Backend referenziert das Task-Server-Webprojekt"><rect x="384" y="124" width="32" height="20" rx="10"/><text x="391" y="139">O2</text></g>
+<g class="badge" data-ref="D1" data-title="Zwei Wege für dieselbe API"><rect x="330" y="124" width="32" height="20" rx="10"/><text x="337" y="139">D1</text></g>
+
+<text class="rowh" x="20" y="280">Bibliotheken und Werkzeuge, von allen Diensten genutzt</text>
+<g class="kn fV" data-ref="K5" data-title="TaskServer.Contracts"><rect x="20" y="292" width="172" height="74" rx="8"/><text class="t" x="34" y="316">Contracts</text><text class="s" x="34" y="336">TaskServer.Contracts</text><text class="s" x="34" y="354">33.600 Z.</text></g>
+<g class="kn fV" data-ref="K6" data-title="orchestration-decisions"><rect x="202" y="292" width="172" height="74" rx="8"/><text class="t" x="216" y="316">Decisions</text><text class="s" x="216" y="336">Übergangsregeln</text><text class="s" x="216" y="354">13.000 Z.</text></g>
+<g class="kn fV" data-ref="K7" data-title="cli-hosting"><rect x="384" y="292" width="172" height="74" rx="8"/><text class="t" x="398" y="316">cli-hosting</text><text class="s" x="398" y="336">Host-Helfer</text><text class="s" x="398" y="354">2.800 Z.</text></g>
+<g class="kn fV" data-ref="K9" data-title="retention"><rect x="566" y="292" width="172" height="74" rx="8"/><text class="t" x="580" y="316">retention</text><text class="s" x="580" y="336">Aufbewahrung</text><text class="s" x="580" y="354">1.700 Z.</text></g>
+<g class="kn fV" data-ref="K10" data-title="setup (Installer-CLI)"><rect x="748" y="292" width="192" height="74" rx="8"/><text class="t" x="762" y="316">setup</text><text class="s" x="762" y="336">Installer, als Exe</text><text class="s" x="762" y="354">6.900 Z.</text></g>
+
+<text class="rowh" x="20" y="408">Tests: runner.Tests und task-server.Tests referenzieren den Monolithen</text>
+<g class="kn fS" data-ref="K18" data-title="backend.Tests"><rect x="20" y="420" width="172" height="74" rx="8"/><text class="t" x="34" y="444">backend.Tests</text><text class="s" x="34" y="464">470.000 Z.</text><text class="s" x="34" y="482">1.487 Dateien flach</text></g>
+<g class="kn fS" data-ref="K19" data-title="runner.Tests"><rect x="202" y="420" width="172" height="74" rx="8"/><text class="t" x="216" y="444">runner.Tests</text><text class="s" x="216" y="464">69.000 Z.</text><text class="s" x="216" y="482">nutzt Backend</text></g>
+<g class="kn fS" data-ref="K20" data-title="task-server.Tests"><rect x="384" y="420" width="172" height="74" rx="8"/><text class="t" x="398" y="444">task-server.Tests</text><text class="s" x="398" y="464">47.000 Z.</text><text class="s" x="398" y="482">nutzt Backend</text></g>
+<g class="kn fS" data-ref="K21" data-title="Weitere Testprojekte"><rect x="566" y="420" width="172" height="74" rx="8"/><text class="t" x="580" y="444">5 weitere</text><text class="s" x="580" y="464">Testprojekte</text><text class="s" x="580" y="482">8.400 Z.</text></g>
+<g class="kn fS" data-ref="K16" data-title="testsupport"><rect x="748" y="420" width="192" height="74" rx="8"/><text class="t" x="762" y="444">testsupport</text><text class="s" x="762" y="464">Testhelfer</text><text class="s" x="762" y="482">2.400 Z.</text></g>
+
+<text class="rowh" x="20" y="536">Tot oder nur Referenz</text>
+<g class="kn fK" data-ref="K15" data-title="Companion"><rect x="20" y="548" width="290" height="74" rx="8"/><text class="t" x="34" y="572">Companion</text><text class="s" x="34" y="592">Relay und Backend-Bereich</text><text class="s" x="34" y="610">900 Z., abgeschaltet</text></g>
+<g class="kn fK" data-ref="T1" data-title="Tote Module in Runner, Backend, Task-Server"><rect x="330" y="548" width="290" height="74" rx="8"/><text class="t" x="344" y="572">Tote Runner-Module</text><text class="s" x="344" y="592">DeployAdapters, PriorityBoost</text><text class="s" x="344" y="610">1.070 Z., nur von Tests erreicht</text></g>
+<g class="kn fK" data-ref="K17" data-title="Werkzeug-Projekte außerhalb der Solution"><rect x="640" y="548" width="300" height="74" rx="8"/><text class="t" x="654" y="572">7 Werkzeug-Projekte</text><text class="s" x="654" y="592">außerhalb der Solution</text><text class="s" x="654" y="610">werden nie gebaut</text></g>
+<text class="s" x="20" y="660">Grün: Produktion · Orange: ausgeliefert, nicht in Betrieb · Blau: Bibliothek · Gelb: Tests · Grau: tot oder Referenz · Rot: Problemkante</text>
+</svg></div>
+<figcaption>Produktion laut Endpunkt-Bericht vom 06.12. und Deploy-Stand runner-01: Container <code>api</code> (nur <code>OrchestratorApi.dll</code>), <code>frontend</code>, <code>orchestrator-engine</code>, <code>edge</code>; Runner als <code>agent-host</code> auf runner-01 und KORI. Operations-Server und -Agent stehen in <code>deploy/compose/monolith-networked/compose.yaml</code> ohne Profil; ob runner-01 sie startet, ist nicht geprüft. Das Standard-<code>docker-compose.yml</code> beschreibt die Zielarchitektur, nicht Produktion.</figcaption>
+</figure>
+</div></section>

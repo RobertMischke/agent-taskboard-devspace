@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durchgestylte Version – vier Richtungen</title>
+<style>
+@font-face { font-family: "Inter"; src: url("d2/prototype/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("d2/prototype/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("d2/prototype/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root { --bg: #f6f7f9; --surface: #ffffff; --line: #dfe3ea; --text: #14171c; --muted: #5b6472; --accent: #2c50d0; --accent-text: #ffffff; --chip: #eef1f6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101318; --surface: #171b22; --line: #2a303a; --text: #e8ebf0; --muted: #9aa4b2; --accent: #7f9cff; --accent-text: #0d1117; --chip: #212732; } }
+:root[data-theme="dark"] { --bg: #101318; --surface: #171b22; --line: #2a303a; --text: #e8ebf0; --muted: #9aa4b2; --accent: #7f9cff; --accent-text: #0d1117; --chip: #212732; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Inter", system-ui, sans-serif; }
+main { max-width: 1560px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font: 600 34px/1.15 "Space Grotesk", "Inter", sans-serif; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font: 600 22px/1.2 "Space Grotesk", "Inter", sans-serif; margin: 44px 0 12px; }
+h3 { font: 600 16px/1.3 "Inter", sans-serif; margin: 0 0 6px; }
+p { margin: 0 0 10px; max-width: 78ch; }
+.muted { color: var(--muted); }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+a { color: var(--accent); }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--text); font: inherit; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.seg button:focus-visible, a:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dirs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.card ul { margin: 6px 0 10px; padding-left: 18px; }
+.card li { margin: 2px 0; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.tag { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 8px; font-size: 12px; margin-right: 6px; }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.shot a { display: block; max-height: 620px; overflow: auto; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.phone a { max-height: 720px; }
+.shot.phone img { width: 62%; margin: 0 auto; }
+.shot .cap { padding: 6px 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: 13px; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rate { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; margin: 8px 0; }
+select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+textarea { width: 100%; min-height: 90px; resize: vertical; }
+#out { min-height: 200px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+@media (max-width: 1500px) { .dirs, .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .dirs, .row { grid-template-columns: 1fr; } h1 { font-size: 26px; } td.num { white-space: normal; } }
+.scroll { overflow-x: auto; }
+img { max-width: 100%; }
+p, li, td { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Durchgestylte Version: vier Richtungen im Vergleich</h1>
+<p class="muted">Stand 27.11.2026, 10:30 UTC. Drei Klick-Prototypen aus demselben Auftrag, jeder in einer anderen Gestaltungsrichtung, und seit heute Morgen eine vierte Richtung, die die drei zusammenführt. Alle auf Codex (gpt-6.2-astra, Stufe high). Nichts davon ist in die Anwendung eingearbeitet. Die drei ersten Richtungen sind seit dem Deploy von 08:31 UTC als Vorschau-Token-Sätze im Studio wählbar (Adresszusatz <span class="mono">?tokenSet=preview-1</span>, <span class="mono">-2</span>, <span class="mono">-3</span>); das ändert nur Farben, Schrift und Abstände, nicht den Aufbau.</p>
+<p>So liest du die Seite: oben die vier Richtungen in je einem Absatz, darunter jede Seite der Anwendung nebeneinander. Hell/Dunkel und Desktop/Telefon schaltest du in der Leiste um. Ein Klick auf ein Bild öffnet es in voller Größe, „Prototyp" öffnet die anklickbare Fassung. Ganz unten kannst du bewerten und den Text an mich zurückgeben.</p>
+
+<div class="dirs">
+  <section class="card">
+    <h3>Richtung 1 · ruhig und dicht</h3>
+    <p class="muted mono">AGT-4070</p>
+    <p>Weiterentwicklung des heutigen Aussehens. Haarlinien statt Kästen, ein Akzent, Farbe nur für Zustand und CLI. Über dem Board liegt eine Zeitleiste der Läufe je CLI.</p>
+    <ul>
+      <li>Drei Detailstufen für Karten: Compact, Working, Detail.</li>
+      <li>Kartenschlüssel hat eine feste Spalte; lange Service-Account-Namen werden in der Mitte gekürzt.</li>
+      <li>Gliederung der Lanes links, Nutzung im Fuß.</li>
+    </ul>
+    <div class="links"><a href="d1/prototype/board.html">Prototyp</a><a href="d1/index.html">Galerie</a><a href="d1/report.html">Bericht</a><a href="d1/prototype/components.html">Komponenten</a></div>
+  </section>
+  <section class="card">
+    <h3>Richtung 2 · typografisch gegliedert</h3>
+    <p class="muted mono">AGT-4071</p>
+    <p>Die Schrift führt. Große Seitenköpfe, eine Gliederung „On this page" rechts, erst die Übersicht (Workflow-Karte), dann die Arbeitsmenge als Lanes, dann der Rest als Tabelle.</p>
+    <ul>
+      <li>Liest sich von oben nach unten wie ein Dokument; weniger Karten je Bildschirm.</li>
+      <li>Der Seitenkopf des Boards ist ein Slogan („Work in motion."). Das war so nicht gemeint; der Auftrag verlangte eine Aussage, wofür die Seite da ist.</li>
+      <li>Umschalter Lanes/Liste.</li>
+    </ul>
+    <div class="links"><a href="d2/prototype/board.html">Prototyp</a><a href="d2/index.html">Galerie</a><a href="d2/report.html">Bericht</a><a href="d2/prototype/components.html">Komponenten</a></div>
+  </section>
+  <section class="card">
+    <h3>Richtung 3 · Werkbank</h3>
+    <p class="muted mono">AGT-4072</p>
+    <p>Das Studio als Werkzeug mit Flächen: schmale Leiste links, Arbeitsfläche in der Mitte, Inspektor rechts für die ausgewählte Sache. Über dem Board liegt eine Ablaufkarte (Queue, Execution, Review, Delivery) mit den Übergängen.</p>
+    <ul>
+      <li>Drei Zoomstufen: Flow, Compact, Cards. Befehlspalette („Find anything") für alles.</li>
+      <li>Der Inspektor zeigt Eigenschaften, Pipeline-Schritt und letzte Aktivität, ohne die Seite zu verlassen; auf dem Telefon wird er zum Blatt.</li>
+      <li>Hat eine zusätzliche Seite „Workspace".</li>
+    </ul>
+    <div class="links"><a href="d3/prototype/board.html">Prototyp</a><a href="d3/index.html">Galerie</a><a href="d3/report.html">Bericht</a><a href="d3/prototype/components.html">Komponenten</a></div>
+  </section>
+  <section class="card">
+    <h3>Richtung 4 · Synthese</h3>
+    <p class="muted mono">AGT-4148</p>
+    <p>Nimmt aus Richtung 1 die Haarlinien und die Lauf-Zeitleiste, aus Richtung 2 den Seitenkopf mit Zweck und Gliederung, aus Richtung 3 Leiste, Ablaufkarte und Inspektor. Das Königsblau trägt die Diagramme, nicht den Seitenkopf.</p>
+    <ul>
+      <li>Board beginnt mit einer Ablaufkarte der belegten Lanes; ein Klick auf eine Station grenzt die Arbeitsmenge darunter ein (Flow, Compact, Cards).</li>
+      <li>Ein Inspektor verbindet Review-Befund, Integration und Abhängigkeiten einer Karte.</li>
+      <li>Zusätzliche Seiten Releases und Shell; Token-Zuordnung zu allen drei Richtungen im Bericht.</li>
+    </ul>
+    <div class="links"><a href="d4/prototype/board.html">Prototyp</a><a href="d4/index.html">Galerie</a><a href="d4/report.html">Bericht</a><a href="d4/prototype/components.html">Komponenten</a></div>
+  </section>
+</div>
+
+<div class="bar" role="group" aria-label="Darstellung der Screenshots">
+  <span class="muted">Screenshots:</span>
+  <span class="seg" id="seg-theme"><button data-v="light" aria-pressed="true">Hell</button><button data-v="dark" aria-pressed="false">Dunkel</button></span>
+  <span class="seg" id="seg-width"><button data-v="desktop" aria-pressed="true">Desktop</button><button data-v="phone" aria-pressed="false">Telefon</button></span>
+  <span class="muted">Jedes Bild ist bei Bedarf in sich scrollbar.</span>
+</div>
+
+<div id="pages"></div>
+
+<h2>Technische Basis</h2>
+<p>Parallel läuft die Karte für die Grundlage (AGT-4069): eine Quelle für Stilwerte, die Komponenten als eigener Bereich, eine Komponenten-Seite in der Anwendung und ein Schutz gegen neue Einzelstile – ohne sichtbare Änderung. Dazu hat ein Lese-Audit (AGT-4090) gemessen, was ein einheitlicher Umbau heute kostet:</p>
+<div class="scroll"><table>
+  <tr><th>Befund</th><th>Messwert</th><th>Folge</th></tr>
+  <tr><td>Framework</td><td class="num">Angular 21.2 · 570 von 570 Komponenten standalone und OnPush · 0 NgModules</td><td>Kein Framework-Umbau nötig; gemeinsame Bausteine lassen sich schrittweise einführen.</td></tr>
+  <tr><td>Stilwerte außerhalb von Tokens</td><td class="num">850 Farben · 2.908 Schriftgrößen · 2.718 Abstände · 1.449 Radien · 105 Schatten</td><td>Hier liegt der Aufwand. Ohne Bereinigung ändert ein neues Design tausende Stellen.</td></tr>
+  <tr><td>Tokens</td><td class="num">690 Namen, 1.056 Definitionen · 223 Namen mit unterschiedlichen Werten</td><td>Erst trennen, was Absicht (Hell/Dunkel) und was Wildwuchs ist.</td></tr>
+  <tr><td>Seitenaufbau</td><td class="num">Gliederung und Detail-Layout je 1 Nutzer (beide Access)</td><td>Der einheitliche Seitenaufbau existiert, wird aber fast nirgends verwendet.</td></tr>
+  <tr><td>Schutz des Aussehens</td><td class="num">1.769 Screenshot-Aufrufe · 0 Bildvergleiche in 629 Browser-Tests</td><td>Screenshots sind heute nur Belege; ein Umbau wird von keinem Test bemerkt.</td></tr>
+</table></div>
+<p style="margin-top:12px">Jede Richtung liefert eine Token-Datei mit Zuordnung zu den heutigen Tokens (<a href="d1/prototype/tokens.css">1</a>, <a href="d2/prototype/tokens.css">2</a>, <a href="d3/prototype/tokens.css">3</a>, <a href="d4/prototype/tokens.css">4</a>) und eine Reihenfolge, in der sie Seite für Seite eingeführt würde (<a href="d1/status.md">1</a>, <a href="d2/status.md">2</a>, <a href="d3/status.md">3</a>, <a href="d4/status.md">4</a>). Mein Vorschlag für den nächsten Schritt: Sobald die Grundlage eingearbeitet ist, werden Token-Sätze zur Laufzeit umschaltbar. Dann kannst du die drei Richtungen als Themes in der echten Anwendung durchklicken, soweit Farben, Schrift, Abstände und Radien reichen. Aufbau-Unterschiede (Inspektor, Ablaufkarte) kommen danach Seite für Seite, jede mit deinem Review.</p>
+
+<h2>Deine Bewertung</h2>
+<p class="muted">1 = schwach, 5 = stark. Wird nur in diesem Browser gespeichert.</p>
+<div class="dirs" id="rating"></div>
+<h3 style="margin-top:20px">Text zum Weitergeben</h3>
+<textarea id="out" readonly></textarea>
+</main>
+<script>
+const dirs = [
+  { id: 'd1', name: 'Richtung 1 · ruhig und dicht', shot: (p, t, w) => `d1/screens/${p === 'attention' ? 'needs' : p}-${w === 'phone' ? '390x844' : '1440x900'}-${t}.png`, proto: p => `d1/prototype/${p === 'attention' ? 'needs' : p}.html` },
+  { id: 'd2', name: 'Richtung 2 · typografisch gegliedert', shot: (p, t, w) => `d2/screens/${p}-${w === 'phone' ? '390x844' : '1440x900'}-${t}.png`, proto: p => `d2/prototype/${p}.html` },
+  { id: 'd3', name: 'Richtung 3 · Werkbank', shot: (p, t, w) => `d3/screens/${p}-${w === 'phone' ? 'phone' : 'desktop'}-${t}.png`, proto: p => `d3/prototype/${p}.html` },
+  { id: 'd4', name: 'Richtung 4 · Synthese', shot: (p, t, w) => `d4/screens/${p === 'attention' ? 'needs' : p === 'detail' ? 'card' : p}-${w === 'phone' ? '390' : '1440'}-${t}.png`, proto: p => `d4/prototype/${p === 'attention' ? 'needs' : p === 'detail' ? 'card' : p}.html` },
+];
+const pages = [['board', 'Board'], ['detail', 'Kartendetail'], ['attention', 'Needs you'], ['operations', 'Operations'], ['access', 'Access'], ['components', 'Komponenten']];
+const state = { theme: 'light', width: 'desktop' };
+const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k === 'text' ? n.textContent = v : n.setAttribute(k, v); kids.forEach(k => n.append(k)); return n; };
+function render() {
+  const root = document.getElementById('pages'); root.textContent = '';
+  for (const [key, label] of pages) {
+    root.append(el('h2', { text: label }));
+    const row = el('div', { class: 'row' });
+    for (const d of dirs) {
+      const src = d.shot(key, state.theme, state.width);
+      const img = el('img', { src, loading: 'lazy', alt: `${label}, ${d.name}, ${state.theme === 'light' ? 'hell' : 'dunkel'}, ${state.width === 'phone' ? 'Telefon' : 'Desktop'}` });
+      const a = el('a', { href: src, target: '_blank', rel: 'noopener' }, [img]);
+      const cap = el('div', { class: 'cap' }, [el('span', { text: d.name }), el('a', { href: d.proto(key), target: '_blank', rel: 'noopener', text: 'Prototyp' })]);
+      row.append(el('div', { class: 'shot' + (state.width === 'phone' ? ' phone' : '') }, [a, cap]));
+    }
+    root.append(row);
+  }
+}
+for (const [id, key] of [['seg-theme', 'theme'], ['seg-width', 'width']]) {
+  document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state[key] = b.dataset.v; for (const x of b.parentElement.children) x.setAttribute('aria-pressed', String(x === b)); render(); });
+}
+render();
+const dims = ['Originalität', 'Gestaltung', 'Bediengefühl', 'Technische Umsetzung'];
+const store = { get: k => { try { return localStorage.getItem('sv-' + k) || ''; } catch { return ''; } }, set: (k, v) => { try { localStorage.setItem('sv-' + k, v); } catch {} } };
+function out() {
+  const lines = ['Bewertung durchgestylte Version, vier Richtungen'];
+  for (const d of dirs) { lines.push('', d.name); for (const m of dims) lines.push(`  ${m}: ${store.get(d.id + '-' + m) || '-'}`); const n = store.get(d.id + '-note'); if (n) lines.push('  Notiz: ' + n.replace(/\n/g, '\n    ')); }
+  const g = store.get('general'); if (g) lines.push('', 'Allgemein: ' + g);
+  document.getElementById('out').value = lines.join('\n');
+}
+const rating = document.getElementById('rating');
+for (const d of dirs) {
+  const box = el('section', { class: 'card' }, [el('h3', { text: d.name })]);
+  for (const m of dims) {
+    const sel = el('select', { 'aria-label': `${m}, ${d.name}` }, ['', '1', '2', '3', '4', '5'].map(v => el('option', { value: v, text: v || '–' })));
+    sel.value = store.get(d.id + '-' + m); sel.addEventListener('change', () => { store.set(d.id + '-' + m, sel.value); out(); });
+    box.append(el('div', { class: 'rate' }, [el('span', { text: m }), sel]));
+  }
+  const ta = el('textarea', { placeholder: 'Was gefällt, was stört, was soll übernommen werden?', 'aria-label': `Notiz zu ${d.name}` });
+  ta.value = store.get(d.id + '-note'); ta.addEventListener('input', () => { store.set(d.id + '-note', ta.value); out(); });
+  box.append(ta); rating.append(box);
+}
+const gen = el('textarea', { placeholder: 'Allgemein: zum Beispiel „Aufbau von 3, Dichte von 1"', 'aria-label': 'Allgemeine Notiz', style: 'margin-top:16px' });
+gen.value = store.get('general'); gen.addEventListener('input', () => { store.set('general', gen.value); out(); });
+rating.after(gen); out();
+</script>
+</body>
+</html>

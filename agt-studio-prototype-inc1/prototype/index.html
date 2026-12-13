@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Studio — Prototype Increment 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="app-body" id="appBody">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand-bar">
+        <a class="brand-mark" href="#overview" data-route="overview">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 15.5M16 7.5 13 15.5"/></svg>
+          </span>
+          <span class="brand-text">Agent Studio</span>
+        </a>
+        <button class="icon-btn" id="collapseRailBtn" type="button" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-group">
+          <div class="nav-group-label">Work</div>
+          <a class="nav-item" href="#overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="nav-label">Overview</span>
+          </a>
+          <a class="nav-item" href="#tasks" data-nav="tasks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>
+            <span class="nav-label">Taskboard</span>
+            <span class="nav-count">160</span>
+          </a>
+          <a class="nav-item" href="#projects" data-nav="projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span class="nav-label">Projects</span>
+          </a>
+          <a class="nav-item" href="#decisions/activity" data-nav="decisions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5 12 5 5L20 7"/></svg>
+            <span class="nav-label">Decisions</span>
+          </a>
+          <a class="nav-item" href="#chat" data-nav="chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="nav-label">Chat</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Context</div>
+          <a class="nav-item" href="#documents" data-nav="documents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <span class="nav-label">Documents</span>
+            <span class="nav-count">151</span>
+          </a>
+          <a class="nav-item" href="#wiki/folders" data-nav="wiki">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="nav-label">Wiki</span>
+          </a>
+          <a class="nav-item" href="#goals" data-nav="goals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="nav-label">Goals</span>
+            <span class="nav-count">9</span>
+          </a>
+          <a class="nav-item" href="#hierarchy" data-nav="hierarchy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5V12m0 0H6v3.5m6-3.5h6v3.5"/></svg>
+            <span class="nav-label">Team members</span>
+          </a>
+          <a class="nav-item" href="#instructions" data-nav="instructions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>
+            <span class="nav-label">Instructions</span>
+            <span class="nav-count">103</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Run</div>
+          <a class="nav-item" href="#development" data-nav="development">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+            <span class="nav-label">Development</span>
+          </a>
+          <a class="nav-item" href="#delivery/environments" data-nav="delivery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            <span class="nav-label">Delivery</span>
+          </a>
+          <a class="nav-item" href="#operations" data-nav="operations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            <span class="nav-label">Operations</span>
+          </a>
+          <a class="nav-item" href="#insights/journey" data-nav="insights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="nav-label">Insights</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Administration</div>
+          <a class="nav-item" href="#users" data-nav="users">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            <span class="nav-label">Users</span>
+          </a>
+          <a class="nav-item" href="#installation" data-nav="installation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 15.5M16 7.5 13 15.5"/></svg>
+            <span class="nav-label">Installation</span>
+          </a>
+          <a class="nav-item" href="#settings/models" data-nav="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Workspace settings</span>
+          </a>
+          <a class="nav-item" href="#style-system" data-nav="style-system">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span class="nav-label">Style system</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item" href="#doku" data-nav="doku">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-label">DOKU</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Surface -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="scope-bar">
+          <button class="icon-btn bordered mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <select class="scope-select" id="workspaceSelect" aria-label="Workspace">
+            <option value="studio">Studio Engineering</option>
+            <option value="ops">Platform Operations</option>
+          </select>
+          <span class="scope-sep">/</span>
+          <select class="scope-select" id="projectSelect" aria-label="Project scope">
+            <option value="all">All 13 projects</option>
+            <option value="AGT">Agent Studio (AGT)</option>
+            <option value="TE">Token Economy (TE)</option>
+            <option value="AOW">Agent Orchestrator Website (AOW)</option>
+            <option value="AIP">AI Patterns (AIP)</option>
+            <option value="QS">Quality Studio (QS)</option>
+          </select>
+        </div>
+
+        <div class="top-actions">
+          <span class="inc-badge" title="Improved Prototype Increment 1">Inc 1 · Refined</span>
+          <button class="search-trigger" id="searchBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search workspace</span>
+            <kbd class="kbd">Ctrl K</kbd>
+          </button>
+          <button class="icon-btn bordered" id="themeToggleBtn" type="button" title="Toggle Light / Dark theme" aria-label="Toggle Light / Dark theme">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-scroll" id="viewRoot" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Footer Status Bar -->
+  <footer class="status-footer">
+    <div class="footer-left">
+      <span class="quota-pill"><span class="dot ok"></span> Inc 1 Preview</span>
+      <span>Studio capture · <strong>10 Dec 2026, 21:24 UTC</strong></span>
+    </div>
+    <div class="footer-right" id="footerQuota">
+      <span class="quota-pill">Weekly quota: Codex <strong>73%</strong> · Claude <strong>23%</strong></span>
+    </div>
+  </footer>
+</div>
+
+<!-- Right Slide-Over Inspector Drawer (R8 Scroll Containment) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-label="Record inspector" tabindex="-1">
+  <div class="drawer-head">
+    <div style="min-width:0">
+      <div class="mono dim" id="drawerKey">AGT-4778</div>
+      <h2 id="drawerTitle" style="margin:3px 0 0;font-size:15.5px;color:var(--fg-strong);line-height:1.3"></h2>
+    </div>
+    <button class="icon-btn" id="drawerCloseBtn" type="button" aria-label="Close inspector">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody" tabindex="0"></div>
+</aside>
+
+<!-- Command Palette (Ctrl+K) -->
+<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick search">
+  <div class="cmd-box">
+    <input class="cmd-input" id="cmdInput" type="search" placeholder="Jump to view, card key (e.g. AGT-4778), document or role…">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="views-extended.js"></script>
+<script>
+(function () {
+  const D = window.STUDIO_DATA;
+
+  const state = {
+    route: 'overview',
+    project: 'all',
+    theme: 'light',
+    overviewTab: 'portfolio',     // portfolio | operations
+    portfolioWindow: '5d',        // 1d | 5d
+    boardDensity: 'working',      // compact | working | detail
+    boardView: 'board',           // board | list
+    boardSearch: '',
+    boardLaneFilter: 'all',       // all | escalated | review | ready | progress
+    journeyMode: 'recorded',      // recorded | simulation
+    journeyPhase: 'all',
+    docTab: 'board',              // board | list | drift | wiki
+    draftLaneExpanded: false,
+    orgTab: 'hierarchy',          // activity | hierarchy | assignments | catalogue
+    orgSelectedId: 'chief-of-staff',
+    orgZoom: 1,
+    orgNodes: D.orgNodes.map(n => ({ ...n })),
+    decisionFilter: 'all',
+    billingMode: 'subscription',  // subscription | metered
+    settingsOpen: { 'cli-completion': true, 'cli-paths': false, 'cli-sessions': false, 'usage-caps': true },
+  };
+
+  const viewRoot = document.getElementById('viewRoot');
+  const projectSelect = document.getElementById('projectSelect');
+  const sidebar = document.getElementById('sidebar');
+  const appBody = document.getElementById('appBody');
+  const drawer = document.getElementById('drawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const drawerKey = document.getElementById('drawerKey');
+  const drawerTitle = document.getElementById('drawerTitle');
+  const drawerBody = document.getElementById('drawerBody');
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function parseHash() {
+    const raw = (location.hash || '#overview').replace(/^#\/?/, '').toLowerCase();
+    if (raw.includes('tasks') || raw.includes('cards')) return 'tasks';
+    if (raw.startsWith('projects')) return 'projects';
+    if (raw.startsWith('chat')) return 'chat';
+    if (raw.startsWith('goals')) return 'goals';
+    if (raw.startsWith('instructions')) return 'instructions';
+    if (raw.startsWith('development')) return 'development';
+    if (raw.startsWith('delivery')) return 'delivery';
+    if (raw.startsWith('operations')) return 'operations';
+    if (raw.startsWith('users')) return 'users';
+    if (raw.startsWith('installation')) return 'installation';
+    if (raw.startsWith('style-system')) return 'style-system';
+    if (raw.startsWith('doku')) return 'doku';
+    if (raw.includes('journey/simulation')) { state.journeyMode = 'simulation'; return 'insights'; }
+    if (raw.includes('insights') || raw.includes('journey')) return 'insights';
+    if (raw.includes('wiki')) { state.docTab = 'wiki'; return 'wiki'; }
+    if (raw.includes('documents')) { if (state.docTab === 'wiki') state.docTab = 'board'; return 'documents'; }
+    if (raw.includes('hierarchy')) { state.orgTab = 'hierarchy'; return 'hierarchy'; }
+    if (raw.includes('personas') || raw.includes('roles')) { state.orgTab = 'activity'; return 'hierarchy'; }
+    if (raw.includes('decisions')) return 'decisions';
+    if (raw.includes('settings') || raw.includes('models')) return 'settings';
+    return 'overview';
+  }
+
+  function setTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const icon = document.getElementById('themeIcon');
+    icon.innerHTML = state.theme === 'dark'
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>'
+      : '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+  }
+
+  function filteredProjects() {
+    if (state.project === 'all') return D.projects;
+    return D.projects.filter(p => p.id === state.project);
+  }
+
+  function filteredTasks() {
+    return D.tasks.filter(t => {
+      if (state.project !== 'all' && t.project !== state.project) return false;
+      if (state.boardLaneFilter !== 'all' && t.lane !== state.boardLaneFilter) return false;
+      if (state.boardSearch.trim()) {
+        const q = state.boardSearch.toLowerCase();
+        if (!(`${t.key} ${t.title} ${t.owner || ''} ${t.cli} ${t.model}`.toLowerCase().includes(q))) return false;
+      }
+      return true;
+    });
+  }
+
+  function openDrawer(key, title, html) {
+    drawerKey.textContent = key;
+    drawerTitle.textContent = title;
+    drawerBody.innerHTML = html;
+    drawer.classList.add('open');
+    drawerBackdrop.classList.add('open');
+    drawerBody.focus();
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    drawerBackdrop.classList.remove('open');
+  }
+
+  function openTaskInspector(taskKey) {
+    const t = D.tasks.find(x => x.key === taskKey);
+    if (!t) return;
+    const tone = t.lane === 'escalated' ? 'danger' : t.lane === 'review' ? 'info' : t.lane === 'progress' ? 'warn' : 'ok';
+    openDrawer(`${t.key} · ${t.project}`, t.title, `
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge ${tone}"><span class="dot ${tone}"></span>${esc(t.laneLabel)}</span>
+        ${t.depText ? `<span class="badge ${t.acute ? 'danger' : 'warn'}">${esc(t.depText)}</span>` : ''}
+        <span class="badge neutral">Attempt ${t.attempt}</span>
+      </div>
+      <div>
+        <h3 class="drawer-section-title">Summary</h3>
+        <p style="margin:0;color:var(--fg)">${esc(t.summary)}</p>
+      </div>
+      <div>
+        <h3 class="drawer-section-title">Execution &amp; Ownership</h3>
+        <dl class="meta-grid">
+          <dt>Model routing</dt><dd class="mono">${esc(t.cli)} · ${esc(t.model)} · ${esc(t.level)}</dd>
+          <dt>Responsible owner</dt><dd>${t.owner ? esc(t.owner) : '<span class="dim">Unassigned (inherits project lead)</span>'}</dd>
+          <dt>Latest pipeline step</dt><dd>${t.step ? esc(t.step) : '<span class="dim">Awaiting dispatch</span>'}</dd>
+        </dl>
+      </div>
+      <div>
+        <h3 class="drawer-section-title">Latest Evidence</h3>
+        <div style="padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg-subtle);border:1px solid var(--border);font-size:12.5px">
+          ${esc(t.evidence)}
+        </div>
+      </div>
+      <div>
+        <h3 class="drawer-section-title">Capture Provenance (Moved off card face)</h3>
+        <dl class="meta-grid">
+          <dt>Board capture</dt><dd class="mono">${D.capture.boardDate}</dd>
+          <dt>Lane reading</dt><dd class="mono">${D.capture.laneDate}</dd>
+          <dt>Signal sweep</dt><dd class="mono">${D.capture.signalDate}</dd>
+        </dl>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="pill-btn primary" type="button" onclick="alert('Queued operator review action for ${t.key} in local preview.')">Inspect review evidence</button>
+        <button class="pill-btn" type="button" onclick="location.hash='#insights/journey'">View task journey</button>
+      </div>
+    `);
+  }
+
+  /* ==================== VIEW 1: OVERVIEW ==================== */
+  function renderOverview() {
+    const projs = filteredProjects();
+    const escSum = projs.reduce((a, p) => a + p.escalated, 0);
+    const revSum = projs.reduce((a, p) => a + p.humanReview, 0);
+    const openSum = projs.reduce((a, p) => a + p.open, 0);
+    const completedSum = projs.reduce((a, p) => a + p.completed5d, 0);
+
+    // R3-reconciled breakdown
+    const backlogNum = state.project === 'all' ? D.laneTotals.backlogGroup : Math.round(openSum * 0.30);
+    const activeNum = state.project === 'all' ? D.laneTotals.activeGroup : projs.reduce((a, p) => a + p.inProgress + p.postProc, 0);
+    const decideNum = openSum - backlogNum - activeNum;
+
+    return `
+      <div class="subnav" role="tablist" aria-label="Overview sections">
+        <button class="subnav-tab ${state.overviewTab === 'portfolio' ? 'active' : ''}" data-ov-tab="portfolio">Portfolio &amp; Attention</button>
+        <button class="subnav-tab ${state.overviewTab === 'operations' ? 'active' : ''}" data-ov-tab="operations">Operations &amp; Briefings <span class="tab-count">1 alert</span></button>
+      </div>
+
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Overview</h1>
+          <span class="page-meta">${state.project === 'all' ? 'Studio Engineering · 13 projects' : projs[0].name} · Reconciled capture ${D.capture.laneDate}</span>
+        </div>
+        <div class="page-head-right">
+          <button class="pill-btn" type="button" data-jump="tasks">Open Taskboard (${openSum})</button>
+          <button class="pill-btn primary" type="button" data-jump-escalations="1">Triage ${escSum} Escalations</button>
+        </div>
+      </div>
+
+      <!-- Action-First Triage Strip (Brings acute attention ABOVE the fold, R1/R4 compliant) -->
+      <section class="attention-strip" aria-label="Immediate human attention">
+        <div class="attention-items">
+          <span class="attention-lead"><span class="dot danger"></span>Needs Owner attention now</span>
+          <button class="attention-chip" type="button" data-jump-escalations="1"><span class="dot danger"></span><strong>${escSum}</strong> Escalated cards</button>
+          <button class="attention-chip" type="button" data-jump-reviews="1"><span class="dot info"></span><strong>${revSum}</strong> Human review ready</button>
+          <button class="attention-chip" type="button" data-inspect-task="AGT-4966"><span class="dot warn"></span>Release hold · <span class="mono">e1aaf37af</span> (AGT-4966)</button>
+        </div>
+        <span class="dim" style="font-size:12px">Sum check: ${escSum} + ${revSum} = <strong>${escSum + revSum}</strong> waiting for person</span>
+      </section>
+
+      <!-- R3 Sum-Reconciled KPI Strip -->
+      <section class="kpi-strip" aria-label="Reconciled work summary">
+        <button class="kpi-card clickable" type="button" data-jump="tasks">
+          <div class="kpi-top"><span class="kpi-label">Open cards (all lanes)</span><span class="badge neutral">R3 exact</span></div>
+          <div class="kpi-value">${openSum}</div>
+          <div class="kpi-sub">${backlogNum} Backlog + ${activeNum} Active + ${decideNum} Done &amp; Decide</div>
+        </button>
+        <button class="kpi-card clickable" type="button" data-jump-lane="progress">
+          <div class="kpi-top"><span class="kpi-label">Active execution</span><span class="dot warn"></span></div>
+          <div class="kpi-value">${activeNum}</div>
+          <div class="kpi-sub">${D.laneTotals.inProgress} In Progress · ${D.laneTotals.postProcessing} Post Processing</div>
+        </button>
+        <button class="kpi-card clickable" type="button" data-jump-reviews="1">
+          <div class="kpi-top"><span class="kpi-label">Done &amp; Decide</span><span class="dot info"></span></div>
+          <div class="kpi-value">${decideNum}</div>
+          <div class="kpi-sub">${escSum} Escalated · ${revSum} Human Review · ${Math.max(0, decideNum - escSum - revSum)} Auto/Integrated</div>
+        </button>
+        <button class="kpi-card clickable" type="button" data-jump="insights">
+          <div class="kpi-top"><span class="kpi-label">Completed (${state.portfolioWindow === '5d' ? '5 days' : '24h'})</span><span class="dot ok"></span></div>
+          <div class="kpi-value">${state.portfolioWindow === '5d' ? completedSum : 78}</div>
+          <div class="kpi-sub">Median 55.9 h to production · 11 revisions</div>
+        </button>
+      </section>
+
+      ${state.overviewTab === 'portfolio' ? `
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Project portfolio</h2>
+              <span class="panel-sub">All ${openSum} open cards accounted for · ${D.capture.window}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="seg" role="group" aria-label="Time window">
+                <button type="button" class="${state.portfolioWindow === '1d' ? 'active' : ''}" data-pwin="1d">1 day</button>
+                <button type="button" class="${state.portfolioWindow === '5d' ? 'active' : ''}" data-pwin="5d">5 days</button>
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th class="r">Completed (${state.portfolioWindow})</th>
+                  <th class="r">Open</th>
+                  <th class="r">Decisions</th>
+                  <th class="r">Tokens</th>
+                  <th>Operations</th>
+                  <th>Human attention</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${projs.map(p => {
+                  const maxS = Math.max(1, ...p.spark);
+                  const comp = state.portfolioWindow === '5d' ? p.completed5d : p.spark[4];
+                  return `
+                  <tr class="row-clickable" data-select-proj="${p.id === 'OTHER' ? 'all' : p.id}">
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="proj-tag"><span class="dot" style="background:${p.color}"></span>${esc(p.code)}</span>
+                        <div>
+                          <div style="font-weight:650;color:var(--fg-strong)">${esc(p.name)}</div>
+                          <div class="dim" style="font-size:11.5px">Model activity · ${esc(p.lastActivity)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="r">
+                      <span class="sparkbars" aria-hidden="true">${p.spark.map(v => `<i class="${v > 0 ? 'filled' : ''}" style="height:${Math.max(3, Math.round((v / maxS) * 20))}px"></i>`).join('')}</span>
+                      <strong class="num" style="margin-left:8px;color:var(--fg-strong)">${comp}</strong>
+                    </td>
+                    <td class="r num"><strong>${p.open}</strong></td>
+                    <td class="r num">${p.decisions.toLocaleString('en-US')}</td>
+                    <td class="r num"><strong>${esc(p.tokens)}</strong><div class="dim" style="font-size:11px">${p.calls.toLocaleString('en-US')} calls</div></td>
+                    <td>
+                      ${p.opsInterventions > 0
+                        ? `<div style="font-weight:600;color:var(--state-warn)">${esc(p.opsStatus)}</div><div class="dim mono" style="font-size:11px">${p.opsInterventions} interventions · ${esc(p.opsRev)}</div>`
+                        : `<span class="dim">${esc(p.opsStatus)}</span>`}
+                    </td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                        ${p.escalated > 0 ? `<span class="badge danger">${p.escalated} escalated</span>` : ''}
+                        ${p.humanReview > 0 ? `<span class="badge info">${p.humanReview} review</span>` : ''}
+                        ${p.escalated === 0 && p.humanReview === 0 ? `<span class="dim">—</span>` : ''}
+                      </div>
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ` : `
+        <!-- Tab 2: Operations & Briefings (Separated cleanly from Portfolio so Overview never becomes an 8-section mega-scroll!) -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Operational dashboard · Agent Studio (Production)</h2>
+              <span class="panel-sub">Recorded readings · Compact non-wrapping layout</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="badge warn">1 needs attention</span>
+              <span class="badge neutral">3 evidence gaps</span>
+            </div>
+          </div>
+          <div class="ops-grid">
+            <div class="ops-tile">
+              <div class="ops-tile-head"><span>Server load</span><span class="mono faint">10 Dec</span></div>
+              <div class="ops-metric">0.55–1.27 <span style="font-size:13px;font-weight:500" class="dim">cores</span></div>
+              <div class="dim" style="font-size:12px">API container CPU (down from 3.6–3.7 peak)</div>
+              <div class="bar-track"><div class="bar-fill" style="width:32%"></div></div>
+              <div class="ops-kv"><span>Host CPU</span><strong>Not measured</strong></div>
+            </div>
+            <div class="ops-tile">
+              <div class="ops-tile-head"><span>Web usage</span><span class="mono faint">11 Dec</span></div>
+              <div class="ops-metric">0 <span style="font-size:13px;font-weight:500" class="dim">reads / 5m</span></div>
+              <div class="dim" style="font-size:12px">Card detail reads · installation scope</div>
+              <div class="ops-kv"><span>Active users</span><strong>Not measured</strong></div>
+              <div class="ops-kv"><span>Card move p50</span><strong>1.4–1.7 s</strong></div>
+            </div>
+            <div class="ops-tile">
+              <div class="ops-tile-head"><span>Backup &amp; restore</span><span class="mono faint">9 Dec</span></div>
+              <div class="ops-metric" style="color:var(--state-warn)">Unscheduled</div>
+              <div class="dim" style="font-size:12px">Automated backup policy pending</div>
+              <div class="ops-kv"><span>Last backup</span><strong>None</strong></div>
+              <div class="ops-kv"><span>Restore drill</span><strong>2.724 s (5 Oct)</strong></div>
+            </div>
+            <div class="ops-tile">
+              <div class="ops-tile-head"><span>Coding capacity</span><span class="mono faint">10 Dec</span></div>
+              <div class="ops-metric">0 / 18 <span style="font-size:13px;font-weight:500" class="dim">eligible</span></div>
+              <div class="dim" style="font-size:12px">Ready cards blocked by open dependencies</div>
+              <div class="ops-kv"><span>Runner slots</span><strong>4 / 6 busy</strong></div>
+              <div class="ops-kv"><span>Codex weekly</span><strong>73% used</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Acute work queue</h2>
+              <span class="panel-sub">11 Dec · 03:05 UTC</span>
+            </div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:10px">
+              ${D.tasks.filter(t => t.lane === 'escalated' || t.lane === 'review').slice(0, 4).map(t => `
+                <div class="task-card" data-inspect-task="${t.key}">
+                  <div class="task-card-top">
+                    <span class="badge ${t.lane === 'escalated' ? 'danger' : 'info'}">${esc(t.laneLabel)}</span>
+                    <span class="task-key">${esc(t.key)}</span>
+                    <span class="proj-tag" style="margin-left:auto">${esc(t.project)}</span>
+                  </div>
+                  <h3 class="task-title">${esc(t.title)}</h3>
+                  <div class="dim" style="font-size:12px">${esc(t.summary)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Team lead briefings</h2>
+              <span class="panel-sub">Latest published updates</span>
+            </div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:10px">
+              ${D.briefings.map(b => `
+                <div class="task-card" data-inspect-task="${b.relatedCard}">
+                  <div class="task-card-top">
+                    <span class="badge neutral">${esc(b.author)}</span>
+                    <span class="dim" style="font-size:11.5px">${esc(b.scope)}</span>
+                    <span class="dim mono" style="margin-left:auto;font-size:11px">${esc(b.date)}</span>
+                  </div>
+                  <h3 class="task-title">${esc(b.title)}</h3>
+                  <div class="dim" style="font-size:12px">${esc(b.summary)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `}
+    `;
+  }
+
+  /* ==================== VIEW 2: TASKBOARD ==================== */
+  function renderTaskCard(t) {
+    const metaItems = [];
+    metaItems.push(`<span class="task-meta-pill">${esc(t.cli)} · ${esc(t.model)} · ${esc(t.level)}</span>`);
+    if (t.attempt > 1) metaItems.push(`<span>Attempt ${t.attempt}</span>`);
+    if (t.owner) metaItems.push(`<span>${esc(t.owner)}</span>`);
+    if (t.step) metaItems.push(`<span>${esc(t.step)}</span>`);
+
+    return `
+      <article class="task-card" data-inspect-task="${t.key}" tabindex="0">
+        <div class="task-card-top">
+          <span class="task-key">${esc(t.key)}</span>
+          <span class="proj-tag">${esc(t.project)}</span>
+          ${t.depText ? `<span class="badge ${t.acute ? 'danger' : 'warn'}" style="margin-left:auto">${esc(t.depText)}</span>` : ''}
+        </div>
+        <h3 class="task-title">${esc(t.title)}</h3>
+        <div class="task-meta-row">${metaItems.join('')}</div>
+        <div class="task-extra">
+          <span>${esc(t.evidence)}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderTaskboard() {
+    const tasks = filteredTasks();
+    const backlog = tasks.filter(t => t.column === 'backlog');
+    const active = tasks.filter(t => t.column === 'active');
+    const decide = tasks.filter(t => t.column === 'decide');
+    const escalated = decide.filter(t => t.lane === 'escalated');
+    const review = decide.filter(t => t.lane === 'review');
+
+    return `
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Taskboard</h1>
+          <span class="page-meta">160 open cards (showing ${tasks.length} representative sample cards)</span>
+        </div>
+        <div class="page-head-right">
+          <span class="capture-stamp" title="Shown once globally instead of repeated on every card">
+            <span class="dot ok"></span>Capture 10 Dec 21:24Z · Signals 06:39Z
+          </span>
+          <div class="seg" role="group" aria-label="Board or list view">
+            <button type="button" class="${state.boardView === 'board' ? 'active' : ''}" data-bview="board">Board</button>
+            <button type="button" class="${state.boardView === 'list' ? 'active' : ''}" data-bview="list">List</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single-Row Unified Toolbar (Zero wrapping onto 2nd row at 1440px!) -->
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input class="input-compact" id="boardSearchInput" type="search" value="${esc(state.boardSearch)}" placeholder="Filter key, title, owner, model…">
+          <select class="select-compact" id="boardLaneSelect" aria-label="Filter lane">
+            <option value="all" ${state.boardLaneFilter === 'all' ? 'selected' : ''}>All statuses</option>
+            <option value="escalated" ${state.boardLaneFilter === 'escalated' ? 'selected' : ''}>Escalated (12)</option>
+            <option value="review" ${state.boardLaneFilter === 'review' ? 'selected' : ''}>Human Review (46)</option>
+            <option value="progress" ${state.boardLaneFilter === 'progress' ? 'selected' : ''}>In Progress / Post (5)</option>
+            <option value="ready" ${state.boardLaneFilter === 'ready' ? 'selected' : ''}>Ready (5)</option>
+          </select>
+          <span class="badge neutral">Archive · 2,411</span>
+        </div>
+        <div class="toolbar-group">
+          <span class="dim" style="font-size:11.5px">Density:</span>
+          <div class="seg" role="group" aria-label="Card density">
+            <button type="button" class="${state.boardDensity === 'compact' ? 'active' : ''}" data-bdensity="compact">Compact</button>
+            <button type="button" class="${state.boardDensity === 'working' ? 'active' : ''}" data-bdensity="working">Working</button>
+            <button type="button" class="${state.boardDensity === 'detail' ? 'active' : ''}" data-bdensity="detail">Detail</button>
+          </div>
+        </div>
+      </div>
+
+      ${state.boardView === 'board' ? `
+        <div class="board-columns board-density-${state.boardDensity}">
+          <!-- Column 1: Backlog -->
+          <section class="board-col">
+            <div class="col-head"><span>Backlog</span><span class="mono dim">${D.laneTotals.backlogGroup}</span></div>
+            <div class="lane-box">
+              <div class="lane-head" data-lane="ready">
+                <span style="display:flex;align-items:center;gap:6px"><span class="dot ok"></span>Ready</span>
+                <span class="mono dim">${backlog.length} / ${D.laneTotals.ready}</span>
+              </div>
+              <div class="lane-cards">
+                ${backlog.length ? backlog.map(renderTaskCard).join('') : '<div class="dim" style="padding:8px;font-size:12px">No matching cards in Ready.</div>'}
+              </div>
+            </div>
+          </section>
+
+          <!-- Column 2: Active -->
+          <section class="board-col">
+            <div class="col-head"><span>Active</span><span class="mono dim">${D.laneTotals.activeGroup}</span></div>
+            <div class="lane-box">
+              <div class="lane-head" data-lane="progress">
+                <span style="display:flex;align-items:center;gap:6px"><span class="dot warn"></span>In Progress &amp; Post Processing</span>
+                <span class="mono dim">${active.length} / ${D.laneTotals.activeGroup}</span>
+              </div>
+              <div class="lane-cards">
+                ${active.length ? active.map(renderTaskCard).join('') : '<div class="dim" style="padding:8px;font-size:12px">No matching active cards.</div>'}
+              </div>
+            </div>
+          </section>
+
+          <!-- Column 3: Done & Decide -->
+          <section class="board-col">
+            <div class="col-head"><span>Done &amp; Decide</span><span class="mono dim">${D.laneTotals.decideGroup}</span></div>
+            ${escalated.length ? `
+              <div class="lane-box">
+                <div class="lane-head" data-lane="escalated">
+                  <span style="display:flex;align-items:center;gap:6px"><span class="dot danger"></span>Escalated</span>
+                  <span class="mono" style="color:var(--state-danger)">${escalated.length} / ${D.laneTotals.escalated}</span>
+                </div>
+                <div class="lane-cards">${escalated.map(renderTaskCard).join('')}</div>
+              </div>
+            ` : ''}
+            ${review.length ? `
+              <div class="lane-box">
+                <div class="lane-head" data-lane="review">
+                  <span style="display:flex;align-items:center;gap:6px"><span class="dot info"></span>Human Review</span>
+                  <span class="mono dim">${review.length} / ${D.laneTotals.humanReview}</span>
+                </div>
+                <div class="lane-cards">${review.map(renderTaskCard).join('')}</div>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      ` : `
+        <section class="panel">
+          <table class="data-table">
+            <thead>
+              <tr><th>Key</th><th>Title</th><th>Lane</th><th>Model</th><th>Owner</th><th>Signal</th></tr>
+            </thead>
+            <tbody>
+              ${tasks.map(t => `
+                <tr class="row-clickable" data-inspect-task="${t.key}">
+                  <td class="mono"><strong>${esc(t.key)}</strong></td>
+                  <td style="font-weight:550;color:var(--fg-strong)">${esc(t.title)}</td>
+                  <td><span class="badge ${t.lane === 'escalated' ? 'danger' : t.lane === 'review' ? 'info' : t.lane === 'progress' ? 'warn' : 'ok'}">${esc(t.laneLabel)}</span></td>
+                  <td class="mono dim">${esc(t.cli)} · ${esc(t.model)}</td>
+                  <td>${t.owner ? esc(t.owner) : '<span class="faint">—</span>'}</td>
+                  <td>${t.depText ? `<span class="badge ${t.acute ? 'danger' : 'warn'}">${esc(t.depText)}</span>` : '<span class="faint">—</span>'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </section>
+      `}
+    `;
+  }
+
+  /* ==================== VIEW 3: TASK JOURNEYS ==================== */
+  function renderJourneys() {
+    const j = D.journeys[state.journeyMode];
+    const cases = j.cases.filter(c => state.journeyPhase === 'all' || c.phase === state.journeyPhase);
+
+    return `
+      <div class="subnav" role="tablist" aria-label="Insights sections">
+        <button class="subnav-tab">Cycle time</button>
+        <button class="subnav-tab active">Task journeys</button>
+        <button class="subnav-tab">Activity</button>
+        <button class="subnav-tab">Quality &amp; security</button>
+        <button class="subnav-tab">Visual evidence</button>
+        <button class="subnav-tab">Git history</button>
+        <button class="subnav-tab">Project structure</button>
+      </div>
+
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Task journeys</h1>
+          <span class="page-meta">Studio Engineering · through 9 Dec 2026</span>
+        </div>
+        <div class="page-head-right">
+          <div class="seg" role="group" aria-label="Journey dataset">
+            <button type="button" class="${state.journeyMode === 'recorded' ? 'active' : ''}" data-jmode="recorded">Recorded (${D.journeys.recorded.total})</button>
+            <button type="button" class="${state.journeyMode === 'simulation' ? 'active' : ''}" data-jmode="simulation">Scale simulation (120k)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact KPI Strip + Visual Phase Distribution Bar (Brings Journey Cases ABOVE the fold!) -->
+      <section class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">Matching journeys</span>
+          <div class="kpi-value">${j.total.toLocaleString('en-US')}</div>
+          <div class="kpi-sub">${j.timed.toLocaleString('en-US')} timed to production</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Median to production</span>
+          <div class="kpi-value">${j.median}</div>
+          <div class="kpi-sub">Active work vs queue wait visible per row</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">90th percentile (P90)</span>
+          <div class="kpi-value">${j.p90}</div>
+          <div class="kpi-sub">Long-tail dominated by review &amp; gate wait</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Post-deployment checks</span>
+          <div class="kpi-value">${j.postDeploy}</div>
+          <div class="kpi-sub">${state.journeyMode === 'recorded' ? 'Telemetry link pending in capture' : 'Monitored cases in simulation'}</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="phase-bar-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:13px;color:var(--fg-strong)">Phase distribution — click a phase to filter cases below</strong>
+            ${state.journeyPhase !== 'all' ? `<button class="pill-btn" style="height:24px;font-size:11.5px" data-jphase="all">Clear filter (${esc(state.journeyPhase)})</button>` : '<span class="dim" style="font-size:12px">Replaces 4-row empty-dash table above the fold</span>'}
+          </div>
+          <div class="stacked-bar" role="group" aria-label="Phase breakdown">
+            ${j.phases.map(ph => {
+              const pct = Math.max(1.5, (ph.cases / j.total) * 100);
+              const dimmed = state.journeyPhase !== 'all' && state.journeyPhase !== ph.id;
+              return `<button type="button" class="stacked-seg ${dimmed ? 'dimmed' : ''}" style="width:${pct}%;background:${ph.color}" title="${ph.label}: ${ph.cases.toLocaleString('en-US')} cases" data-jphase="${ph.id}"></button>`;
+            }).join('')}
+          </div>
+          <div class="phase-legend">
+            ${j.phases.map(ph => `
+              <button type="button" class="legend-btn ${state.journeyPhase === ph.id ? 'active' : ''}" data-jphase="${ph.id}">
+                <span class="dot" style="background:${ph.color}"></span>
+                <span>${ph.label}</span>
+                <strong class="num">${ph.cases.toLocaleString('en-US')}</strong>
+                ${ph.timed > 0 ? `<span class="dim">(${ph.median} med)</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- Journey Cases Table — NOW VISIBLE ABOVE THE FOLD! -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Journey cases</h2>
+          <span class="panel-sub">Showing ${cases.length} of ${j.total.toLocaleString('en-US')} · Click a row to inspect active vs wait breakdown</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Card</th><th>Title</th><th>Phase</th><th>Status</th><th class="r">Active</th><th class="r">Wait</th><th class="r">Total to prod</th></tr>
+            </thead>
+            <tbody>
+              ${cases.map(c => `
+                <tr class="row-clickable" data-inspect-journey="${c.key}">
+                  <td class="mono"><strong>${esc(c.key)}</strong></td>
+                  <td style="font-weight:550;color:var(--fg-strong)">${esc(c.title)}</td>
+                  <td><span class="badge neutral">${esc(c.phase)}</span></td>
+                  <td><span class="badge ${c.status === 'Escalated' ? 'danger' : c.status.includes('Production') || c.status.includes('OK') ? 'ok' : 'info'}">${esc(c.status)}</span></td>
+                  <td class="r mono">${esc(c.activeH)}</td>
+                  <td class="r mono dim">${esc(c.waitH)}</td>
+                  <td class="r mono"><strong>${esc(c.totalH)}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }
+
+  /* ==================== VIEW 4: DOCUMENTS & WIKI ==================== */
+  function renderDocuments() {
+    const docs = D.documents;
+    return `
+      <!-- Single Unified Sub-Nav (Replaces conflicting terracotta + blue + pill-box tabs!) -->
+      <div class="subnav" role="tablist" aria-label="Documents and Wiki">
+        <button class="subnav-tab ${state.docTab === 'board' ? 'active' : ''}" data-dtab="board">Document board <span class="tab-count">${docs.total}</span></button>
+        <button class="subnav-tab ${state.docTab === 'wiki' ? 'active' : ''}" data-dtab="wiki">Wiki folders <span class="tab-count">${docs.wikiWithPath}</span></button>
+        <button class="subnav-tab ${state.docTab === 'drift' ? 'active' : ''}" data-dtab="drift">Document drift <span class="tab-count">11</span></button>
+      </div>
+
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">${state.docTab === 'wiki' ? 'Wiki folders' : 'Document board'}</h1>
+          <span class="page-meta">R3 exact: ${docs.total} total = ${docs.inLanes} in lanes + ${docs.ungrouped} ungrouped (Wiki: ${docs.wikiWithPath} with path + ${docs.wikiUnfiled} unfiled + ${docs.wikiExternal} external)</span>
+        </div>
+        <div class="page-head-right">
+          <button class="pill-btn" type="button" id="toggleDraftBtn">${state.draftLaneExpanded ? 'Collapse empty Draft (0)' : 'Expand Draft (0)'}</button>
+        </div>
+      </div>
+
+      ${state.docTab === 'wiki' ? `
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Repository source folders (docs/)</h2>
+            <span class="panel-sub">${docs.wikiWithPath} mapped · ${docs.wikiUnfiled} unfiled · ${docs.wikiExternal} outside repo = ${docs.total}</span>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Folder</th><th>Projects</th><th class="r">Documents</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><strong>operations/</strong></td><td>6 projects</td><td class="r num"><strong>82</strong></td></tr>
+              <tr><td class="mono"><strong>quality/</strong></td><td>1 project</td><td class="r num"><strong>7</strong></td></tr>
+              <tr><td class="mono"><strong>system/architecture/</strong></td><td>1 project</td><td class="r num"><strong>24</strong></td></tr>
+              <tr><td class="mono"><strong>concepts/</strong></td><td>2 projects</td><td class="r num"><strong>19</strong></td></tr>
+              <tr><td class="mono"><strong>cli-integration-domain/</strong></td><td>1 project</td><td class="r num"><strong>9</strong></td></tr>
+              <tr><td class="dim">No source path (unfiled)</td><td>1 project</td><td class="r num">1</td></tr>
+              <tr><td class="dim">Non-repo / external Studio records</td><td>3 projects</td><td class="r num">9</td></tr>
+            </tbody>
+          </table>
+        </section>
+      ` : `
+        <!-- Collapsible Empty Draft Lane -> +22% width for active lanes + proper German hyphenation! -->
+        <div class="doc-board" lang="de">
+          ${docs.lanes.map(lane => {
+            const isCollapsed = lane.count === 0 && !state.draftLaneExpanded;
+            if (isCollapsed) {
+              return `
+                <div class="doc-lane collapsed" data-expand-draft="1" title="Click to expand empty Draft lane">
+                  <div class="doc-lane-rail-label">
+                    <span class="dot neutral"></span>
+                    <span>${esc(lane.title)}</span>
+                    <span class="mono">0</span>
+                  </div>
+                </div>`;
+            }
+            return `
+              <section class="doc-lane">
+                <div class="doc-lane-head">
+                  <span style="display:flex;align-items:center;gap:6px"><span class="dot ${lane.dot}"></span>${esc(lane.title)}</span>
+                  <span class="mono dim">${lane.count}</span>
+                </div>
+                <div class="doc-lane-body">
+                  ${lane.cards.length ? lane.cards.map(c => {
+                    const pct = Math.round((c.done / Math.max(1, c.total)) * 100);
+                    return `
+                    <article class="doc-card" data-inspect-doc="${c.key}">
+                      <div class="doc-card-head">
+                        <span class="mono dim">${esc(c.key)} · ${esc(c.kind)}</span>
+                        <span class="dim" style="font-size:11.5px;font-weight:600">Read →</span>
+                      </div>
+                      <h3 class="doc-title">${esc(c.title)}</h3>
+                      ${c.evidence ? `<div><span class="badge warn">Evidence: ${esc(c.evidence)}</span></div>` : ''}
+                      <div class="doc-progress">
+                        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                        <span class="mono">${c.done}/${c.total}</span>
+                      </div>
+                      ${c.openDecisions > 0 ? `<div class="dim" style="font-size:11.5px"><strong>${c.openDecisions}</strong> open decision</div>` : ''}
+                    </article>`;
+                  }).join('') : '<div class="dim" style="padding:10px;font-size:12px">No draft documents.</div>'}
+                </div>
+              </section>`;
+          }).join('')}
+        </div>
+      `}
+    `;
+  }
+
+  /* ==================== VIEW 5: TEAM & ORG CHART ==================== */
+  function renderHierarchy() {
+    const sel = state.orgNodes.find(n => n.id === state.orgSelectedId) || state.orgNodes[1];
+    // Compute SVG connectors cleanly
+    const lines = [];
+    for (const n of state.orgNodes) {
+      if (n.reportsTo) {
+        const parent = state.orgNodes.find(p => p.id === n.reportsTo);
+        if (parent) {
+          const x1 = parent.x + 112, y1 = parent.y + 84;
+          const x2 = n.x + 112, y2 = n.y;
+          const midY = (y1 + y2) / 2;
+          lines.push(`<path d="M${x1} ${y1} V${midY} H${x2} V${y2}" fill="none" stroke="var(--border-strong)" stroke-width="1.8"/>`);
+        }
+      }
+      for (const advId of (n.advises || [])) {
+        const target = state.orgNodes.find(p => p.id === advId);
+        if (target) {
+          lines.push(`<line x1="${n.x}" y1="${n.y + 42}" x2="${target.x + 224}" y2="${target.y + 42}" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4"/>`);
+        }
+      }
+    }
+
+    return `
+      <!-- Single Unified Sub-Nav (Replaces 2 stacked terracotta + blue tab bars = +140px canvas height!) -->
+      <div class="subnav" role="tablist" aria-label="Team views">
+        <button class="subnav-tab ${state.orgTab === 'activity' ? 'active' : ''}" data-otab="activity">Team activity</button>
+        <button class="subnav-tab ${state.orgTab === 'hierarchy' ? 'active' : ''}" data-otab="hierarchy">Organization chart</button>
+        <button class="subnav-tab ${state.orgTab === 'assignments' ? 'active' : ''}" data-otab="assignments">Role assignments</button>
+        <button class="subnav-tab ${state.orgTab === 'catalogue' ? 'active' : ''}" data-otab="catalogue">Role catalogue</button>
+      </div>
+
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Organization chart</h1>
+          <span class="page-meta">${state.orgNodes.length} positions · Reporting lines &amp; independent advisory</span>
+        </div>
+        <div class="page-head-right">
+          <span class="dim" style="font-size:12px">Single inspector (duplicate below-canvas card removed)</span>
+          <button class="pill-btn primary" type="button" id="addOrgPosBtn">+ Add position</button>
+        </div>
+      </div>
+
+      <div class="org-layout">
+        <div class="canvas-shell">
+          <!-- Docked Non-Overlapping Canvas Toolbar -->
+          <div class="canvas-bar">
+            <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--fg-dim)">
+              <span><strong style="color:var(--fg-strong)">—</strong> Reports to</span>
+              <span><strong style="color:var(--accent)">- -</strong> Independent opinion</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="pill-btn" style="height:26px;padding:0 8px" type="button" data-zoom="-0.1">−</button>
+              <span class="mono dim" style="min-width:42px;text-align:center">${Math.round(state.orgZoom * 100)}%</span>
+              <button class="pill-btn" style="height:26px;padding:0 8px" type="button" data-zoom="0.1">+</button>
+              <button class="pill-btn" style="height:26px;padding:0 8px" type="button" data-zoom="reset">Fit</button>
+            </div>
+          </div>
+          <div class="canvas-stage" id="orgStage">
+            <div class="canvas-world" style="transform:scale(${state.orgZoom})">
+              <svg class="org-svg" viewBox="0 0 820 460" preserveAspectRatio="xMinYMin meet">${lines.join('')}</svg>
+              ${state.orgNodes.map(n => `
+                <div class="org-node ${n.id === sel.id ? 'selected' : ''}" style="left:${n.x}px;top:${n.y}px" data-org-node="${n.id}" tabindex="0">
+                  <div class="org-node-scope">
+                    <span class="badge neutral" style="padding:0 6px;font-size:10.5px">${esc(n.actor)}</span>
+                    <span>${esc(n.scope)}</span>
+                  </div>
+                  <div class="org-node-title">${esc(n.title)}</div>
+                  <div class="org-node-remit">${esc(n.remit)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Single Authoritative Inspector Panel -->
+        <aside class="inspector-panel" aria-label="Selected position inspector">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span class="badge neutral">${esc(sel.actor)} · ${esc(sel.scope)}</span>
+            <span class="mono faint">#${esc(sel.id)}</span>
+          </div>
+          <div>
+            <h2 style="margin:0 0 6px;font-size:17px;color:var(--fg-strong)">${esc(sel.title)}</h2>
+            <p style="margin:0;font-size:13px;color:var(--fg)">${esc(sel.remit)}</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="pill-btn primary" type="button" onclick="alert('Edit position modal for ${esc(sel.title)}')">Edit position</button>
+            <button class="pill-btn" type="button" id="addReportBtn">+ Add report</button>
+          </div>
+          <div>
+            <h3 class="drawer-section-title">Decision rights</h3>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px;display:flex;flex-direction:column;gap:4px">
+              ${sel.rights.map(r => `<li>${esc(r)}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <h3 class="drawer-section-title">Reporting &amp; connections</h3>
+            <dl class="meta-grid" style="grid-template-columns:100px 1fr">
+              <dt>Reports to</dt>
+              <dd>${sel.reportsTo ? esc(state.orgNodes.find(x => x.id === sel.reportsTo)?.title || sel.reportsTo) : '<span class="dim">Top authority</span>'}</dd>
+              <dt>Direct reports</dt>
+              <dd>${sel.directReports.length ? sel.directReports.map(id => esc(state.orgNodes.find(x => x.id === id)?.title || id)).join(', ') : '<span class="dim">None</span>'}</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* ==================== VIEW 6: DECISIONS ==================== */
+  function renderDecisions() {
+    const dec = D.decisions;
+    return `
+      <div class="subnav" role="tablist" aria-label="Decisions sections">
+        <button class="subnav-tab">Decision records</button>
+        <button class="subnav-tab active">Decision activity</button>
+      </div>
+
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Decision activity</h1>
+          <span class="page-meta">Agent Studio (AGT) · ${dec.date}</span>
+        </div>
+        <div class="page-head-right">
+          <span class="capture-stamp">Source: Orchestrator messages · 9 Dec</span>
+        </div>
+      </div>
+
+      <section class="kpi-strip">
+        <div class="kpi-card"><span class="kpi-label">Recorded on 9 Dec</span><div class="kpi-value">${dec.total}</div><div class="kpi-sub">176 cards · 458 rules + 1 watcher</div></div>
+        <div class="kpi-card"><span class="kpi-label">7-day average</span><div class="kpi-value">${dec.avg7d}</div><div class="kpi-sub">messages / day · 3–9 Dec 2026</div></div>
+        <div class="kpi-card"><span class="kpi-label">Comparison day (27 Nov)</span><div class="kpi-value">${dec.comparison.toLocaleString('en-US')}</div><div class="kpi-sub">Peak traffic benchmark</div></div>
+        <div class="kpi-card"><span class="kpi-label">Pass-through rate</span><div class="kpi-value" style="color:var(--state-ok)">${dec.passRate}</div><div class="kpi-sub">383 of 459 classified outcomes</div></div>
+      </section>
+
+      <!-- Full-Width Balanced Breakdown (Fixes 65ch squeezed left column!) -->
+      <section class="panel">
+        <div class="phase-bar-wrap">
+          <div class="stacked-bar">
+            ${dec.breakdown.map(b => {
+              const pct = Math.max(1.2, (b.count / dec.total) * 100);
+              const dimmed = state.decisionFilter !== 'all' && state.decisionFilter !== b.id;
+              return `<button type="button" class="stacked-seg ${dimmed ? 'dimmed' : ''}" style="width:${pct}%;background:${b.color}" data-dec-filter="${b.id}" title="${b.label}: ${b.count}"></button>`;
+            }).join('')}
+          </div>
+          <div class="phase-legend">
+            <button type="button" class="legend-btn ${state.decisionFilter === 'all' ? 'active' : ''}" data-dec-filter="all">All <strong>${dec.total}</strong></button>
+            ${dec.breakdown.map(b => `
+              <button type="button" class="legend-btn ${state.decisionFilter === b.id ? 'active' : ''}" data-dec-filter="${b.id}">
+                <span class="dot" style="background:${b.color}"></span>
+                <span>${esc(b.label)}</span>
+                <strong class="num">${b.count}</strong>
+              </button>
+            `).join('')}
+          </div>
+          <div class="two-col" style="padding-top:4px;font-size:12.5px;color:var(--fg-dim)">
+            ${dec.breakdown.filter(b => state.decisionFilter === 'all' || state.decisionFilter === b.id).map(b => `
+              <div style="padding:8px 10px;border-radius:var(--radius-sm);background:var(--bg-subtle);border:1px solid var(--border-subtle)">
+                <strong style="color:var(--fg-strong)">${esc(b.label)} (${b.count}):</strong> ${esc(b.note)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="panel-title">Decision makers</h2><span class="panel-sub">Sum reconciles to ${dec.total} messages</span></div>
+        <table class="data-table">
+          <thead><tr><th>Actor</th><th class="r">Recorded passes</th><th class="r">Handoffs</th><th class="r">Waits</th><th class="r">Interventions</th></tr></thead>
+          <tbody>
+            ${dec.actors.map(a => `
+              <tr>
+                <td style="font-weight:600;color:var(--fg-strong)">${esc(a.name)}</td>
+                <td class="r num">${a.pass}</td>
+                <td class="r num">${a.handoff}</td>
+                <td class="r num">${a.wait}</td>
+                <td class="r num">${a.intervention > 0 ? `<span class="badge danger">${a.intervention}</span>` : '0'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+    `;
+  }
+
+  /* ==================== VIEW 7: SETTINGS / MODELS ==================== */
+  function renderSettings() {
+    return `
+      <div class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title">Models &amp; CLIs</h1>
+          <span class="page-meta">Billing display, completion contracts &amp; routing defaults</span>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Billing view &amp; installation quotas</h2>
+            <span class="panel-sub">Checked ${D.capture.quotaDate} · Applies to footer bar immediately</span>
+          </div>
+          <div class="seg" role="group" aria-label="Billing display mode">
+            <button type="button" class="${state.billingMode === 'subscription' ? 'active' : ''}" data-bill="subscription">Subscription</button>
+            <button type="button" class="${state.billingMode === 'metered' ? 'active' : ''}" data-bill="metered">Metered</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          ${state.billingMode === 'subscription' ? `
+            <div class="two-col">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between"><strong>Codex · Weekly allowance</strong><strong class="mono">73%</strong></div>
+                <div class="bar-track" style="height:8px"><div class="bar-fill warn" style="width:73%"></div></div>
+                <span class="dim" style="font-size:12px">Primary coding tier · Fallback triggers at 85%</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between"><strong>Claude · Weekly allowance</strong><strong class="mono">23%</strong></div>
+                <div class="bar-track" style="height:8px"><div class="bar-fill ok" style="width:23%"></div></div>
+                <span class="dim" style="font-size:12px">Healthy headroom · Available for review &amp; fallback</span>
+              </div>
+            </div>
+          ` : `
+            <div class="two-col">
+              <div><div class="kpi-label">Selected scope · 9 Dec UTC</div><div class="kpi-value">4.33 bn tokens</div><div class="kpi-sub">1,835 model calls across 13 projects</div></div>
+              <div><div class="kpi-label">Trailing 7-day window</div><div class="kpi-value">24.8 bn tokens</div><div class="kpi-sub">Estimated API equivalent tracked in Token Economy</div></div>
+            </div>
+          `}
+        </div>
+      </section>
+
+      <!-- Fixed Directional Chevrons & Clean Empty-State Hints -->
+      ${D.settingsGroups.map(g => {
+        const isOpen = !!state.settingsOpen[g.id];
+        return `
+          <section class="settings-group ${isOpen ? 'open' : ''}">
+            <button type="button" class="settings-group-btn" data-sgroup="${g.id}" aria-expanded="${isOpen}">
+              <span style="display:flex;align-items:center;gap:8px">
+                <span class="chev" aria-hidden="true">▸</span>
+                <span>${esc(g.title)}</span>
+              </span>
+              <span class="badge neutral">${g.rows.length ? g.rows.length + ' configured' : 'Using defaults'}</span>
+            </button>
+            <div class="settings-group-body">
+              ${g.rows.length ? `
+                <table class="data-table">
+                  <thead><tr><th>Setting</th><th>Value</th><th>Applies to</th><th class="r">Action</th></tr></thead>
+                  <tbody>
+                    ${g.rows.map(r => `
+                      <tr>
+                        <td>${esc(r.setting)}</td>
+                        <td class="mono" style="font-weight:600;color:var(--fg-strong)">${esc(r.value)}</td>
+                        <td class="dim">${esc(r.scope)}</td>
+                        <td class="r"><button class="pill-btn" style="height:24px;font-size:11.5px" type="button" onclick="alert('Inspect setting: ${esc(r.setting)}')">Inspect</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              ` : `
+                <div class="settings-empty-row">
+                  <span>${esc(g.emptyHint)}</span>
+                  <button class="pill-btn" style="height:26px;font-size:11.5px" type="button" onclick="alert('Override defaults in Studio settings')">Configure override</button>
+                </div>
+              `}
+            </div>
+          </section>`;
+      }).join('')}
+    `;
+  }
+
+  function updateFooterQuota() {
+    const el = document.getElementById('footerQuota');
+    el.innerHTML = state.billingMode === 'subscription'
+      ? '<span class="quota-pill">Weekly quota: Codex <strong>73%</strong> · Claude <strong>23%</strong></span>'
+      : '<span class="quota-pill">Metered (9 Dec): <strong>4.33 bn</strong> tokens · 7d: <strong>24.8 bn</strong></span>';
+  }
+
+  function render() {
+    state.route = parseHash();
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-nav') === state.route);
+    });
+    sidebar.classList.remove('mobile-open');
+
+    if (state.route === 'overview') viewRoot.innerHTML = renderOverview();
+    else if (state.route === 'tasks') viewRoot.innerHTML = renderTaskboard();
+    else if (state.route === 'insights') viewRoot.innerHTML = renderJourneys();
+    else if (state.route === 'documents' || state.route === 'wiki') viewRoot.innerHTML = renderDocuments();
+    else if (state.route === 'hierarchy') viewRoot.innerHTML = window.STUDIO_EXTENDED_VIEWS.renderOrgWorkspace(state, D, false);
+    else if (state.route === 'decisions') viewRoot.innerHTML = renderDecisions();
+    else if (state.route === 'settings') viewRoot.innerHTML = renderSettings();
+    else viewRoot.innerHTML = window.STUDIO_EXTENDED_VIEWS.render(state.route, D, false) || renderOverview();
+
+    bindViewEvents();
+  }
+
+  function bindViewEvents() {
+    viewRoot.querySelectorAll('[data-ov-tab]').forEach(b => b.addEventListener('click', () => { state.overviewTab = b.dataset.ovTab; render(); }));
+    viewRoot.querySelectorAll('[data-pwin]').forEach(b => b.addEventListener('click', () => { state.portfolioWindow = b.dataset.pwin; render(); }));
+    viewRoot.querySelectorAll('[data-select-proj]').forEach(r => r.addEventListener('click', () => { state.project = r.dataset.selectProj; projectSelect.value = state.project; render(); }));
+    viewRoot.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { location.hash = '#' + (b.dataset.jump === 'insights' ? 'insights/journey' : b.dataset.jump); }));
+    viewRoot.querySelectorAll('[data-jump-escalations]').forEach(b => b.addEventListener('click', () => { state.boardLaneFilter = 'escalated'; location.hash = '#tasks'; }));
+    viewRoot.querySelectorAll('[data-jump-reviews]').forEach(b => b.addEventListener('click', () => { state.boardLaneFilter = 'review'; location.hash = '#tasks'; }));
+    viewRoot.querySelectorAll('[data-jump-lane]').forEach(b => b.addEventListener('click', () => { state.boardLaneFilter = b.dataset.jumpLane; location.hash = '#tasks'; }));
+
+    viewRoot.querySelectorAll('[data-inspect-task]').forEach(el => {
+      el.addEventListener('click', e => { e.stopPropagation(); openTaskInspector(el.dataset.inspectTask); });
+    });
+
+    const bsInput = document.getElementById('boardSearchInput');
+    if (bsInput) bsInput.addEventListener('input', e => { state.boardSearch = e.target.value; render(); document.getElementById('boardSearchInput')?.focus(); });
+    const blSelect = document.getElementById('boardLaneSelect');
+    if (blSelect) blSelect.addEventListener('change', e => { state.boardLaneFilter = e.target.value; render(); });
+    viewRoot.querySelectorAll('[data-bdensity]').forEach(b => b.addEventListener('click', () => { state.boardDensity = b.dataset.bdensity; render(); }));
+    viewRoot.querySelectorAll('[data-bview]').forEach(b => b.addEventListener('click', () => { state.boardView = b.dataset.bview; render(); }));
+
+    viewRoot.querySelectorAll('[data-jmode]').forEach(b => b.addEventListener('click', () => { state.journeyMode = b.dataset.jmode; state.journeyPhase = 'all'; render(); }));
+    viewRoot.querySelectorAll('[data-jphase]').forEach(b => b.addEventListener('click', () => {
+      state.journeyPhase = state.journeyPhase === b.dataset.jphase ? 'all' : b.dataset.jphase;
+      render();
+    }));
+    viewRoot.querySelectorAll('[data-inspect-journey]').forEach(r => r.addEventListener('click', () => {
+      const c = D.journeys[state.journeyMode].cases.find(x => x.key === r.dataset.inspectJourney);
+      if (!c) return;
+      openDrawer(`${c.key} · ${c.project}`, c.title, `
+        <div style="display:flex;gap:6px"><span class="badge info">${esc(c.phase)}</span><span class="badge neutral">${esc(c.status)}</span></div>
+        <div>
+          <h3 class="drawer-section-title">Cycle time breakdown</h3>
+          <dl class="meta-grid">
+            <dt>Active agent work</dt><dd class="mono">${esc(c.activeH)}</dd>
+            <dt>Queue / review wait</dt><dd class="mono">${esc(c.waitH)}</dd>
+            <dt>Total to production</dt><dd class="mono">${esc(c.totalH)}</dd>
+            <dt>Release revision</dt><dd class="mono">${esc(c.rev)}</dd>
+          </dl>
+        </div>
+      `);
+    }));
+
+    viewRoot.querySelectorAll('[data-dtab]').forEach(b => b.addEventListener('click', () => { state.docTab = b.dataset.dtab; render(); }));
+    const toggleDraftBtn = document.getElementById('toggleDraftBtn');
+    if (toggleDraftBtn) toggleDraftBtn.addEventListener('click', () => { state.draftLaneExpanded = !state.draftLaneExpanded; render(); });
+    viewRoot.querySelectorAll('[data-expand-draft]').forEach(el => el.addEventListener('click', () => { state.draftLaneExpanded = true; render(); }));
+    viewRoot.querySelectorAll('[data-inspect-doc]').forEach(el => el.addEventListener('click', () => {
+      const allDocs = D.documents.lanes.flatMap(l => l.cards.map(c => ({ ...c, lane: l.title })));
+      const doc = allDocs.find(d => d.key === el.dataset.inspectDoc);
+      if (!doc) return;
+      openDrawer(`${doc.key} · ${doc.kind}`, doc.title, `
+        <div style="display:flex;gap:6px"><span class="badge ok">${esc(doc.lane)}</span>${doc.evidence ? `<span class="badge warn">Evidence: ${esc(doc.evidence)}</span>` : ''}</div>
+        <dl class="meta-grid">
+          <dt>Linked cards</dt><dd class="mono">${doc.done} / ${doc.total} completed</dd>
+          <dt>Open decisions</dt><dd>${doc.openDecisions}</dd>
+          <dt>Hyphenation</dt><dd>Proper German/English word breaks enabled</dd>
+        </dl>
+      `);
+    }));
+
+    if (state.route === 'hierarchy') {
+      window.STUDIO_EXTENDED_VIEWS.bindOrgEvents(viewRoot, state, D, false, render);
+    }
+    window.STUDIO_EXTENDED_VIEWS.bindExtended(viewRoot, render);
+
+    viewRoot.querySelectorAll('[data-dec-filter]').forEach(b => b.addEventListener('click', () => { state.decisionFilter = b.dataset.decFilter; render(); }));
+    viewRoot.querySelectorAll('[data-bill]').forEach(b => b.addEventListener('click', () => { state.billingMode = b.dataset.bill; updateFooterQuota(); render(); }));
+    viewRoot.querySelectorAll('[data-sgroup]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.sgroup;
+      state.settingsOpen[id] = !state.settingsOpen[id];
+      render();
+    }));
+  }
+
+  /* ---- Global Controls & Command Palette ---- */
+  projectSelect.addEventListener('change', e => { state.project = e.target.value; render(); });
+  document.getElementById('collapseRailBtn').addEventListener('click', () => appBody.classList.toggle('rail-collapsed'));
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => sidebar.classList.toggle('mobile-open'));
+  document.getElementById('themeToggleBtn').addEventListener('click', () => setTheme(state.theme === 'light' ? 'dark' : 'light'));
+  document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+
+  // R8: Contain vertical scroll keys inside open drawer
+  drawerBody.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) {
+      e.stopPropagation();
+    }
+  });
+
+  const cmdModal = document.getElementById('cmdModal');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdList = document.getElementById('cmdList');
+  const cmdItems = [
+    { label: 'Overview — Portfolio & Attention', tag: 'View', action: () => { location.hash = '#overview'; } },
+    { label: 'Taskboard — High-density board (160)', tag: 'View', action: () => { location.hash = '#tasks'; } },
+    { label: 'Task Journeys — Phase bar & 684 cases', tag: 'View', action: () => { location.hash = '#insights/journey'; } },
+    { label: 'Document Board — Collapsible lanes (151)', tag: 'View', action: () => { location.hash = '#documents'; } },
+    { label: 'Organization Chart — Single-inspector canvas', tag: 'View', action: () => { location.hash = '#hierarchy'; } },
+    { label: 'Decision Activity — 459 messages', tag: 'View', action: () => { location.hash = '#decisions/activity'; } },
+    { label: 'Models & CLIs — Quotas & settings', tag: 'View', action: () => { location.hash = '#settings/models'; } },
+    ...D.tasks.map(t => ({ label: `${t.key} · ${t.title}`, tag: t.laneLabel, action: () => { location.hash = '#tasks'; setTimeout(() => openTaskInspector(t.key), 30); } })),
+  ];
+  function renderCmd(q = '') {
+    const low = q.trim().toLowerCase();
+    const hits = cmdItems.filter(i => !low || i.label.toLowerCase().includes(low) || i.tag.toLowerCase().includes(low)).slice(0, 10);
+    cmdList.innerHTML = hits.map((h, i) => `<button type="button" class="cmd-item" data-cmd-i="${i}"><span>${esc(h.label)}</span><span class="badge neutral">${esc(h.tag)}</span></button>`).join('');
+    cmdList.querySelectorAll('[data-cmd-i]').forEach(btn => btn.addEventListener('click', () => {
+      hits[+btn.dataset.cmdI].action();
+      cmdModal.classList.remove('open');
+    }));
+  }
+  document.getElementById('searchBtn').addEventListener('click', () => { cmdModal.classList.add('open'); cmdInput.value = ''; renderCmd(''); cmdInput.focus(); });
+  cmdModal.addEventListener('click', e => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+  cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdModal.classList.add('open'); cmdInput.value = ''; renderCmd(''); cmdInput.focus(); }
+    if (e.key === 'Escape') { cmdModal.classList.remove('open'); closeDrawer(); }
+  });
+
+  // Parent Increment Comparator Sync (postMessage API)
+  window.addEventListener('message', e => {
+    const msg = e.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'sync-theme') setTheme(msg.theme);
+    if (msg.type === 'sync-route' && msg.hash) {
+      if (location.hash !== msg.hash) location.hash = msg.hash;
+      else render();
+    }
+  });
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>

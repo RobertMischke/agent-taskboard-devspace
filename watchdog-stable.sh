@@ -16,6 +16,7 @@ CHECKOUT="${ROOT}/agent-taskboard-stable"
 . "${ROOT}/remote-execution.sh"
 LOG="${ROOT}/.watchdog-stable.log"
 PORT="${STABLE_BACKEND_PORT:-5031}"
+export OPERATOR_PORT="${OPERATOR_PORT:-5032}"
 INTERVAL="${WATCHDOG_INTERVAL:-30}"
 MAINTENANCE_FILE="${STABLE_MAINTENANCE_FILE:-${ROOT}/.stable-maintenance}"
 
@@ -48,7 +49,8 @@ restart_prebuilt_backend() {
   }
   maintenance_active && { log "restart skipped: stable maintenance is active"; return 0; }
   log "restarting backend from verified prebuilt artifacts for $sha"
-  ( cd "${CHECKOUT}" && export API_PREBUILT_DIR="$artifact" API_REQUIRE_PREBUILT=1 \
+  # api.sh hands a POSIX csproj path to dotnet; MSYS must convert it.
+  ( unset MSYS_NO_PATHCONV; cd "${CHECKOUT}" && export API_PREBUILT_DIR="$artifact" API_REQUIRE_PREBUILT=1 \
     && PORT="${PORT}" ./api.sh start >> "${LOG}" 2>&1 )
 }
 
@@ -65,7 +67,11 @@ while true; do
   # is busy (RegressionRadar, CLI spawns) — with a tight timeout that read as
   # "down" and the watchdog killed a healthy-but-busy backend in a ~67s loop.
   # /healthz only reflects whether the process is actually alive.
-  code=$(curl -s -m 8 -o /dev/null -w "%{http_code}" "http://localhost:${PORT}/healthz" 2>/dev/null || echo "000")
+  # Keep only the status code: when curl times out after the headers it still
+  # prints "200" and the fallback appended "000" ("200000"), which read as
+  # unhealthy and killed a healthy, merely slow backend (2026-10-04 17:19).
+  code=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "http://localhost:${PORT}/healthz" 2>/dev/null || true)
+  code="${code:0:3}"; [ -n "${code}" ] || code="000"
   if [ "${code}" = "200" ]; then
     fails=0
   else

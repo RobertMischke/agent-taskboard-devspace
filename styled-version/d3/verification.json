@@ -1,0 +1,146 @@
+{
+  "checks": [
+    "Command palette opens by keyboard, filters a task key and opens detail",
+    "Flow, compact and card zoom; outline frames a lane and resets",
+    "Card context menu and inspector keyboard resize",
+    "People, groups, service accounts and runners share sortable grids and detail",
+    "Invite form validates, adds one session identity and updates counts",
+    "Topology selects another host; current claim opens a task inspector",
+    "Needs you opens escalation and card detail",
+    "Workspace project switch scopes board, attention and inspector",
+    "Component catalog opens menu, dialog and undo toast",
+    "Five-hour usage drilldown and component recovery states",
+    "Focus ring and reduced motion",
+    "Long identity, key and fonts at 1440 light",
+    "Long identity, key and fonts at 1440 dark",
+    "Long identity, key and fonts at 1024 light",
+    "Long identity, key and fonts at 1024 dark",
+    "Long identity, key and fonts at 390 light",
+    "Long identity, key and fonts at 390 dark",
+    "Mobile navigation, palette and theme persist across page navigation"
+  ],
+  "failures": [],
+  "externalRequests": [],
+  "accessibility": [
+    {
+      "page": "board",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "workspace",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "detail",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "operations",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "attention",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "access",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "components",
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "page": "board",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "workspace",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "detail",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "operations",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "attention",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "access",
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "page": "components",
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "identityGeometry": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "key": "AGT-4072",
+      "fit": true,
+      "ellipsis": true,
+      "fonts": 3
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "gate-topic-target-state",
+  "key": "gate-topic-target-state",
+  "title": "Research: Gate topic target state",
+  "summary": "Draft research: unify measurement dispositions, preserve exact delivery evidence, automate recovery and acceptance, and reserve owner attention for changes in risk or intent.",
+  "entrypoint": "index.html",
+  "status": "decision-pending",
+  "phase": "decision-ready",
+  "pattern": "concept",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "sourceTaskKeys": [
+    "AGT-4153"
+  ],
+  "relatedTaskKeys": [
+    "AGT-4077",
+    "AGT-4075",
+    "AGT-4076",
+    "AGT-4096",
+    "AGT-4051",
+    "AGT-3988"
+  ],
+  "buildsOn": [
+    "docs/operations/gates/",
+    "docs/red-test-isolation/",
+    "docs/operations/pipeline-delivery-target/"
+  ],
+  "tags": [
+    "gates",
+    "acceptance",
+    "post-merge",
+    "research"
+  ],
+  "openDecisions": [
+    {
+      "id": "D1",
+      "decisionId": "pre-integration-stop-set",
+      "title": "Checks before integration",
+      "question": "Which checks must pass on the combined tree before publication?",
+      "options": {
+        "A": "Build only, as fast does today",
+        "B": "Build plus bounded declared lint; base and routine suites after integration",
+        "C": "Build plus base suite before integration",
+        "D": "Full verified train before integration"
+      },
+      "recommended": "B",
+      "recommendation": "B. Build and bounded lint on the combined tree; mandatory small base after integration.",
+      "rationale": "The reported two-card lint interaction is observable only on the combined tree. A full suite in the serial lane reintroduces the slowest dependency.",
+      "status": "open"
+    },
+    {
+      "id": "D2",
+      "decisionId": "red-measurement-response",
+      "title": "Repair, quarantine or revert",
+      "question": "What automatic action follows each red measurement?",
+      "options": {
+        "A": "Owner triages every red",
+        "B": "Typed automatic response by category and proof; owner only for exceptions",
+        "C": "Observe only until release"
+      },
+      "recommended": "B",
+      "recommendation": "B. Confirmed build/base failure holds ordinary integration and starts repair. Confirmed routine failure holds only its area. A proven independent suspect may receive a normal revert card; otherwise fix forward.",
+      "rationale": "Classification and bounded response can be mechanical; unsafe revert and expanded quarantine risk require a decision.",
+      "status": "open"
+    },
+    {
+      "id": "D3",
+      "decisionId": "automatic-verified-acceptance",
+      "title": "Automatic acceptance",
+      "question": "Who accepts integrated cards whose evidence permits completion?",
+      "options": {
+        "A": "Human verdict on every card",
+        "B": "Automatic by explicit authority and shared completion admission",
+        "C": "Automatic immediately after compile, regardless of post-merge coverage"
+      },
+      "recommended": "B",
+      "recommendation": "B. Automatic for eligible coding deliveries; require covering post-merge evidence in the asynchronous strategy. Explicit holds, low-autonomy projects and real decision cards remain human.",
+      "rationale": "Remove the guarded host veto without weakening lineage or evidence requirements.",
+      "status": "open"
+    },
+    {
+      "id": "D4",
+      "decisionId": "negative-evidence-retries",
+      "title": "Infrastructure exhaustion",
+      "question": "What happens after the bounded per-card retry budget is spent?",
+      "options": {
+        "A": "Escalate each card",
+        "B": "Wait under one shared cause incident and release on bounded fresh health proof",
+        "C": "Retry without limit"
+      },
+      "recommended": "B",
+      "recommendation": "B. Keep retry budgets; change their exhausted terminal to a named shared repair/capacity obligation. Ask for a decision only on authority, spend, irrecoverable data or risk.",
+      "rationale": "A retry counter measures effort, not a reason to ask twenty people-equivalent questions.",
+      "status": "open"
+    },
+    {
+      "id": "D5",
+      "decisionId": "owner-exception-surface",
+      "title": "Owner surface",
+      "question": "What replaces routine escalations?",
+      "options": {
+        "A": "Immediate notification for every failure",
+        "B": "Daily in-product digest plus immediate genuine-decision queue",
+        "C": "Weekly report only"
+      },
+      "recommended": "B",
+      "recommendation": "B. One daily digest at 09:00 Europe/Berlin, with urgent exception items for explicit risk or intent choices. No external message delivery is authorized by this Dossier.",
+      "rationale": "Keep state visible while preserving attention for choices the system cannot make within its existing mandate.",
+      "status": "open"
+    },
+    {
+      "id": "D6",
+      "decisionId": "quarantine-authority-bounds",
+      "title": "Quarantine and timer authority",
+      "question": "Which bounds may the system extend without a person?",
+      "options": {
+        "A": "Keep every current timer as a question",
+        "B": "Keep cap 3 held and 8 total, one 24-hour renewal, then explicit exception; elapsed-time progress alone goes to digest",
+        "C": "Unlimited automatic extension"
+      },
+      "recommended": "B",
+      "recommendation": "B. Keep existing bounded quarantine authority and two covering passes to lift; ask only when a risk bound or revert authority must change.",
+      "rationale": "The two-hour timer is not itself a decision. A fourth held risk or a second renewal is.",
+      "status": "open"
+    },
+    {
+      "id": "D7",
+      "decisionId": "guardian-and-strategy-rollout",
+      "title": "Guardian and project rollout",
+      "question": "When does a project use the asynchronous default and live guardian?",
+      "options": {
+        "A": "Enable globally now",
+        "B": "One eligible project after shadow evidence and the staged correctness/throughput criteria",
+        "C": "Keep strict permanently"
+      },
+      "recommended": "B",
+      "recommendation": "B. Preserve the existing seven-day shadow guard, inspect evidenced disagreements and roll out one project. Set strategy through the application API after the required slices.",
+      "rationale": "Code in this checkout does not establish installed version, live project settings or completion of the shadow week.",
+      "status": "open"
+    }
+  ],
+  "implementationTasks": [
+    {
+      "id": "G01",
+      "title": "Unify nonblocking review admission",
+      "dependsOn": [],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G01",
+        "criteria": [
+          "Red-base lint and measured nonblocking test concerns admit an unaffected delivery; a new reproduced card regression still blocks. Monolith and Task Server return the same decision."
+        ]
+      },
+      "promptMarkdown": "# G01: Unify nonblocking review admission\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: none.\n\nDeliver: One shared disposition carries branch debt, measured unattributable tests and quarantine evidence through executor grading, authoritative report admission and integration. Preserve actual exit codes and original verdicts.\n\nAcceptance: Red-base lint and measured nonblocking test concerns admit an unaffected delivery; a new reproduced card regression still blocks. Monolith and Task Server return the same decision.\n\nSources: S02,S03,S04,S43. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G02",
+      "title": "Make negative baseline evidence probeable",
+      "dependsOn": [
+        "G01"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G02",
+        "criteria": [
+          "Unchanged failing cause does not burn all cards; changed envelope forces fresh evidence; no failed candidate result is reused; missing evidence stays unknown."
+        ]
+      },
+      "promptMarkdown": "# G02: Make negative baseline evidence probeable\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G01.\n\nDeliver: Keep passed candidate reuse. Record negative baseline provenance and invalidate or bypass its reuse after environment/cause recovery; require one clean reference probe per cause episode, not per waiting card.\n\nAcceptance: Unchanged failing cause does not burn all cards; changed envelope forces fresh evidence; no failed candidate result is reused; missing evidence stays unknown.\n\nSources: S05,S06,S07. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G03",
+      "title": "Honor automatic acceptance authority",
+      "dependsOn": [
+        "G01"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G03",
+        "criteria": [
+          "An integrated verified eligible card completes once without an operator click; an unverified, held or stale card does not. Do not disable DeliveryChain:Guarded globally as a shortcut."
+        ]
+      },
+      "promptMarkdown": "# G03: Honor automatic acceptance authority\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G01.\n\nDeliver: Remove the host guarded veto through a shared decision fact for automatic verified acceptance. Keep guarded containment checks, explicit holds, autonomy floor and completion preview. First activate only already fully verified strict deliveries.\n\nAcceptance: An integrated verified eligible card completes once without an operator click; an unverified, held or stale card does not. Do not disable DeliveryChain:Guarded globally as a shortcut.\n\nSources: S11,S12,S32. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G04",
+      "title": "Repair conflict-round workspace custody",
+      "dependsOn": [],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G04",
+        "criteria": [
+          "Replay the abort/prompt incident: conflicted files and both sides are present for resolution; prompt cannot claim a merge that was aborted. Unchanged collision does not consume a fresh round."
+        ]
+      },
+      "promptMarkdown": "# G04: Repair conflict-round workspace custody\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: none.\n\nDeliver: Have platform preparation return a typed merge-prepared, conflicts-materialized or preparation-failed state and generate continuation text from it. The platform retains Git ownership and commit mapping.\n\nAcceptance: Replay the abort/prompt incident: conflicted files and both sides are present for resolution; prompt cannot claim a merge that was aborted. Unchanged collision does not consume a fresh round.\n\nSources: S15,S16,S17,S46. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G05",
+      "title": "Align standalone integration recovery",
+      "dependsOn": [
+        "G04"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G05",
+        "criteria": [
+          "The first recoverable standalone conflict creates a machine recovery obligation, not immediate Escalated. The same no-progress collision stays one incident; genuine ambiguous resolution asks once."
+        ]
+      },
+      "promptMarkdown": "# G05: Align standalone integration recovery\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G04.\n\nDeliver: Map standalone conflict and stale-base outcomes into the same bounded recovery obligation as the monolith. Retain publication leases and per-path reservation; require changed relevant facts before another try.\n\nAcceptance: The first recoverable standalone conflict creates a machine recovery obligation, not immediate Escalated. The same no-progress collision stays one incident; genuine ambiguous resolution asks once.\n\nSources: S18,S42. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G06",
+      "title": "Guarantee a due measurement claim",
+      "dependsOn": [],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G06",
+        "criteria": [
+          "Under a sustained merge queue a due window starts within the configured start SLO; merge capacity continues within declared grants. A host without gate:post-merge creates one host obligation, not a silent delay."
+        ]
+      },
+      "promptMarkdown": "# G06: Guarantee a due measurement claim\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: none.\n\nDeliver: Add age-based claim priority and one bounded post-merge opportunity after deadline, using existing gate transport and slot admission. Freeze the overdue subject rather than superseding it repeatedly.\n\nAcceptance: Under a sustained merge queue a due window starts within the configured start SLO; merge capacity continues within declared grants. A host without gate:post-merge creates one host obligation, not a silent delay.\n\nSources: S19,S20,S45. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G07",
+      "title": "Check merged-tree lint in the train",
+      "dependsOn": [],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G07",
+        "criteria": [
+          "Two individually green cards whose combination violates lint cannot publish the combined tip; the rejected member receives actual merged-tree output and the unaffected train resumes."
+        ]
+      },
+      "promptMarkdown": "# G07: Check merged-tree lint in the train\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: none.\n\nDeliver: Extend the existing fast train with declared bounded lint alongside compile, preserving exact-tree reuse and member isolation. Compare known branch lint debt against baseline; a new combined failure records its interaction set. No routine test suite is added to the synchronous train.\n\nAcceptance: Two individually green cards whose combination violates lint cannot publish the combined tip; the rejected member receives actual merged-tree output and the unaffected train resumes.\n\nSources: S13,S14,S31. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G08",
+      "title": "Always measure the small base in merge windows",
+      "dependsOn": [
+        "G06"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G08",
+        "criteria": [
+          "A fast mapped change cannot omit product-start or the envelope canary. Unknown affected coverage falls back conservatively and remains visibly declared."
+        ]
+      },
+      "promptMarkdown": "# G08: Always measure the small base in merge windows\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G06.\n\nDeliver: Add base suites to every merge window independently of affected routine selection; record base selection and budget separately. Reuse exact evidence only when the base profile and environment match.\n\nAcceptance: A fast mapped change cannot omit product-start or the envelope canary. Unknown affected coverage falls back conservatively and remains visibly declared.\n\nSources: S21,S31. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G09",
+      "title": "Type failures before test execution",
+      "dependsOn": [
+        "G08"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G09",
+        "criteria": [
+          "Environment prepare failure is inconclusive; twice-confirmed product build/base failure creates a line stop with repair exemption. Lint has its declared disposition. No generic missing per-test ledger becomes automatic product blame."
+        ]
+      },
+      "promptMarkdown": "# G09: Type failures before test execution\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G08.\n\nDeliver: Produce prerequisite prepare/build/lint receipts with command, fingerprint, category, repeat and reference-envelope facts, so the incident host does not need legacy red-without-tests inference.\n\nAcceptance: Environment prepare failure is inconclusive; twice-confirmed product build/base failure creates a line stop with repair exemption. Lint has its declared disposition. No generic missing per-test ledger becomes automatic product blame.\n\nSources: S22,S26,S48. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G10",
+      "title": "Bind asynchronous acceptance to covering evidence",
+      "dependsOn": [
+        "G03",
+        "G08",
+        "G09"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G10",
+        "criteria": [
+          "Integrated-but-unmeasured remains machine-owned pending; a qualifying covering run automatically completes once; an unrelated later red tip neither invalidates a sound certificate nor reopens a completed suspect."
+        ]
+      },
+      "promptMarkdown": "# G10: Bind asynchronous acceptance to covering evidence\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G03, G08, G09.\n\nDeliver: Add one acceptance certificate joining current delivery, brief, settled content admission, published merge/tree, gate profile, envelope and first completed covering window. Allow unrelated active quarantine only as a named exclusion that does not affect this delivery.\n\nAcceptance: Integrated-but-unmeasured remains machine-owned pending; a qualifying covering run automatically completes once; an unrelated later red tip neither invalidates a sound certificate nor reopens a completed suspect.\n\nSources: S32,S38,S54. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G11",
+      "title": "Give hard card failures a bounded correction route",
+      "dependsOn": [
+        "G01"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G11",
+        "criteria": [
+          "A deterministic card defect receives one budgeted correction when budget remains; repeated unchanged failure stays held under one obligation. A requirement/risk change becomes a genuine owner decision."
+        ]
+      },
+      "promptMarkdown": "# G11: Give hard card failures a bounded correction route\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G01.\n\nDeliver: Replace zero-round strict fallback parking with the existing card-level correction budget and exact failure evidence. Never degrade unmet requirements, compile failure or known card-owned failing tests into pass.\n\nAcceptance: A deterministic card defect receives one budgeted correction when budget remains; repeated unchanged failure stays held under one obligation. A requirement/risk change becomes a genuine owner decision.\n\nSources: S37,S49. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G12",
+      "title": "Settle exhausted infrastructure as one cause obligation",
+      "dependsOn": [
+        "G01",
+        "G02"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G12",
+        "criteria": [
+          "Twenty cards sharing broken lint/tooling yield one repair/capacity incident and zero manual card moves. Restart preserves budgets and waiter identity. Unknown or fenced evidence is never promoted to pass."
+        ]
+      },
+      "promptMarkdown": "# G12: Settle exhausted infrastructure as one cause obligation\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G01, G02.\n\nDeliver: Reuse the cause-breaker/host-outage pattern for exhausted review, gate and acceptance-recovery infrastructure chains. Keep card waiters linked; release on a bounded health probe with fresh plans. Recover authoritative receipts through existing services.\n\nAcceptance: Twenty cards sharing broken lint/tooling yield one repair/capacity incident and zero manual card moves. Restart preserves budgets and waiter identity. Unknown or fenced evidence is never promoted to pass.\n\nSources: S08,S36,S49,S53. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G13",
+      "title": "Activate the built guardian on evidence",
+      "dependsOn": [
+        "G09"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G13",
+        "criteria": [
+          "No activation before the shadow-week guard; both model and deterministic dispositions are auditable; holds/lifts/repair exemption work on both adapters. Switching back to shadow retains existing incident custody."
+        ]
+      },
+      "promptMarkdown": "# G13: Activate the built guardian on evidence\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G09.\n\nDeliver: Operational pilot card: export the existing shadow comparison, inspect evidenced mistakes, confirm seven complete days and enable one project through the existing authority API. Use current system triage while shadow remains.\n\nAcceptance: No activation before the shadow-week guard; both model and deterministic dispositions are auditable; holds/lifts/repair exemption work on both adapters. Switching back to shadow retains existing incident custody.\n\nSources: S23,S24,S26,S27,S28. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G14",
+      "title": "Ask on risk changes rather than elapsed time",
+      "dependsOn": [
+        "G09",
+        "G12",
+        "G13"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G14",
+        "criteria": [
+          "An unchanged healthy repair at two hours creates no new decision. A fourth held independent risk still requests one explicit choice. Expiry never silently removes a hold or creates a green claim."
+        ]
+      },
+      "promptMarkdown": "# G14: Ask on risk changes rather than elapsed time\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G09, G12, G13.\n\nDeliver: Make two-hour and progress-only questions digest entries. Keep owner decisions for unsafe/coupled revert, quarantine cap or expiry exception, recurrence beyond policy, requirement change and added authority/spend. Group one failure cause before counting separately limited risks.\n\nAcceptance: An unchanged healthy repair at two hours creates no new decision. A fourth held independent risk still requests one explicit choice. Expiry never silently removes a hold or creates a green claim.\n\nSources: S22,S25,S28. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G15",
+      "title": "Show one digest and one exception queue",
+      "dependsOn": [
+        "G10",
+        "G12",
+        "G14"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G15",
+        "criteria": [
+          "One incident links all affected cards and its next automatic action. No healthy card asks for retry/accept. Digest is an in-product projection; external messaging requires separate owner authorization."
+        ]
+      },
+      "promptMarkdown": "# G15: Show one digest and one exception queue\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G10, G12, G14.\n\nDeliver: Project one daily digest from existing receipts: integrated/accepted/pending counts, oldest coverage gap, repaired incidents, exclusions and consumed budget. Needs you contains only unresolved policy choices with evidence, options and recommended default.\n\nAcceptance: One incident links all affected cards and its next automatic action. No healthy card asks for retry/accept. Digest is an in-product projection; external messaging requires separate owner authorization.\n\nSources: S38,S54. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G16",
+      "title": "Join the flow ledger and audit old blocked cohorts",
+      "dependsOn": [],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G16",
+        "criteria": [
+          "Report counts already recovered, still blocked, provably recoverable and unknown. No abandoned batch is recovered repeatedly; terminal publication exceptions remain one custody incident. Reused baseline and candidate evidence are counted separately."
+        ]
+      },
+      "promptMarkdown": "# G16: Join the flow ledger and audit old blocked cohorts\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: none.\n\nDeliver: Read-only measurement card: join run/review/delivery/merge/window/acceptance ids and inventory deployed versions/settings. Check the fifteen content refusals, twenty review victims and forty-five abandoned batches; identify supported recovery through the existing application APIs without mutating the cohort in this measurement card.\n\nAcceptance: Report counts already recovered, still blocked, provably recoverable and unknown. No abandoned batch is recovered repeatedly; terminal publication exceptions remain one custody incident. Reused baseline and candidate evidence are counted separately.\n\nSources: S29,S30,S38,S39. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G17",
+      "title": "Roll out against the seven incident scenarios",
+      "dependsOn": [
+        "G05",
+        "G07",
+        "G10",
+        "G11",
+        "G13",
+        "G15",
+        "G16",
+        "G18"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G17",
+        "criteria": [
+          "Meet the flow and correctness criteria in this report or retain the prior authority. Zero false completion, untested publish claims, duplicate repair cards, or manual victim-card requeues; report exposure and all misses."
+        ]
+      },
+      "promptMarkdown": "# G17: Roll out against the seven incident scenarios\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G05, G07, G10, G11, G13, G15, G16, G18.\n\nDeliver: One project rollout card, no new execution architecture: controlled incident replays, then seven comparable production days and rollback evidence. Keep strict as an explicit owner option and full release verification intact.\n\nAcceptance: Meet the flow and correctness criteria in this report or retain the prior authority. Zero false completion, untested publish claims, duplicate repair cards, or manual victim-card requeues; report exposure and all misses.\n\nSources: S38,S40. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    },
+    {
+      "id": "G18",
+      "title": "Require standalone merged-tree authorization",
+      "dependsOn": [
+        "G05",
+        "G07"
+      ],
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "G18",
+        "criteria": [
+          "The standalone publisher cannot push a newly combined tree with only the two cards individual review passes. Tip movement invalidates authorization and queues a new bounded candidate; the accepted certificate identifies the actual profile and tree."
+        ]
+      },
+      "promptMarkdown": "# G18: Require standalone merged-tree authorization\n\nResearch proposal only. Read the primary report and owner decisions before implementation.\n\nDependencies: G05, G07.\n\nDeliver: Bind standalone publication to the exact combined candidate tree, selected synchronous profile and current fenced gate receipt. Use the existing claimable gate authority for build/lint before push; if no matching authorization exists, keep a machine-owned gate obligation rather than treating card review as merged-tree proof.\n\nAcceptance: The standalone publisher cannot push a newly combined tree with only the two cards individual review passes. Tip movement invalidates authorization and queues a new bounded candidate; the accepted certificate identifies the actual profile and tree.\n\nSources: S42,S56. Preserve decision-library ownership and platform-owned Git. Update touched domain documentation when behavior changes."
+    }
+  ]
+}

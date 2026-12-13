@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "view": "gates",
+  "blocks": [
+    {
+      "type": "headline",
+      "source": "gates.stops",
+      "verdict": "Passing separately left a gap at integration.",
+      "attribution": {
+        "author": "Quality lead",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-28T07:45:00Z",
+        "sources": [
+          "gates.stops",
+          "gates.verdict"
+        ]
+      }
+    },
+    {
+      "type": "comparison",
+      "source": "gates.verdict"
+    },
+    {
+      "type": "warning",
+      "source": "gates.stops",
+      "text": "A review pass can still lead to a completion refusal when the two checks read different verdicts.",
+      "action": "Trace one of the 15 refusals to its reviewed tree and verdict record before returning the card for another coding round.",
+      "attribution": {
+        "author": "Quality lead",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-28T07:45:00Z",
+        "sources": [
+          "gates.stops",
+          "gates.verdict"
+        ]
+      }
+    },
+    {
+      "type": "factTable",
+      "source": "gates.stops"
+    },
+    {
+      "type": "factTable",
+      "source": "gates.automation"
+    },
+    {
+      "type": "factTable",
+      "source": "gates.suite"
+    },
+    {
+      "type": "factTable",
+      "source": "gates.work"
+    }
+  ]
+}

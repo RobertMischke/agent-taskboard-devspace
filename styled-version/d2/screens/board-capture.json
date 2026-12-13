@@ -1,0 +1,189 @@
+{
+  "target": "file:///home/agent/runner-work/tasks/AGT-4071/results/prototype/board.html",
+  "url": "file:///home/agent/runner-work/tasks/AGT-4071/results/prototype/board.html",
+  "capturedAt": "2026-11-27T00:09:35.144Z",
+  "note": "Frame timings come from headless Chromium with software WebGL; compare them between rounds, not with real devices.",
+  "shots": [
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "size": "1440x900",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-1440x900-light.png"
+      ],
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 11,
+        "medianMs": 16.7,
+        "p95Ms": 83.5,
+        "maxMs": 83.5,
+        "longFrames": 1
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "size": "1440x900",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-1440x900-dark.png"
+      ],
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 13,
+        "medianMs": 16.7,
+        "p95Ms": 100,
+        "maxMs": 100,
+        "longFrames": 1
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "1024x900",
+      "theme": "light",
+      "size": "1024x900",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-1024x900-light.png"
+      ],
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 15,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.7,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "1024x900",
+      "theme": "dark",
+      "size": "1024x900",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-1024x900-dark.png"
+      ],
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 16,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.7,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "size": "390x844",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-390x844-light.png"
+      ],
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 16,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.7,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "size": "390x844",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/board-390x844-dark.png"
+      ],
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 16,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.7,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    }
+  ],
+  "issueCount": 0
+}

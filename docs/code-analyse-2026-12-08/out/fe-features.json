@@ -1,0 +1,452 @@
+[
+{
+"f": "task-detail",
+"lines": 33329,
+"spec": 29098,
+"files": 178,
+"inn": 2,
+"out": 24,
+"cyc": true
+},
+{
+"f": "project-detail",
+"lines": 31465,
+"spec": 22708,
+"files": 210,
+"inn": 5,
+"out": 21,
+"cyc": true
+},
+{
+"f": "board",
+"lines": 9274,
+"spec": 9095,
+"files": 58,
+"inn": 8,
+"out": 14,
+"cyc": true
+},
+{
+"f": "remote-hosts",
+"lines": 8646,
+"spec": 6507,
+"files": 66,
+"inn": 8,
+"out": 5,
+"cyc": true
+},
+{
+"f": "studio-shell",
+"lines": 8336,
+"spec": 6670,
+"files": 52,
+"inn": 8,
+"out": 28,
+"cyc": true
+},
+{
+"f": "orchestrator",
+"lines": 7233,
+"spec": 5225,
+"files": 57,
+"inn": 6,
+"out": 10,
+"cyc": true
+},
+{
+"f": "access",
+"lines": 5791,
+"spec": 4165,
+"files": 58,
+"inn": 4,
+"out": 0,
+"cyc": false
+},
+{
+"f": "structure",
+"lines": 5454,
+"spec": 1515,
+"files": 24,
+"inn": 2,
+"out": 1,
+"cyc": true
+},
+{
+"f": "shell",
+"lines": 4559,
+"spec": 2984,
+"files": 34,
+"inn": 6,
+"out": 21,
+"cyc": true
+},
+{
+"f": "tokens",
+"lines": 3671,
+"spec": 810,
+"files": 36,
+"inn": 11,
+"out": 4,
+"cyc": true
+},
+{
+"f": "usage-cockpit",
+"lines": 2719,
+"spec": 1371,
+"files": 22,
+"inn": 5,
+"out": 3,
+"cyc": true
+},
+{
+"f": "project-cycle-time",
+"lines": 2394,
+"spec": 854,
+"files": 19,
+"inn": 3,
+"out": 0,
+"cyc": false
+},
+{
+"f": "operator-attention",
+"lines": 2384,
+"spec": 201,
+"files": 17,
+"inn": 2,
+"out": 7,
+"cyc": true
+},
+{
+"f": "cli",
+"lines": 1918,
+"spec": 1050,
+"files": 22,
+"inn": 6,
+"out": 3,
+"cyc": true
+},
+{
+"f": "token-analysis",
+"lines": 1620,
+"spec": 916,
+"files": 17,
+"inn": 5,
+"out": 1,
+"cyc": true
+},
+{
+"f": "persona-team",
+"lines": 1431,
+"spec": 106,
+"files": 12,
+"inn": 3,
+"out": 2,
+"cyc": true
+},
+{
+"f": "quota",
+"lines": 1287,
+"spec": 868,
+"files": 14,
+"inn": 6,
+"out": 1,
+"cyc": true
+},
+{
+"f": "git",
+"lines": 1281,
+"spec": 354,
+"files": 7,
+"inn": 5,
+"out": 0,
+"cyc": false
+},
+{
+"f": "task-timeline",
+"lines": 1194,
+"spec": 877,
+"files": 5,
+"inn": 2,
+"out": 2,
+"cyc": true
+},
+{
+"f": "acceptance-readiness",
+"lines": 953,
+"spec": 923,
+"files": 11,
+"inn": 4,
+"out": 1,
+"cyc": true
+},
+{
+"f": "batch-gate",
+"lines": 924,
+"spec": 1618,
+"files": 14,
+"inn": 5,
+"out": 1,
+"cyc": true
+},
+{
+"f": "retention",
+"lines": 917,
+"spec": 193,
+"files": 9,
+"inn": 3,
+"out": 0,
+"cyc": false
+},
+{
+"f": "task-pipeline",
+"lines": 905,
+"spec": 0,
+"files": 7,
+"inn": 6,
+"out": 1,
+"cyc": true
+},
+{
+"f": "deployments",
+"lines": 883,
+"spec": 565,
+"files": 11,
+"inn": 3,
+"out": 1,
+"cyc": true
+},
+{
+"f": "polling",
+"lines": 837,
+"spec": 171,
+"files": 11,
+"inn": 2,
+"out": 7,
+"cyc": true
+},
+{
+"f": "project-token-usage",
+"lines": 824,
+"spec": 521,
+"files": 5,
+"inn": 2,
+"out": 2,
+"cyc": true
+},
+{
+"f": "task-server",
+"lines": 823,
+"spec": 583,
+"files": 7,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "flow-health",
+"lines": 767,
+"spec": 488,
+"files": 6,
+"inn": 1,
+"out": 3,
+"cyc": true
+},
+{
+"f": "verbose-debug",
+"lines": 679,
+"spec": 88,
+"files": 5,
+"inn": 1,
+"out": 3,
+"cyc": true
+},
+{
+"f": "dev-tools",
+"lines": 565,
+"spec": 171,
+"files": 6,
+"inn": 0,
+"out": 0,
+"cyc": false
+},
+{
+"f": "secrets",
+"lines": 564,
+"spec": 470,
+"files": 4,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "screenshots",
+"lines": 530,
+"spec": 213,
+"files": 4,
+"inn": 6,
+"out": 0,
+"cyc": false
+},
+{
+"f": "backups",
+"lines": 396,
+"spec": 225,
+"files": 3,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "magazine",
+"lines": 388,
+"spec": 0,
+"files": 2,
+"inn": 1,
+"out": 4,
+"cyc": true
+},
+{
+"f": "credentials",
+"lines": 386,
+"spec": 201,
+"files": 5,
+"inn": 5,
+"out": 2,
+"cyc": true
+},
+{
+"f": "watcher",
+"lines": 352,
+"spec": 10,
+"files": 5,
+"inn": 3,
+"out": 0,
+"cyc": false
+},
+{
+"f": "update",
+"lines": 352,
+"spec": 252,
+"files": 6,
+"inn": 1,
+"out": 0,
+"cyc": false
+},
+{
+"f": "github-app",
+"lines": 325,
+"spec": 278,
+"files": 2,
+"inn": 1,
+"out": 0,
+"cyc": false
+},
+{
+"f": "environment-health",
+"lines": 314,
+"spec": 203,
+"files": 5,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "regression-radar",
+"lines": 281,
+"spec": 152,
+"files": 3,
+"inn": 3,
+"out": 0,
+"cyc": false
+},
+{
+"f": "run-timeline",
+"lines": 272,
+"spec": 0,
+"files": 2,
+"inn": 4,
+"out": 1,
+"cyc": true
+},
+{
+"f": "server-checkout",
+"lines": 265,
+"spec": 219,
+"files": 5,
+"inn": 4,
+"out": 1,
+"cyc": true
+},
+{
+"f": "plan-strip",
+"lines": 239,
+"spec": 147,
+"files": 3,
+"inn": 3,
+"out": 0,
+"cyc": false
+},
+{
+"f": "server-readiness",
+"lines": 220,
+"spec": 145,
+"files": 4,
+"inn": 1,
+"out": 0,
+"cyc": false
+},
+{
+"f": "summary",
+"lines": 214,
+"spec": 47,
+"files": 3,
+"inn": 0,
+"out": 0,
+"cyc": false
+},
+{
+"f": "test-evidence",
+"lines": 168,
+"spec": 325,
+"files": 2,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "visible-cli-task",
+"lines": 142,
+"spec": 24,
+"files": 4,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "studio-releases",
+"lines": 105,
+"spec": 34,
+"files": 5,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "session-events",
+"lines": 93,
+"spec": 0,
+"files": 2,
+"inn": 2,
+"out": 0,
+"cyc": false
+},
+{
+"f": "claude",
+"lines": 40,
+"spec": 0,
+"files": 2,
+"inn": 2,
+"out": 0,
+"cyc": false
+}
+]

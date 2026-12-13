@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie eine Operator-Sitzung das Studio findet</title>
+<style>
+/* VOICE: nüchtern und einfach; kurze Sätze, ein Gedanke pro Satz
+   IDEA: ein Arbeitsblatt, auf dem man Stellen anklickt und als Bezug in den Chat mitnimmt
+   PICTURE: ein Hauptbild, das den Mechanismus zeigt (vorher/nachher, Fluss, Schichten)
+   COLOUR and TYPE: ruhiges Royal-Blau als Kopfband, dunkle Schrift, wenige bunte Punkte; Systemschrift
+   LAYOUT: Kopfband, Kernaussage, Hauptbild, Abschnitte mit anklickbaren Kästen, Auswahlleiste unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1220);--ink:light-dark(#111827,#e7eaf3);--mute:light-dark(#4b5563,#a4adc0);
+--line:light-dark(#d8dde8,#2a3248);--soft:light-dark(#f2f4f9,#161c2d);
+--blue:light-dark(#2c50d0,#8aa2ff);--teal:light-dark(#0e7c7e,#4fd1c5);--orange:light-dark(#b8560f,#ffa55c);
+--red:light-dark(#c02c48,#ff8095);--green:light-dark(#2b8a3e,#6fdc83);--grey:light-dark(#8a93a5,#7d8699);
+--band:#2c50d0;--sel:light-dark(#2c50d0,#9fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:150px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+header.kopf{background:var(--band);color:#fff}
+.kopf h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:750;text-wrap:balance}
+.kopf p{margin:0;max-width:68ch;font-size:18px}
+.kopf .meta{margin-top:16px;font-size:14px;opacity:.85}
+.kern{font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:650;max-width:62ch;margin:0}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.inhalt a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav.inhalt a:hover{border-color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+a{color:var(--blue)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.karten,ol.ablauf,dl.begriffe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.karte{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.karte p,.karte dd{margin:0 0 6px}.karte p:last-child{margin-bottom:0}
+.karte h3,.karte dt,.entscheidung h3{padding-right:52px}
+.karte dt{font-weight:700}
+[data-ref]{position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.karte[data-ref]:hover,.entscheidung:hover{border-color:var(--sel)}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ref{position:absolute;top:12px;right:12px;font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.zahl{display:block;font-size:30px;font-weight:750;line-height:1.1;margin:4px 0}
+.klein{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gut{color:var(--green)}.weg{color:var(--grey)}.pruefen{color:var(--orange)}.wichtig{color:var(--red)}
+.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}.c-red{background:var(--red)}.c-orange{background:var(--orange)}.c-grey{background:var(--grey)}.c-green{background:var(--green)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;font-weight:400}
+figure.bild{margin:0}
+.bild .scroll{overflow-x:auto;padding-bottom:4px}
+.bild svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+.bild figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:70ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .r{font:600 11px ui-monospace,Consolas,monospace;fill:var(--mute)}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+svg .flaeche{fill:var(--soft);stroke:var(--line)}
+svg .gruppe{fill:none;stroke:var(--mute);stroke-dasharray:5 5}
+svg .pfeil{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .f-blue{fill:var(--blue)}svg .f-teal{fill:var(--teal)}svg .f-red{fill:var(--red)}svg .f-orange{fill:var(--orange)}svg .f-grey{fill:var(--grey)}svg .f-green{fill:var(--green)}
+svg g[data-ref]:hover .box,svg g.sel .box{stroke:var(--sel);stroke-width:3}
+svg g.sel{box-shadow:none}
+.entscheidung{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.entscheidung p{margin:0 0 6px}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.8;margin-left:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr[data-ref]:hover td{background:var(--soft)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute);white-space:nowrap}
+footer{color:var(--mute);font-size:14px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:120px}
+@media(max-width:600px){body{padding-bottom:210px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.auswahl textarea{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/operator-zugang-zum-studio.html">
+<!-- INHALT START -->
+<header class="kopf band"><div class="wrap">
+<h1>Wie eine Operator-Sitzung das Studio findet</h1>
+<p>Konzept: Wie KI-Sitzungen mit AGT arbeiten, je Rolle. Als Anwender, als Entwickler von AGT und als System-Operator, in Entwicklung und im Live-Betrieb.</p>
+<p class="meta">Stand: 06.12.2026, dritte Fassung · Quelle: Code und Doku auf origin/develop 79fb2bfb41 (docs/start/README.md, docs/operations/setup/operator-agent.md, studio-op.md, docs/operations/security/overview.md), AGENTS.md im Devspace, ~/.claude/orch-tools, Web-Recherche vom 06.12. · Konzept zum Nachdenken, noch keine Karten</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Für Operator-Sitzungen hat das Produkt das meiste schon: das CLI studio-op, eigene Identitäten mit Anmeldung per Code, Freigabestufen, Kill-Switch und Audit. Es fehlt, dass man es findet: Weder AGENTS.md im Devspace noch meine Notizen nennen es, und diese Sitzung nutzt es nicht. Offen sind der Weg für Anwender und die Trennung des Systembetriebs in Entwicklung und Live.</p>
+<nav class="inhalt" aria-label="Abschnitte"><a href="#bild">Überblick</a><a href="#gruppen">Rollen</a><a href="#faelle">Anwendungsfälle</a><a href="#produkt">Was es gibt</a><a href="#sysops">Systembetrieb</a><a href="#mcp">Ist MCP zu teuer?</a><a href="#loesung">Lösung</a><a href="#doku">Doku</a><a href="#heute">Diese Sitzung</a><a href="#bausteine">Bausteine</a><a href="#anmeldung">Anmeldung</a><a href="#schritte">Schritte</a><a href="#entscheidungen">Entscheidungen</a><a href="#bezug">Bezug</a><a href="#andere">Andere</a><a href="#begriffe">Begriffe</a></nav>
+</div></section>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Überblick</h2>
+<p class="lead">Eine <span class="wort" tabindex="0" data-tip="Eine Sitzung mit einem Coding-CLI, die das Studio von außen steuert: Karten anlegen, Lagebild holen, Deploys anstoßen. Beispiel: diese Claude-Code-Sitzung.">Operator-Sitzung</span> braucht vier Dinge: wo das Studio ist, welche Regeln gelten, ein Werkzeug und eine Identität. Die API selbst muss sie nicht kennen, das Werkzeug kennt sie. Drei der vier Dinge gibt es im Produkt schon.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 320" role="img" aria-label="Eine Operator-Sitzung liest AGENTS.md, das auf die Doku verweisen sollte. Sie nutzt das Werkzeug studio-op, das die API aufruft. Seine Identität bekommt es einmal über die Anmeldung per Code. Werkzeug und Anmeldung gibt es schon, der Zeiger in AGENTS.md fehlt.">
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="flaeche" x="560" y="10" width="390" height="300" rx="14"/><text class="s" x="580" y="36">Studio auf runner-01</text>
+<g><rect class="box" x="20" y="95" width="190" height="66" rx="10"/><text class="t" x="36" y="123">CLI-Sitzung</text><text class="s" x="36" y="146">Claude, Codex, …</text></g>
+<line class="pfeil" x1="212" y1="115" x2="266" y2="90" marker-end="url(#spitze)"/><text class="s" x="239" y="88" text-anchor="middle">1 liest</text>
+<line class="pfeil" x1="212" y1="141" x2="266" y2="166" marker-end="url(#spitze)"/><text class="s" x="239" y="178" text-anchor="middle">3 nutzt</text>
+<g data-ref="Z1" data-title="Einstieg in AGENTS.md"><rect class="box" x="270" y="50" width="200" height="66" rx="10"/><circle class="f-red" cx="290" cy="74" r="5"/><text class="t" x="304" y="79">AGENTS.md</text><text class="r" x="458" y="70" text-anchor="end">Z1</text><text class="s" x="284" y="102">Zeiger fehlt</text></g>
+<g data-ref="Z3" data-title="Werkzeug studio-op"><rect class="box" x="270" y="140" width="200" height="66" rx="10"/><circle class="f-green" cx="290" cy="164" r="5"/><text class="t" x="304" y="169">studio-op</text><text class="r" x="458" y="160" text-anchor="end">Z3</text><text class="s" x="284" y="192">gibt es</text></g>
+<line class="pfeil" x1="472" y1="83" x2="576" y2="83" marker-end="url(#spitze)"/><text class="s" x="516" y="73" text-anchor="middle">2 verweist</text>
+<line class="pfeil" x1="472" y1="173" x2="576" y2="173" marker-end="url(#spitze)"/><text class="s" x="516" y="163" text-anchor="middle">4 ruft auf</text>
+<path class="pfeil" d="M370 208 V263 H576" marker-end="url(#spitze)"/><text class="s" x="470" y="253" text-anchor="middle">einmal: Identität</text>
+<g data-ref="Z2" data-title="Doku und Regeln"><rect class="box" x="580" y="50" width="350" height="66" rx="10"/><circle class="f-orange" cx="600" cy="74" r="5"/><text class="t" x="614" y="79">Doku und Regeln</text><text class="r" x="918" y="70" text-anchor="end">Z2</text><text class="s" x="594" y="102">Doku im Repo, Regeln folgen</text></g>
+<g><rect class="box" x="580" y="140" width="350" height="66" rx="10"/><circle class="f-green" cx="600" cy="164" r="5"/><text class="t" x="614" y="169">API</text><text class="s" x="594" y="192">mit Katalog und Stufen T0 bis T2</text></g>
+<g data-ref="Z4" data-title="Anmeldung per Code"><rect class="box" x="580" y="230" width="350" height="66" rx="10"/><circle class="f-green" cx="600" cy="254" r="5"/><text class="t" x="614" y="259">Anmeldung</text><text class="r" x="918" y="250" text-anchor="end">Z4</text><text class="s" x="594" y="282">Code am Terminal, Bestätigung im Studio</text></g>
+</svg></div>
+<figcaption>Die Sitzung liest AGENTS.md (1), das auf Doku und Regeln verweisen sollte (2). Sie nutzt studio-op (3), das die API aufruft (4). Seine Identität bekommt es einmal über die Anmeldung per Code. Grün: gibt es, orange: teilweise, rot: fehlt.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="gruppen"><div class="wrap">
+<h2>Drei Rollen, vier Lagen</h2>
+<p class="lead">Alle reden mit derselben API. Sie stellen verschiedene Fragen, und sie brauchen verschieden viel Schutz.</p>
+<div class="karten">
+<article class="karte" data-ref="N1"><h3><span class="punkt c-grey"></span>Anwender von AGT</h3><p>Entwickelt eigene Software mit AGT. Will Aufträge abgeben, den Stand sehen, Ergebnisse abnehmen und entscheiden.</p><p>Wenige, fachliche Fragen. Nur die eigenen Projekte. Oft aus claude.ai, der IDE oder dem Handy, nicht unbedingt mit Shell.</p><p class="klein">Diese Fälle sind Annahmen. Du kennst diese Seite nach eigener Aussage wenig, ich auch nicht aus Betrieb.</p></article>
+<article class="karte" data-ref="N2"><h3><span class="punkt c-grey"></span>Entwickler von AGT</h3><p>Entwickelt AGT selbst: du und Sitzungen wie diese. Fragt nach Karten, Läufen, Fehlern, Kosten.</p><p>Breite API, viele Aufrufe, oft in Serie und als Auswertung. Braucht ohnehin Shell und Git.</p><p class="klein">Breite: Auf origin/develop registrieren Backend und Task-Server an rund 1.280 Stellen eine Route.</p></article>
+<article class="karte" data-ref="N3"><h3><span class="punkt c-grey"></span>System-Operator in Entwicklung</h3><p>Betreibt eine Installation, an der er gleichzeitig entwickelt. Probiert aus, startet neu, deployt Zwischenstände.</p><p>Risiko: eigene Arbeit und Zeit. Breite Rechte sind vertretbar, aber Unterbrechungen kosten. Am 02.12. kostete ein Neustart des Task-Servers 21 Lieferungen.</p></article>
+<article class="karte" data-ref="N4"><h3><span class="punkt c-grey"></span>System-Operator im Live-Betrieb</h3><p>Betreibt eine Installation, die andere nutzen: Kunden, ihre Apps, ihre Daten.</p><p>Risiko: fremde Daten, Verfügbarkeit, Angriffe. Kleinste Rechte, Freigaben, lückenloses Audit. Was das Modell liest, geht an den Modellanbieter.</p><p class="klein">Nach meinem Stand ist runner-01 heute beides: das Studio, mit dem du AGT entwickelst, und deine Live-Umgebung.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="faelle"><div class="wrap">
+<h2>Typische Anwendungsfälle</h2>
+<p class="lead">Die Anwender-Fälle sind Annahmen. Die Entwickler- und Betriebsfälle stammen aus meiner Arbeit seit Juli, mit dem Weg, der sie heute erledigt.</p>
+<h3 style="margin-top:8px">Anwender (Annahme)</h3>
+<table class="stack"><thead><tr><th>ID</th><th>Fall</th><th>Beispiel</th><th>Verb</th></tr></thead><tbody>
+<tr data-ref="U1" data-title="Auftrag einreichen"><td class="id">U1</td><td>Auftrag einreichen</td><td>„Baue einen Login mit Google“, aus der IDE oder claude.ai</td><td><code>submit_task</code></td></tr>
+<tr data-ref="U2" data-title="Stand erfragen"><td class="id">U2</td><td>Stand erfragen</td><td>„Was läuft, was hängt, was wartet auf mich?“</td><td><code>get_status</code></td></tr>
+<tr data-ref="U3" data-title="Ergebnis abnehmen"><td class="id">U3</td><td>Ergebnis abnehmen</td><td>Vorschau ansehen, freigeben oder mit Kommentar zurückgeben</td><td><code>review_result</code></td></tr>
+<tr data-ref="U4" data-title="Entscheidung treffen"><td class="id">U4</td><td>Entscheidung treffen</td><td>Persona-Vorschlag annehmen, Rückfrage eines Agenten beantworten</td><td><code>decide</code></td></tr>
+<tr data-ref="U5" data-title="Laufende Arbeit steuern"><td class="id">U5</td><td>Laufende Arbeit steuern</td><td>Hinweis an den Agenten, Auftrag nachschärfen, anhalten</td><td><code>steer_task</code></td></tr>
+<tr data-ref="U6" data-title="Fehler melden"><td class="id">U6</td><td>Fehler melden</td><td>Bug aus der laufenden App als Karte, mit Screenshot</td><td><code>report_bug</code></td></tr>
+<tr data-ref="U7" data-title="Ausliefern und Kosten"><td class="id">U7</td><td>Ausliefern, Kosten sehen</td><td>Release freigeben, Verbrauch des Monats ansehen</td><td><code>release</code>, <code>get_costs</code></td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Entwickler von AGT</h3>
+<table class="stack"><thead><tr><th>ID</th><th>Fall</th><th>Beispiel</th><th>Heute bei mir</th><th>Im Produkt</th></tr></thead><tbody>
+<tr data-ref="D1" data-title="Lagebild der Flotte"><td class="id">D1</td><td>Lagebild der Flotte</td><td>Lanes, laufende Läufe, Slots, Kontingente</td><td><code>st.js snap</code></td><td><code>studio-op snap</code>, <code>quota</code></td></tr>
+<tr data-ref="D2" data-title="Karte diagnostizieren"><td class="id">D2</td><td>Karte diagnostizieren</td><td>Versuche, Parked-Grund, rote Tests, Blocker</td><td><code>card-info.js</code>, <code>red-reason.js</code></td><td><code>studio-op card</code>, <code>why</code></td></tr>
+<tr data-ref="D3" data-title="Karten in Serie anlegen"><td class="id">D3</td><td>Karten in Serie anlegen</td><td>Vier Karten mit Abhängigkeiten, wie heute AGT-4724 bis AGT-4727</td><td><code>create-cards.js</code></td><td><code>studio-op create</code></td></tr>
+<tr data-ref="D4" data-title="Eingreifen"><td class="id">D4</td><td>Eingreifen</td><td>Lane verschieben, mit anderem Modell fortsetzen, Reihenfolge</td><td><code>st.js move</code>, <code>continue</code>, <code>top</code></td><td>gleiche Befehle in <code>studio-op</code></td></tr>
+<tr data-ref="D6" data-title="Auswerten"><td class="id">D6</td><td>Auswerten</td><td>Tokens je Karte, Nachtbilanz, Gründe für Runden</td><td><code>token-window.js</code>, <code>night.js</code></td><td>nur <code>studio-op get</code> auf Rohdaten</td></tr>
+<tr data-ref="D8" data-title="Code und Verlauf lesen"><td class="id">D8</td><td>Code und Verlauf lesen</td><td>origin/develop, Commits einer Karte</td><td>git</td><td>git, nicht über die API</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">System-Operator</h3>
+<table class="stack"><thead><tr><th>ID</th><th>Fall</th><th>Beispiel</th><th>Heute bei mir</th><th>Live-Weg im Produkt</th></tr></thead><tbody>
+<tr data-ref="O1" data-title="Zustand prüfen"><td class="id">O1</td><td>Zustand prüfen</td><td>Hosts, Dienste, Platten, Warteschlangen</td><td>SSH als root, <code>night-watch.sh</code></td><td><code>host.inspect</code> (T0)</td></tr>
+<tr data-ref="D5" data-title="Deploy fahren"><td class="id">D5</td><td>Deploy fahren</td><td>Rollout auf runner-01 und KORI</td><td><code>mk-dNN.sh</code> über SSH als root</td><td><code>stage.deploy</code>, <code>production.promote</code> (T1 nur mit grünem Gate-Nachweis)</td></tr>
+<tr data-ref="O3" data-title="Störung beheben"><td class="id">O3</td><td>Störung beheben</td><td>hängender Gate-Build, Dienst hängt</td><td>SSH, <code>kill</code>, Neustart</td><td><code>service.restart</code>, <code>gate.rerun</code> (T1)</td></tr>
+<tr data-ref="O4" data-title="Host entlasten"><td class="id">O4</td><td>Host entlasten</td><td>Host leeren und wieder aufnehmen</td><td>Slots und env-Dateien von Hand</td><td><code>host.drain</code>, <code>host.resume</code> (T1)</td></tr>
+<tr data-ref="O5" data-title="Zugänge pflegen"><td class="id">O5</td><td>Zugänge pflegen</td><td>Host anmelden, Schlüssel rotieren</td><td>du in der Browser-Konsole</td><td><code>host.enrollment</code>, <code>keys.rotate</code> (T2, Freigabe)</td></tr>
+<tr data-ref="D7" data-title="Aufräumen"><td class="id">D7</td><td>Aufräumen</td><td>Docker-Cache, Logs, CLI-Versionen</td><td>SSH, Cron</td><td>im Katalog nicht gefunden</td></tr>
+<tr data-ref="O7" data-title="Notfall"><td class="id">O7</td><td>Notfall</td><td>alle Operator-Zugänge sofort beenden</td><td>kein Weg</td><td>Kill-Switch (SM-2), auch bei gestoppter API</td></tr>
+<tr data-ref="O8" data-title="Sichern und Wiederherstellen"><td class="id">O8</td><td>Sichern und wiederherstellen</td><td>Studio-Daten sichern, Rückspielen üben</td><td>nicht geprüft</td><td>Anleitung <code>studio-backup-restore.md</code></td></tr>
+</tbody></table>
+<p class="klein" style="margin-top:12px">D5 und D7 aus der vorigen Fassung gehören zum Systembetrieb und stehen jetzt dort. Die IDs bleiben gleich.</p>
+</div></section>
+
+<section class="band alt" id="produkt"><div class="wrap">
+<h2>Was es im Produkt schon gibt</h2>
+<p class="lead">Gefunden beim Prüfen für den Systembetrieb. Meine erste und zweite Fassung haben vieles davon als neu vorgeschlagen. Das war falsch.</p>
+<div class="karten">
+<article class="karte" data-ref="P1"><h3><span class="punkt c-green"></span>studio-op, das Operator-CLI</h3><p>Befehle <code>snap</code>, <code>card</code>, <code>ready</code>, <code>deps</code>, <code>continue</code>, <code>move</code>, <code>top</code>, <code>create</code>, <code>quota</code>, <code>why</code>, <code>watch</code>, dazu <code>get</code>, <code>post</code>, <code>put</code> für Rohaufrufe. Das ist eine Produktfassung meiner <code>st.js</code> und <code>create-cards.js</code>.</p><p class="klein">Ort: <code>tools/studio-op</code> · Doku: <code>docs/operations/setup/studio-op.md</code></p></article>
+<article class="karte" data-ref="P2"><h3><span class="punkt c-green"></span>Eigene Identität für KI-Operatoren</h3><p>Ein Operator-Agent hat eine eigene Identität im Studio und einen eigenen Benutzer auf dem Rechner, ohne deine SSH-Schlüssel. Jede Handlung trägt „operator-agent:&lt;id&gt;“ als Handelnden und dich als Auftraggeber.</p><p class="klein">Security-Modell SM-1 · Doku: <code>docs/operations/setup/operator-agent.md</code></p></article>
+<article class="karte" data-ref="P3"><h3><span class="punkt c-green"></span>Anmeldung per Code</h3><p><code>studio-op login</code> zeigt einen Code wie <code>WDJB-MJHT</code>, einen Link und einen QR-Code. Du bestätigst im Studio mit zweitem Faktor. Die Sitzung landet in einer geschützten Datei. Nichts geht über die Zwischenablage.</p><p class="klein">ES-3, Entscheidung ES-D2 Option S2</p></article>
+<article class="karte" data-ref="P4"><h3><span class="punkt c-green"></span>Katalog und drei Stufen</h3><p>T0 lesen: immer erlaubt. T1 Routine, zum Beispiel fortsetzen, Host leeren, Gate wiederholen, deployen mit grünem Nachweis: nur mit Dauerauftrag von dir, 7 Tage, höchstens 30. T2 hohes Risiko, zum Beispiel Geheimnisse, Löschen, Gate umgehen: nur mit deiner Freigabe genau dieser Anfrage.</p><p class="klein">SM-4, SM-5 · Alles außerhalb des Katalogs: <code>operation-not-catalogued</code></p></article>
+<article class="karte" data-ref="P5"><h3><span class="punkt c-green"></span>Notbremse und Nachweis</h3><p>Ein Kill-Switch beendet alle Operator-Zugänge, auch wenn die API steht. Break-Glass-Fenster öffnen erhöhte Rechte auf Zeit. Ein Audit-Trail hält jede Handlung fest.</p><p class="klein">SM-2, SM-7, Audit unter <code>backend/Features/Security/Audit</code></p></article>
+<article class="karte" data-ref="P6"><h3><span class="punkt c-green"></span>Host-Arbeit über das Studio</h3><p>Operations-Server und Operations-Agent führen typisierte Host-Operationen aus: prüfen, neu starten, leeren, wieder aufnehmen, Logs, Konfiguration. Die Doku sagt: Host-Arbeit läuft über das Studio, nicht über deine Schlüssel.</p><p class="klein">SM-6 · Ort: <code>operations-server</code>, <code>operations-agent</code></p></article>
+<article class="karte" data-ref="P7"><h3><span class="punkt c-orange"></span>Doku vorhanden, aber versteckt</h3><p>Der Doku-Index <code>docs/start/README.md</code> verlinkt Operator-Agent, die Operator-API-Referenz, studio-op und den Dossier zu den Operator-Stufen (OP-1 bis OP-9 geliefert). Eine Übersicht nach Rollen gibt es nicht.</p><p class="klein">Zeilen 251–254 im Doku-Index</p></article>
+</div>
+</div></section>
+
+<section class="band" id="sysops"><div class="wrap">
+<h2>Systembetrieb: Entwicklung und Live</h2>
+<p class="lead">Dieselbe Tätigkeit, verschiedene Anforderungen. Die rechte Spalte zeigt, was das Produkt dafür hat.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Anforderung</th><th>Entwicklung (N3)</th><th>Live (N4)</th><th>Im Produkt</th></tr></thead><tbody>
+<tr data-ref="Q1" data-title="Rechte des Agenten"><td class="id">Q1</td><td>Rechte des Agenten</td><td>breit, eigene Installation</td><td>kleinste Rolle, nur Katalog</td><td>Rollenbindung und Katalog (SM-4)</td></tr>
+<tr data-ref="Q2" data-title="Shell und SSH"><td class="id">Q2</td><td>Shell und SSH</td><td>erlaubt, unter eigenem Benutzer</td><td>keine freie Shell; Host-Arbeit nur typisiert</td><td>Host-Operationen (SM-6)</td></tr>
+<tr data-ref="Q3" data-title="Geheimnisse"><td class="id">Q3</td><td>Geheimnisse</td><td>nicht im Modellkontext</td><td>nie lesbar für den Agenten</td><td>Sitzung kann keine Secret-Werte lesen (403)</td></tr>
+<tr data-ref="Q4" data-title="Freigaben"><td class="id">Q4</td><td>Freigaben</td><td>Routine per Dauerauftrag</td><td>T2 nur mit Einzelfreigabe und zweitem Faktor</td><td>SM-4, SM-5</td></tr>
+<tr data-ref="Q5" data-title="Daten an den Modellanbieter"><td class="id">Q5</td><td>Daten an den Modellanbieter</td><td>eigene Daten, vertretbar</td><td>Kundendaten in Logs gehen an Anthropic oder OpenAI: schwärzen oder Vertrag</td><td>nicht gefunden</td></tr>
+<tr data-ref="Q6" data-title="Fremder Text als Anweisung"><td class="id">Q6</td><td>Fremder Text als Anweisung</td><td>geringes Risiko</td><td>Text in Logs, Karten, Tickets kann Befehle enthalten: nur Katalog-Operationen</td><td>„A chat message or the agent's memory never grants anything“</td></tr>
+<tr data-ref="Q7" data-title="Nachweis"><td class="id">Q7</td><td>Nachweis</td><td>nützlich</td><td>Pflicht, mit Handelndem und Auftraggeber</td><td>Audit-Trail</td></tr>
+<tr data-ref="Q8" data-title="Notbremse"><td class="id">Q8</td><td>Notbremse</td><td>Sitzung beenden</td><td>alle Operator-Zugänge beenden</td><td>Kill-Switch (SM-2)</td></tr>
+<tr data-ref="Q9" data-title="Unterbrechungen"><td class="id">Q9</td><td>Unterbrechungen</td><td>Neustart kostet Arbeit</td><td>Deploy und Neustart nur nach Vorprüfung</td><td>Vorprüfung vor Deploy und Neustart (OP-6)</td></tr>
+<tr data-ref="Q10" data-title="Getrennte Umgebungen"><td class="id">Q10</td><td>Getrennte Umgebungen</td><td>eine Installation zum Ausprobieren</td><td>Live wird nicht zum Ausprobieren genutzt</td><td>offen: runner-01 ist heute beides</td></tr>
+</tbody></table>
+<div class="karten" style="margin-top:22px">
+<article class="karte" data-ref="L4"><h3><span class="punkt c-green"></span>Lösung Entwicklung</h3><p>studio-op mit eigenem Operator-Agent und breitem Dauerauftrag für T1. SSH bleibt erlaubt, unter dem eigenen Benutzer des Agenten, nicht mit deinen Schlüsseln. Neustarts nur über die Vorprüfung, weil Unterbrechungen Arbeit kosten.</p></article>
+<article class="karte" data-ref="L5"><h3><span class="punkt c-orange"></span>Lösung Live</h3><p>Nur der Weg über das Studio: Operator-Agent mit kleinster Rolle, Host-Arbeit über den Operations-Server, T2 mit Einzelfreigabe. Kein SSH für die KI, außer in einem Break-Glass-Fenster. Logs mit Kundendaten nur geschwärzt an das Modell.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="mcp"><div class="wrap">
+<h2>Ist MCP zu teuer?</h2>
+<p class="lead">Dein Einwand: <span class="wort" tabindex="0" data-tip="Model Context Protocol: ein Standard, über den ein CLI Werkzeuge eines Servers aufruft. Die Werkzeuge beschreiben sich selbst.">MCP</span> kostet bei vielen Endpunkten viele Tokens. Teilweise richtig, aber aus einem anderen Grund als gedacht.</p>
+<div class="karten">
+<article class="karte" data-ref="M1"><h3><span class="punkt c-red"></span>Stimmt für einfache Server</h3><p>Ein Werkzeug je Endpunkt, alle Beschreibungen vorab im Kontext. Bei rund 1.280 Routen wären das viele tausend Tokens in jeder Anfrage.</p></article>
+<article class="karte" data-ref="M2"><h3><span class="punkt c-green"></span>Gegenbeleg: Laden bei Bedarf</h3><p>Claude Code lädt bei vielen Werkzeugen nur die Namen. Die Beschreibung holt es erst, wenn es ein Werkzeug braucht. Das heißt <span class="wort" tabindex="0" data-tip="Claude Code lädt Werkzeugnamen sofort und die vollständige Beschreibung erst bei Bedarf. Es schaltet sich ein, wenn die Beschreibungen 10 % des Kontexts erreichen würden.">Tool Search</span>.</p><p>In dieser Sitzung zu sehen: Dutzende Werkzeuge stehen nur mit Namen bereit. Eine Messung eines Blogs: 65 Werkzeuge, 27.184 statt 9.722 Tokens vor dem Prompt. Für Codex nicht geprüft.</p></article>
+<article class="karte" data-ref="M3"><h3><span class="punkt c-green"></span>Gegenbeleg: wenige grobe Werkzeuge</h3><p>Ein Server kann eine große API als „suchen, beschreiben, aufrufen“ anbieten. Oder das Modell schreibt Code gegen die API, genannt <span class="wort" tabindex="0" data-tip="Das Modell schreibt ein kurzes Programm gegen die API, statt jedes Werkzeug einzeln aufzurufen. Das Programm läuft in einer Sandbox, nur das Ergebnis geht zurück.">Code Mode</span>.</p><p>Cloudflare gibt an, 2.500 Endpunkte in etwa 1.000 Tokens anzubieten. Beide Zahlen sind Angaben der Anbieter.</p></article>
+<article class="karte" data-ref="M4"><h3><span class="punkt c-red"></span>Was bleibt: jeder Aufruf ein Modellschritt</h3><p>Jeder Werkzeugaufruf geht durch das Modell. Jeder <span class="wort" tabindex="0" data-tip="Eine Antwort des Modells. Jeder Schritt schickt die ganze Konversation mit.">Modellschritt</span> trägt die ganze Konversation, auf diesem Projekt rund 200.000 Tokens (Regel vom 28.11.).</p><p>20 Karten prüfen sind 20 Schritte. Ein Skript erledigt das in einem Schritt und gibt zehn Zeilen aus.</p></article>
+<article class="karte" data-ref="M5"><h3><span class="punkt c-red"></span>Was bleibt: Antworten ungefiltert</h3><p>Die Ausgabe eines CLI lässt sich mit <code>grep</code>, <code>jq</code> oder <code>head</code> kürzen, bevor das Modell sie sieht. Eine MCP-Antwort landet ganz im Kontext, außer das Werkzeug filtert selbst.</p></article>
+<article class="karte" data-ref="M6"><h3><span class="punkt c-blue"></span>Ergebnis</h3><p>Für Entwickler und System-Operatoren stimmt der Einwand. Teuer sind aber nicht die Werkzeugbeschreibungen, sondern die vielen Modellschritte und die ungefilterten Antworten. Bei Serien und Auswertungen ist ein CLI mit Skripten klar günstiger.</p><p>Für Anwender gilt der Einwand kaum: wenige Verben, wenige Aufrufe, kurze fachliche Antworten.</p></article>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>ID</th><th>Kriterium</th><th>CLI und Skripte</th><th>MCP</th></tr></thead><tbody>
+<tr data-ref="C1" data-title="Feste Kosten im Kontext"><td class="id">C1</td><td>Feste Kosten im Kontext</td><td>Hilfe nur bei Bedarf</td><td>Namen oder alle Beschreibungen; mit Tool Search klein</td></tr>
+<tr data-ref="C2" data-title="Kosten je Aufruf"><td class="id">C2</td><td>Kosten je Aufruf</td><td>ein Modellschritt für ein ganzes Skript</td><td>ein Modellschritt je Aufruf</td></tr>
+<tr data-ref="C3" data-title="Schleifen und Serien"><td class="id">C3</td><td>Schleifen und Serien</td><td>im Skript, ohne Modell</td><td>je Element ein Schritt, außer mit Code Mode</td></tr>
+<tr data-ref="C4" data-title="Ausgabe kürzen"><td class="id">C4</td><td>Ausgabe kürzen</td><td>grep, jq, head vor dem Modell</td><td>nur wenn das Werkzeug filtert</td></tr>
+<tr data-ref="C5" data-title="Ohne Shell nutzbar"><td class="id">C5</td><td>Ohne Shell nutzbar (claude.ai, IDE, Handy)</td><td>nein</td><td>ja</td></tr>
+<tr data-ref="C6" data-title="Selbstbeschreibung"><td class="id">C6</td><td>Selbstbeschreibung</td><td><code>--help</code>, Suche in der API-Beschreibung</td><td>eingebaut</td></tr>
+<tr data-ref="C7" data-title="Gleichlauf mit der API"><td class="id">C7</td><td>Gleichlauf mit der API</td><td>Versionsprüfung nötig</td><td>von selbst, wenn der Server im Studio läuft</td></tr>
+<tr data-ref="C8" data-title="Anmeldung"><td class="id">C8</td><td>Anmeldung</td><td>Code am Terminal (gibt es)</td><td>OAuth im Browser, Standard bei MCP</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="loesung"><div class="wrap">
+<h2>Lösung je Rolle</h2>
+<p class="lead">Drei Wege, eine Basis. Grün markiert, was es schon gibt.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 410" role="img" aria-label="Anwender nutzen MCP, das fehlt noch. Entwickler und System-Operator in Entwicklung nutzen studio-op. System-Operator im Live-Betrieb arbeitet nur über das Studio mit Katalog, Freigaben und Host-Operationen. Alle teilen API, Anmeldung, Katalog, Audit und Regeln.">
+<defs><marker id="spitze2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g data-ref="N1" data-title="Anwender von AGT"><rect class="box" x="20" y="20" width="230" height="70" rx="10"/><circle class="f-grey" cx="40" cy="46" r="5"/><text class="t" x="54" y="51">Anwender</text><text class="r" x="238" y="40" text-anchor="end">N1</text><text class="s" x="34" y="76">baut Software mit AGT</text></g>
+<g data-ref="N2" data-title="Entwickler von AGT"><rect class="box" x="20" y="115" width="230" height="70" rx="10"/><circle class="f-grey" cx="40" cy="141" r="5"/><text class="t" x="54" y="146">Entwickler</text><text class="r" x="238" y="135" text-anchor="end">N2</text><text class="s" x="34" y="171">baut AGT selbst</text></g>
+<g data-ref="N3" data-title="System-Operator in Entwicklung"><rect class="box" x="20" y="210" width="230" height="70" rx="10"/><circle class="f-grey" cx="40" cy="236" r="5"/><text class="t" x="54" y="241">Betrieb, Entwicklung</text><text class="r" x="238" y="230" text-anchor="end">N3</text><text class="s" x="34" y="266">eigene Installation</text></g>
+<g data-ref="N4" data-title="System-Operator im Live-Betrieb"><rect class="box" x="20" y="305" width="230" height="70" rx="10"/><circle class="f-grey" cx="40" cy="331" r="5"/><text class="t" x="54" y="336">Betrieb, Live</text><text class="r" x="238" y="325" text-anchor="end">N4</text><text class="s" x="34" y="361">Daten anderer</text></g>
+<line class="pfeil" x1="252" y1="55" x2="316" y2="55" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="252" y1="150" x2="316" y2="150" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="252" y1="245" x2="316" y2="245" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="252" y1="340" x2="316" y2="340" marker-end="url(#spitze2)"/>
+<g data-ref="L1" data-title="Anwender: MCP im Studio"><rect class="box" x="320" y="20" width="290" height="70" rx="10"/><circle class="f-red" cx="340" cy="46" r="5"/><text class="t" x="354" y="51">MCP im Studio</text><text class="r" x="598" y="40" text-anchor="end">L1</text><text class="s" x="334" y="76">wenige Verben · fehlt</text></g>
+<g data-ref="L2" data-title="Entwickler: studio-op"><rect class="box" x="320" y="115" width="290" height="70" rx="10"/><circle class="f-green" cx="340" cy="141" r="5"/><text class="t" x="354" y="146">studio-op</text><text class="r" x="598" y="135" text-anchor="end">L2</text><text class="s" x="334" y="171">Befehle, Skripte · gibt es</text></g>
+<g data-ref="L4" data-title="Lösung Entwicklung"><rect class="box" x="320" y="210" width="290" height="70" rx="10"/><circle class="f-green" cx="340" cy="236" r="5"/><text class="t" x="354" y="241">studio-op und SSH</text><text class="r" x="598" y="230" text-anchor="end">L4</text><text class="s" x="334" y="266">eigener Benutzer, Dauerauftrag</text></g>
+<g data-ref="L5" data-title="Lösung Live"><rect class="box" x="320" y="305" width="290" height="70" rx="10"/><circle class="f-orange" cx="340" cy="331" r="5"/><text class="t" x="354" y="336">nur über das Studio</text><text class="r" x="598" y="325" text-anchor="end">L5</text><text class="s" x="334" y="361">Katalog, Freigaben, Host-Ops</text></g>
+<line class="pfeil" x1="612" y1="55" x2="676" y2="55" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="612" y1="150" x2="676" y2="150" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="612" y1="245" x2="676" y2="245" marker-end="url(#spitze2)"/>
+<line class="pfeil" x1="612" y1="340" x2="676" y2="340" marker-end="url(#spitze2)"/>
+<g data-ref="L3" data-title="Gemeinsame Basis"><rect class="box" x="680" y="20" width="260" height="355" rx="10"/><circle class="f-blue" cx="700" cy="48" r="5"/><text class="t" x="714" y="53">Gemeinsame Basis</text><text class="r" x="928" y="42" text-anchor="end">L3</text><text class="s" x="700" y="100">eine API</text><text class="s" x="700" y="140">Identität je Agent</text><text class="s" x="700" y="180">Katalog T0 · T1 · T2</text><text class="s" x="700" y="220">Audit, Kill-Switch</text><text class="s" x="700" y="260">API-Beschreibung (fehlt)</text><text class="s" x="700" y="300">Schreibanleitung (AGT-4726)</text><text class="s" x="700" y="340">Prüfung vor Ready (AGT-4727)</text></g>
+</svg></div>
+<figcaption>Jede Rolle hat ihren Weg. Alle Wege laufen über dieselbe API mit Identität, Katalog, Audit und Regeln. Grau: Rollen. Grün: gibt es, orange: teilweise, rot: fehlt.</figcaption></figure>
+<div class="karten" style="margin-top:22px">
+<article class="karte" data-ref="L1"><h3><span class="punkt c-red"></span>Anwender: MCP im Studio</h3><p>Ein MCP-Endpunkt des Studios mit sieben bis zehn fachlichen Verben aus U1–U7. Anmeldung per OAuth im Browser, Rechte je Projekt.</p><p>Antworten kurz und fachlich, etwa Titel und Kurzfassung einer Karte (AGT-4724). Läuft in claude.ai, der IDE und jedem MCP-fähigen CLI, ohne Installation. Gibt es noch nicht.</p></article>
+<article class="karte" data-ref="L2"><h3><span class="punkt c-green"></span>Entwickler: studio-op</h3><p>Gibt es. Deckt D1 bis D4 ab. Für Auswertungen (D6) fehlen eigene Befehle, dafür gibt es Rohaufrufe mit <code>get</code>.</p><p>Offen: eine aus dem Code erzeugte API-Beschreibung mit Suche, damit Rohaufrufe die richtige Route finden.</p></article>
+<article class="karte" data-ref="L3"><h3><span class="punkt c-blue"></span>Gemeinsame Basis</h3><p>Eine API. Eigene Identität je Agent, Katalog mit drei Stufen, Audit und Kill-Switch: gibt es. Dieselben Regeln für Karten, egal über welchen Weg sie kommen: Schreibanleitung (AGT-4726) und Prüfung vor Ready (AGT-4727), in Arbeit.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="doku"><div class="wrap">
+<h2>Wo das in der Doku steht</h2>
+<p class="lead">Dein Wunsch: das Thema in der Doku finden, mit Lösungen, sobald es sie gibt.</p>
+<div class="karten">
+<article class="karte" data-ref="H1"><h3><span class="punkt c-green"></span>Gibt es</h3><p>Operator-Agent, studio-op, Operator-API-Referenz, Security-Übersicht mit SM-1 bis SM-11, Dossiers <code>security-model</code>, <code>operator-elevated-session</code> und <code>operator-agent-level</code>. Alles englisch, im Produkt-Repo.</p><p class="klein">Einstieg: <code>docs/start/README.md</code></p></article>
+<article class="karte" data-ref="H2"><h3><span class="punkt c-red"></span>Fehlt</h3><p>Eine Übersicht nach Rolle: Welche Rolle nutzt welchen Weg, mit Link auf die Seite dazu. Der Weg für Anwender. Die Unterscheidung Entwicklung und Live im Systembetrieb.</p></article>
+<article class="karte" data-ref="H3"><h3><span class="punkt c-blue"></span>Vorschlag</h3><p>Eine englische Übersichtsseite im Produkt-Repo, verlinkt aus dem Doku-Index und aus der Devspace-AGENTS.md. Was entschieden und gebaut ist, steht dort mit Lösung. Was offen ist, steht als Entscheidung in einem Dossier und wandert nach der Entscheidung auf die Übersicht.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="heute"><div class="wrap">
+<h2>Was diese Sitzung heute nutzt</h2>
+<p class="lead">Nur eine Sitzung hat alles: Claude Code auf diesem Laptop. Sie nutzt keinen der Produktwege aus P1 bis P6.</p>
+<div class="karten">
+<article class="karte" data-ref="B1"><h3><span class="punkt c-red"></span>AGENTS.md ohne Studio-Adresse</h3><span class="zahl">0</span><p>Erwähnungen von Studio-Adresse, API oder studio-op. Jedes CLI liest diese Datei zuerst.</p><p>Sie beschreibt noch die lokalen Ports 5030 und 4010. Das Studio läuft seit 01.11. auf runner-01.</p><p class="klein">Ort: <code>AGENTS.md</code> in der Devspace-Wurzel</p></article>
+<article class="karte" data-ref="B2"><h3><span class="punkt c-red"></span>API-Wissen in Claude-Notizen</h3><span class="zahl">212</span><p>Notizen, nur Claude Code auf diesem Laptop liest sie. studio-op kommt darin nur einmal am Rand vor.</p><p>Darum habe ich es übersehen. Das ist genau das Problem, um das es auf dieser Seite geht.</p><p class="klein">Ort: <code>~/.claude/projects/…/memory</code> · Zahl: Bestandsaufnahme 06.12.</p></article>
+<article class="karte" data-ref="B3"><h3><span class="punkt c-orange"></span>Eigene Skripte statt studio-op</h3><span class="zahl">963</span><p>Dateien, darunter <code>st.js</code> und <code>create-cards.js</code>. Sie doppeln studio-op und stehen nicht in Git.</p><p class="klein">Ort: <code>~/.claude/orch-tools</code> · Zahl: Bestandsaufnahme 06.12.</p></article>
+<article class="karte" data-ref="B4"><h3><span class="punkt c-red"></span>Zugang mit deinem Passwort</h3><span class="zahl">1</span><p>Passwort, das meine Skripte zum Anmelden nutzen. Es ist dein Owner-Passwort, im Klartext in einer Datei. Meine Handlungen erscheinen im Audit als deine.</p><p class="klein">Ort: <code>~/.secrets/studio-owner.txt</code></p></article>
+<article class="karte" data-ref="B5"><h3><span class="punkt c-red"></span>SSH auf den Hosts</h3><span class="zahl">2</span><p>Hosts, auf die ich per SSH gehe: runner-01 als root, dazu KORI. Deploys, Neustarts und Aufräumen laufen so, an Katalog, Freigaben und Audit vorbei.</p><p class="klein">Der Host-Weg über das Studio (P6) ist auf runner-01 nicht geprüft.</p></article>
+<article class="karte" data-ref="B6"><h3><span class="punkt c-orange"></span>Keine erzeugte API-Beschreibung</h3><span class="zahl">0</span><p>Auf origin/develop gibt es weder Swagger noch OpenAPI. Es gibt eine handgeschriebene Operator-API-Referenz.</p><p class="klein"><code>docs/operations/operator-api.md</code></p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="bausteine"><div class="wrap">
+<h2>Bausteine</h2>
+<p class="lead">Jeder Baustein beantwortet eine Frage. Stand nach der Prüfung.</p>
+<div class="karten">
+<article class="karte" data-ref="Z1"><h3><span class="punkt c-red"></span>Einstieg in AGENTS.md</h3><p>AGENTS.md nennt drei Dinge: die Studio-Adresse, „das Studio steuerst du mit <code>studio-op</code>, Befehle zeigt <code>studio-op --help</code>“ und den Doku-Einstieg. Claude liest die Datei über eine <code>CLAUDE.md</code>, die nur <code>@AGENTS.md</code> einbindet.</p><p class="klein">Fehlt im Devspace. Frage: Wo ist das Studio?</p></article>
+<article class="karte" data-ref="Z2"><h3><span class="punkt c-orange"></span>Doku und Regeln</h3><p>Die Doku zu Werkzeug, Identität und Stufen gibt es im Produkt-Repo. Es fehlen die Übersicht nach Rolle (H2) und die Regeln für Karten. Die Regeln kommen mit AGT-4726.</p><p>Ein Endpoint, der die Doku aus dem Studio ausliefert, ist nicht nötig, solange AGENTS.md auf das Repo verweist. Offen in E1.</p><p class="klein">Frage: Welche Regeln gelten?</p></article>
+<article class="karte" data-ref="Z3"><h3><span class="punkt c-green"></span>Werkzeug studio-op</h3><p>Die Mechanik der API steckt im Werkzeug. Die Sitzung kennt Befehle, nicht Routen, Header und Fallen. Es liegt im Produkt-Repo und wird mit ihm versioniert.</p><p class="klein">Gibt es (P1). Frage: Womit arbeite ich?</p></article>
+<article class="karte" data-ref="Z4"><h3><span class="punkt c-green"></span>Anmeldung per Code</h3><p>Operator-Agenten melden sich per Code am Terminal an (P3). Für Anwender fehlt eine Anmeldung, bei MCP wäre OAuth üblich.</p><p class="klein">Frage: Wer bin ich?</p></article>
+<article class="karte" data-ref="Z5"><h3><span class="punkt c-red"></span>Erzeugte API-Beschreibung</h3><p>Eine Beschreibung aller Routen, aus dem Code erzeugt (<span class="wort" tabindex="0" data-tip="Ein Standardformat, das eine Web-API beschreibt: Routen, Felder, Antworten. Lässt sich aus dem Code erzeugen.">OpenAPI</span>). Durchsuchbar, damit eine Sitzung bei Rohaufrufen nur die passenden Routen liest.</p><p class="klein">Fehlt. Frage: Was kann die API, wenn das Werkzeug es nicht kann?</p></article>
+</div>
+</div></section>
+
+<section class="band" id="anmeldung"><div class="wrap">
+<h2>Anmeldung ohne Kopieren (gibt es)</h2>
+<p class="lead">Deine Frage war, ob du einen <span class="wort" tabindex="0" data-tip="Eine Zeichenkette, die eine Identität beweist. Wer sie hat, handelt im Namen dieser Identität.">Token</span> aus der Sitzung kopieren musst. Nein. studio-op macht es so, laut <code>operator-agent.md</code>:</p>
+<ol class="ablauf">
+<li class="karte" data-ref="A1"><h3>Terminal fragt an</h3><p>Der Agent-Benutzer startet <code>studio-op login --agent "ops console"</code>. Das Gerät hat einen eigenen Schlüssel, der den Rechner nicht verlässt.</p><p class="klein">Ergebnis: ein <span class="wort" tabindex="0" data-tip="Ein kurzer Code wie WDJB-MJHT. Er steht im Terminal und im Studio. Stimmen beide überein, gehört die Anfrage zu deinem Rechner.">Vergleichscode</span> wie <code>WDJB-MJHT</code>, ein Link und ein QR-Code.</p></li>
+<li class="karte" data-ref="A2"><h3>Du bestätigst im Studio</h3><p>Link öffnen oder QR-Code mit dem Handy scannen. Das Studio zeigt Gerät, bekannt oder unbekannt, Adresse, Agent und Laufzeit. Du bestätigst mit zweitem Faktor.</p><p class="klein">Ergebnis: Die Sitzung ist freigegeben, Standard 7 Tage.</p></li>
+<li class="karte" data-ref="A3"><h3>Sitzung landet in einer geschützten Datei</h3><p>Nur der Agent-Benutzer kann sie lesen. Sie ist an den Geräteschlüssel gebunden, der sich stündlich erneuert.</p><p class="klein">Ergebnis: nichts lief über die Zwischenablage.</p></li>
+<li class="karte" data-ref="A4"><h3>Handeln mit Stufen</h3><p>Lesen geht immer. Routine nur mit Dauerauftrag. Hohes Risiko nur mit deiner Freigabe genau dieser Anfrage.</p><p class="klein">Ergebnis: Das Audit zeigt den Agenten als Handelnden und dich als Auftraggeber.</p></li>
+</ol>
+<table class="stack" style="margin-top:22px"><thead><tr><th>ID</th><th>Weg</th><th>Kopieren?</th><th>Rechte</th><th>Einzeln widerrufbar</th><th>Bewertung</th></tr></thead><tbody>
+<tr data-ref="V1" data-title="Owner-Passwort (heute)"><td class="id">V1</td><td>Owner-Passwort in einer Datei (meine Sitzung heute)</td><td>einmal je Rechner, Klartext</td><td>alle Rechte des Owners</td><td>nein</td><td><span class="pill weg">ablösen</span></td></tr>
+<tr data-ref="V2" data-title="Token im Studio erzeugen und einfügen"><td class="id">V2</td><td>Token im Studio erzeugen und einfügen</td><td>ja</td><td>einstellbar</td><td>ja</td><td><span class="pill pruefen">der Weg, den du befürchtest</span></td></tr>
+<tr data-ref="V3" data-title="studio-op login"><td class="id">V3</td><td><code>studio-op login</code> (A1–A4)</td><td>nein</td><td>Rolle und Stufen</td><td>ja</td><td><span class="pill gut">gibt es</span> für Entwicklung und Betrieb</td></tr>
+<tr data-ref="V4" data-title="Passwortmanager"><td class="id">V4</td><td>Passwortmanager setzt den Token beim Start ein</td><td>nein, nach Einrichtung</td><td>wie der Token</td><td>ja</td><td><span class="pill weg">nicht nötig</span> V3 ist besser</td></tr>
+<tr data-ref="V5" data-title="MCP mit OAuth"><td class="id">V5</td><td>MCP mit Browser-Login über <span class="wort" tabindex="0" data-tip="Ein Standard für Anmeldungen: Das CLI öffnet den Browser, du meldest dich an, das CLI erhält einen Zugang.">OAuth</span></td><td>nein</td><td>je Nutzer und Projekt</td><td>ja</td><td><span class="pill pruefen">für Anwender</span> fehlt</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band alt" id="schritte"><div class="wrap">
+<h2>Schritte</h2>
+<p class="lead">Eine mögliche Reihenfolge. Zuerst nutzen, was es gibt. Jeder Schritt hat ein prüfbares Ergebnis.</p>
+<ol class="ablauf">
+<li class="karte" data-ref="S1"><h3>Zeiger in AGENTS.md</h3><p>Studio-Adresse, studio-op, Doku-Einstieg. Dazu eine <code>CLAUDE.md</code> mit <code>@AGENTS.md</code>.</p><p class="klein">Ergebnis: Codex im Devspace findet Studio und Werkzeug.</p><span class="pill gut">Aufwand klein</span></li>
+<li class="karte" data-ref="S8"><h3>Diese Sitzung auf studio-op umstellen</h3><p>Du legst einen Operator-Agenten an und bestätigst die Anmeldung. Ich ersetze <code>st.js</code> und <code>create-cards.js</code> durch studio-op und lege das Owner-Passwort still.</p><p class="klein">Ergebnis: Meine Handlungen stehen im Audit als Agent, nicht als du.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S9"><h3>Host-Weg auf runner-01 prüfen</h3><p>Prüfen, ob Operations-Server und -Agent dort laufen. Danach Deploys und Neustarts über das Studio statt über Root-SSH.</p><p class="klein">Ergebnis: Liste, was über das Studio geht und was noch SSH braucht.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S2"><h3>Übersicht nach Rolle in der Doku</h3><p>Englische Seite wie H3, verlinkt aus dem Doku-Index. Die Regeln aus AGT-4726 werden verlinkt.</p><p class="klein">Ergebnis: Das Thema ist mit Lösungen in der Doku zu finden.</p><span class="pill gut">Aufwand klein</span></li>
+<li class="karte" data-ref="S6"><h3>API-Beschreibung erzeugen</h3><p>OpenAPI aus dem Code, mit Suche nach Stichwort. Hilft bei Rohaufrufen und später für MCP.</p><p class="klein">Ergebnis: Eine Suche nach „retry“ findet die passenden Routen.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S5"><h3>Probe auf einem zweiten Rechner</h3><p>Codex bekommt nur das Repo und deine Bestätigung. Es holt ein Lagebild mit studio-op und legt eine Testkarte an.</p><p class="klein">Ergebnis: Beleg, dass der Laptop nicht mehr nötig ist.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S10"><h3>Entwicklung und Live trennen</h3><p>Eine eigene Installation zum Ausprobieren, damit runner-01 nur noch Live ist. Erst nach E9.</p><p class="klein">Ergebnis: Betriebsexperimente treffen keine laufende Arbeit.</p><span class="pill wichtig">Aufwand groß</span></li>
+<li class="karte" data-ref="S7"><h3>Anwender-Weg prüfen, dann bauen</h3><p>Erst die Fälle U1–U7 prüfen (E6). Danach MCP im Studio mit sieben bis zehn Verben und OAuth.</p><p class="klein">Ergebnis: Ein Anwender reicht aus claude.ai einen Auftrag ein und nimmt ihn ab.</p><span class="pill wichtig">Aufwand groß</span></li>
+<li class="karte" data-ref="S3"><h3>Rolle Operator in der Anmeldung</h3><p>Aus der ersten Fassung. Gibt es bereits als Operator-Agent mit Anmeldung per Code (P2, P3).</p><span class="pill gut">erledigt im Produkt</span></li>
+<li class="karte" data-ref="S4"><h3>Entwickler-CLI ins Produkt-Repo</h3><p>Aus der zweiten Fassung. Gibt es bereits als <code>tools/studio-op</code> (P1).</p><span class="pill gut">erledigt im Produkt</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen</h2>
+<p class="lead">Wähle je Frage eine Option. Fragen, die das Produkt schon entschieden hat, stehen am Ende.</p>
+<div class="entscheidung" data-ref="E8" data-title="Wie kommt das Thema in die Doku?"><h3>Wie kommt das Thema in die Doku?</h3><p>Empfehlung: Übersicht für Entschiedenes, Dossier für Offenes (H3). So steht in der Doku nur, was gilt.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Übersichtsseite plus Dossier für Offenes">Übersichtsseite plus Dossier für Offenes<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Alles als Dossier">Alles als Dossier</button><button type="button" class="option" aria-pressed="false" data-wahl="Erst nur diese lokale Seite">Erst nur diese lokale Seite</button></div></div>
+<div class="entscheidung" data-ref="E9" data-title="Bekommt der Systembetrieb in Entwicklung eine eigene Installation?"><h3>Bekommt der Systembetrieb in Entwicklung eine eigene Installation?</h3><p>Heute ist runner-01 Entwicklungs- und Live-Umgebung zugleich. Empfehlung: eine kleine Test-Installation für Betriebsexperimente, sobald Kunden auf runner-01 arbeiten.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Test-Installation, sobald Kunden auf runner-01 sind">Test-Installation, sobald Kunden auf runner-01 sind<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Sofort eine Test-Installation">Sofort eine Test-Installation</button><button type="button" class="option" aria-pressed="false" data-wahl="Weiter alles auf runner-01">Weiter alles auf runner-01</button></div></div>
+<div class="entscheidung" data-ref="E10" data-title="Darf eine KI im Live-Betrieb Logs mit Kundendaten lesen?"><h3>Darf eine KI im Live-Betrieb Logs mit Kundendaten lesen?</h3><p>Was das Modell liest, geht an den Modellanbieter. Empfehlung: nur geschwärzt. Eine Schwärzung habe ich im Produkt nicht gefunden.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nur geschwärzt">Nur geschwärzt<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Mit Vertrag und Zustimmung des Kunden">Mit Vertrag und Zustimmung des Kunden</button><button type="button" class="option" aria-pressed="false" data-wahl="Nein, nur Kennzahlen">Nein, nur Kennzahlen</button></div></div>
+<div class="entscheidung" data-ref="E11" data-title="Darf eine KI im Live-Betrieb per SSH auf Hosts?"><h3>Darf eine KI im Live-Betrieb per SSH auf Hosts?</h3><p>Empfehlung: nein, nur typisierte Host-Operationen (P6). Für Notfälle gibt es Break-Glass-Fenster mit Zeitlimit.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nein, nur Host-Operationen">Nein, nur Host-Operationen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur im Break-Glass-Fenster">Nur im Break-Glass-Fenster</button><button type="button" class="option" aria-pressed="false" data-wahl="Ja, mit Audit">Ja, mit Audit</button></div></div>
+<div class="entscheidung" data-ref="E5" data-title="Welcher Weg für welche Rolle?"><h3>Welcher Weg für welche Rolle?</h3><p>Empfehlung: studio-op für Entwickler und Betrieb, MCP nur für Anwender. Entwickler arbeiten in Serien und Auswertungen, dort spart ein CLI Modellschritte (M4, M5). Anwender brauchen wenige Verben ohne Shell (C5).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="studio-op für Entwickler und Betrieb, MCP für Anwender">studio-op für Entwickler und Betrieb, MCP für Anwender<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="MCP für alle">MCP für alle</button><button type="button" class="option" aria-pressed="false" data-wahl="studio-op für alle">studio-op für alle</button></div></div>
+<div class="entscheidung" data-ref="E6" data-title="Wie prüfen wir die Anwender-Fälle?"><h3>Wie prüfen wir die Anwender-Fälle?</h3><p>U1–U7 sind meine Annahmen. Empfehlung: eine Research-Karte, die sie mit dem Marketing-Workspace, dem Orchestrator-Chat im Studio und vergleichbaren Produkten abgleicht. Im Produktfit-Dokument stehen bisher nur mögliche erste Einsatzfelder, keine Abläufe.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Research-Karte">Research-Karte<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Mit ersten Testnutzern">Mit ersten Testnutzern</button><button type="button" class="option" aria-pressed="false" data-wahl="Als Annahme übernehmen">Als Annahme übernehmen</button></div></div>
+<div class="entscheidung" data-ref="E1" data-title="Muss das Studio die Doku selbst ausliefern?"><h3>Muss das Studio die Doku selbst ausliefern?</h3><p>Die Doku liegt im Produkt-Repo. Empfehlung: nein, solange AGENTS.md auf das Repo verweist. Ein Endpoint lohnt sich erst für Anwender ohne Repo.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nein, Verweis aufs Repo genügt">Nein, Verweis aufs Repo genügt<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Ja, Endpoint im Studio">Ja, Endpoint im Studio</button></div></div>
+<div class="entscheidung" data-ref="E2" data-title="Wie melden sich Operator-Sitzungen an?"><h3>Wie melden sich Operator-Sitzungen an?</h3><p><span class="pill gut">im Produkt entschieden</span> Terminal fragt, du bestätigst im Studio mit zweitem Faktor (ES-D2 Option S2, P3).</p></div>
+<div class="entscheidung" data-ref="E3" data-title="Welche Rechte hat die Rolle Operator?"><h3>Welche Rechte hat die Rolle Operator?</h3><p><span class="pill gut">im Produkt entschieden</span> Rollenbindung plus Katalog mit den Stufen T0, T1, T2 (SM-4, SM-5, P4). Keine Zugangsverwaltung, kein Audit lesen, keine Geheimnisse.</p></div>
+<div class="entscheidung" data-ref="E4" data-title="Wie lange gilt eine Operator-Identität?"><h3>Wie lange gilt eine Operator-Identität?</h3><p><span class="pill gut">im Produkt entschieden</span> Sitzung standardmäßig 7 Tage, Geräteschlüssel stündlich erneuert. Dauerauftrag 7 Tage, höchstens 30, nur von dir verlängert.</p></div>
+<div class="entscheidung" data-ref="E7" data-title="Wo liegt das Entwickler-CLI?"><h3>Wo liegt das Entwickler-CLI?</h3><p><span class="pill gut">im Produkt entschieden</span> <code>tools/studio-op</code> im Produkt-Repo (P1).</p></div>
+</div></section>
+
+<section class="band alt" id="bezug"><div class="wrap">
+<h2>Bezug zu laufenden Karten und Plänen</h2>
+<div class="karten">
+<article class="karte" data-ref="K1"><h3><span class="punkt c-blue"></span>Karten AGT-4724 bis AGT-4727</h3><p>Kurzfassung, Regelblöcke, Schreibanleitung, Prüfung vor Ready. Die Schreibanleitung aus AGT-4726 wird von der Übersicht verlinkt. AGT-4726 sieht einen Lese-Endpoint vor; ob studio-op ihn nutzen soll, ist zu klären.</p><p class="klein">Angelegt 06.12., laufen nacheinander</p></article>
+<article class="karte" data-ref="K2"><h3><span class="punkt c-orange"></span>Plan „Wissen vom Laptop lösen“</h3><p>Dort steht „Werkzeuge ins Git“. Für st.js und create-cards.js heißt das jetzt: durch studio-op ersetzen statt verschieben (S8).</p><p class="klein">Ort: <code>docs/erklaert/wissen-vom-laptop-loesen.html</code></p></article>
+<article class="karte" data-ref="K3"><h3><span class="punkt c-teal"></span>Token-Management vom 28.11.</h3><p>Leitlinie: Kein Zugang wird je Rechner von Hand erzeugt. studio-op login folgt dieser Linie. Mein Owner-Passwort in einer Datei nicht.</p><p class="klein">Quelle: Seite „Zugänge und Tokens“ vom 28.11.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="andere"><div class="wrap">
+<h2>Wie andere das machen</h2>
+<p class="lead">Web-Recherche vom 06.12. Zahlen stammen von den Anbietern selbst oder aus einzelnen Messungen.</p>
+<div class="karten">
+<article class="karte" data-ref="R1"><h3>Anthropic: Code statt Einzelaufrufe</h3><p>Beitrag vom 04.11.2025. Das Modell lädt nur die Werkzeuge, die es braucht, und schreibt Code gegen sie. Im Beispiel sinkt der Verbrauch laut Sekundärquellen von 150.000 auf 2.000 Tokens.</p><p class="klein"><a href="https://www.anthropic.com/engineering/code-execution-with-mcp">anthropic.com/engineering/code-execution-with-mcp</a></p></article>
+<article class="karte" data-ref="R2"><h3>Cloudflare: Code Mode</h3><p>Das Modell schreibt TypeScript gegen eine API statt einzelner Aufrufe. Der Code läuft in einer Sandbox. Cloudflare gibt an, über 2.500 Endpunkte in etwa 1.000 Tokens anzubieten.</p><p class="klein"><a href="https://blog.cloudflare.com/code-mode/">blog.cloudflare.com/code-mode</a> · <a href="https://blog.cloudflare.com/code-mode-mcp/">blog.cloudflare.com/code-mode-mcp</a></p></article>
+<article class="karte" data-ref="R3"><h3>Claude Code: Tool Search</h3><p>Lädt Werkzeugnamen sofort und Beschreibungen bei Bedarf, sobald die Beschreibungen 10 % des Kontexts erreichen würden. Eine Messung: 65 Werkzeuge, 27.184 statt 9.722 Tokens vor dem Prompt.</p><p class="klein"><a href="https://code.claude.com/docs/en/agent-sdk/tool-search">code.claude.com/docs/en/agent-sdk/tool-search</a> · <a href="https://pub.towardsai.net/claude-code-tool-search-nearly-halves-your-context-bill-a14defdf42f3">Messung auf towardsai.net</a></p></article>
+<article class="karte" data-ref="R4"><h3>GitHub: beide Wege nebeneinander</h3><p>GitHub bietet ein CLI (<code>gh</code>) und einen MCP-Server an. Beide nutzen dieselbe API. Das ist das Muster aus L1 bis L3.</p><p class="klein">Eigene Kenntnis, am 06.12. nicht neu recherchiert</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<dl class="begriffe">
+<div class="karte" data-ref="W1"><dt>Operator-Sitzung</dt><dd>Eine CLI-Sitzung, die das Studio von außen steuert, zum Beispiel diese.</dd></div>
+<div class="karte" data-ref="W2"><dt>AGENTS.md</dt><dd>Gemeinsame Anweisungsdatei. Codex, Copilot, Cursor und Gemini CLI lesen sie. Claude Code liest sie über CLAUDE.md.</dd></div>
+<div class="karte" data-ref="W3"><dt>Endpoint</dt><dd>Eine Adresse der API, die eine bestimmte Antwort liefert.</dd></div>
+<div class="karte" data-ref="W4"><dt>Token</dt><dd>Eine Zeichenkette, die eine Identität beweist. Wer sie hat, handelt in deren Namen.</dd></div>
+<div class="karte" data-ref="W5"><dt>Vergleichscode</dt><dd>Kurzer Code, der im Terminal und im Studio erscheint. Stimmen beide überein, gehört die Anfrage zu deinem Rechner.</dd></div>
+<div class="karte" data-ref="W6"><dt>MCP</dt><dd>Model Context Protocol. Ein CLI ruft darüber Werkzeuge eines Servers auf, die sich selbst beschreiben.</dd></div>
+<div class="karte" data-ref="W7"><dt>OAuth</dt><dd>Standard für Anmeldungen über den Browser. Das CLI erhält danach einen Zugang, ohne dass du etwas kopierst.</dd></div>
+<div class="karte" data-ref="W8"><dt>OpenAPI</dt><dd>Standardformat, das eine Web-API beschreibt: Routen, Felder, Antworten. Lässt sich aus dem Code erzeugen.</dd></div>
+<div class="karte" data-ref="W9"><dt>Tool Search</dt><dd>Claude Code lädt Werkzeugnamen sofort und die vollständige Beschreibung erst bei Bedarf.</dd></div>
+<div class="karte" data-ref="W10"><dt>Code Mode</dt><dd>Das Modell schreibt ein kurzes Programm gegen die API. Es läuft in einer Sandbox, nur das Ergebnis geht zurück.</dd></div>
+<div class="karte" data-ref="W11"><dt>Modellschritt</dt><dd>Eine Antwort des Modells. Jeder Schritt schickt die ganze Konversation mit.</dd></div>
+<div class="karte" data-ref="W12"><dt>T0, T1, T2</dt><dd>Stufen im Katalog des Studios: lesen, Routine mit Dauerauftrag, hohes Risiko mit Einzelfreigabe.</dd></div>
+<div class="karte" data-ref="W13"><dt>Break-Glass-Fenster</dt><dd>Zeitlich begrenzte erhöhte Rechte für Notfälle. Nach dem Ende legt das Studio eine Prüfkarte an.</dd></div>
+<div class="karte" data-ref="W14"><dt>Kill-Switch</dt><dd>Beendet alle Operator-Zugänge auf einmal, auch wenn die API steht.</dd></div>
+</dl>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+<!-- INHALT ENDE -->
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="klein">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

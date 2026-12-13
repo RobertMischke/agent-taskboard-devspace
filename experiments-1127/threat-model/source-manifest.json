@@ -1,0 +1,1041 @@
+{
+  "research": "Threat model of self-hosted Agent Studio",
+  "revision": "caeef69e8558a71c058e39eb8e22e84dc0b65e17",
+  "date": "2026-11-27",
+  "method": "Read-only static source inspection; no build, tests, live probes or service queries.",
+  "groups": [
+    {
+      "id": "D01",
+      "title": "Security documents and historical baseline",
+      "sources": [
+        {
+          "path": "docs/operations/security/overview.md",
+          "sha256": "88d334ea2df3d76cfb97c8dd29cceb4f5551fc1b0a027479cba8da1f2112e690",
+          "fromLine": 1,
+          "throughLine": 1991,
+          "excerptSha256": "88d334ea2df3d76cfb97c8dd29cceb4f5551fc1b0a027479cba8da1f2112e690"
+        },
+        {
+          "path": "docs/operations/security/requirements.md",
+          "sha256": "8000641d727005f3fb7ee352792f6a35f834ee5e5a308dd20bf85601d5bd7403",
+          "fromLine": 1,
+          "throughLine": 102,
+          "excerptSha256": "8000641d727005f3fb7ee352792f6a35f834ee5e5a308dd20bf85601d5bd7403"
+        },
+        {
+          "path": "docs/operations/security/reviews/2026-04-15-baseline.md",
+          "sha256": "88c963f27754eb1f3bbe8b80a25af613f6778650947db415ef1cc19571f9e98c",
+          "fromLine": 1,
+          "throughLine": 22,
+          "excerptSha256": "88c963f27754eb1f3bbe8b80a25af613f6778650947db415ef1cc19571f9e98c"
+        },
+        {
+          "path": "docs/operations/security/runbook-rehearsal-evidence.md",
+          "sha256": "e6bc74a09fc11028d41a4ea009e9b5d1b15c28511f6a0a6cb9578cbe32280349",
+          "fromLine": 1,
+          "throughLine": 59,
+          "excerptSha256": "e6bc74a09fc11028d41a4ea009e9b5d1b15c28511f6a0a6cb9578cbe32280349"
+        },
+        {
+          "path": "docs/operations/security/secret-provider.md",
+          "sha256": "19d2c76e266ee55e36ca0d4ba19ac6469617ea51532c372cc0b06b4a6fa85b37",
+          "fromLine": 1,
+          "throughLine": 497,
+          "excerptSha256": "19d2c76e266ee55e36ca0d4ba19ac6469617ea51532c372cc0b06b4a6fa85b37"
+        },
+        {
+          "path": "docs/operations/security/state.json",
+          "sha256": "6802522700bb02a6042139616aea3f814403f56949f773eff4b0d4a12201392e",
+          "fromLine": 1,
+          "throughLine": 5,
+          "excerptSha256": "a4547c34259087bf2afe8bd4e1dddfcccc4c61c3658dd7c500ddacc7ad806e2f"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Elevated operator session Dossier",
+      "sources": [
+        {
+          "path": "docs/operator-elevated-session/index.html",
+          "sha256": "319b751910b5192f010111146b4e5f56b17234a2ef3bb74a250f91fff912e187",
+          "fromLine": 1,
+          "throughLine": 870,
+          "excerptSha256": "319b751910b5192f010111146b4e5f56b17234a2ef3bb74a250f91fff912e187"
+        },
+        {
+          "path": "docs/operator-elevated-session/workbench.json",
+          "sha256": "d74200740522293450fe21ae6427cb7c2c2ee53022a74281dde9b88628de5a10",
+          "fromLine": 1,
+          "throughLine": 185,
+          "excerptSha256": "d74200740522293450fe21ae6427cb7c2c2ee53022a74281dde9b88628de5a10"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Workload identity Dossier",
+      "sources": [
+        {
+          "path": "docs/workload-identitaet/index.html",
+          "sha256": "a2e7f1e7667dbfbc4aa0ed2e08d479946beb97e1c870f2cc9198dbee672c6706",
+          "fromLine": 1,
+          "throughLine": 766,
+          "excerptSha256": "a2e7f1e7667dbfbc4aa0ed2e08d479946beb97e1c870f2cc9198dbee672c6706"
+        },
+        {
+          "path": "docs/workload-identitaet/workbench.json",
+          "sha256": "0712f63dcf62278e2a8efd7f37a69fcf2e54a9caff59f5fe47c22d579a983fb9",
+          "fromLine": 1,
+          "throughLine": 88,
+          "excerptSha256": "0712f63dcf62278e2a8efd7f37a69fcf2e54a9caff59f5fe47c22d579a983fb9"
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "Networked request authentication and permissions",
+      "sources": [
+        {
+          "path": "backend/Features/Security/AccessSecurityMiddleware.cs",
+          "sha256": "1baaaac09249061ec55ab2d4569baf7ce90e206c6f95eba0c16ecefd7d8ddcc5",
+          "fromLine": 1,
+          "throughLine": 1766,
+          "excerptSha256": "1baaaac09249061ec55ab2d4569baf7ce90e206c6f95eba0c16ecefd7d8ddcc5"
+        },
+        {
+          "path": "backend/Features/Security/Iam/RoutePermissionCatalog.cs",
+          "sha256": "b36835e8fb3c1e3b7d33f748842d40044fab5e53f2fe0fc15a965147d2096dad",
+          "fromLine": 1,
+          "throughLine": 534,
+          "excerptSha256": "b36835e8fb3c1e3b7d33f748842d40044fab5e53f2fe0fc15a965147d2096dad"
+        },
+        {
+          "path": "backend/Features/Security/Iam/PermissionEvaluator.cs",
+          "sha256": "f3e008a5dade4c20cdf8daee7959749e53dba7036b30f0bf2fabe79b7fd14e6b",
+          "fromLine": 1,
+          "throughLine": 261,
+          "excerptSha256": "f3e008a5dade4c20cdf8daee7959749e53dba7036b30f0bf2fabe79b7fd14e6b"
+        },
+        {
+          "path": "backend/Features/Security/BrowserOriginPolicy.cs",
+          "sha256": "8c0e5798573cee3f4500f135ede8f24c8229317835957719524f9e26dd197fc5",
+          "fromLine": 1,
+          "throughLine": 82,
+          "excerptSha256": "8c0e5798573cee3f4500f135ede8f24c8229317835957719524f9e26dd197fc5"
+        },
+        {
+          "path": "backend/Features/Security/AccessSecurityEndpoints.cs",
+          "sha256": "ba4dad453a0f6dddd3489148eb88c82f70e27b98b445303ba04bd74727c4a96f",
+          "fromLine": 420,
+          "throughLine": 561,
+          "excerptSha256": "504d60cb484984b04a6829951ff5e15c48d1db71c41a467f2b4ee5954d53d674"
+        },
+        {
+          "path": "backend/Host/Program.cs",
+          "sha256": "33b911058b3bd74ddc42155d793ba442b25c3ffd65d0acf1f7b5594437cfdbee",
+          "fromLine": 180,
+          "throughLine": 200,
+          "excerptSha256": "1155be1923bb81eb5134e3ef42f7f6184ea85411ac02f731dd3c477d800254a7"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Human sessions, factors and contributor restrictions",
+      "sources": [
+        {
+          "path": "backend/Features/Security/AccessSecurityStore.cs",
+          "sha256": "c2d1a0ff016bc49ad0580ac6876d6432c18a86dbdc47b90f7f7cd1a69383db39",
+          "fromLine": 100,
+          "throughLine": 900,
+          "excerptSha256": "1619cbccaaa38e42f364189e1bc99e0e596fde3dedeedddd91f9a72f3931d4c7"
+        },
+        {
+          "path": "backend/Features/Security/ContributorAccessPolicy.cs",
+          "sha256": "1f89c679a14df2ec8f9142026e0ec61b51fe49894455427fb2d5dea74f76af3e",
+          "fromLine": 1,
+          "throughLine": 135,
+          "excerptSha256": "1f89c679a14df2ec8f9142026e0ec61b51fe49894455427fb2d5dea74f76af3e"
+        },
+        {
+          "path": "backend/Features/Security/PasswordSecretHasher.cs",
+          "sha256": "fef89a42608ef807d1f9478890e3f71b6aa2218b8fa5fecf6285045d3d0f13af",
+          "fromLine": 1,
+          "throughLine": 46,
+          "excerptSha256": "fef89a42608ef807d1f9478890e3f71b6aa2218b8fa5fecf6285045d3d0f13af"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Operator proof, policy, approvals, lifetime and revocation",
+      "sources": [
+        {
+          "path": "backend/Features/Security/Iam/OperatorSignIn/OperatorDpopVerifier.cs",
+          "sha256": "e3ff7053dc1ef647452061dadae1a4ad7b001e58a09b679b70884383109f12a0",
+          "fromLine": 1,
+          "throughLine": 107,
+          "excerptSha256": "e3ff7053dc1ef647452061dadae1a4ad7b001e58a09b679b70884383109f12a0"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorSignIn.cs",
+          "sha256": "98f3d8fb62347e8e5eb09fdb7feb7c301dd4d192029a62836d05c4ff78e121d6",
+          "fromLine": 1,
+          "throughLine": 610,
+          "excerptSha256": "98f3d8fb62347e8e5eb09fdb7feb7c301dd4d192029a62836d05c4ff78e121d6"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorAgents.cs",
+          "sha256": "1328433a26817b641adfa09199bf1570cfa11850b1ccb8e36fd6f7732f25f8fb",
+          "fromLine": 1,
+          "throughLine": 269,
+          "excerptSha256": "1328433a26817b641adfa09199bf1570cfa11850b1ccb8e36fd6f7732f25f8fb"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorSessionLimits.cs",
+          "sha256": "3730e73892b66c41a7672804bd143ce9546949fccc92137ebb2b94e9aaa3aa9c",
+          "fromLine": 1,
+          "throughLine": 152,
+          "excerptSha256": "3730e73892b66c41a7672804bd143ce9546949fccc92137ebb2b94e9aaa3aa9c"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorSessionRenewal.cs",
+          "sha256": "8df01c70aaff12eb099428fb78c47e34d1bd1d9864f515a06acc9ea42794d9e6",
+          "fromLine": 1,
+          "throughLine": 94,
+          "excerptSha256": "8df01c70aaff12eb099428fb78c47e34d1bd1d9864f515a06acc9ea42794d9e6"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorDeviceCertification.cs",
+          "sha256": "512ecd92bebf8aef227bfcb95e75f453d543e4d39c413bb50958b1117accca7a",
+          "fromLine": 1,
+          "throughLine": 43,
+          "excerptSha256": "512ecd92bebf8aef227bfcb95e75f453d543e4d39c413bb50958b1117accca7a"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.OperatorApprovals.cs",
+          "sha256": "06f42843d4ea3129bbff63a720970d2e35ee3c2df43bb3cd1f97bd16bc6254f2",
+          "fromLine": 1,
+          "throughLine": 193,
+          "excerptSha256": "06f42843d4ea3129bbff63a720970d2e35ee3c2df43bb3cd1f97bd16bc6254f2"
+        },
+        {
+          "path": "backend/Features/Security/Iam/OperatorApprovals/OperatorApprovalPolicy.cs",
+          "sha256": "7d8bb6e26e6ea6596ba1499a64299af94b99db6bd2acf82597f2892c79eaddcd",
+          "fromLine": 1,
+          "throughLine": 89,
+          "excerptSha256": "7d8bb6e26e6ea6596ba1499a64299af94b99db6bd2acf82597f2892c79eaddcd"
+        },
+        {
+          "path": "backend/Features/Security/Iam/OperatorPolicy/OperatorPolicy.cs",
+          "sha256": "b2b4faa599267ee0175a4aa5f128e27589ffdf566a53c02c0f0d7f81c46b1f06",
+          "fromLine": 1,
+          "throughLine": 148,
+          "excerptSha256": "b2b4faa599267ee0175a4aa5f128e27589ffdf566a53c02c0f0d7f81c46b1f06"
+        },
+        {
+          "path": "backend/Features/Security/Iam/OperatorPolicy/OperatorOperationCatalog.cs",
+          "sha256": "c1187cec20f2bfaf989ae2a9bb34d68f88bb08dfad1720d0b0fdcaa66607a538",
+          "fromLine": 1,
+          "throughLine": 377,
+          "excerptSha256": "c1187cec20f2bfaf989ae2a9bb34d68f88bb08dfad1720d0b0fdcaa66607a538"
+        },
+        {
+          "path": "backend/Features/Security/KillSwitch/OperatorKillSwitchService.cs",
+          "sha256": "a1b5361104200f298a7e6604a394e24feedb8d7a70eeafd6ffd9c3ad3c1c2656",
+          "fromLine": 1,
+          "throughLine": 122,
+          "excerptSha256": "a1b5361104200f298a7e6604a394e24feedb8d7a70eeafd6ffd9c3ad3c1c2656"
+        },
+        {
+          "path": "backend/Features/Security/KillSwitch/AccessSecurityStore.OperatorKillSwitch.cs",
+          "sha256": "d09943cdf1c8e98e3cb08780b12f1b0f9fa3350bbdcaa823aabcc8d89aeac300",
+          "fromLine": 1,
+          "throughLine": 236,
+          "excerptSha256": "d09943cdf1c8e98e3cb08780b12f1b0f9fa3350bbdcaa823aabcc8d89aeac300"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Standalone browser edge and human-session path",
+      "sources": [
+        {
+          "path": "studio-bff/Program.cs",
+          "sha256": "b4eef5d81a705b5952ab88e5ec712a28c6a2d4f7cc1f31aff322bd7f835b80a5",
+          "fromLine": 1,
+          "throughLine": 210,
+          "excerptSha256": "b4eef5d81a705b5952ab88e5ec712a28c6a2d4f7cc1f31aff322bd7f835b80a5"
+        },
+        {
+          "path": "task-server/StudioContributorMiddleware.cs",
+          "sha256": "4a01a8dc355103d5db5a400cf5eb107b70e64fa8ed055857dd50bdaeaf1903fd",
+          "fromLine": 1,
+          "throughLine": 231,
+          "excerptSha256": "4a01a8dc355103d5db5a400cf5eb107b70e64fa8ed055857dd50bdaeaf1903fd"
+        },
+        {
+          "path": "task-server/StudioEndpoints.cs",
+          "sha256": "acb1e57ad950bd9287d6786088018db88e6d705b4845c6010a9a41f1bd469cde",
+          "fromLine": 1,
+          "throughLine": 200,
+          "excerptSha256": "7e4ffed2740813a6852805e0dc38c908d10feb9483f092eb9f2007a2c82eb39e"
+        },
+        {
+          "path": "task-server/StudioEndpoints.cs",
+          "sha256": "acb1e57ad950bd9287d6786088018db88e6d705b4845c6010a9a41f1bd469cde",
+          "fromLine": 437,
+          "throughLine": 466,
+          "excerptSha256": "af78b28039d3aaa9a02c11c49f2a83a08317fbd68099121225f77ba3e1aba67d"
+        },
+        {
+          "path": "task-server/TaskServerStudioAuthStore.cs",
+          "sha256": "e22313f31948588b931535694066b590df687f8be4f6d4f797438c2c7a47fa09",
+          "fromLine": 230,
+          "throughLine": 350,
+          "excerptSha256": "268776d46f30f626d9f6fd109ab0cb4da61c3b49ccfbb4f0fd1f692f0212b932"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Compatibility proxy and Task Server service authentication",
+      "sources": [
+        {
+          "path": "backend/Host/TaskServerPlaneProxy.cs",
+          "sha256": "3fdfc6f42d49aef5e36dece0e194a687d82d23906f00d357ffc1710382d9d059",
+          "fromLine": 1,
+          "throughLine": 297,
+          "excerptSha256": "3fdfc6f42d49aef5e36dece0e194a687d82d23906f00d357ffc1710382d9d059"
+        },
+        {
+          "path": "task-server/TaskServerAuthenticationMiddleware.cs",
+          "sha256": "9ed3770ef42814da44d4af42572d3a5639dbe20c5c4d3249ccedc929a3d1554c",
+          "fromLine": 1,
+          "throughLine": 148,
+          "excerptSha256": "9ed3770ef42814da44d4af42572d3a5639dbe20c5c4d3249ccedc929a3d1554c"
+        },
+        {
+          "path": "task-server/TaskServerPrincipalStore.cs",
+          "sha256": "416da6888c299fe96432b92b003019d3e3e543ac9cdb67a2d62bfb06a0667dc9",
+          "fromLine": 1,
+          "throughLine": 145,
+          "excerptSha256": "d48f35377a8b10adaad32ba55cb649fec057717c7e5eb387fcd6618b4aeaf2b6"
+        },
+        {
+          "path": "task-server/TaskServerPrincipalStore.cs",
+          "sha256": "416da6888c299fe96432b92b003019d3e3e543ac9cdb67a2d62bfb06a0667dc9",
+          "fromLine": 263,
+          "throughLine": 300,
+          "excerptSha256": "6e5f1895f3e5ca611d6fd1e6a497b5c9b5049f069db6a49b201424e94ef1337b"
+        },
+        {
+          "path": "task-server/TaskServerBootstrapOptions.cs",
+          "sha256": "59d76309b8c9810673b17b2d543743d2fb0b3d165b35e01881aaddfa2751594b",
+          "fromLine": 1,
+          "throughLine": 279,
+          "excerptSha256": "59d76309b8c9810673b17b2d543743d2fb0b3d165b35e01881aaddfa2751594b"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Host identity, route binding and outbound transport",
+      "sources": [
+        {
+          "path": "task-server/RunnerRouteAuthorization.cs",
+          "sha256": "6b0bd0e4a9e6a39d4ae7ad85c3e0078c41bd0f45a5e548927f674e9a2e4c3668",
+          "fromLine": 1,
+          "throughLine": 150,
+          "excerptSha256": "6b0bd0e4a9e6a39d4ae7ad85c3e0078c41bd0f45a5e548927f674e9a2e4c3668"
+        },
+        {
+          "path": "task-server/RunnerCredentialBinding.cs",
+          "sha256": "f7021f9f7314ca6a70c12c57e7202a28fd9c641e4575cef0392e34d482dc4402",
+          "fromLine": 1,
+          "throughLine": 198,
+          "excerptSha256": "f7021f9f7314ca6a70c12c57e7202a28fd9c641e4575cef0392e34d482dc4402"
+        },
+        {
+          "path": "runner/TaskServerClient.cs",
+          "sha256": "7e3ce7c143f880987a8e608c9adf0727a79fec70f5781c9ac479fa686aa598e5",
+          "fromLine": 50,
+          "throughLine": 110,
+          "excerptSha256": "76bdf03a966570a448c8f1d3ee0da101b87b5bccabac2fec287c8076ef9a4c5f"
+        },
+        {
+          "path": "runner/ReloadingPrincipalCredentialHandler.cs",
+          "sha256": "bee00062b7066ef4f1e9696f9759fe02c3fd169bac83a91dbebe7d1a13c722d2",
+          "fromLine": 1,
+          "throughLine": 34,
+          "excerptSha256": "bee00062b7066ef4f1e9696f9759fe02c3fd169bac83a91dbebe7d1a13c722d2"
+        },
+        {
+          "path": "runner/RunnerOptions.cs",
+          "sha256": "e978750c4cedfc966676118678a984fc54d0f22e4b6a02c662495c825bcb1916",
+          "fromLine": 45,
+          "throughLine": 72,
+          "excerptSha256": "e78c7dd94911b9b6a3c920b23561d80de8330c7788164fa740ac062128d2d102"
+        },
+        {
+          "path": "runner/RunnerOptions.cs",
+          "sha256": "e978750c4cedfc966676118678a984fc54d0f22e4b6a02c662495c825bcb1916",
+          "fromLine": 520,
+          "throughLine": 575,
+          "excerptSha256": "b15d12378ff4418c1bc0631a96ac9730a9ed89493c3cd122a2cc0b55203a35fa"
+        },
+        {
+          "path": "task-server/TaskServerIdentityBootstrapStore.cs",
+          "sha256": "2e2ae1074dc0f743f3fb8ff5e2ade63395e7b5b901c4c9b3cfd11fa1c3085e25",
+          "fromLine": 350,
+          "throughLine": 460,
+          "excerptSha256": "81386235c9523b7ec3da49b61180a0fd10f7f8542db7da603568703fb99626c3"
+        },
+        {
+          "path": "task-server/HostJoinTokenEndpoints.cs",
+          "sha256": "fe3d403491ca003aef796dc909ca119d8c3a4c666f0be3ec3c4aa0c3fec2e270",
+          "fromLine": 1,
+          "throughLine": 75,
+          "excerptSha256": "fe3d403491ca003aef796dc909ca119d8c3a4c666f0be3ec3c4aa0c3fec2e270"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Daemon, coding/review workers and containment admission",
+      "sources": [
+        {
+          "path": "runner/WorkerEdgeCredentialBoundary.cs",
+          "sha256": "06b00544954b42639d9ff47831cdf68a18743880cc363615f88a24870ffba12f",
+          "fromLine": 1,
+          "throughLine": 99,
+          "excerptSha256": "06b00544954b42639d9ff47831cdf68a18743880cc363615f88a24870ffba12f"
+        },
+        {
+          "path": "runner/ProviderAuthEnvironment.cs",
+          "sha256": "681c5dd43d0bc1d1284ebb0c72a851510bc29abf959225948150ade1a5e69a20",
+          "fromLine": 1,
+          "throughLine": 76,
+          "excerptSha256": "681c5dd43d0bc1d1284ebb0c72a851510bc29abf959225948150ade1a5e69a20"
+        },
+        {
+          "path": "runner/DurableAgentProcess.cs",
+          "sha256": "62c5e2ff7c53294b50e0ea42b81db0c72a506a698f5dd236117b4d918491589e",
+          "fromLine": 125,
+          "throughLine": 245,
+          "excerptSha256": "2c4610253decdb3a0e1c151b2093c06eba9daef7f03125ce4bd8770812684903"
+        },
+        {
+          "path": "runner/DurableReviewProcess.cs",
+          "sha256": "5b2558efa76aea16da64d657bf539c2b97d881575b256d59b206d39e5746e73c",
+          "fromLine": 90,
+          "throughLine": 160,
+          "excerptSha256": "f1cb951818ca120b8a50cea5eaa38053833ca1039faafb1cb92e00fc157b7940"
+        },
+        {
+          "path": "runner/CarWorkerExecution.cs",
+          "sha256": "672d623b1e49f5898fb0a015d7e8a12ea3a2bcc2c874f8264ee74c111b132d64",
+          "fromLine": 170,
+          "throughLine": 220,
+          "excerptSha256": "0b884d98fa48f9e8fa3a77397b5671cbac64fa881852b704fb33b2b6c3a67b89"
+        },
+        {
+          "path": "runner/CarWorkerExecution.cs",
+          "sha256": "672d623b1e49f5898fb0a015d7e8a12ea3a2bcc2c874f8264ee74c111b132d64",
+          "fromLine": 365,
+          "throughLine": 390,
+          "excerptSha256": "55fc4fd25945dbb3f8929f5aac4dea35a406c4f932ce642bea5f2da95167ed4c"
+        },
+        {
+          "path": "runner/WorkContainers/AttemptContainmentPolicy.cs",
+          "sha256": "eb82a9ba0484a9fee54751038a08c5c502d5e16b9408a58d6d511e8ebe5ebda2",
+          "fromLine": 1,
+          "throughLine": 196,
+          "excerptSha256": "eb82a9ba0484a9fee54751038a08c5c502d5e16b9408a58d6d511e8ebe5ebda2"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Privileged work-container capability boundary",
+      "sources": [
+        {
+          "path": "runner/WorkContainers/WorkContainerLauncher.cs",
+          "sha256": "fc6e51369520ba437efd4533ac08757aaaba76071d6289a252660ddbf96284af",
+          "fromLine": 1,
+          "throughLine": 636,
+          "excerptSha256": "fc6e51369520ba437efd4533ac08757aaaba76071d6289a252660ddbf96284af"
+        },
+        {
+          "path": "runner/WorkContainers/WorkContainerLaunchPlan.cs",
+          "sha256": "7eba967c2c8774ffed0e259cdbc114b4b9196e81c56be592e29f60cdb7e66d79",
+          "fromLine": 1,
+          "throughLine": 353,
+          "excerptSha256": "7eba967c2c8774ffed0e259cdbc114b4b9196e81c56be592e29f60cdb7e66d79"
+        },
+        {
+          "path": "runner/WorkContainers/RoleImageManifest.cs",
+          "sha256": "e70855fe700dab9e5d5023fc74a13f488c7980bf686180f588736ec58a418d1d",
+          "fromLine": 1,
+          "throughLine": 305,
+          "excerptSha256": "e70855fe700dab9e5d5023fc74a13f488c7980bf686180f588736ec58a418d1d"
+        },
+        {
+          "path": "deploy/agent-host/agent-work-launcher",
+          "sha256": "850b9a79610296e11381786c52e8dd4813ffeda42e769c448b389a9017967a75",
+          "fromLine": 1,
+          "throughLine": 87,
+          "excerptSha256": "850b9a79610296e11381786c52e8dd4813ffeda42e769c448b389a9017967a75"
+        },
+        {
+          "path": "deploy/agent-host/systemd/agent-work-launcher.socket",
+          "sha256": "d561d28251fb51fa3d35a819db91497fb82ec32116dc96e6e47b551f8b180bd4",
+          "fromLine": 1,
+          "throughLine": 18,
+          "excerptSha256": "d561d28251fb51fa3d35a819db91497fb82ec32116dc96e6e47b551f8b180bd4"
+        },
+        {
+          "path": "deploy/agent-host/systemd/agent-work-launcher@.service",
+          "sha256": "2d7ae30ab66936904f8698047a6f82ff531ca2e54afd7086a1e1e050f99852a8",
+          "fromLine": 1,
+          "throughLine": 18,
+          "excerptSha256": "2d7ae30ab66936904f8698047a6f82ff531ca2e54afd7086a1e1e050f99852a8"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Release promotion and local host privilege",
+      "sources": [
+        {
+          "path": "deploy/agent-host/agent-runner-deploy",
+          "sha256": "0dc7e497f75f356760db13a943a0b4a5d3ee34a0d638669bda33ac65ce5c8520",
+          "fromLine": 1,
+          "throughLine": 70,
+          "excerptSha256": "74aa64b1ab73caf76373be078013c1ea31f1bc1cfca350afa862542b9650459c"
+        },
+        {
+          "path": "deploy/agent-host/agent-runner-deploy",
+          "sha256": "0dc7e497f75f356760db13a943a0b4a5d3ee34a0d638669bda33ac65ce5c8520",
+          "fromLine": 175,
+          "throughLine": 230,
+          "excerptSha256": "832178dd8fa291d1f3db67be2c6f61dd9c17c8c8bd2bed15c79d36f5d90b3d64"
+        },
+        {
+          "path": "deploy/agent-host/agent-runner-deploy",
+          "sha256": "0dc7e497f75f356760db13a943a0b4a5d3ee34a0d638669bda33ac65ce5c8520",
+          "fromLine": 1040,
+          "throughLine": 1230,
+          "excerptSha256": "63e3fe8fee5fe9276d3e34f6617f465095c47ec9b8b434ed4423c14f26041648"
+        },
+        {
+          "path": "deploy/agent-host/sudoers.d/agent-runner",
+          "sha256": "7c7a29bc6afa17b2682da4439a2334713effbff814a53a5847e2b2997f5e67c3",
+          "fromLine": 1,
+          "throughLine": 57,
+          "excerptSha256": "7c7a29bc6afa17b2682da4439a2334713effbff814a53a5847e2b2997f5e67c3"
+        },
+        {
+          "path": "deploy/agent-host/systemd/agent-host.service",
+          "sha256": "2c8da4e7933d0ecb95dadbe8681b4ffcbd71b10ec657954e6785a930411d84f2",
+          "fromLine": 1,
+          "throughLine": 32,
+          "excerptSha256": "2c8da4e7933d0ecb95dadbe8681b4ffcbd71b10ec657954e6785a930411d84f2"
+        },
+        {
+          "path": "scripts/remote-runner-onboard.sh",
+          "sha256": "87e668cc3c8bca397c2f94c89055d1474db60d9839a696301c210b7d1ee2d4b0",
+          "fromLine": 645,
+          "throughLine": 695,
+          "excerptSha256": "eebeae7fe70ad58f27ae2b5ff9796a297aff01cd55eb259fa55d65b70d3abed0"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Worker-written files to artifact readers",
+      "sources": [
+        {
+          "path": "backend/Features/Tasks/TaskScannerService.cs",
+          "sha256": "65ecbf5bc2dc88801e424b1273cb113476148a73110f2e798b60dd2a427b9f9f",
+          "fromLine": 2400,
+          "throughLine": 2480,
+          "excerptSha256": "8927c58ff1cf495ca26bc5ed920dbdece9d3ef5ea337a584c09465537b662839"
+        },
+        {
+          "path": "backend/Features/Tasks/TaskFilesEndpoints.cs",
+          "sha256": "1121c637c449b949a9d9e17c6d01bc6af635e810cc0ec1e6dcdd526d1e9bb65b",
+          "fromLine": 195,
+          "throughLine": 275,
+          "excerptSha256": "0f26e0cbfbee4967fe51734895fe1532351d5294e0ff7a9514f146958d247c48"
+        },
+        {
+          "path": "task-server/TaskServerArtifactContent.cs",
+          "sha256": "5c82e22e8cb0ede17667cf9a00e0a887887156ace2312379af9fb5713c0c5121",
+          "fromLine": 1,
+          "throughLine": 34,
+          "excerptSha256": "5c82e22e8cb0ede17667cf9a00e0a887887156ace2312379af9fb5713c0c5121"
+        },
+        {
+          "path": "task-server/TaskArtifactsEndpoints.cs",
+          "sha256": "dc7195752a34bf5ec19c0bdd6f48aab16ca03097363ded650def6cad92657730",
+          "fromLine": 1,
+          "throughLine": 31,
+          "excerptSha256": "dc7195752a34bf5ec19c0bdd6f48aab16ca03097363ded650def6cad92657730"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Project URL preview requests and separate health-check policy",
+      "sources": [
+        {
+          "path": "backend/Features/Registry/ProjectUrlPreviewProxy.cs",
+          "sha256": "082d1fffe7a66b9faf5f6edae6d3e58baaca3f32f21f84518c22e7fdf49d407c",
+          "fromLine": 1,
+          "throughLine": 149,
+          "excerptSha256": "082d1fffe7a66b9faf5f6edae6d3e58baaca3f32f21f84518c22e7fdf49d407c"
+        },
+        {
+          "path": "backend/Features/Registry/ProjectUrlPreviewAccess.cs",
+          "sha256": "0bad778999b97600dab1299f4dea5f33113a2951c12972c42fc44ba57583d52b",
+          "fromLine": 1,
+          "throughLine": 46,
+          "excerptSha256": "0bad778999b97600dab1299f4dea5f33113a2951c12972c42fc44ba57583d52b"
+        },
+        {
+          "path": "backend/Host/Program.cs",
+          "sha256": "33b911058b3bd74ddc42155d793ba442b25c3ffd65d0acf1f7b5594437cfdbee",
+          "fromLine": 550,
+          "throughLine": 582,
+          "excerptSha256": "1aa3a25db31698d19c44784bc302c9e1f84aca3cdfe29c32d9a1becbf9add4f3"
+        },
+        {
+          "path": "backend/Features/Projects/HealthChecks/HealthCheckAddressPolicy.cs",
+          "sha256": "a723a24ba6bb18dfd9379b87bda29756674a040ac11020f1f605d41f477e85b6",
+          "fromLine": 1,
+          "throughLine": 178,
+          "excerptSha256": "a723a24ba6bb18dfd9379b87bda29756674a040ac11020f1f605d41f477e85b6"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Provider CLI admission and remote one-shot execution",
+      "sources": [
+        {
+          "path": "backend/Features/Cli/Execution/HostCliSpawnGuard.cs",
+          "sha256": "73fd9638ba2659ddca3787157819e45fe40d392d9eb77d5b654b088afaff228e",
+          "fromLine": 1,
+          "throughLine": 29,
+          "excerptSha256": "73fd9638ba2659ddca3787157819e45fe40d392d9eb77d5b654b088afaff228e"
+        },
+        {
+          "path": "backend/Features/Cli/Routing/OneShot/ClaudeOneShot.cs",
+          "sha256": "4dc33f825b994cdaf99c08c1b4e245e00a0e35b8f91b9d77dd1a612e4fb558d4",
+          "fromLine": 45,
+          "throughLine": 120,
+          "excerptSha256": "26b548cd144afff503207090dfb0159053e8cc23b59d536209eb23ffe217097b"
+        },
+        {
+          "path": "backend/Features/Cli/Routing/OneShot/RemoteCliOneShot.cs",
+          "sha256": "edbab719272a525d7a4d27cd726cfdb810a29de1490d15f4e4ca8bcde4c9304c",
+          "fromLine": 1,
+          "throughLine": 103,
+          "excerptSha256": "edbab719272a525d7a4d27cd726cfdb810a29de1490d15f4e4ca8bcde4c9304c"
+        },
+        {
+          "path": "backend/Features/Cli/Routing/OneShot/HostOneShotIsolation.cs",
+          "sha256": "bd021b0f57173ae302c9d9468aaf9de2ba9acda2b4d396eb1da20b2d04293a03",
+          "fromLine": 1,
+          "throughLine": 70,
+          "excerptSha256": "bd021b0f57173ae302c9d9468aaf9de2ba9acda2b4d396eb1da20b2d04293a03"
+        },
+        {
+          "path": "runner/OneShotJobAdmission.cs",
+          "sha256": "a729993e8b065e1b8d6e7b2d2db14d03c08dc48f924201b0d40a7a98e3d40263",
+          "fromLine": 1,
+          "throughLine": 220,
+          "excerptSha256": "a729993e8b065e1b8d6e7b2d2db14d03c08dc48f924201b0d40a7a98e3d40263"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Platform git, hardening and host write credentials",
+      "sources": [
+        {
+          "path": "backend/Features/Git/GitProcessBoundary.cs",
+          "sha256": "5552abbd1057f01a43c96ad3f06faf70fc6956e9308ce014ec479c529c963f64",
+          "fromLine": 1,
+          "throughLine": 215,
+          "excerptSha256": "5552abbd1057f01a43c96ad3f06faf70fc6956e9308ce014ec479c529c963f64"
+        },
+        {
+          "path": "backend/Features/Git/GitNetworkProcessRunner.cs",
+          "sha256": "274437bc7cb185d7ca2b02f729be2a9867c1aa53fa9246b6e084add9f18e3611",
+          "fromLine": 1,
+          "throughLine": 500,
+          "excerptSha256": "274437bc7cb185d7ca2b02f729be2a9867c1aa53fa9246b6e084add9f18e3611"
+        },
+        {
+          "path": "backend/Features/Git/GitHubAppGitRouting.cs",
+          "sha256": "eb25cff521e97175e778da76c52b9875cf5ec20736d217b2900f53520c05ac26",
+          "fromLine": 1,
+          "throughLine": 23,
+          "excerptSha256": "eb25cff521e97175e778da76c52b9875cf5ec20736d217b2900f53520c05ac26"
+        },
+        {
+          "path": "backend/Features/GitHubApp/GitHubAppHostCredentialService.cs",
+          "sha256": "cfab2e39a13d732f384507fc06ba9c770d0ea2c91843510e6706110f51697b88",
+          "fromLine": 1,
+          "throughLine": 149,
+          "excerptSha256": "cfab2e39a13d732f384507fc06ba9c770d0ea2c91843510e6706110f51697b88"
+        },
+        {
+          "path": "backend/Features/Cli/Execution/AgentGitCommandGuard.cs",
+          "sha256": "b10512973319689d7366016537d177ae6609c1958b54a18414251ff772cb48d3",
+          "fromLine": 1,
+          "throughLine": 75,
+          "excerptSha256": "5a3cbc0d14d14a82f6fc712d068b233208d6270509a62fc087a90e8efb628095"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Review command isolation, identity and subject authority",
+      "sources": [
+        {
+          "path": "contracts/TaskServer.Contracts/TestEnvelope.cs",
+          "sha256": "2fa2731a97bab82efcf5a1c778b81fc956186a582e17f1f8679fcee7abddaccb",
+          "fromLine": 1,
+          "throughLine": 110,
+          "excerptSha256": "24c412898204090901947fb12f63388055cbb4cffbd7ea87d0f405a05bd5acc0"
+        },
+        {
+          "path": "runner/RemoteReviewWorkspace.cs",
+          "sha256": "2741870a76f4933f2bc3b72924f02a042611415952e04f303edd59bffe790824",
+          "fromLine": 125,
+          "throughLine": 151,
+          "excerptSha256": "a00430d1e1e56bfd3aa7430020d0f59239d03a79c8bae0836b5e50a90cba751a"
+        },
+        {
+          "path": "runner/RemoteReviewWorkspace.cs",
+          "sha256": "2741870a76f4933f2bc3b72924f02a042611415952e04f303edd59bffe790824",
+          "fromLine": 1538,
+          "throughLine": 1618,
+          "excerptSha256": "8923e9fb0cd08aaef6b966e1fd92f1882dec4008a677cd1666a162d67ad0a568"
+        },
+        {
+          "path": "runner/ReviewRepositoryCredentials.cs",
+          "sha256": "51547c4db68da5c8cff10471125356a3c33c42d75e3cad9bb16a6e50ce728d82",
+          "fromLine": 1,
+          "throughLine": 129,
+          "excerptSha256": "51547c4db68da5c8cff10471125356a3c33c42d75e3cad9bb16a6e50ce728d82"
+        },
+        {
+          "path": "task-server/TaskServerReviewStore.cs",
+          "sha256": "5aaf6316d2155d5df1e213cd596cc57687404452cbf18e7b8607dfd49eb76a9f",
+          "fromLine": 415,
+          "throughLine": 435,
+          "excerptSha256": "c62c0c1d02699b137050c0bf74431e519e10d6bea1fd13c9324f1c262cca5b16"
+        },
+        {
+          "path": "task-server/TaskServerReviewStore.cs",
+          "sha256": "5aaf6316d2155d5df1e213cd596cc57687404452cbf18e7b8607dfd49eb76a9f",
+          "fromLine": 1010,
+          "throughLine": 1070,
+          "excerptSha256": "3bebfdb3ef4fb3c5ad02afd91ff1a7bee4feb0b08b6fc46edbf5ca96f0c310a2"
+        },
+        {
+          "path": "prompts/runtime/code-review-step.md",
+          "sha256": "0a4bebd26f23bb7eae2bc2f55d4ca7b779523b39c92af05bdd404d19c8be2914",
+          "fromLine": 1,
+          "throughLine": 86,
+          "excerptSha256": "0a4bebd26f23bb7eae2bc2f55d4ca7b779523b39c92af05bdd404d19c8be2914"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Attempt repository token issuance and completion revocation",
+      "sources": [
+        {
+          "path": "task-server/AttemptCredentials/TaskServerAttemptCredentialStore.cs",
+          "sha256": "fc2cf5f68b36766b32992b55a72f02338b7cd87b58d4efcd3736e9969cccc53d",
+          "fromLine": 1,
+          "throughLine": 377,
+          "excerptSha256": "fc2cf5f68b36766b32992b55a72f02338b7cd87b58d4efcd3736e9969cccc53d"
+        },
+        {
+          "path": "task-server/AttemptCredentials/GitHubAppTokenIssuer.cs",
+          "sha256": "d7841f9e3cf0862e20bccc75d78bc624a2673f690b2f906e7e510f90e4b3977c",
+          "fromLine": 1,
+          "throughLine": 91,
+          "excerptSha256": "d7841f9e3cf0862e20bccc75d78bc624a2673f690b2f906e7e510f90e4b3977c"
+        },
+        {
+          "path": "task-server/AttemptCredentials/AttemptCredentialCompletionSweep.cs",
+          "sha256": "f91afd20145d46708789aefb3a0515e0fb6f4ba4ccf98f452a7a014c7875e411",
+          "fromLine": 1,
+          "throughLine": 33,
+          "excerptSha256": "f91afd20145d46708789aefb3a0515e0fb6f4ba4ccf98f452a7a014c7875e411"
+        },
+        {
+          "path": "runner/WorkContainers/WorkContainerCredentialSource.cs",
+          "sha256": "7e523c11198e3c4d3dbe17f061c56a29ed96942fa99e07cfb7aff2392ef62bdb",
+          "fromLine": 1,
+          "throughLine": 98,
+          "excerptSha256": "7e523c11198e3c4d3dbe17f061c56a29ed96942fa99e07cfb7aff2392ef62bdb"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Project destruction and Owner URL authority",
+      "sources": [
+        {
+          "path": "backend/Features/Registry/RegistryEndpoints.cs",
+          "sha256": "5d6532666bc136e79ba32fb0982b223d2862898eb7b1681cf3895fb3aae977a9",
+          "fromLine": 635,
+          "throughLine": 762,
+          "excerptSha256": "7f65f96e1cd862220f24112cb6c3a44a74b48f6706ce1b9581ed14bbdda26c1f"
+        },
+        {
+          "path": "backend/Features/Registry/RegistryEndpoints.cs",
+          "sha256": "5d6532666bc136e79ba32fb0982b223d2862898eb7b1681cf3895fb3aae977a9",
+          "fromLine": 830,
+          "throughLine": 943,
+          "excerptSha256": "5a3f976906c0aceb953843683f902170f479f9dc2c3cdd92651fde6a50df93ff"
+        },
+        {
+          "path": "task-server/StudioP2ProjectSettingsEndpoints.cs",
+          "sha256": "01fff1c0b4d041e820d4ba0929c51a5b0490b79fae92d4553092e7dab0627f37",
+          "fromLine": 1,
+          "throughLine": 110,
+          "excerptSha256": "4f6d9cc716e2efe044e757874535baf9324ce4390bd01254e5892cbd1b979d97"
+        },
+        {
+          "path": "task-server/TaskServerStudioP2ProjectSettingsStore.cs",
+          "sha256": "30bdfa7d840d7730ed7c6563e025ac5a1d962eee75ab79f92c4042cf6ab797b1",
+          "fromLine": 190,
+          "throughLine": 235,
+          "excerptSha256": "f6ca44b94a17c0722e6fb3baf2ca9d0b1066cc7b02c1c4809537ab260d971890"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Audit ordering, verification and independent forwarding",
+      "sources": [
+        {
+          "path": "backend/Features/Security/Audit/ControlPlaneAuditLog.cs",
+          "sha256": "151ed0d07908b1ba6774e1c2aa9d2bdf756c6893a571292c1b75b26137e5b884",
+          "fromLine": 1,
+          "throughLine": 494,
+          "excerptSha256": "151ed0d07908b1ba6774e1c2aa9d2bdf756c6893a571292c1b75b26137e5b884"
+        },
+        {
+          "path": "backend/Features/Security/Audit/ControlPlaneAuditServices.cs",
+          "sha256": "241269f2f82ae18c2cafc1b0d0879853c347f21dd3dc20d57b779881c2a04688",
+          "fromLine": 1,
+          "throughLine": 45,
+          "excerptSha256": "241269f2f82ae18c2cafc1b0d0879853c347f21dd3dc20d57b779881c2a04688"
+        },
+        {
+          "path": "backend/Features/Security/Audit/ControlPlaneAuditSink.cs",
+          "sha256": "100c700db90677d48f1d082c817845cfea4f6adc35d6bf4d4c8c6c695a49b5d3",
+          "fromLine": 1,
+          "throughLine": 97,
+          "excerptSha256": "100c700db90677d48f1d082c817845cfea4f6adc35d6bf4d4c8c6c695a49b5d3"
+        },
+        {
+          "path": "backend/Features/Security/Audit/AuditSinkForwarder.cs",
+          "sha256": "269556549b739d1574d9cbb5072dbd7a4f3fd3f94899a08081667514b22f50da",
+          "fromLine": 1,
+          "throughLine": 127,
+          "excerptSha256": "269556549b739d1574d9cbb5072dbd7a4f3fd3f94899a08081667514b22f50da"
+        },
+        {
+          "path": "backend/Features/Security/Audit/ControlPlaneAuditVerifier.cs",
+          "sha256": "5e6cb2d4b096be7cbaec4c83905466d8ece281f26c3df7e37108b3e90ed521ed",
+          "fromLine": 1,
+          "throughLine": 295,
+          "excerptSha256": "5e6cb2d4b096be7cbaec4c83905466d8ece281f26c3df7e37108b3e90ed521ed"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.Iam.cs",
+          "sha256": "b63a0df27c79f462af45b87bca0a7863320e854d6ef5a53e3ba63426589bd020",
+          "fromLine": 175,
+          "throughLine": 215,
+          "excerptSha256": "967873f2bcb20db09be6206fadfd67b4bb8e3ad4115b1bdc5639c07b2fdc83c1"
+        },
+        {
+          "path": "backend/Features/Security/Iam/AccessSecurityStore.Iam.cs",
+          "sha256": "b63a0df27c79f462af45b87bca0a7863320e854d6ef5a53e3ba63426589bd020",
+          "fromLine": 760,
+          "throughLine": 785,
+          "excerptSha256": "36c9e626192ca0c885c664b7ade41c8d71379130277b7e883646fbf41f586c90"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Deployment profiles, listeners and public edges",
+      "sources": [
+        {
+          "path": "deploy/compose/Caddyfile",
+          "sha256": "2de4c62f5a0610d90abc5f3f70604170186c88d76773b2b4f5baa55035dbc6cd",
+          "fromLine": 1,
+          "throughLine": 25,
+          "excerptSha256": "2de4c62f5a0610d90abc5f3f70604170186c88d76773b2b4f5baa55035dbc6cd"
+        },
+        {
+          "path": "deploy/networked/Caddyfile",
+          "sha256": "6ff6f16a0d56abf419a156f33f0aa29d6de493bd91592e8ae5dbbb5c72334183",
+          "fromLine": 1,
+          "throughLine": 41,
+          "excerptSha256": "6ff6f16a0d56abf419a156f33f0aa29d6de493bd91592e8ae5dbbb5c72334183"
+        },
+        {
+          "path": "deploy/compose/control-plane/compose.yaml",
+          "sha256": "71f087682532c3e27e376e437c8bdd114390dd8aad386d21247b197c99617be7",
+          "fromLine": 1,
+          "throughLine": 177,
+          "excerptSha256": "71f087682532c3e27e376e437c8bdd114390dd8aad386d21247b197c99617be7"
+        },
+        {
+          "path": "backend/Features/Security/OperatorListener.cs",
+          "sha256": "1c2be9e849f4bb276d9222c5b7e48ab5e4c2877b3f3fde9f22140ab508405b72",
+          "fromLine": 1,
+          "throughLine": 108,
+          "excerptSha256": "1c2be9e849f4bb276d9222c5b7e48ab5e4c2877b3f3fde9f22140ab508405b72"
+        },
+        {
+          "path": "backend/Features/Security/PublicDemoEdgeMiddleware.cs",
+          "sha256": "ad9a6aec229a08d864a0abd6d3479581270d19949480aa46a8da967dad6db8e3",
+          "fromLine": 1,
+          "throughLine": 186,
+          "excerptSha256": "ad9a6aec229a08d864a0abd6d3479581270d19949480aa46a8da967dad6db8e3"
+        },
+        {
+          "path": "backend/Features/Security/PublicDemoExecutionLock.cs",
+          "sha256": "540c67dc59ed36d1b3310296bec3aac1ff1a93543d790f2b933f4df1970e570f",
+          "fromLine": 1,
+          "throughLine": 125,
+          "excerptSha256": "ebb905b796b854250ebe612da65d99721f6c44b8eed0d9bcbb58b20198aa0a25"
+        },
+        {
+          "path": "backend/Host/Program.cs",
+          "sha256": "33b911058b3bd74ddc42155d793ba442b25c3ffd65d0acf1f7b5594437cfdbee",
+          "fromLine": 1940,
+          "throughLine": 2000,
+          "excerptSha256": "86bc61ea4a4e49b89497b9151f6558f135a738cc15394ba34cb2d65d8f7d60d3"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Secret custody, workload binding and deploy executor",
+      "sources": [
+        {
+          "path": "backend/Features/Secrets/SecretWorkloadBinding.cs",
+          "sha256": "2bffa3abf44b6a689876908279dc50d0faf980d40fc4f5351689950e86d5b3e4",
+          "fromLine": 1,
+          "throughLine": 158,
+          "excerptSha256": "2bffa3abf44b6a689876908279dc50d0faf980d40fc4f5351689950e86d5b3e4"
+        },
+        {
+          "path": "backend/Features/Secrets/SecretAccessPolicy.cs",
+          "sha256": "4c16d9ecb5a7e13f3997b736d70ba94dcd547b72156bbfd463a4f2424a7f73c9",
+          "fromLine": 1,
+          "throughLine": 88,
+          "excerptSha256": "4c16d9ecb5a7e13f3997b736d70ba94dcd547b72156bbfd463a4f2424a7f73c9"
+        },
+        {
+          "path": "backend/Features/Secrets/BuiltIn/KeyEncryptionKeySource.cs",
+          "sha256": "c55b2f57f92097434e2addb5031ab06805a5e8cdee0b1cc4c50697748182e093",
+          "fromLine": 1,
+          "throughLine": 193,
+          "excerptSha256": "c55b2f57f92097434e2addb5031ab06805a5e8cdee0b1cc4c50697748182e093"
+        },
+        {
+          "path": "backend/Features/Secrets/BuiltIn/SecretEnvelope.cs",
+          "sha256": "a8e67e27e52a58251ab3678056736e43c3bdabb0f6c2517430cdaca188e3d7a2",
+          "fromLine": 1,
+          "throughLine": 128,
+          "excerptSha256": "a8e67e27e52a58251ab3678056736e43c3bdabb0f6c2517430cdaca188e3d7a2"
+        },
+        {
+          "path": "runner/DeployHostCommand.cs",
+          "sha256": "19ccf63567e00ed91b2ee7543409cb748f7d108741959c75acbbebc137b3f4e1",
+          "fromLine": 1,
+          "throughLine": 160,
+          "excerptSha256": "885603ad968d77b4fe8ad5d6245795406848e8b364e2a972e08dafe33bd5b2ad"
+        },
+        {
+          "path": "runner/DeployHostCommand.cs",
+          "sha256": "19ccf63567e00ed91b2ee7543409cb748f7d108741959c75acbbebc137b3f4e1",
+          "fromLine": 395,
+          "throughLine": 430,
+          "excerptSha256": "098194954d91a4020ead35880e7fa0ea78fa9e8433b5b359b9a7f1ae2889e1fe"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "title": "Application preview and deployment approval",
+      "sources": [
+        {
+          "path": "backend/Features/Deploy/Previews/CardPreviewPolicy.cs",
+          "sha256": "e7b009e44ef18e429183e51e1e914a89e597cfb602d76924191da93bcc6939cf",
+          "fromLine": 1,
+          "throughLine": 81,
+          "excerptSha256": "e7b009e44ef18e429183e51e1e914a89e597cfb602d76924191da93bcc6939cf"
+        },
+        {
+          "path": "backend/Features/Deploy/Previews/CardPreviewService.cs",
+          "sha256": "289388a534266c43117bed776460d5a5f7cce8edbb0e469947e0ee7d39a266b9",
+          "fromLine": 175,
+          "throughLine": 230,
+          "excerptSha256": "d33f5e94e9f0bec65b3f90a0a88d1c6d4d2c8d233bd1dc5d9a8b1031994152ce"
+        },
+        {
+          "path": "backend/Features/Deploy/Lifecycle/DeployApprovalAuthority.cs",
+          "sha256": "01350cf544921568c9cd41055d1437fa87ee116dcc6bcfeeda2c2671d6e502e9",
+          "fromLine": 1,
+          "throughLine": 41,
+          "excerptSha256": "01350cf544921568c9cd41055d1437fa87ee116dcc6bcfeeda2c2671d6e502e9"
+        },
+        {
+          "path": "backend/Features/Registry/ProjectUrlProcessService.cs",
+          "sha256": "e114ffd56cf56db16553cfd1a01d452d2291b537303cbd3c02be2614fd1c4c30",
+          "fromLine": 790,
+          "throughLine": 835,
+          "excerptSha256": "bf2849ef7783a2e5322e37425cf158a13ab062a44179ddfa4da948d128151ec4"
+        },
+        {
+          "path": "runner/PreviewRunZone.cs",
+          "sha256": "4e15ac2d2819ce338aa515a22eb1d443ddb0c3b235ad43534a7fdfa106790c06",
+          "fromLine": 1,
+          "throughLine": 19,
+          "excerptSha256": "4e15ac2d2819ce338aa515a22eb1d443ddb0c3b235ad43534a7fdfa106790c06"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "title": "Host-operation certificate authority",
+      "sources": [
+        {
+          "path": "backend/Features/Security/HostCertificates/HostCertificateAuthority.cs",
+          "sha256": "5c702d8796d47ba426afd7232f4c8185d4b5cb6bdf90ce8734032e74fe469b62",
+          "fromLine": 1,
+          "throughLine": 233,
+          "excerptSha256": "5c702d8796d47ba426afd7232f4c8185d4b5cb6bdf90ce8734032e74fe469b62"
+        }
+      ]
+    }
+  ]
+}

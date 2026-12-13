@@ -1,0 +1,141 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Research: Studio Tagesbriefing · 26. November 2026</title><style>:root{color-scheme:dark;--studio-bg-editor: #0f0f1a;
+--studio-bg-surface: #0f0f1a;
+--studio-bg-elevated: #1e1e2e;
+--studio-fg: #e2e8f0;
+--studio-fg-strong: #f8fafc;
+--studio-fg-dim: #94a3b8;
+--studio-border-strong: rgba(255, 255, 255, 0.10);
+--studio-accent-3-strong: #93c5fd;
+--studio-error: #fda4af;
+--studio-warn: #fcd34d;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-font-size-sm: 12px;
+--studio-font-size-md: 13px;
+--studio-font-size-lg: 14px;
+--studio-font-size-xl: 18px;
+--studio-font-size-2xl: 20px;
+--studio-card-pill-radius: 7px;
+--studio-card-pill-height: 22px;
+--studio-card-pill-padding-x: 8px;
+--studio-target-coarse-min: 44px;
+--font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+--font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--studio-bg-editor: #ffffff;
+--studio-bg-surface: #ffffff;
+--studio-bg-elevated: #ececec;
+--studio-fg: #333333;
+--studio-fg-strong: #1a1a1a;
+--studio-fg-dim: #555555;
+--studio-border-strong: #b4b4b4;
+--studio-accent-3-strong: #1d4ed8;
+--studio-error: #b91c1c;
+--studio-warn: #7b3d08;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-font-size-sm: 12px;
+--studio-font-size-md: 13px;
+--studio-font-size-lg: 14px;
+--studio-font-size-xl: 18px;
+--studio-font-size-2xl: 20px;
+--studio-card-pill-radius: 7px;
+--studio-card-pill-height: 22px;
+--studio-card-pill-padding-x: 8px;
+--studio-target-coarse-min: 44px;
+--font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+--font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;}}
+html[data-theme="light"]{color-scheme:light;--studio-bg-editor: #ffffff;
+--studio-bg-surface: #ffffff;
+--studio-bg-elevated: #ececec;
+--studio-fg: #333333;
+--studio-fg-strong: #1a1a1a;
+--studio-fg-dim: #555555;
+--studio-border-strong: #b4b4b4;
+--studio-accent-3-strong: #1d4ed8;
+--studio-error: #b91c1c;
+--studio-warn: #7b3d08;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-font-size-sm: 12px;
+--studio-font-size-md: 13px;
+--studio-font-size-lg: 14px;
+--studio-font-size-xl: 18px;
+--studio-font-size-2xl: 20px;
+--studio-card-pill-radius: 7px;
+--studio-card-pill-height: 22px;
+--studio-card-pill-padding-x: 8px;
+--studio-target-coarse-min: 44px;
+--font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+--font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;}
+html[data-theme="dark"]{color-scheme:dark;--studio-bg-editor: #0f0f1a;
+--studio-bg-surface: #0f0f1a;
+--studio-bg-elevated: #1e1e2e;
+--studio-fg: #e2e8f0;
+--studio-fg-strong: #f8fafc;
+--studio-fg-dim: #94a3b8;
+--studio-border-strong: rgba(255, 255, 255, 0.10);
+--studio-accent-3-strong: #93c5fd;
+--studio-error: #fda4af;
+--studio-warn: #fcd34d;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-font-size-sm: 12px;
+--studio-font-size-md: 13px;
+--studio-font-size-lg: 14px;
+--studio-font-size-xl: 18px;
+--studio-font-size-2xl: 20px;
+--studio-card-pill-radius: 7px;
+--studio-card-pill-height: 22px;
+--studio-card-pill-padding-x: 8px;
+--studio-target-coarse-min: 44px;
+--font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+--font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;}
+*{box-sizing:border-box}body{margin:0;background:var(--studio-bg-surface);color:var(--studio-fg);font:var(--studio-font-size-lg)/1.55 var(--font-ui);font-variant-numeric:tabular-nums}a{color:var(--studio-accent-3-strong);text-underline-offset:3px}button{font:inherit;color:inherit;background:var(--studio-bg-elevated);border:1px solid var(--studio-border-strong);border-radius:var(--studio-card-pill-radius);padding:var(--studio-spacing-2) var(--studio-spacing-3);cursor:pointer}button:hover{background:var(--studio-bg-editor)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--studio-accent-3-strong);outline-offset:3px}header{padding:var(--studio-spacing-4) var(--studio-spacing-6);border-bottom:1px solid var(--studio-border-strong);display:flex;align-items:center;justify-content:space-between;gap:var(--studio-spacing-3)}header strong{color:var(--studio-fg-strong)}header span{color:var(--studio-fg-dim)}main{padding:var(--studio-spacing-6)}h1,h2,h3,p{margin:0}h1{font-size:var(--studio-font-size-2xl);line-height:1.4;font-weight:600;color:var(--studio-fg-strong);max-width:100ch}h2{font-size:var(--studio-font-size-xl);color:var(--studio-fg-strong);font-weight:600}h3{font-size:var(--studio-font-size-lg);color:var(--studio-fg-strong);font-weight:600}small,.meta{font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}.lead{padding:var(--studio-spacing-5);background:color-mix(in srgb,var(--studio-warn) 7%,var(--studio-bg-surface));border:1px solid var(--studio-border-strong)}.lead p{margin-top:var(--studio-spacing-3)}nav{display:flex;flex-wrap:wrap;gap:var(--studio-spacing-4);padding:var(--studio-spacing-4) 0 var(--studio-spacing-5)}nav a{font-size:var(--studio-font-size-md);color:var(--studio-fg-dim)}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--studio-spacing-6)}section{min-width:0;border-top:1px solid var(--studio-border-strong);padding-top:var(--studio-spacing-4);scroll-margin-top:var(--studio-spacing-4)}.sectionhead{display:flex;justify-content:space-between;gap:var(--studio-spacing-3);align-items:baseline;margin-bottom:var(--studio-spacing-3)}.wide{grid-column:1/-1}.chip{display:inline-flex;align-items:center;gap:var(--studio-spacing-1);font-size:var(--studio-font-size-sm);border:1px solid var(--studio-border-strong);border-radius:var(--studio-card-pill-radius);padding:0 var(--studio-card-pill-padding-x);min-height:var(--studio-card-pill-height);white-space:nowrap;color:var(--studio-fg-dim);background:var(--studio-bg-surface)}.chip.warn{color:var(--studio-warn);background:color-mix(in srgb,var(--studio-warn) 8%,var(--studio-bg-surface))}.chip.danger{color:var(--studio-error);background:color-mix(in srgb,var(--studio-error) 7%,var(--studio-bg-surface))}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--studio-spacing-4);padding:var(--studio-spacing-3) 0 var(--studio-spacing-4)}.metric b{display:block;font-size:var(--studio-font-size-2xl);color:var(--studio-fg-strong);font-weight:600}.metric span{display:block;font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}.row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:var(--studio-spacing-3);padding:var(--studio-spacing-3) 0;border-top:1px solid var(--studio-border-strong)}.row p{margin-top:var(--studio-spacing-1)}.mono,code{font-family:var(--font-mono);font-size:var(--studio-font-size-sm)}article.decision{padding:var(--studio-spacing-4) 0;border-top:1px solid var(--studio-border-strong)}article.decision:first-of-type{border-top:0;padding-top:var(--studio-spacing-2)}.decision h3{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--studio-spacing-3)}.decision p{margin-top:var(--studio-spacing-2)}.consequence{color:var(--studio-fg-dim)}details{margin-top:var(--studio-spacing-3)}summary{cursor:pointer;color:var(--studio-accent-3-strong);padding:var(--studio-spacing-2) 0}details p{padding-bottom:var(--studio-spacing-2)}.quota{display:grid;grid-template-columns:1fr 1fr;gap:var(--studio-spacing-5)}.quota h3{margin-bottom:var(--studio-spacing-2)}.quota>div>strong{font-size:var(--studio-font-size-2xl);color:var(--studio-fg-strong)}.chart{margin:var(--studio-spacing-4) 0}.barrow{display:grid;grid-template-columns:80px 1fr 45px;gap:var(--studio-spacing-2);align-items:center;margin:var(--studio-spacing-2) 0;font-size:var(--studio-font-size-sm)}.track{height:var(--studio-spacing-2);background:var(--studio-bg-elevated);position:relative}.fill{height:100%;background:var(--studio-accent-3-strong)}.fill.time{background:var(--studio-fg-dim)}.axis{display:flex;justify-content:space-between;margin-left:88px;margin-right:53px;color:var(--studio-fg-dim);font-size:var(--studio-font-size-sm)}.assumption{margin-top:var(--studio-spacing-3);padding:var(--studio-spacing-3);background:var(--studio-bg-elevated);font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}.riskgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--studio-spacing-5)}.riskgrid p{margin-top:var(--studio-spacing-2)}.column{display:flex;flex-direction:column;gap:var(--studio-spacing-5);min-width:0}footer{padding-top:var(--studio-spacing-5);margin-top:var(--studio-spacing-6);border-top:1px solid var(--studio-border-strong);font-size:var(--studio-font-size-sm);color:var(--studio-fg-dim)}footer p+p{margin-top:var(--studio-spacing-2)}.links{display:flex;gap:var(--studio-spacing-4);flex-wrap:wrap} @media(max-width:760px){.column{display:contents}#delivery{order:1}#decisions{order:2}#operator{order:3}#capacity{order:4}#risks{order:5}header{padding:var(--studio-spacing-3) var(--studio-spacing-4);align-items:flex-start}header span{display:block}main{padding:var(--studio-spacing-4)}.lead{padding:var(--studio-spacing-4)}.grid,.quota,.riskgrid{grid-template-columns:1fr}.grid{gap:var(--studio-spacing-5)}.metrics{gap:var(--studio-spacing-2)}.row{grid-template-columns:72px 1fr}.sectionhead{flex-wrap:wrap}button,summary,nav a,footer a{min-height:var(--studio-target-coarse-min)}nav a,footer a{display:inline-flex;align-items:center}nav{gap:var(--studio-spacing-2) var(--studio-spacing-4);padding:var(--studio-spacing-2) 0 var(--studio-spacing-4)}.decision h3{flex-wrap:wrap}.riskgrid{gap:var(--studio-spacing-4)}}
+</style></head><body>
+<header><div><strong>Research: Tagesbriefing</strong> <span>Studio · Donnerstag, 26. November 2026</span></div><button id="theme" type="button" aria-label="Farbschema wechseln">Ansicht wechseln</button></header>
+<main>
+<div class="lead"><h1>Die Flotte arbeitet wieder parallel, aber develop ist rot; ungeklärte Ablehnungen und wiederholte Integrationskonflikte halten die Auslieferung auf.</h1><p><span class="chip warn">! Eingeschränkt</span> Tagesrückblick mit Abendstand · Alle Uhrzeiten UTC</p><p class="meta">Beispieldaten aus dem Tagesbericht. Letzter Besuch nicht erfasst; deshalb heute statt eines persönlichen Besuchsintervalls. Keine Verbindung zum laufenden Studio.</p></div>
+<nav aria-label="Briefing-Abschnitte"><a href="#delivery">Seit deinem letzten Besuch</a><a href="#decisions">Braucht dich</a><a href="#operator">In deinem Auftrag</a><a href="#capacity">Kapazität &amp; Quote</a><a href="#risks">Risiken</a></nav>
+<div class="grid">
+<div class="column"><section id="delivery"><div class="sectionhead"><h2>Seit deinem letzten Besuch</h2><span class="meta">Ersatzzeitraum: 26. November</span></div>
+<div class="metrics"><div class="metric"><b>13</b><span>vom Operator angenommen</span></div><div class="metric"><b>≥ 1</b><span>Karte integriert</span></div><div class="metric"><b>1</b><span>Deploy genannt: Nr. 61</span></div></div>
+<p class="meta">Abgeschlossene Karten insgesamt, Integrationssumme und Zahl live gegangener Karten sind im Tagesbericht nicht beziffert. Annahme ist kein Nachweis für Integration oder Live-Betrieb.</p>
+<div class="row"><div><span class="chip">Live</span><p class="mono">10:47</p></div><div><h3>Deploy 61 löst die Flottenblockade</h3><p>Fix für die Überlappungsprüfung, die die gesamte Flotte zwei Tage gehalten hatte. Nach der Umstellung auf „advisory“ liefen fünf Karten parallel statt einer.</p></div></div>
+<div class="row"><div><span class="chip warn">Nicht live</span><p class="mono">11:06</p></div><div><h3>AGT-4034 · Layout-Fix integriert</h3><p>Bei deiner Fehlermeldung um 20:40 noch nicht live. Der Fix wartete damit mindestens <strong>9 Std. 34 Min.</strong> auf Auslieferung.</p><p class="meta">Die Meldung betrifft weiterhin die laufende Version; ein erneuter Fehler im integrierten Fix ist damit nicht belegt.</p></div></div>
+</section><section id="operator"><div class="sectionhead"><h2>Was in deinem Auftrag geschah</h2><span class="meta">Handlung und Begründung getrennt</span></div>
+<div class="row"><div class="mono">Prüfung</div><div><h3>Überlappungsprüfung auf „advisory“</h3><p>Wirkung: fünf Karten parallel statt einer. Zweck: die zwei Tage alte Flottenblockade lösen. Wer die Einstellung änderte und ob sie befristet ist, ist nicht belegt.</p></div></div>
+<div class="row"><div class="mono">Review</div><div><h3>13 Karten vom Operator angenommen</h3><p>Einzelbegründungen fehlen im Tagesbericht. Daneben verweigerte das System 15 Annahmen wegen „concerns“. Diese Ablehnungen sind keine Entscheidungen des Operators.</p></div></div>
+<div class="row"><div class="mono">Abends</div><div><h3>15 Karten angelegt; zehn liefen gleichzeitig</h3><p>Vom Operator angestoßene Erweiterung der Arbeit. Warum neue Karten Vorrang vor den vier Reparaturen erhielten, ist nicht dokumentiert.</p></div></div>
+<p class="meta">Gesendete Fortsetzungsrunden: nicht beziffert. Für einen Widerspruch fehlen je Handlung der Anlass, das Mandat und die verknüpften Karten.</p>
+</section></div><div class="column"><section id="decisions"><div class="sectionhead"><h2>Braucht dich</h2><span class="chip">3 Entscheidungsvorschläge</span></div><p class="meta">Nach betroffenen bzw. wartenden Karten sortiert. Keine bestätigte aktuelle Freigabeliste; Maßnahmen und Entscheidungsbedarf sind aus dem Tagesbericht abgeleitet.</p>
+<article class="decision"><h3>Welche Prüftiefe verlangst du vor einer Freigabe? <span class="chip warn">15 betroffen</span></h3><p>15 Karten wurden mit „requirement-fit verdict was concerns“ abgelehnt. Die konkreten Bedenken waren nicht sichtbar.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Der Bericht liefert keine überprüfbare Grundlage für eine Ausnahme; der weitere Verlauf der 15 Karten bleibt ungeklärt.</p><details><summary>Vorschlag und Gegenposition</summary><p>Bedenken offenlegen lassen, bevor du eine Ausnahme erlaubst. Eine pauschale Freigabe würde den Durchsatz erhöhen, aber eine inhaltliche Prüfung ohne sichtbare Begründung übergehen. Wie viele der 15 Karten jetzt warten, ist unbekannt.</p></details></article>
+<article class="decision"><h3>Reparaturen vor weiteren neuen Karten priorisieren? <span class="chip warn">4 warten</span></h3><p>develop war zwölf Stunden rot: acht Tests schlugen fehl. Vier Reparaturkarten lagen ungestartet in Preparation, während abends zehn Karten gleichzeitig liefen.</p><p class="consequence"><strong>Ohne Umpriorisierung:</strong> Die Reparaturen haben weiterhin keinen zugesagten Vorrang; neue Arbeit kann vor ihnen starten.</p><details><summary>Vorschlag und Gegenposition</summary><p>Den vier Reparaturen Vorrang geben. Neue Arbeit bleibt sinnvoll, wenn sie unabhängig ist; die Gewichtung zwischen Reparatur und Ausbau ist deine Entscheidung. Diagnose und Ausführung übernimmt der Operator.</p></details></article>
+<article class="decision"><h3>AGT-4011 zurückstellen, falls der Konflikt fachlich offen ist? <span class="chip warn">2 warten</span></h3><p>Drei Integrationskonflikte hielten zwei Karten auf. Der Konfliktinhalt ist im Tagesbericht nicht enthalten.</p><p class="consequence"><strong>Ohne Entscheidung:</strong> Solange der Konflikt besteht, bleiben die zwei Karten aufgehalten.</p><details><summary>Wann du tatsächlich gebraucht wirst</summary><p>Technische Konfliktauflösung bleibt beim Operator. Nur falls zwei fachliche Änderungen unvereinbar sind, musst du Reihenfolge oder Zielverhalten festlegen. Vorher soll der Operator diese Alternative konkret vorlegen.</p></details></article>
+</section><section id="capacity"><div class="sectionhead"><h2>Kapazität und Quote</h2><span class="chip">Abends 10 aktiv</span></div><p>Zehn Karten liefen gleichzeitig. Das Slot-Limit und freie Plätze sind nicht genannt. Die fünf parallelen Karten nach dem Fix beschreiben einen früheren Stand.</p>
+<div class="quota"><div><h3>Codex</h3><strong>30 %</strong> verbraucht<p>70 % jetzt frei · Reset in 23 Std.</p><div class="chart" role="img" aria-label="Codex: 30 Prozent Quote verbraucht. Unter der Annahme eines Siebentagefensters sind 86,3 Prozent der Zeit vergangen."><div class="barrow"><span>Verbrauch</span><div class="track"><div class="fill" style="width:30%"></div></div><span>30 %</span></div><div class="barrow"><span>Zeit* (Modell)</span><div class="track"><div class="fill time" style="width:86.3%"></div></div><span>86,3 %</span></div><div class="axis"><span>0 %</span><span>100 %</span></div></div><p class="meta">* Modell: 7 Tage, davon 145 Std. vergangen. Bei gleichem Durchschnittsverbrauch blieben vor dem Reset ca. <strong>65 %</strong> frei.</p></div>
+<div><h3>Claude</h3><strong>13 %</strong> verbraucht<p>87 % jetzt frei · Reset in 5 Tagen</p><div class="chart" role="img" aria-label="Claude: 13 Prozent Quote verbraucht. Unter der Annahme eines Siebentagefensters sind 28,6 Prozent der Zeit vergangen."><div class="barrow"><span>Verbrauch</span><div class="track"><div class="fill" style="width:13%"></div></div><span>13 %</span></div><div class="barrow"><span>Zeit* (Modell)</span><div class="track"><div class="fill time" style="width:28.6%"></div></div><span>28,6 %</span></div><div class="axis"><span>0 %</span><span>100 %</span></div></div><p class="meta">* Modell: 7 Tage, davon 48 Std. vergangen. Bei gleichem Durchschnittsverbrauch blieben vor dem Reset ca. <strong>55 %</strong> frei.</p></div></div>
+<p class="assumption">Modellrechnung, keine belastbare Prognose: Die Länge beider Quotenfenster ist im Tagesbericht nicht angegeben. Vergleich und Restwerte nehmen jeweils sieben Tage und linearen Verbrauch seit Fensterbeginn an. Der Anstieg auf zehn aktive Karten kann den künftigen Verbrauch erhöhen. Direkt nach dem Reset beginnt das neue Kontingent.</p>
+</section></div><section id="risks" class="wide"><div class="sectionhead"><h2>Risiken</h2><span class="meta">Befund vor Entwarnung</span></div><div class="riskgrid"><div><span class="chip danger">! develop rot</span><p><strong>12 Std. · 8 fehlerhafte Tests</strong><br>Vier Reparaturkarten ungestartet. Ein grüner Folgelauf ist nicht belegt.</p></div><div><span class="chip warn">! Wiederholung</span><p><strong>AGT-4011 · 3 Konflikte</strong><br>Zwei Karten aufgehalten. Gleicher Versuch ohne neue Konfliktauflösung verspricht keinen Fortschritt.</p></div><div><span class="chip">Hosts: unbekannt</span><p>Keine Heartbeats oder Ausfälle im Tagesbericht. Zehn laufende Karten belegen keine vollständige Host-Gesundheit.</p></div><div><span class="chip">Speicher: unbekannt</span><p>Keine Messwerte für freie GB oder Inodes. Ohne aktuelle Messung gibt es keine Entwarnung.</p></div></div></section>
+</div>
+<footer><p><strong>Research: Prototyp und Umsetzungsgrundlage</strong> · Vergleichslauf „medium“ · Kein Eingriff in Anwendung oder Betriebszustand.</p><p>Quelle der Tagesereignisse: Aufgabenbrief für den 26. November 2026. Die Quotenrechnung und Entscheidungsvorschläge sind als Ableitungen gekennzeichnet.</p><div class="links"><a href="status.md">Datenquellen und Umsetzungsslices</a><a href="visual-review.md">Visuelle Prüfung und Bildschirmaufnahmen</a></div></footer>
+</main><script>const button=document.getElementById('theme');button.addEventListener('click',()=>{const current=document.documentElement.dataset.theme|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const next=current==='dark'?'light':'dark';document.documentElement.dataset.theme=next;button.textContent=next==='dark'?'Helle Ansicht':'Dunkle Ansicht';});</script></body></html>

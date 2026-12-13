@@ -1,0 +1,48 @@
+{
+  "asOf": "2026-11-27",
+  "provenance": "User-supplied production observations; no raw samples supplied; not remeasured in this research run.",
+  "facts": [
+    {
+      "id": "P1",
+      "host": "A",
+      "cores": 12,
+      "codingSlots": 10,
+      "reviewSlots": 5,
+      "perWorkerCpuQuotaPercent": 141,
+      "loadRange": [
+        100,
+        180
+      ],
+      "buildMinutesPeak": 21,
+      "buildMinutesUsualRange": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "P2",
+      "host": "B",
+      "cores": 24,
+      "memoryGBReported": 49,
+      "reviewContainers": 3,
+      "gateContainers": 1,
+      "loadBeforeNight": 0.03
+    },
+    {
+      "id": "P3",
+      "text": "Review hosts have read-only repository credentials; coding requires push rights for result refs."
+    },
+    {
+      "id": "P4",
+      "text": "Owner creates host identities and authorizes provider credentials; operator may not. Live procedure is manual with host files."
+    },
+    {
+      "id": "P5",
+      "text": "Claim gate closes above load per core; production brief calls 4.0 the default. Central per-host record owns maximum parallelism, target load and ramp."
+    },
+    {
+      "id": "P6",
+      "text": "Provider quota belongs to account; hosts sharing an account share its window."
+    }
+  ]
+}

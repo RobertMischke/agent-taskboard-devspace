@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Research: Delivery pipeline | Agent Studio</title>
+<script id="model">
+"use strict";
+const DAY = 1440;
+const historical = Object.freeze({seed:261126, cards:19, chains:3, shape:'balanced', slots:12, reviewSlots:7, codeMin:105, reviewMin:15,
+  gateMin:6, mergeMin:5, testMin:32, roundMin:25, repairMin:50, fixShare:14, baseConflict:3, waitSlope:6,
+  redShare:4, overlap:true, autoRound:false, answerMin:135, repairNow:false, before:false, quota:100, forced:3});
+const corrected = Object.freeze({...historical, overlap:false, autoRound:true, repairNow:true});
+
+// Counter-based sampling keeps card, round and operation draws paired across policy runs.
+function draw(seed, id, attempt, stream) {
+  let word = (seed ^ Math.imul(id + 17, 0x9e3779b1) ^ Math.imul(attempt + 1, 0x85ebca6b) ^ Math.imul(stream, 0xc2b2ae35)) >>> 0;
+  word = Math.imul(word ^ (word >>> 16), 0x21f0aaad);
+  word = Math.imul(word ^ (word >>> 15), 0x735a2d97);
+  return ((word ^ (word >>> 15)) >>> 0) / 4294967296;
+}
+function chainIdentity(id,c) {
+  const area=c.shape==='spine' && id>=c.chains ? 0 : id%c.chains;
+  const level=c.shape==='spine' && id>=c.chains ? id-c.chains+1 : Math.floor(id/c.chains);
+  const dep=level===0 ? null : level===1 ? area : c.shape==='spine' ? id-1 : id-c.chains;
+  return {area,level,dep};
+}
+function simulate(config) {
+  const c = {...config};
+  const cards = Array.from({length:c.cards}, (_, id) => ({
+    id, ...chainIdentity(id,c), state:'ready', since:0, until:null,
+    integrated:null, done:null, first:null, approved:null, attempt:0, conflicts:0, kind:'first', repairing:false
+  }));
+  const eventLog = [], frames = [], reds = new Set(), repairs = [];
+  let time=0, quota=c.quota, slotMinutes=0, personMinutes=0, exposure=0;
+  const totals = {admit:0, review:0, gate:0, merge:0, test:0, done:0, bypass:0, fix:0, gateFix:0, conflict:0, person:0, repair:0, verify:0};
+  const log = (card, kind, edge) => {
+    eventLog.push({time, id:card.id, kind, edge:edge || null});
+    if (edge) totals[edge]++;
+  };
+  function move(card, state, duration=null) {
+    card.state=state; card.since=time; card.until=duration===null ? null : time+duration;
+  }
+  function turnRed(area, source) {
+    if (reds.has(area)) return;
+    reds.add(area);
+    const job = {id:c.cards+repairs.length, area, state:'held', until:null, since:time, repairing:true};
+    repairs.push(job); log(source || job, 'red test in chain '+(area+1));
+  }
+  const service = (card, base, stream) => Math.max(1, Math.round(base*(0.8+0.4*draw(c.seed,card.id,card.attempt,stream))));
+  function finish(card, edge) {
+    move(card,'done'); card.done=time; log(card,'done',edge);
+  }
+  function rework(card, kind, edge) {
+    card.kind=kind; card.attempt++; move(card,'roundQ'); log(card,kind+' round requested',edge);
+  }
+  turnRed(Math.min(2,c.chains-1)); // One inherited red scope at opening.
+  while (true) {
+    const jobs = [...cards,...repairs];
+    for (const card of jobs.filter(x=>x.until===time)) {
+      switch(card.state) {
+        case 'code':
+          move(card, card.repairing ? 'verifyQ' : 'reviewQ'); log(card,card.repairing?'repair ready to verify':'review queued',card.repairing?'verify':'review'); break;
+        case 'review':
+          if (draw(c.seed,card.id,card.attempt,2)*100 < c.fixShare) rework(card,'fix','fix');
+          else {card.approved=time; move(card,'gateQ'); log(card,'gate queued','gate');}
+          break;
+        case 'gate':
+          if(c.before && draw(c.seed,card.id,card.attempt,3)*100<c.redShare) rework(card,'fix','gateFix');
+          else {move(card,'mergeQ'); log(card,'integration queued','merge');}
+          break;
+        case 'merge': {
+          const risk=Math.min(100,c.baseConflict+c.waitSlope*(time-card.approved)/60);
+          const collision=card.id===0 ? card.conflicts<c.forced : draw(c.seed,card.id,card.attempt,4)*100<risk;
+          if (collision) {
+            card.conflicts++;
+            if(c.autoRound) rework(card,'conflict','conflict');
+            else {move(card,'person',c.answerMin); log(card,'conflict waiting for a person','person');}
+          } else {
+            card.integrated=time; log(card,'integrated');
+            if (c.before) finish(card,'bypass');
+            else {move(card,'testQ'); log(card,'post-merge test queued','test');}
+          }
+          break;
+        }
+        case 'test':
+          if(card.repairing) {
+            reds.delete(card.area); move(card,'closed'); log(card,'repair verified');
+            cards.filter(x=>x.area===card.area && x.state==='red').forEach(x=>finish(x,'done'));
+          } else if(draw(c.seed,card.id,card.attempt,3)*100<c.redShare) {
+            move(card,'red'); turnRed(card.area,card); log(card,'waiting for repair');
+          } else finish(card,'done');
+          break;
+        case 'person': rework(card,'conflict','conflict'); break;
+      }
+    }
+    if(time<DAY) {
+      const occupied = state=>[...cards,...repairs].filter(x=>x.state===state).length;
+      function dispatch(from,to,capacity,base,stream,eligible=()=>true) {
+        let free=capacity-occupied(to);
+        for(const card of [...cards,...repairs].filter(x=>from.includes(x.state) && eligible(x))
+            .sort((a,b)=>Number(b.repairing)-Number(a.repairing)||a.since-b.since||a.id-b.id)) {
+          if(free<=0) break;
+          move(card,to,service(card,base,stream)); log(card,to+' started'); free--;
+        }
+      }
+      let free=c.slots-occupied('code');
+      const candidates=[...cards,...repairs].filter(x=>['ready','roundQ','held'].includes(x.state))
+        .sort((a,b)=>Number(b.repairing)-Number(a.repairing)||Number(b.state==='roundQ')-Number(a.state==='roundQ')||a.since-b.since||a.id-b.id);
+      for(const card of candidates) {
+        if(free===0) break;
+        if(card.repairing && !c.repairNow) continue;
+        if(!card.repairing && card.dep!==null && cards[card.dep].integrated===null) continue;
+        // All scopes except the inherited red area share one predicted file group.
+        if(c.overlap && card.state==='ready' && card.area!==Math.min(2,c.chains-1) &&
+          cards.some(x=>x.id!==card.id && x.area!==Math.min(2,c.chains-1) && x.first!==null && x.integrated===null)) continue;
+        const cost=card.kind==='first'?3:1;
+        if(quota<cost) continue;
+        quota-=cost;
+        const first=card.state==='ready';
+        if(first) card.first=time;
+        move(card,'code',service(card,card.repairing?c.repairMin:first?c.codeMin:c.roundMin,1));
+        log(card,card.repairing?'repair started':first?'first pass started':card.kind+' started',card.repairing?'repair':first?'admit':null); free--;
+      }
+      dispatch(['reviewQ'],'review',c.reviewSlots,c.reviewMin,5);
+      dispatch(['gateQ'],'gate',1,c.gateMin+(c.before?c.testMin:0),6);
+      dispatch(['mergeQ'],'merge',1,c.mergeMin,7,x=>!reds.has(x.area));
+      dispatch(['testQ','verifyQ'],'test',1,c.testMin,8);
+    }
+    const all=[...cards,...repairs];
+    const states=all.map(x=>x.state);
+    const code=states.filter(x=>x==='code').length, human=states.filter(x=>x==='person').length;
+    frames.push({time,states,red:[...reds],quota,totals:{...totals}});
+    if(time===DAY) break;
+    const next=Math.min(DAY,...all.filter(x=>x.until!==null).map(x=>x.until));
+    const elapsed=next-time;
+    slotMinutes+=code*elapsed; personMinutes+=human*elapsed;
+    exposure+=cards.filter(x=>x.done===null).length*elapsed;
+    time=next;
+  }
+  const leads=cards.filter(x=>x.done!==null).map(x=>x.done).sort((a,b)=>a-b);
+  const percentile=q=>leads.length ? leads[Math.ceil(q*leads.length)-1] : null;
+  return {cards,repairs,eventLog,frames,metrics:{done:leads.length,p50:percentile(.5),p90:percentile(.9),
+    utilisation:100*slotMinutes/(DAY*c.slots),person:exposure?100*personMinutes/exposure:0,quota,personMinutes,slotMinutes}};
+}
+const levers=[
+  {key:'overlap',value:false,node:0,edge:'admit',name:'Overlap rule',change:'Allow separate chain heads to code together'},
+  {key:'autoRound',value:true,node:4,edge:'test',name:'Person wait',change:'Start the conflict round automatically'},
+  {key:'repairNow',value:true,node:4,edge:'test',name:'Red area hold',change:'Dispatch repair as soon as develop turns red'}
+];
+function attribution() {
+  const values=Array.from({length:8},(_,mask)=>{
+    const c={...historical}; levers.forEach((l,i)=>{if(mask & (1<<i)) c[l.key]=l.value;}); return simulate(c).metrics.done;
+  });
+  const impacts=levers.map((l,i)=>{
+    let gain=0;
+    for(let mask=0;mask<8;mask++) {
+      if(mask & (1<<i)) continue;
+      const members=mask.toString(2).replaceAll('0','').length;
+      gain+=(values[mask|(1<<i)]-values[mask])*(members===1?1/6:1/3);
+    }
+    return {...l,gain,alone:values[1<<i]-values[0]};
+  }).sort((a,b)=>b.gain-a.gain);
+  return {impacts,values};
+}
+</script>
+<style>
+:root,[data-studio-theme="dark"]{color-scheme:dark;--studio-bg-editor: #0f0f1a;
+--studio-bg-surface: #0f0f1a;
+--studio-bg-elevated: #1e1e2e;
+--studio-fg: #e2e8f0;
+--studio-fg-strong: #f8fafc;
+--studio-fg-dim: #94a3b8;
+--studio-border-strong: rgba(255, 255, 255, 0.10);
+--studio-accent-3-strong: #93c5fd;
+--studio-accent-teal: #94e2d5;
+--studio-accent-4-strong: #c4b5fd;
+--studio-accent-6-strong: #fda4af;
+--studio-accent-warn-strong: #fcd34d;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-action-radius-sm: 6px;}
+[data-studio-theme="light"]{color-scheme:light;--studio-bg-editor: #ffffff;
+--studio-bg-surface: #ffffff;
+--studio-bg-elevated: #ececec;
+--studio-fg: #333333;
+--studio-fg-strong: #1a1a1a;
+--studio-fg-dim: #555555;
+--studio-border-strong: #b4b4b4;
+--studio-accent-3-strong: #1d4ed8;
+--studio-accent-teal: #0f766e;
+--studio-accent-4-strong: #6d28d9;
+--studio-accent-6-strong: #b91c1c;
+--studio-accent-warn-strong: #7b3d08;
+--studio-spacing-1: 4px;
+--studio-spacing-2: 8px;
+--studio-spacing-3: 12px;
+--studio-spacing-4: 16px;
+--studio-spacing-5: 24px;
+--studio-spacing-6: 32px;
+--studio-spacing-7: 48px;
+--studio-action-radius-sm: 6px;}
+:root{--paper:var(--studio-bg-surface);--ground:var(--studio-bg-editor);--ink:var(--studio-fg-strong);--muted:var(--studio-fg-dim);--blue:var(--studio-accent-3-strong);--teal:var(--studio-accent-teal);--purple:var(--studio-accent-4-strong);--red:var(--studio-accent-6-strong);--line:color-mix(in srgb,var(--muted) 27%,var(--paper));--wash:color-mix(in srgb,var(--muted) 5%,var(--paper));--bluewash:color-mix(in srgb,var(--blue) 8%,var(--paper));--redwash:color-mix(in srgb,var(--red) 7%,var(--paper));--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--pad:clamp(16px,3.7vw,64px)}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);font:14px/1.47 'Segoe UI',system-ui,sans-serif;color:var(--ink)}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input[type=number]{border:1px solid var(--line);border-radius:var(--studio-action-radius-sm);background:var(--paper);padding:5px 11px}button:hover,select:hover{background:var(--bluewash)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3.3vw,52px);line-height:1.08;letter-spacing:-.05em;font-weight:650}h2{font-size:22px;letter-spacing:-.035em}h3{font-size:17px}small,.minor{font-size:12px;color:var(--muted)}.mono,.stamp,output,time,td{font-family:var(--mono);font-variant-numeric:tabular-nums}.mast{background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:var(--studio-spacing-3);padding:9px var(--pad)}.brand{display:flex;align-items:center;gap:8px;font-weight:720;letter-spacing:-.035em;font-size:16px}.brand svg{color:var(--blue)}.crumb{border-inline-start:1px solid var(--line);padding-inline-start:12px;color:var(--muted)}nav{margin-inline-start:auto;display:flex;gap:20px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:13px}nav a:hover{text-decoration:underline}#theme{display:grid;place-items:center;width:32px;height:32px;padding:0}
+main{padding:var(--studio-spacing-5) var(--pad) var(--studio-spacing-7)}.intro{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:var(--studio-spacing-5)}.intro p{margin-top:8px;font-size:15px;color:var(--muted);max-width:78ch}.stamp{font-size:12px;line-height:1.8;text-align:right;white-space:nowrap;color:var(--muted)}.stamp b{display:block;color:var(--ink);font-weight:550}
+.instrument,.measure{background:var(--paper);border:1px solid var(--line);border-radius:var(--studio-action-radius-sm);overflow:hidden}.toolbar,.transport,.chartfoot,.tablehead,.finding{display:flex;align-items:center;gap:var(--studio-spacing-3);padding:12px 20px}.toolbar,.transport,.tablehead{justify-content:space-between}.toolbar{border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar h2{font-size:19px}.tabs{display:inline-flex;gap:2px;align-items:center;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:2px}.tabs button{background:transparent;border:1px solid transparent;font-size:12px;padding:5px 12px}.tabs button[aria-pressed=true]{background:var(--bluewash);border-color:color-mix(in srgb,var(--blue) 44%,transparent);color:var(--blue);font-weight:650}.tabs button:hover{color:var(--blue)}
+.finding{align-items:baseline;padding-bottom:4px;flex-wrap:wrap;gap:8px}.flag{font:650 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:3px 7px;background:var(--redwash);color:var(--red)}.flag.quiet{background:var(--wash);color:var(--muted)}.finding strong{font-size:17px;letter-spacing:-.025em}.finding .cost{margin-inline-start:auto;font:600 13px var(--mono);color:var(--red)}.finding .quiet~.cost{color:var(--muted)}.plot{position:relative;margin:0 16px}.plot svg{width:100%;height:auto;display:block;overflow:visible}.node{cursor:pointer;outline:none;pointer-events:bounding-box}.node .tank{fill:var(--paper);stroke:var(--tone);stroke-width:1.4}.node:hover .tank,.node:focus-visible .tank{stroke-width:3}.node:hover .node-name,.node:focus-visible .node-name{fill:var(--blue);text-decoration:underline}.node text,.edge-label,.loop-label,.caption{fill:var(--ink);text-anchor:middle}.node-name{font-size:15px;font-weight:650}.node .count{font:600 28px var(--mono);fill:var(--tone)}.node .unit,.edge-label,.loop-label,.caption{font:11px var(--mono);fill:var(--muted)}.loop-label{fill:var(--purple)}.pipe{fill:none;stroke-linejoin:round;stroke-linecap:butt}.gridline{stroke:var(--line);opacity:.5;stroke-dasharray:2 6}.chartfoot{border-top:1px solid var(--line);padding-block:8px;gap:20px;font-size:12px;color:var(--muted);flex-wrap:wrap}.key{display:inline-flex;gap:6px;align-items:center}.swatch{display:inline-block;background:var(--blue);width:22px;height:5px}.swatch.loop{background:none;border-bottom:2px dashed var(--purple);height:0}.swatch.fill{width:10px;height:10px;background:color-mix(in srgb,var(--teal) 30%,var(--paper));border:1px solid var(--teal)}.chartfoot .hint{margin-inline-start:auto}.transport{background:var(--wash);border-top:1px solid var(--line);gap:14px}.transport output{font-size:19px;font-weight:650}.play{background:var(--blue);color:var(--paper);border-color:var(--blue);min-width:82px;font-weight:650}.play:hover{background:var(--ink);color:var(--paper)}.transport input{accent-color:var(--blue);flex:1;min-width:60px;cursor:pointer}.transport select{font-size:12px}.measure{margin-top:20px}.tablehead p{color:var(--muted);font-size:12px}table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}th,td{padding:7px 20px;vertical-align:middle;border-top:1px solid var(--line)}thead th{font-size:14px;vertical-align:bottom}thead small{display:block;font-weight:450;margin-top:3px}th:first-child{width:24%}tbody th{font-weight:500;font-size:13px}.throughput td{font-size:28px;letter-spacing:-.06em;font-weight:650}td.chosen,th.chosen{background:var(--bluewash)}td{font-size:14px}thead button{padding:0;border:0;background:transparent;text-align:left;font-weight:650;color:var(--blue)}.tablehead h2{font-size:19px}.notes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.notes article{border-top:1px solid var(--line);padding-top:12px}.notes h2{font-size:18px;margin-bottom:8px}.notes p,.notes ul{color:var(--muted);font-size:13px;margin:8px 0}.notes ul{padding-left:18px}.notes li{margin:5px 0}details{margin-top:12px}summary{cursor:pointer;font-weight:600}.refs{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}.refs a{display:inline-block;margin:0 8px 4px 0}dialog{max-width:min(580px,96vw);width:580px;max-height:90vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:color-mix(in srgb,var(--ink) 35%,transparent)}.dlghead,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--wash)}.dlgbody{padding:16px 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px}.fields input,.fields select{width:100%;min-height:36px}.evidence{padding:10px 0;font:12px/1.7 var(--mono);color:var(--muted)}.actions{border-top:1px solid var(--line)}.actions button[type=submit]{background:var(--blue);color:var(--paper)}.event-list{list-style:none;padding:0;margin:8px 0;font-size:12px}.event-list time{margin-right:8px;color:var(--muted)}
+@media(max-width:800px){nav a,.stamp{display:none}.intro p{font-size:14px}.toolbar,.transport,.chartfoot,.finding,.tablehead{padding-inline:12px}.plot{margin:0 6px}.notes{grid-template-columns:1fr}.chartfoot .hint{margin:0}.measure td,.measure th{padding:8px}.throughput td{font-size:22px}}
+@media(max-width:600px){main{padding:16px 12px 32px}.mast{padding:6px 12px}.intro{margin-bottom:16px}.intro p{margin-top:6px}.toolbar{gap:8px}.toolbar h2{font-size:17px}.tabs{width:100%}.tabs button{flex:1;min-height:38px}.finding{gap:4px 8px}.finding .cost{margin:0;width:100%}.chartfoot{gap:6px 10px;font-size:11px}.transport{flex-wrap:wrap;gap:8px}.transport input{min-width:90px}.transport select{min-height:36px}.tablehead{align-items:start;flex-direction:column;gap:2px}thead th,tbody th{font-size:11px}thead small{font-size:10px}.measure td{font-size:12px}.throughput td{font-size:21px}th:first-child{width:28%}.fields{grid-template-columns:1fr 1fr}.node-name{font-size:14px}.transport button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+.reading{margin:0 20px 10px;font:12px var(--mono);color:var(--muted)}.edge-label,.loop-label,.node-name,.unit{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}.node .unit{stroke-width:1.5px}.cost{white-space:nowrap}
+@media(max-width:800px){.instrument{display:flex;flex-direction:column}.instrument .toolbar{order:0}.instrument .finding{order:2}.instrument .transport{order:1;border-top:0;border-bottom:1px solid var(--line)}.instrument .plot{order:3}.instrument .reading{order:4}.instrument .chartfoot{order:5}.finding .cost{white-space:normal}.transport{flex-wrap:wrap}.transport select{max-width:88px}.intro p{max-width:75ch}}
+</style>
+<script>document.documentElement.dataset.studioTheme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';</script>
+</head><body>
+<header class="mast"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17 9 5h8l7 12-4 5H6Z"/><path d="m7 17 4-7h4l4 7ZM13 10v7"/></g></svg>Agent Studio</span><span class="crumb">Operations research</span>
+<nav aria-label="Report sections"><a href="#replay">Flow replay</a><a href="#compare">Day totals</a><a href="#model-notes">Model notes</a><button id="theme" aria-label="Switch colour theme" title="Switch colour theme">◐</button></nav></header>
+<main><header class="intro"><div><h1>Research: Delivery pipeline</h1><p id="lede">Nineteen cards arrive in three dependency chains. Replay the wave to see which rule limits delivery.</p></div><div class="stamp"><b>26 NOV 2026</b>24-hour simulation</div></header>
+<section id="replay" class="instrument" aria-labelledby="flow-title">
+<div class="toolbar"><h2 id="flow-title">Flow replay</h2><div class="tabs" id="scenarios" aria-label="Scenario to draw"></div></div>
+<div class="finding"><span class="flag" id="flag">Bottleneck</span><strong id="constraint"></strong><span id="cost" class="cost"></span></div>
+<div class="plot" id="plot"></div><p class="reading" id="reading"></p>
+<div class="chartfoot"><span class="key"><i class="swatch"></i> Cards/h since opening</span><span class="key"><i class="swatch fill"></i> Reservoir fill</span><span class="key"><i class="swatch loop"></i> Return path</span><span class="hint">Select a stage to inspect its queue and rules.</span></div>
+<div class="transport"><button id="play" class="play">▶ Play</button><output id="clock" for="cursor"></output><input id="cursor" type="range" min="0" max="1440" step="1" value="540" aria-label="Simulated minute of the day"><span class="minor mono">24:00</span><select id="speed" aria-label="Playback rate"><option value="5">5 min/s</option><option value="30" selected>30 min/s</option><option value="120">120 min/s</option></select></div>
+</section>
+<section id="compare" class="measure"><div class="tablehead"><h2>Day totals</h2><p>Full 24-hour run · independent of replay position</p></div>
+<table aria-label="Scenario metrics for the full day"><thead id="columns"></thead><tbody id="metrics"></tbody></table></section>
+<section class="notes" id="model-notes"><article><h2>Which changes release the most cards?</h2><p id="impact"></p><p>These gains apply to this seed and opening wave. The figures average each change across all six possible orders of applying the fixes. This divides their shared effect between them.</p><p><a href="status.md">Lever measurements and calibration sources</a></p>
+<details><summary>How to read the bottleneck</summary><p>The marked outlet is the stage where the strongest tested single change recovers completions by midnight. Bands count actual crossings, including repeated visits, divided by elapsed hours. A dotted guide means zero traffic. Each frame uses one common linear width scale for all routes. The return labels also show cumulative trips.</p><p>The probe tries the three incident fixes, one extra coding or review slot, shorter service times (half), zero random conflicts or review fixes, and enough quota to admit more work. Ties prefer the red area hold, then overlap, then person wait. Both preset waves have a ceiling of 19 cards. The probe reports zero recoverable completions when the wave reaches its ceiling.</p></details></article>
+<article><h2>What the replay assumes</h2><p>The task supplies the date, wave, three conflicts on the first chain head, overlap rule and inherited red develop state. Timings, file groups, affected area, random rates, quota charges and reset time are modeling assumptions. Both presets use seed 261126 and the same card-level draws.</p>
+<details><summary>Timing, queues and metric definitions</summary><p>The presets place all cards in balanced chains at 00:00. Your settings can concentrate the dependent work in one long chain. A successor becomes eligible when its predecessor integrates. The overlap check holds a shared file group from pickup through integration. The inherited red holds publication in the third chain. Repair takes a coding slot and a verification test. Both presets replay the first head’s three collisions. Other attempts use the base risk plus percentage points per hour since passing review, capped at 100%.</p><p>One gate, one publisher and one test worker serve their queues. Seeded service times vary ±20% around each duration. Before-merge testing adds the suite to the gate, which sends a red result for a fix. A green publication goes directly to Done. After-merge testing places published cards in the test queue. A red result holds that area until a repair verifies green.</p><p>Lead time runs from wave arrival to Done. Median and p90 use nearest rank among completed cards only. Slot utilisation divides occupied coding minutes, including repair, by slots × 1,440. Person wait divides direct unanswered-conflict minutes by all unfinished card-minutes, including dependency waits. Quota charges 3 points per first pass and 1 per follow-up or repair at dispatch. The balance is sampled immediately before midnight reset.</p></details>
+<details><summary>Research: Task prompt and sources</summary><p>Build an offline flow simulator for 26 November 2026. Compare the day as described, the same wave with three policy fixes, and editable settings. Show where cards queue, what each return costs, and which product measurements would calibrate the result.</p><p>Repository sources at c491b14848 include <code>docs/pipeline-simulator/model.html</code> (phase and round vocabulary), <code>docs/integration-lane-throughput/measurement-agt-3070.md</code> (lane receipts), <code>docs/system/contracts/integration-conflicts.md</code> (conflict evidence) and <code>frontend/src/styles/_tokens-semantic.scss</code> (theme tokens).</p></details></article></section>
+<footer class="refs"><strong>Verification</strong> · <a href="check.cjs">Seeded invariant check</a> <a href="visual-review.md">Visual review</a> <details><summary>Browser evidence</summary><p><a href="proof/first-capture.json">First capture log</a> <a href="proof/first-desktop-light.png">First desktop · light</a> <a href="proof/first-desktop-dark.png">First desktop · dark</a> <a href="proof/first-phone-light.png">First phone · light</a> <a href="proof/first-phone-dark.png">First phone · dark</a> <a href="proof/final-capture.json">Final capture log</a> <a href="proof/final-desktop-light.png">Final desktop · light</a> <a href="proof/final-desktop-light-after.png">Final desktop · light rules</a> <a href="proof/final-desktop-dark.png">Final desktop · dark</a> <a href="proof/final-desktop-dark-after.png">Final desktop · dark rules</a> <a href="proof/final-phone-light.png">Final phone · light</a> <a href="proof/final-phone-light-after.png">Final phone · light rules</a> <a href="proof/final-phone-dark.png">Final phone · dark</a> <a href="proof/final-phone-dark-after.png">Final phone · dark rules</a></p></details></footer>
+</main>
+<dialog id="rules" aria-labelledby="rule-title"><form id="rule-form"><header class="dlghead"><div><span class="minor" id="inspector-context"></span><h2 id="rule-title"></h2></div><button type="button" id="close" aria-label="Close stage rules">✕</button></header><div class="dlgbody"><p id="description"></p><div id="facts" class="evidence"></div><details id="visits"><summary>Recent events</summary><ul class="event-list" id="history"></ul></details><div id="fields" class="fields"></div></div><div class="actions"><span class="minor">Edits apply to Your settings.</span><button type="submit">Apply to Your settings</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Ready','Coding slots','Review','Gate','Integration lane','Post-merge test','Done'];
+const stageStates=[['ready'],['code','roundQ'],['review','reviewQ'],['gate','gateQ'],['merge','mergeQ','person'],['test','testQ','red','held','verifyQ'],['done']];
+const nodeDescriptions=[
+  'The wave arrives together. A chain head can start when its predecessor integrates and its file group is available.',
+  'First passes, review fixes, conflict rounds and repairs compete for coding slots and quota.',
+  'A reviewer either passes the card to the gate or returns findings for another coding round.',
+  'The gate runs a compile check. With test-before-merge it also runs the suite and returns red cards for a fix.',
+  'One publisher integrates approved work. A red area holds publication. A collision starts a sync round after the selected response.',
+  'The post-merge worker tests published cards and verifies repairs. A red scope opens a repair request.',
+  'A card finishes when its required test is green and its change is integrated. The clock stops at the quota reset.'
+];
+const scenarios=['As it was','With the fixes','Your settings'];
+const configs=[{...historical},{...corrected},{...corrected}];
+const runs=configs.map(simulate);
+let selected=0,minute=540,inspected=0,timer=null,compact=false;
+const fmtClock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const lead=m=>m===null?'n/a':Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
+const proportion=v=>v.toFixed(1)+'%';
+const number=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+function findLimit(c,run) {
+  const base=run.metrics.done;
+  if(base===c.cards) return {node:6,gain:0,name:'All '+c.cards+' cards finish within the day',clear:true};
+  const probes=[levers[2],levers[0],levers[1],
+    {key:'quota',value:c.quota+3*c.cards,node:0,name:'Quota at dispatch'},
+    {key:'baseConflict',value:0,extra:{waitSlope:0},node:4,name:'Age-related conflicts'},
+    {key:'slots',value:c.slots+1,node:1,name:'Coding slot capacity'},
+    {key:'reviewSlots',value:c.reviewSlots+1,node:2,name:'Review capacity'},
+    {key:'fixShare',value:0,node:2,name:'Review fix rounds'},
+    ...[['codeMin',1,'First-pass duration'],['roundMin',1,'Follow-up duration'],['reviewMin',2,'Review duration'],
+      ['mergeMin',4,'Publication duration'],['gateMin',3,'Gate duration'],['testMin',c.before?3:5,'Test duration'],
+      ['repairMin',1,'Repair duration']].map(([key,node,name])=>({key,node,name,value:Math.max(1,Math.floor(c[key]/2))}))];
+  let best={node:null,gain:0,name:'No tested single change adds a completion',clear:true};
+  for(const p of probes) {
+    if(c[p.key]===p.value && !p.extra) continue;
+    const gain=simulate({...c,[p.key]:p.value,...p.extra}).metrics.done-base;
+    if(gain>best.gain) best={...p,gain,ties:[]};
+    else if(gain>0 && gain===best.gain)best.ties.push(p.name);
+  }
+  return best;
+}
+const limits=configs.map((c,i)=>findLimit(c,runs[i]));
+const snapshot=()=>runs[selected].frames.findLast(f=>f.time<=minute);
+function shortId(id,c) {
+  if(id>=c.cards) return 'R'+(1+id-c.cards);
+  const {area,level}=chainIdentity(id,c);
+  return String.fromCharCode(65+area)+String(level+1);
+}
+function nodeData(i,f,c) {
+  const states=f.states.filter(s=>stageStates[i].includes(s));
+  const n=s=>states.filter(x=>x===s).length;
+  switch(i){
+    case 0:return {qty:states.length,unit:'cards',detail:c.chains+' chains',note:'wave of '+c.cards};
+    case 1:return {qty:n('code'),unit:'in use',detail:n('code')+' / '+c.slots+' slots',note:n('roundQ')+' queued'};
+    case 2:return {qty:states.length,unit:'cards',detail:n('review')+' reviewing',note:n('reviewQ')+' queued'};
+    case 3:return {qty:states.length,unit:'cards',detail:n('gate')+' checking',note:n('gateQ')+' queued'};
+    case 4:return {qty:states.length,unit:'cards',detail:n('mergeQ')+' queued',note:n('person')+' with person'};
+    case 5:return {qty:states.length,unit:'items',detail:f.red.length+' red '+(f.red.length===1?'area':'areas'),note:n('test')+' testing'};
+    case 6:return {qty:states.length,unit:'cards',detail:'of '+c.cards+' arrivals',note:'green + integrated'};
+  }
+}
+const svgNS='http://www.w3.org/2000/svg';
+const tones=['var(--blue)','var(--teal)','var(--teal)','var(--blue)','var(--blue)','var(--teal)','var(--teal)'];
+function drawDiagram() {
+  const c=configs[selected], f=snapshot(), limit=limits[selected];
+  const mobile=compact, w=mobile?350:1160,h=mobile?665:283;
+  const X=i=>mobile?51:72+169*i, Y=i=>mobile?44+94*i:127;
+  const rate=k=>minute?f.totals[k]*60/minute:0;
+  const peak=Math.max(1,...Object.keys(f.totals).map(rate));
+  const bandScale=Math.min(26,26/peak);
+  const width=mobile?62:78,height=mobile?42:65;
+  const half=width/2,high=height/2;
+  let lines='',labels='',nodes='';
+  const ink=(s,cx,cy,cls='',anchor='middle')=>'<text x="'+cx+'" y="'+cy+'" class="'+cls+'" style="text-anchor:'+anchor+'">'+s+'</text>';
+  function route(k,path,tx,ty,end,dir,caption,isLoop=false,tight=false) {
+    const r=rate(k),colour=tight?'var(--red)':isLoop?'var(--purple)':'var(--blue)';
+    const tip=dir==='right'?'0,0 -6,-4 -6,4':dir==='left'?'0,0 6,-4 6,4':dir==='down'?'0,0 -4,-6 4,-6':'0,0 -4,6 4,6';
+    const bw=r*bandScale;
+    lines+='<g><title>'+caption+' · '+r.toFixed(2)+' cards/h · '+f.totals[k]+' crossings</title><path class="pipe" d="'+path+'" stroke="'+colour+'" stroke-width="'+(r?bw:1.1)+'" opacity="'+(r?.69:.48)+'" '+(!r?'stroke-dasharray="3 4"':'')+'/>';
+    if(isLoop&&r) lines+='<path class="pipe" d="'+path+'" stroke="var(--paper)" stroke-width=".8" stroke-dasharray="4 5"/>';
+    lines+='<polygon points="'+tip+'" transform="translate('+end.join(' ')+')" fill="'+colour+'"/></g>';
+    const txt=isLoop?caption+' · '+f.totals[k]:r>0 && r<.05?'&lt;0.1':r.toFixed(1);
+    labels+=ink(txt,tx,ty,isLoop?'loop-label':'edge-label',mobile&&!isLoop?'start':'middle');
+  }
+  const forward=['admit','review','gate','merge','test','done'];
+  const mainLine=(i,j,k)=>{
+    const tight=!limit.clear && limit.node===i;
+    if(mobile) route(k,'M51 '+(Y(i)+high)+'V'+(Y(j)-high),60,(Y(i)+Y(j))/2+4,[51,Y(j)-high],'down',names[i]+' to '+names[j],false,tight);
+    else route(k,'M'+(X(i)+half)+' 127H'+(X(j)-half),(X(i)+X(j))/2,110,[X(j)-half,127],'right',names[i]+' to '+names[j],false,tight);
+  };
+  for(let i=0;i<6;i++) {
+    if(c.before && (i===4||i===5)) continue;
+    mainLine(i,i+1,forward[i]);
+  }
+  if(c.before) {
+    if(mobile)route('bypass','M20 '+Y(4)+'H10V'+Y(6)+'H20',15,Y(5)+32,[20,Y(6)],'right','Direct publication',false,!limit.clear&&limit.node===4);
+    else route('bypass','M'+(X(4)+20)+' 159v63H'+X(6)+'V160',(X(4)+X(6))/2,217,[X(6),160],'up','Direct publication',false,!limit.clear&&limit.node===4);
+  }
+  const loops=[
+    ['fix',2,1,'Fix round'],['conflict',4,1,'Conflict round'],['person',4,4,'Person wait'],
+    ['repair',5,1,'Repair round'],['verify',1,5,'Verify repair']
+  ];
+  if(c.before) {
+    if(mobile) route('gateFix','M82 '+(Y(3)+5)+'H229V'+(Y(1)+6)+'H82',230,Y(2)+57,[82,Y(1)+6],'left','Gate fix',true);
+    else route('gateFix','M'+X(3)+' 94V15H'+(X(1)-28)+'V94',(X(3)+X(1))/2,12,[X(1)-28,94],'down','Gate fix',true);
+  }
+  loops.forEach(([k,a,b,title],idx)=>{
+    if(mobile) {
+      const rail=[234,261,231,298,333][idx];
+      const offset=[-6,-13,12,3,14][idx];
+      const start=Y(a)+offset, back=Y(b)+(a===b?-16:offset);
+      const path='M82 '+start+'H'+(rail-7)+'Q'+rail+' '+start+' '+rail+' '+(start+(back>start?7:-7))+'V'+(back+(back>start?-7:7))+'Q'+rail+' '+back+' '+(rail-7)+' '+back+'H82';
+      // Rotated labels leave a clear column for the stage names and readings.
+      const mid=(start+back)/2;
+      route(k,path,-100,-100,[82,back],'left',title,true);
+      labels=labels.slice(0,labels.lastIndexOf('<text'));
+      const lx=a===b?rail+6:rail-4,ly=a===b?mid+7:mid+(idx===3?25:idx===4?-54:0);
+      labels+='<text class="loop-label" transform="translate('+lx+' '+ly+') rotate(-90)">'+title+' · '+f.totals[k]+'</text>';
+    } else if(k==='person') {
+      const x=X(4)+19;
+      route(k,'M'+x+' 94V74Q'+x+' 64 '+(x+10)+' 64h56q10 0 10 10v43q0 10 -10 10h-46',x+61,57,[X(4)+39,127],'left',title,true);
+    } else {
+      const rail=[70,37,0,241,267][idx],top=idx<2;
+      const sy=top?94:160,ax=X(a)+(idx===4?16:idx===1?-15:0),bx=X(b)+(idx===4?16:idx===1?-15:0);
+      const dx=bx>ax?1:-1,dy=rail>sy?1:-1;
+      let path='M'+ax+' '+sy+'V'+(rail-dy*9)+'Q'+ax+' '+rail+' '+(ax+dx*9)+' '+rail+'H'+(bx-dx*9)+'Q'+bx+' '+rail+' '+bx+' '+(rail-dy*9)+'V'+sy;
+      if(!top){
+        const side=idx===3?-1:1, portY=146+(idx===4?7:0);
+        const s=X(a)+side*half,e=X(b)+side*half,outer=side*(idx===3?32:43);
+        path='M'+s+' '+portY+'h'+outer+'V'+(rail-6)+'q0 6 '+(dx*6)+' 6H'+(e+outer-dx*6)+'q'+(dx*6)+' 0 '+(dx*6)+' -6V'+portY+'H'+e;
+        route(k,path,(ax+bx)/2,rail-6,[e,portY],side<0?'right':'left',title,true);
+      }else route(k,path,(ax+bx)/2,rail-6,[bx,sy],'down',title,true);
+    }
+  });
+  for(let i=0;i<7;i++){
+    const x=X(i),y=Y(i),d=nodeData(i,f,c);
+    const tone=limit.node===i&&!limit.clear?'var(--red)':tones[i];
+    const fill=(i===1?d.qty/c.slots:d.qty/(i===5?c.cards+f.red.length:c.cards))*height;
+    const title=names[i]+', '+d.qty+' '+d.unit+', '+d.detail+', '+d.note+'. Open stage rules';
+    const left=x-half,top=y-high;
+    nodes+='<g class="node" role="button" tabindex="0" aria-label="'+title+'" data-node="'+i+'" style="--tone:'+tone+'"><title>'+title+'</title><rect class="tank" x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="5"/><clipPath id="tank'+i+'"><rect x="'+left+'" y="'+top+'" width="'+width+'" height="'+height+'" rx="5"/></clipPath><g clip-path="url(#tank'+i+')"><rect x="'+left+'" y="'+(top+height-fill)+'" width="'+width+'" height="'+fill+'" fill="var(--tone)" opacity=".22"/>';
+    if(fill>0 && fill<height)nodes+='<path d="M'+left+' '+(top+height-fill)+'h'+width+'" stroke="var(--tone)" opacity=".7"/>';
+    for(let n=1;n<5;n++) nodes+='<path d="M'+(left+1)+' '+(top+height*n/5)+'h'+(n===2?7:4)+'" stroke="var(--tone)" opacity=".65"/>';
+    nodes+='</g>'+ink(d.qty,x,y+(mobile?7:2),'count');
+    if(mobile){
+      nodes+=ink(names[i],94,y-19,'node-name','start')+ink(d.detail,94,y+30,'unit','start')+ink(d.note,94,y+43,'unit','start');
+    }else{
+      nodes+=ink(d.unit,x,y+20,'unit')+ink(names[i],x,182,'node-name')+ink(d.detail,x,198,'unit')+ink(d.note,x,213,'unit');
+    }
+    nodes+='</g>';
+  }
+  $('plot').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="group" aria-label="Interactive delivery flow, '+scenarios[selected]+' at '+fmtClock(minute)+'">'+lines+labels+nodes+'</svg>';
+  $('plot').querySelectorAll('[data-node]').forEach(el=>{
+    el.onfocus=()=>{if(timer!==null)pause();};
+    el.onclick=()=>openStage(Number(el.dataset.node));
+    el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openStage(Number(el.dataset.node));}};
+  });
+}
+function renderMoment(){
+  const f=snapshot(), c=configs[selected];
+  const person=f.states.findIndex(s=>s==='person');
+  const detail=[f.red.length?'Develop red in '+f.red.map(n=>'chain '+String.fromCharCode(65+n)).join(', '):'Develop green',
+    person>=0?shortId(person,c)+' awaiting a person':null,f.states.filter(s=>s==='done').length+' of '+c.cards+' done'];
+  $('reading').textContent=detail.filter(Boolean).join('  ·  ');
+  $('clock').value=fmtClock(minute);$('cursor').value=minute;
+  $('cursor').setAttribute('aria-valuetext',fmtClock(minute));drawDiagram();
+}
+function renderSummary(){
+  const c=configs[selected],limit=limits[selected];
+  $('flag').textContent=limit.clear?'Wave result':'Bottleneck';
+  $('flag').classList.toggle('quiet',!!limit.clear);
+  $('constraint').textContent=limit.name+(limit.ties?.length?' (tied with '+limit.ties.join(' and ').toLowerCase()+')':'');
+  $('cost').textContent=limit.clear?'0 recoverable cards/day':limit.gain+' cards/day recoverable';
+  const counts=runs.map(r=>r.metrics);
+  $('columns').innerHTML='<tr><th scope="col">Measure</th>'+['26 November 2026 as it was','The same day with the fixes','Your settings'].map((s,i)=>'<th scope="col" class="'+(i===selected?'chosen':'')+'"><button data-scenario="'+i+'">'+s+'</button><small>'+['Overlap on · person answers','Overlap off · immediate repair','Editable · seed '+configs[2].seed][i]+'</small></th>').join('')+'</tr>';
+  const rows=[['Throughput (cards/day)','done',number],['Median lead time','p50',lead],['90th percentile lead time','p90',lead],['Coding slot utilisation','utilisation',proportion],['Time waiting for a person','person',proportion],['Quota left at reset (points)','quota',number]];
+  $('metrics').innerHTML=rows.map(([label,k,format],row)=>'<tr class="'+(row===0?'throughput':'')+'"><th scope="row">'+label+'</th>'+counts.map((m,i)=>'<td class="'+(i===selected?'chosen':'')+'">'+format(m[k])+'</td>').join('')+'</tr>').join('');
+  $('scenarios').innerHTML=scenarios.map((n,i)=>'<button data-scenario="'+i+'" aria-pressed="'+(i===selected)+'">'+n+'</button>').join('');
+  document.querySelectorAll('[data-scenario]').forEach(b=>b.onclick=()=>{pause();selected=Number(b.dataset.scenario);renderSummary();renderMoment();});
+  $('inspector-context').textContent=scenarios[selected]+' · '+fmtClock(minute);
+}
+const ruleSets=[
+ [['cards','Cards in opening wave',1,60],['chains','Parallel chains',1,12],['shape','Chain lengths',['balanced','Balanced chains'],['spine','One long chain + singletons']],['overlap','Shared-file overlap rule','On','Off'],['seed','Seed',0,99999999]],
+ [['slots','Coding slots',1,32],['codeMin','First pass (min)',1,480],['roundMin','Follow-up round (min)',1,240],['quota','Opening quota (points)',0,500]],
+ [['reviewSlots','Review slots',1,24],['reviewMin','Review (min)',1,240],['fixShare','Reviews returning for fixes (%)',0,100]],
+ [['gateMin','Compile gate (min)',1,180],['before','Test placement','Test before merge','Test after merge'],['testMin','Test suite (min)',1,240]],
+ [['mergeMin','Publish attempt (min)',1,180],['baseConflict','Base conflict risk (%)',0,100],['waitSlope','Added risk (points/hour)',0,100],['autoRound','Conflict response','Automatic round','Wait for a person'],['answerMin','Person answers after (min)',1,1440],['forced','Conflicts on first head',0,12],['repairNow','Red area repair','Start immediately','Leave queued']],
+ [['repairNow','Repair dispatch','Start immediately','Leave queued'],['repairMin','Repair coding (min)',1,480],['redShare','Red test probability (%)',0,100],['testMin','Test suite (min)',1,240]],
+ [['quota','Opening quota (points)',0,500],['seed','Seed',0,99999999]]
+];
+function openStage(i) {
+  pause();inspected=i;
+  const c=configs[selected],f=snapshot(),d=nodeData(i,f,c);
+  $('inspector-context').textContent=scenarios[selected]+' · '+fmtClock(minute);
+  $('rule-title').textContent=names[i]+' rules';$('description').textContent=nodeDescriptions[i];
+  const ids=f.states.flatMap((s,id)=>stageStates[i].includes(s)?[shortId(id,c)+' ('+({ready:'ready',code:'coding',roundQ:'round queued',review:'in review',reviewQ:'queued',gate:'checking',gateQ:'queued',merge:'publishing',mergeQ:'queued',person:'person wait',test:'testing',testQ:'queued',red:'red',held:'repair queued',verifyQ:'verification queued',done:'done'}[s])+')']:[]);
+  $('facts').textContent=d.detail+' · '+d.note+' · '+(ids.join(', ')||'Empty at this time.');
+  const stageEvents=[['first pass started'],['first pass started','repair started','conflict started','fix started'],['review started','review queued','fix round requested'],['gate queued','gate started'],['integration queued','merge started','integrated','conflict waiting for a person','conflict round requested'],['test started','waiting for repair','repair verified','post-merge test queued','repair ready to verify'],['done']];
+  const seen=runs[selected].eventLog.filter(e=>e.time<=minute&&stageEvents[i].includes(e.kind)).slice(-5).reverse();
+  $('visits').open=false;
+  $('history').innerHTML=seen.map(e=>'<li><time>'+fmtClock(e.time)+'</time>'+shortId(e.id,c)+' · '+e.kind+'</li>').join('')||'<li>No crossings yet.</li>';
+  $('fields').innerHTML=ruleSets[i].map(([key,label,a,b])=>'<label>'+label+(Array.isArray(a)?'<select name="'+key+'">'+[a,b].map(([v,t])=>'<option value="'+v+'" '+(c[key]===v?'selected':'')+'>'+t+'</option>').join('')+'</select>':typeof a==='number'?'<input required type="number" name="'+key+'" min="'+a+'" max="'+b+'" value="'+c[key]+'">':'<select name="'+key+'"><option value="true" '+(c[key]?'selected':'')+'>'+a+'</option><option value="false" '+(!c[key]?'selected':'')+'>'+b+'</option></select>')+'</label>').join('');
+  $('rules').showModal();
+}
+$('rule-form').onsubmit=e=>{
+  e.preventDefault();const c={...configs[selected]};
+  for(const [key,value] of new FormData(e.target)) c[key]=value==='true'?true:value==='false'?false:key==='shape'?value:Number(value);
+  if(c.chains>c.cards){ const input=e.target.elements.namedItem('chains'); if(input){input.setCustomValidity('Choose at most one chain per opening card.'); input.reportValidity();input.oninput=()=>input.setCustomValidity('');return;} }
+  configs[2]=c;runs[2]=simulate(c);limits[2]=findLimit(c,runs[2]);selected=2;
+  $('rules').close();renderSummary();renderMoment();$('scenarios').lastElementChild.focus();
+};
+$('close').onclick=()=>$('rules').close();
+$('rules').addEventListener('close',()=>document.querySelector('[data-node="'+inspected+'"]')?.focus({preventScroll:true}));
+function pause(){if(timer!==null) clearInterval(timer);timer=null;$('play').textContent=minute===DAY?'↺ Replay':'▶ Play';}
+$('play').onclick=()=>{
+  if(timer!==null){pause();return;}
+  if(minute>=DAY)minute=0;
+  $('play').textContent='Ⅱ Pause';renderMoment();
+  let start=performance.now(),origin=minute;
+  timer=setInterval(()=>{
+    const next=Math.min(DAY,origin+Math.floor((performance.now()-start)/1000*Number($('speed').value)));
+    if(next!==minute){minute=next;renderMoment();}
+    if(minute===DAY)pause();
+  },100);
+};
+$('cursor').oninput=e=>{minute=Number(e.target.value);pause();renderMoment();};
+$('speed').onchange=()=>{if(timer!==null){pause();$('play').click();}};
+$('theme').onclick=()=>{const root=document.documentElement;root.dataset.studioTheme=root.dataset.studioTheme==='light'?'dark':'light';};
+const responsive=matchMedia('(max-width:800px)');
+function layout(){compact=responsive.matches;renderMoment();}
+responsive.addEventListener('change',layout);
+const impacts=attribution().impacts;
+$('impact').textContent=impacts.map(x=>x.name+' adds '+number(x.gain)+' cards/day').join('. ')+'.';
+$('lede').textContent='The three fixes move modeled delivery from '+runs[0].metrics.done+' to '+runs[1].metrics.done+' cards in 24 hours. Follow the same 19-card wave through each policy.';
+renderSummary();layout();
+</script>
+</body></html>

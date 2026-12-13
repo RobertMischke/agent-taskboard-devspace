@@ -1,0 +1,69 @@
+{
+  "target": "/home/agent/runner-work/tasks/AGT-4071/results/prototype/board.html",
+  "url": "http://127.0.0.1:42869/board.html",
+  "capturedAt": "2026-11-27T00:02:46.620Z",
+  "note": "Frame timings come from headless Chromium with software WebGL; compare them between rounds, not with real devices.",
+  "shots": [
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "size": "1440x900",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/round1/board-1440x900-light.png"
+      ],
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 12,
+        "medianMs": 16.7,
+        "p95Ms": 16.7,
+        "maxMs": 16.7,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "size": "390x844",
+      "screenshots": [
+        "/home/agent/runner-work/tasks/AGT-4071/results/screens/round1/board-390x844-light.png"
+      ],
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "Space Grotesk 300 700",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "frames": {
+        "frames": 11,
+        "medianMs": 16.7,
+        "p95Ms": 33.4,
+        "maxMs": 33.4,
+        "longFrames": 0
+      },
+      "gameState": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": []
+    }
+  ],
+  "issueCount": 0
+}

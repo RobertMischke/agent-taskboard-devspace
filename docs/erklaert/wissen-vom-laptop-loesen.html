@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wissen vom Laptop lösen</title>
+<style>
+/* VOICE: nüchtern und einfach; kurze Sätze, ein Gedanke pro Satz
+   IDEA: ein Arbeitsblatt, auf dem man Stellen anklickt und als Bezug in den Chat mitnimmt
+   PICTURE: ein Hauptbild, das den Mechanismus zeigt (vorher/nachher, Fluss, Schichten)
+   COLOUR and TYPE: ruhiges Royal-Blau als Kopfband, dunkle Schrift, wenige bunte Punkte; Systemschrift
+   LAYOUT: Kopfband, Kernaussage, Hauptbild, Abschnitte mit anklickbaren Kästen, Auswahlleiste unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1220);--ink:light-dark(#111827,#e7eaf3);--mute:light-dark(#4b5563,#a4adc0);
+--line:light-dark(#d8dde8,#2a3248);--soft:light-dark(#f2f4f9,#161c2d);
+--blue:light-dark(#2c50d0,#8aa2ff);--teal:light-dark(#0e7c7e,#4fd1c5);--orange:light-dark(#b8560f,#ffa55c);
+--red:light-dark(#c02c48,#ff8095);--green:light-dark(#2b8a3e,#6fdc83);--grey:light-dark(#8a93a5,#7d8699);
+--band:#2c50d0;--sel:light-dark(#2c50d0,#9fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:150px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+header.kopf{background:var(--band);color:#fff}
+.kopf h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:750;text-wrap:balance}
+.kopf p{margin:0;max-width:68ch;font-size:18px}
+.kopf .meta{margin-top:16px;font-size:14px;opacity:.85}
+.kern{font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:650;max-width:62ch;margin:0}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.inhalt a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav.inhalt a:hover{border-color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+a{color:var(--blue)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.karten,ol.ablauf,dl.begriffe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.karte{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.karte p,.karte dd{margin:0 0 6px}.karte p:last-child{margin-bottom:0}
+.karte h3,.karte dt,.entscheidung h3{padding-right:52px}
+.karte dt{font-weight:700}
+[data-ref]{position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.karte[data-ref]:hover,.entscheidung:hover{border-color:var(--sel)}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ref{position:absolute;top:12px;right:12px;font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.zahl{display:block;font-size:30px;font-weight:750;line-height:1.1;margin:4px 0}
+.klein{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gut{color:var(--green)}.weg{color:var(--grey)}.pruefen{color:var(--orange)}.wichtig{color:var(--red)}
+.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}.c-red{background:var(--red)}.c-orange{background:var(--orange)}.c-grey{background:var(--grey)}.c-green{background:var(--green)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;font-weight:400}
+figure.bild{margin:0}
+.bild .scroll{overflow-x:auto;padding-bottom:4px}
+.bild svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+.bild figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:70ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .r{font:600 11px ui-monospace,Consolas,monospace;fill:var(--mute)}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+svg .flaeche{fill:var(--soft);stroke:var(--line)}
+svg .gruppe{fill:none;stroke:var(--mute);stroke-dasharray:5 5}
+svg .pfeil{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .f-blue{fill:var(--blue)}svg .f-teal{fill:var(--teal)}svg .f-red{fill:var(--red)}svg .f-orange{fill:var(--orange)}svg .f-grey{fill:var(--grey)}svg .f-green{fill:var(--green)}
+svg g[data-ref]:hover .box,svg g.sel .box{stroke:var(--sel);stroke-width:3}
+svg g.sel{box-shadow:none}
+.entscheidung{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.entscheidung p{margin:0 0 6px}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.8;margin-left:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr[data-ref]:hover td{background:var(--soft)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute);white-space:nowrap}
+footer{color:var(--mute);font-size:14px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:120px}
+@media(max-width:600px){body{padding-bottom:210px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.auswahl textarea{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/wissen-vom-laptop-loesen.html">
+<header class="kopf band"><div class="wrap">
+<h1>Wissen vom Laptop lösen</h1>
+<p>Was heute nur auf diesem Laptop liegt, wohin es gehört und in welcher Reihenfolge es umzieht.</p>
+<p class="meta">Stand: 06.12.2026 · Quelle: Bestandsaufnahme auf dem Laptop (Git, Ordner) und eine Web-Recherche</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Fällt der Laptop aus, ist ein großer Teil des Betriebswissens weg. Ein anderer Agent sieht es schon heute nicht. Ziel: Wissen und Werkzeuge liegen in Git, Geheimnisse im Passwortmanager, Entscheidungen auf dem Board.</p>
+<nav class="inhalt" aria-label="Abschnitte"><a href="#bild">Überblick</a><a href="#bestand">Bestand</a><a href="#git">Git: was kann weg?</a><a href="#behalten">Was bleibt</a><a href="#schritte">Schritte</a><a href="#entscheidungen">Entscheidungen</a><a href="#andere">Wie andere das machen</a></nav>
+</div></section>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Heute und Ziel</h2>
+<p class="lead">Jeder Kasten links lässt sich anklicken. Die Pfeile zeigen, wohin er umzieht.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 400" role="img" aria-label="Heute liegen sechs Gruppen nur auf dem Laptop. Im Ziel liegen sie in GitHub-Repos, auf dem Studio-Board und im Passwortmanager, Einweg-Dateien werden gelöscht. Jeder Rechner und jeder Agent liest von dort.">
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="t" x="20" y="28">Heute: nur auf diesem Laptop</text>
+<text class="t" x="590" y="28">Ziel: feste Orte, überall erreichbar</text>
+<rect class="flaeche" x="20" y="44" width="400" height="290" rx="14"/>
+<rect class="flaeche" x="0" y="334" width="440" height="14" rx="7"/>
+<g data-ref="B1" data-title="Notizen der Agenten-Sitzungen"><rect class="box" x="36" y="60" width="176" height="80" rx="10"/><circle class="f-blue" cx="52" cy="84" r="5"/><circle class="f-teal" cx="66" cy="84" r="5"/><text class="t" x="78" y="89">Notizen</text><text class="s" x="48" y="120">212 Dateien</text><text class="r" x="200" y="120" text-anchor="end">B1</text></g>
+<g data-ref="B2" data-title="Werkzeuge"><rect class="box" x="228" y="60" width="176" height="80" rx="10"/><circle class="f-blue" cx="244" cy="84" r="5"/><text class="t" x="256" y="89">Werkzeuge</text><text class="s" x="240" y="120">963 Dateien</text><text class="r" x="392" y="120" text-anchor="end">B2</text></g>
+<g data-ref="B3" data-title="Nicht gepushte Commits"><rect class="box" x="36" y="150" width="176" height="80" rx="10"/><circle class="f-blue" cx="52" cy="174" r="5"/><text class="t" x="64" y="179">Commits</text><text class="s" x="48" y="210">86 nicht gepusht</text><text class="r" x="200" y="210" text-anchor="end">B3</text></g>
+<g data-ref="B6" data-title="Agenten-Einstellungen"><rect class="box" x="228" y="150" width="176" height="80" rx="10"/><circle class="f-blue" cx="244" cy="174" r="5"/><text class="t" x="256" y="179">Einstellungen</text><text class="s" x="240" y="210">2 Dateien</text><text class="r" x="392" y="210" text-anchor="end">B6</text></g>
+<g data-ref="B5" data-title="Geheimnisse und Zugänge"><rect class="box" x="36" y="240" width="176" height="80" rx="10"/><circle class="f-red" cx="52" cy="264" r="5"/><text class="t" x="64" y="269">Geheimnisse</text><text class="s" x="48" y="300">5 Dateien + SSH</text><text class="r" x="200" y="300" text-anchor="end">B5</text></g>
+<g data-ref="B4" data-title="Einweg-Dateien"><rect class="box" x="228" y="240" width="176" height="80" rx="10"/><circle class="f-grey" cx="244" cy="264" r="5"/><text class="t" x="256" y="269">Einweg-Dateien</text><text class="s" x="240" y="300">am 06.12. gelöscht</text><text class="r" x="392" y="300" text-anchor="end">B4</text></g>
+<line class="pfeil" x1="424" y1="116" x2="596" y2="116" marker-end="url(#spitze)"/><text class="s" x="510" y="106" text-anchor="middle">pushen</text>
+<line class="pfeil" x1="424" y1="215" x2="596" y2="215" marker-end="url(#spitze)"/><text class="s" x="510" y="205" text-anchor="middle">als Karten</text>
+<line class="pfeil" x1="424" y1="285" x2="596" y2="285" marker-end="url(#spitze)"/><text class="s" x="510" y="275" text-anchor="middle">auslagern</text>
+<line class="pfeil" x1="424" y1="320" x2="488" y2="353" marker-end="url(#spitze)"/>
+<rect class="gruppe" x="452" y="356" width="110" height="36" rx="10"/><circle class="f-grey" cx="470" cy="374" r="5"/><text class="s" x="482" y="379">erledigt</text>
+<rect class="gruppe" x="586" y="44" width="364" height="282" rx="16"/>
+<rect class="box" x="600" y="58" width="336" height="116" rx="10"/><circle class="f-blue" cx="616" cy="82" r="5"/><text class="t" x="628" y="87">GitHub-Repos</text><text class="s" x="614" y="118">Devspace: Betriebswissen, Werkzeuge</text><text class="s" x="614" y="140">Runbook: eigene Skills</text><text class="s" x="614" y="162">dazu Vorlagen für Einstellungen</text>
+<rect class="box" x="600" y="186" width="336" height="58" rx="10"/><circle class="f-teal" cx="616" cy="208" r="5"/><text class="t" x="628" y="213">Studio-Board</text><text class="s" x="614" y="234">Entscheidungen, offene Punkte</text>
+<rect class="box" x="600" y="256" width="336" height="58" rx="10"/><circle class="f-red" cx="616" cy="278" r="5"/><text class="t" x="628" y="283">Passwortmanager</text><text class="s" x="614" y="304">Geheimnisse und Schlüssel</text>
+<line class="pfeil" x1="768" y1="350" x2="768" y2="330" marker-end="url(#spitze)"/><text class="s" x="778" y="344">lesen</text>
+<rect class="box" x="600" y="352" width="336" height="40" rx="10"/><text class="t" x="614" y="377">Claude Code, Codex, jeder Rechner</text>
+</svg></div>
+<figcaption>Links: sechs Gruppen, die heute nur auf dem Laptop liegen. Rechts: drei Orte, die jeder Rechner und jeder Agent erreicht. Die Punktfarbe zeigt das Ziel: blau GitHub, türkis Board, rot Passwortmanager, grau löschen. Die Notizen (B1) teilen sich auf: Regeln und Anleitungen ins Repo, Entscheidungen auf das Board.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="bestand"><div class="wrap">
+<h2>Was nur auf diesem Laptop liegt</h2>
+<p class="lead">Sechs Gruppen, dazu drei Dinge, die schon unabhängig sind. Die Zahlen stammen aus der Bestandsaufnahme vom 06.12.</p>
+<div class="karten">
+<article class="karte" data-ref="B1"><h3><span class="punkt c-blue"></span><span class="punkt c-teal"></span>Notizen der Agenten-Sitzungen</h3><span class="zahl">212</span><p>Claude Code hat sie in früheren Sitzungen geschrieben: Regeln, Anleitungen, Entscheidungen, Tagesnotizen.</p><p>Nur Claude Code auf diesem Laptop liest sie. Codex sieht sie nicht.</p><p class="klein">Ort: <code>~/.claude/projects/…/memory</code></p></article>
+<article class="karte" data-ref="B2"><h3><span class="punkt c-blue"></span>Werkzeuge</h3><span class="zahl">963</span><p>Skripte, mit denen das Studio gesteuert wird, zum Beispiel <code>st.js</code>. Dazu viele Ausgaben und Einweg-Skripte.</p><p>Nichts davon ist in Git.</p><p class="klein">Ort: <code>~/.claude/orch-tools</code></p></article>
+<article class="karte" data-ref="B3" data-title="Nicht gepushte Commits"><h3><span class="punkt c-blue"></span>Nicht <span class="wort" tabindex="0" data-tip="Gepusht heißt: zu GitHub geschickt. Erst dann ist ein Commit gesichert und auf anderen Rechnern abrufbar.">gepushte</span> Commits</h3><span class="zahl">86</span><p>84 davon ergänzen die Protokolle der Deploys: Dauern und Host-Zeiten. 2 ändern Werkzeuge: den Browser-Test und das Stable-Update.</p><p class="klein">Ort: Devspace-Repo, Branch <code>main</code></p></article>
+<article class="karte" data-ref="B4"><h3><span class="punkt c-grey"></span>Einweg-Dateien</h3><span class="zahl">696</span><p>Skripte und Logs, die Agenten für eine einzige Aufgabe angelegt haben. Fast alle sind wertlos.</p><p><span class="pill gut">erledigt</span> Am 06.12. gelöscht, bis auf K1–K5.</p><p class="klein">Ort: Hauptordner des Devspace, nicht in Git</p></article>
+<article class="karte" data-ref="B5"><h3><span class="punkt c-red"></span>Geheimnisse und Zugänge</h3><span class="zahl">5 + SSH</span><p>Zugangsdaten für Studio, Cloudflare und GitHub. Dazu SSH-Schlüssel für 7 Hosts, ZeroTier und die Logins von Claude und Codex.</p><p>Gehören nie ins Git.</p><p class="klein">Ort: <code>~/.secrets</code>, <code>~/.ssh</code></p></article>
+<article class="karte" data-ref="B6"><h3><span class="punkt c-blue"></span>Agenten-Einstellungen</h3><span class="zahl">2</span><p>Rechte, Hooks und Modelle für Claude Code und Codex. Ohne Tokens darin sind sie unbedenklich.</p><p class="klein">Ort: <code>~/.claude/settings.json</code>, <code>~/.codex/config.toml</code></p></article>
+<article class="karte" data-ref="B7"><h3><span class="punkt c-green"></span>Schon unabhängig</h3><span class="zahl">3</span><p>Das Studio auf runner-01, das Board mit allen Karten und die AGENTS.md im Devspace-Repo.</p><p>Diese drei erreicht jeder Rechner schon heute.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="git"><div class="wrap">
+<h2>Git: Was kann weg?</h2>
+<p class="lead">Deine Frage war, warum wir die Commits nicht einfach verwerfen. Antwort: Fast alles kann weg. Nur G1 enthält sicher Inhalt, der sonst nirgends liegt. G2 und G8 sollten wir kurz ansehen.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Was</th><th>Liegt es auch auf GitHub?</th><th>Empfehlung</th></tr></thead><tbody>
+<tr data-ref="G1" data-title="Devspace: 86 Commits auf main"><td class="id">G1</td><td>Devspace, <code>main</code>: 86 Commits. 84 ergänzen <code>deploy-durations.md</code> (75 Zeilen Messwerte), 2 ändern <code>browser-qa</code> und <code>update-stable.sh</code>.</td><td>Nein</td><td><span class="pill gut">pushen</span> Ein Befehl. Verwerfen löscht die Messreihe und beide Änderungen.</td></tr>
+<tr data-ref="G2" data-title="Devspace: 5 geänderte Dateien"><td class="id">G2</td><td>Devspace: 5 geänderte Dateien, darunter <code>start.sh</code>, <code>start-stable.sh</code> und <code>watchdog-stable.sh</code>. Zusammen etwa 30 Zeilen.</td><td>Nein</td><td><span class="pill pruefen">ansehen</span> Danach committen oder verwerfen.</td></tr>
+<tr data-ref="G3" data-title="Devspace: 4 Verweise auf Unterprojekte"><td class="id">G3</td><td>Devspace: 4 geänderte Verweise auf die Unterprojekte.</td><td>Nur Zeiger, kein Inhalt</td><td><span class="pill weg">verwerfen</span></td></tr>
+<tr data-ref="G4" data-title="Devspace: 696 Einweg-Dateien"><td class="id">G4</td><td>Devspace: 696 Einweg-Einträge, zusammen 1,3 GB.</td><td>Nicht nötig</td><td><span class="pill gut">erledigt</span> Am 06.12. gelöscht. Behalten: K1–K5.</td></tr>
+<tr data-ref="G5" data-title="Dev-Checkout: alter Commit und alte Branches"><td class="id">G5</td><td>Dev-Checkout: 1 Commit auf <code>develop</code> vom 01.11., dazu alte rescue- und backup-Branches von Juli bis September. Der Checkout ist 3.637 Commits hinter GitHub.</td><td>Nicht geprüft, aber veraltet</td><td><span class="pill weg">verwerfen</span></td></tr>
+<tr data-ref="G6" data-title="tmp/ghapp: 57 Commits"><td class="id">G6</td><td><code>tmp/ghapp</code>: 57 Commits vom Oktober.</td><td>Teilweise: <code>op/github-app</code> steckt in <code>develop</code>. Nur lokal waren 47 Merges alter Kandidaten und 9 Diagnose-Commits vom 19.10.</td><td><span class="pill gut">erledigt</span> Ordner am 06.12. gelöscht.</td></tr>
+<tr data-ref="G7" data-title="Runbook-Kopie: 1 Autosave"><td class="id">G7</td><td>Runbook-Kopie auf dem Laptop: 1 Autosave vom 19.10. Die Kopie war 100 Commits hinter GitHub.</td><td>Ja, die Tagesnotiz liegt dort in neuerer Fassung</td><td><span class="pill gut">erledigt</span> Am 06.12. auf den GitHub-Stand gesetzt.</td></tr>
+<tr data-ref="G8" data-title="Marketing, Website, coding-agent-chat: alte Nebenbranches"><td class="id">G8</td><td>Marketing, Website, coding-agent-chat: Commits auf alten Nebenbranches. <code>main</code> ist dort auf GitHub-Stand.</td><td>Nicht einzeln geprüft</td><td><span class="pill pruefen">kurz prüfen</span></td></tr>
+<tr data-ref="G9" data-title="C:\Projects\tmp: 158 alte Einträge"><td class="id">G9</td><td><code>C:Projects	mp</code>: 158 Einträge, alle älter als 10 Tage. Klone, Arbeitskopien, Release-Stände, Sicherungen und Logs.</td><td>Nicht einzeln geprüft. Deine Regel: was älter als 10 Tage ist, kommt weg.</td><td><span class="pill gut">erledigt</span> Am 06.12. gelöscht, rund 30 GB. Verwaiste Verweise auf Arbeitskopien in 6 Repos entfernt.</td></tr>
+</tbody></table>
+<p class="klein" style="margin-top:14px">Deine Frage endete nach „Warum brauchen wir noch …“. Klick die Zeile an, um die es geht, und schreib die Frage in die Notiz unten.</p>
+</div></section>
+
+<section class="band alt" id="behalten"><div class="wrap">
+<h2>Was von den Einweg-Dateien bleibt</h2>
+<p class="lead">Am 06.12. gelöscht: 691 Einträge im Devspace, zusammen 1,3 GB. Diese fünf bleiben, bis ihr Ziel erreicht ist.</p>
+<div class="karten">
+<article class="karte" data-ref="K1"><h3><span class="punkt c-orange"></span>Prototypen für die Ansicht der Modellaufrufe</h3><p>Zwei Klick-Prototypen aus AGT-4393 (Codex) und AGT-4394 (Fable 5.2). Laut meinen Notizen wartet deine Wahl zwischen A und B, bevor AGT-4442 startet.</p><p class="klein">Ort: <code>experiments-1128/usage-prototype-a</code> und <code>-b</code></p><p class="klein">Ziel: A oder B wählen, danach löschen.</p></article>
+<article class="karte" data-ref="K2"><h3><span class="punkt c-blue"></span>Sicherheits-Übergabe vom 01.11.</h3><p>Blocker vor dem öffentlichen Betrieb, eine offene Entscheidung von dir und eine vorgeschlagene Reihenfolge.</p><p class="klein">Ort: <code>handoff-security-public-deployment-2026-11-01.md</code></p><p class="klein">Ziel: ins Devspace-Repo zum Betriebswissen (E1), offene Punkte als Karten.</p></article>
+<article class="karte" data-ref="K3"><h3><span class="punkt c-orange"></span>Design-Prototypen vom 24. bis 27.11.</h3><p>Operator-Ansichten und Briefings A–C, Design-Varianten d1–d4 und der Blindvergleich A–D mit Sieger A.</p><p class="klein">Ort: <code>experiments-1127/</code>, <code>styled-version/</code>, <code>design-ab-blind/</code></p><p class="klein">Ziel: behalten, solange die Look-and-Feel-Entscheidungen offen sind, danach löschen.</p></article>
+<article class="karte" data-ref="K4"><h3><span class="punkt c-blue"></span>Diese Seite</h3><p>Die Erklärseite selbst.</p><p class="klein">Ort: <code>docs/erklaert/wissen-vom-laptop-loesen.html</code></p><p class="klein">Ziel: mit Schritt S1 committen.</p></article>
+<article class="karte" data-ref="K5"><h3><span class="punkt c-grey"></span>Sperrdatei für das lokale Studio</h3><p>Mit dieser Datei verweigert <code>api.sh</code> in Dev und Stable den lokalen Start. Das Studio läuft seit 01.11. auf runner-01.</p><p class="klein">Ort: <code>.studio-moved-to-server</code></p><p class="klein">Ziel: bleibt lokal, gehört in <code>.gitignore</code>.</p></article>
+</div>
+<p class="klein" style="margin-top:16px">Auch gelöscht: der Ordner <code>Python/</code>. Python 3.14.6 ist global unter <code>%LOCALAPPDATA%Python</code> installiert. Der Ordner war eine versehentliche zweite Kopie vom 04.10., kein Skript verwies darauf.</p>
+</div></section>
+
+<section class="band" id="schritte"><div class="wrap">
+<h2>Die Schritte</h2>
+<p class="lead">In dieser Reihenfolge. Jeder Schritt hat ein Ergebnis, das sich prüfen lässt.</p>
+<ol class="ablauf">
+<li class="karte" data-ref="S1"><h3>Git aufräumen</h3><p>G1 pushen, G2 ansehen, den Rest verwerfen.</p><p class="klein">Ergebnis: Kein Inhalt liegt mehr nur in lokalen Commits.</p><span class="pill gut">Aufwand klein</span></li>
+<li class="karte" data-ref="S2"><h3>Orte festlegen</h3><p>Betriebswissen und Werkzeuge: siehe E1. Eigene Skills: Runbook, entschieden am 06.12. Der erste Skill, erklaerseite, liegt dort.</p><p class="klein">Ergebnis: Jede Sorte Wissen hat genau einen Ort.</p><span class="pill gut">Aufwand klein</span></li>
+<li class="karte" data-ref="S3"><h3>Werkzeuge ins Git</h3><p>Die regelmäßig genutzten Skripte auswählen, zum Beispiel <code>st.js</code> und <code>card-info.js</code>. Feste Pfade durch Einstellungen ersetzen. Ausgaben und Einweg-Skripte bleiben draußen.</p><p class="klein">Ergebnis: Die Skripte laufen auf jedem Rechner mit Node.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S4"><h3>Notizen umschreiben</h3><p>Die 212 Notizen in vier Gruppen sortieren: Regeln, Anleitungen, Entscheidungen, Geschichte. Regeln und Anleitungen werden normales Markdown im Repo. Entscheidungen gehören auf das Board.</p><p>Das kann Codex hier auf dem Laptop erledigen. Ich prüfe das Ergebnis.</p><p class="klein">Ergebnis: Codex liest dasselbe Wissen wie Claude.</p><span class="pill wichtig">Aufwand groß</span></li>
+<li class="karte" data-ref="S5"><h3>Geheimnisse auslagern</h3><p>Schlüssel in den Passwortmanager. Im Repo steht nur eine Liste: Name, Zweck, wo gebraucht. SSH-Schlüssel nicht kopieren, sondern je Rechner neu erzeugen und eintragen.</p><p class="klein">Ergebnis: Kein Geheimnis liegt im Klartext im Arbeitsordner.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S6"><h3>Einstellungen als Vorlage</h3><p>Einstellungen von Claude und Codex ohne Tokens ins Repo. Eine CLAUDE.md, die nur <code>@AGENTS.md</code> einbindet.</p><p class="klein">Ergebnis: Beide Agenten lesen dieselben Anweisungen.</p><span class="pill gut">Aufwand klein</span></li>
+<li class="karte" data-ref="S7"><h3>Auf zweitem Rechner prüfen</h3><p>Codex auf einem anderen Rechner bekommt nur das Repo und den Passwortmanager. Er soll ein Lagebild des Studios holen.</p><p class="klein">Ergebnis: Beleg, dass der Laptop nicht mehr nötig ist.</p><span class="pill pruefen">Aufwand mittel</span></li>
+<li class="karte" data-ref="S8"><h3>Regel gegen Rückfall</h3><p>In AGENTS.md: Neues Wissen kommt ins Repo, nicht in den Speicher eines Agenten. Meine Claude-Notizen verweisen danach nur noch auf das Repo.</p><p class="klein">Ergebnis: Es entsteht kein neues Laptop-Wissen.</p><span class="pill gut">Aufwand klein</span></li>
+</ol>
+</div></section>
+
+<section class="band alt" id="entscheidungen"><div class="wrap">
+<h2>Offene Entscheidungen</h2>
+<p class="lead">Wähle je Frage eine Option. Die Wahl landet in der Auswahl unten.</p>
+<div class="entscheidung" data-ref="E1" data-title="Wohin kommen Betriebswissen und Werkzeuge?"><h3>Wohin kommen Betriebswissen und Werkzeuge?</h3><p>Gemeint sind die Notizen (B1) und die Skripte (B2). Eigene Skills gehen ins Runbook, das ist entschieden.</p><p class="klein">Empfehlung Devspace: Dort liegen schon AGENTS.md und die Start-Skripte. Im Runbook mischt sich das Betriebswissen mit privaten Themen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Devspace-Repo">Devspace-Repo<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Runbook">Runbook</button><button type="button" class="option" aria-pressed="false" data-wahl="eigenes privates Repo">eigenes privates Repo</button></div></div>
+<div class="entscheidung" data-ref="E2" data-title="Wo liegen die Geheimnisse?"><h3>Wo liegen die Geheimnisse?</h3><p>Bei 1Password stehen in der <code>.env</code> nur Verweise. Den Klartext setzt <code>op run</code> erst beim Start eines Skripts ein. SOPS mit age legt nur verschlüsselten Text ins Repo.</p><p class="klein">Keine Empfehlung: Es kommt darauf an, welchen Passwortmanager du schon nutzt.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="1Password (op run)">1Password</button><button type="button" class="option" aria-pressed="false" data-wahl="Bitwarden (bw)">Bitwarden</button><button type="button" class="option" aria-pressed="false" data-wahl="SOPS + age im Repo">SOPS + age im Repo</button><button type="button" class="option" aria-pressed="false" data-wahl="zentrale Ablage im Studio abwarten">Studio-Ablage abwarten</button></div></div>
+<div class="entscheidung" data-ref="E3" data-title="Git aufräumen wie in der Tabelle?"><h3>Git aufräumen wie in der Tabelle?</h3><p>G1 pushen, G2 und G8 ansehen, den Rest verwerfen oder löschen. Pushen schickt Daten zu GitHub, deshalb frage ich vorher.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="ja, wie empfohlen">ja, wie empfohlen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="erst G2 und G8 zeigen">erst G2 und G8 zeigen</button><button type="button" class="option" aria-pressed="false" data-wahl="nichts verwerfen, alles behalten">alles behalten</button></div></div>
+<div class="entscheidung" data-ref="E4" data-title="Original-Notizen zusätzlich archivieren?"><h3>Original-Notizen zusätzlich archivieren?</h3><p>Die 212 Notizen einmal unverändert ins Repo legen. Dann bleibt nachvollziehbar, woher eine Regel stammt. Nachteil: Es gibt zwei Fassungen desselben Wissens.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="ja, als Archivordner">ja, als Archiv</button><button type="button" class="option" aria-pressed="false" data-wahl="nein, nur die überarbeitete Fassung">nein, nur überarbeitet</button></div></div>
+</div></section>
+
+<section class="band" id="andere"><div class="wrap">
+<h2>Wie andere das machen</h2>
+<p class="lead">Ergebnis einer Web-Recherche vom 06.12. Ein Teil stammt aus Blogs und Foren. Wo eine Aussage nicht geprüft ist, steht das dabei.</p>
+<div class="karten">
+<article class="karte" data-ref="R1"><h3>Eine Anweisungsdatei für alle Agenten</h3><p>AGENTS.md ist der gemeinsame Standard. Codex, Copilot, Cursor und Gemini CLI lesen sie. Claude Code liest CLAUDE.md; eine Zeile <code>@AGENTS.md</code> darin bindet dieselbe Datei ein. Symlinks gelten unter Windows als unzuverlässig.</p><p class="klein"><a href="https://code.claude.com/docs/en/memory">Claude-Code-Doku</a> · <a href="https://tessl.io/blog/the-rise-of-agents-md-an-open-standard-and-single-source-of-truth-for-ai-coding-agents/">tessl.io</a></p></article>
+<article class="karte" data-ref="R2"><h3>Wissen im Repo statt im Agenten</h3><p>Cline legt eine „Memory Bank“ als Markdown ins Repo: Ziel, aktueller Stand, Fortschritt. Claude Code synchronisiert seine Notizen nicht, ein Export-Werkzeug fand die Recherche nicht. Eine Einstellung <code>autoMemoryDirectory</code> soll den Ordner umlenken können (nicht geprüft).</p><p class="klein"><a href="https://docs.cline.bot/best-practices/memory-bank">Cline-Doku</a> · <a href="https://code.claude.com/docs/en/memory">Claude-Code-Doku</a></p></article>
+<article class="karte" data-ref="R3"><h3>Skills einmal schreiben, überall nutzen</h3><p>SKILL.md ist ein offener Standard. Claude Code und Codex lesen ihn. Codex sucht in <code>~/.agents/skills</code>, Claude Code in <code>~/.claude/skills</code> oder über Plugins. Kleine Werkzeuge verlinken einen Skill-Ordner an beide Orte.</p><p class="klein"><a href="https://agentskills.io/">agentskills.io</a> · <a href="https://developers.openai.com/codex/skills">Codex-Doku</a> · <a href="https://code.claude.com/docs/en/plugin-marketplaces">Marketplaces</a></p></article>
+<article class="karte" data-ref="R4"><h3>Einstellungen als Dotfiles</h3><p>Viele versionieren Einstellungen, Anweisungen und Skills in einem Dotfiles-Repo, oft mit chezmoi. Draußen bleiben Sitzungen, Verlauf, Logins und Caches. Rechnerspezifisches steht in einer lokalen Datei, die nicht eingecheckt wird.</p><p class="klein"><a href="https://gist.github.com/rymiwe/2e5b940ae1ba981551450d318a2ee6c5">Beispiel-Gist</a> · <a href="https://code.claude.com/docs/en/settings">Claude-Code-Doku</a></p></article>
+<article class="karte" data-ref="R5"><h3>Geheimnisse</h3><p>Verbreitet sind Passwortmanager mit Kommandozeile, etwa 1Password mit <code>op run</code>. Alternative: SOPS mit age. Leseverbote für Agenten gelten als unzuverlässig (Community-Quelle). Deshalb gehört Klartext gar nicht erst in den Arbeitsordner.</p><p class="klein"><a href="https://developer.1password.com/docs/cli/secrets-environment-variables">1Password-Doku</a> · <a href="https://dev.to/sophea_sao_7a7db54bab7d68/claude-code-has-been-reading-your-database-password-this-whole-time-9o8">dev.to</a></p></article>
+<article class="karte" data-ref="R6"><h3>Neuer Rechner per Skript</h3><p>Ein Setup-Skript klont die Repos, legt Verknüpfungen an und prüft die Logins. Dasselbe Skript dient für Devcontainer und für Claude Code im Web.</p><p class="klein"><a href="https://code.claude.com/docs/en/devcontainer">Devcontainer</a> · <a href="https://code.claude.com/docs/en/cloud-environments">Cloud-Umgebungen</a></p></article>
+</div>
+<h3 style="margin-top:28px">Was davon zu uns passt</h3>
+<ul>
+<li>R1 und R4 → Schritt S6: CLAUDE.md bindet nur <code>@AGENTS.md</code> ein, Einstellungen als Vorlage ohne Tokens.</li>
+<li>R2 → Schritt S4: Die Notizen werden Markdown im Repo.</li>
+<li>R3 → schon umgesetzt: Skill erklaerseite im Runbook, für Claude Code über den Marketplace, für Codex über eine Verknüpfung.</li>
+<li>R5 → Entscheidung E2.</li>
+<li>R6 → Schritt S7: Mit dem Setup-Skript wird der zweite Rechner geprüft.</li>
+</ul>
+</div></section>
+
+<footer class="band alt"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite (Runbook, <code>plugins/eigene-skills</code>). Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“. Die IDs bleiben bei Überarbeitungen gleich.</p></div></footer>
+
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="klein">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

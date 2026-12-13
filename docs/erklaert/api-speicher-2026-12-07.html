@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speicher der Studio-API</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1a33,#e8ecf8);--mute:light-dark(#4a5672,#a9b3cc);--blue:#2c50d0;--blue2:light-dark(#e8edfb,#16214a);--line:light-dark(#d5dbea,#2a3766);--track:light-dark(#eef1f8,#1a2552);--red:light-dark(#c4162a,#ff6b7d);--link:light-dark(#2c50d0,#9fb4ff);--sel:light-dark(#2c50d0,#9fb4ff);
+--kV:light-dark(#257de0,#338ced);--kE:light-dark(#f47230,#e76624);--kL:light-dark(#00b894,#00a888);--kS:light-dark(#f2a600,#d28e05);--kB:light-dark(#ee7fac,#e24d8b);--goal:light-dark(#008a17,#0aac23);--card:light-dark(#8a93a5,#7d8699)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:140px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blue);color:#fff}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700;max-width:32ch}
+header p{font-size:18px;max-width:74ch;margin:0 0 8px}
+header .mute{color:#dfe6ff;font-size:14px}
+header code{background:rgba(255,255,255,.18);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:22px}
+.fig1{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
+.fig1 b{display:block;font-size:clamp(24px,2.8vw,30px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig1 span{font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:20px}
+.toc a{color:#fff}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;max-width:52ch}
+h3{font-size:18px;margin:22px 0 8px}
+p,li{max-width:78ch}
+.mute{color:var(--mute);font-size:14px}
+a{color:var(--link)}
+.alt{background:var(--blue2)}
+code{font:14px/1.4 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere;background:var(--blue2);padding:1px 4px;border-radius:3px}
+.alt code{background:var(--bg)}
+pre{background:var(--track);border-radius:6px;padding:12px 14px;overflow-x:auto;font:14px/1.5 Consolas,monospace;margin:0}
+.alt pre{background:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 12px}
+.stk{display:flex;gap:2px;height:38px}
+.stk span{display:flex;align-items:center;padding-left:8px;height:100%;min-width:0;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.stk span:first-child{border-radius:4px 0 0 4px}.stk span:last-child{border-radius:0 4px 4px 0}
+.track{position:relative;height:16px;background:var(--track);border-radius:4px;min-width:90px}
+.alt .track{background:var(--bg)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.y{color:var(--goal)}.pill.p{color:light-dark(#8a5d00,#f2a600)}.pill.n{color:var(--red)}.pill.c{color:var(--link)}
+[data-ref]{cursor:pointer}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.blk{position:relative;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.blk h3{margin:0 0 6px;font-size:17px;padding-right:46px}
+.blk p{margin:0 0 6px}.blk p:last-child{margin-bottom:0}
+.blk:hover{border-color:var(--sel)}
+.blk .zahl{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.blk .punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ref{position:absolute;top:10px;right:10px;font:600 12px/1 Consolas,monospace;padding:4px 7px;border-radius:999px;background:var(--track);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+tr[data-ref]:hover td{background:var(--track)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+td.id{font:600 12px Consolas,monospace;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+figure{margin:0}
+.dia{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:84ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}
+svg .ar{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .kn rect{stroke-width:2}
+svg .kn:hover rect,svg .kn.sel rect{stroke-width:3.5}
+svg .kn.sel{box-shadow:none}
+.fV rect{fill:color-mix(in srgb,var(--kV) 16%,var(--bg));stroke:var(--kV)}
+.fE rect{fill:color-mix(in srgb,var(--kE) 16%,var(--bg));stroke:var(--kE)}
+.fL rect{fill:color-mix(in srgb,var(--kL) 16%,var(--bg));stroke:var(--kL)}
+.fS rect{fill:color-mix(in srgb,var(--kS) 18%,var(--bg));stroke:var(--kS)}
+.fK rect{fill:color-mix(in srgb,var(--card) 16%,var(--bg));stroke:var(--card)}
+.fR rect{fill:color-mix(in srgb,var(--red) 12%,var(--bg));stroke:var(--red)}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.85;margin-left:6px;font-size:13px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--track);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:110px}
+.wort{border-bottom:1px dotted var(--mute);cursor:help}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 8px;border-radius:4px;display:none;z-index:30;max-width:320px}
+@media(max-width:600px){body{padding-bottom:200px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.auswahl .hinweis{display:none}.auswahl textarea{flex:1 1 140px}.stk span{font-size:12px;padding-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/api-speicher-2026-12-07.html">
+<header class="band"><div class="wrap">
+<h1>Die API belegt 11 GiB, braucht aber nur 2,2 GB: sie liest dieselben Dateien immer wieder ganz und wirft sie gleich weg</h1>
+<p>Zwei Stellen erzeugen zwei Drittel des Mülls. Die eine liest bei jeder Arbeitsvergabe die <code>task.json</code> aller 3.778 Karten. Die andere hat einen Cache für 4 von 734 Archivdateien und lädt die übrigen immer wieder neu. Beide lassen sich beheben, ohne das Speichermodell umzubauen.</p>
+<p>Zu deiner Vermutung: Ja, die API hält auch viel fest, rund 1,2 GB davon sind große Texte und Byte-Blöcke in Caches. Das ist aber nicht der Haupttreiber. An den zwei heißen Stellen fehlt eher ein passender Cache.</p>
+<p class="mute">Stand 07.12.2026, gemessen 11:09 bis 11:29 UTC auf runner-01 am laufenden Studio (Image <code>v0.9.5-a01bcc72c</code>, API-Start 08:21:40Z). Werkzeuge: <code>dotnet-counters</code>, ein Heap-Dump (<code>dotnet-gcdump</code>) und 15 Sekunden Aufzeichnung der Speicheranforderungen mit Aufrufstapel (<code>dotnet-trace</code>). Code: Stand <code>a01bcc72c1</code>.</p>
+<div class="figs">
+<div class="fig1"><b>1,1–1,75 GiB/s</b><span>Speicher, den die API anfordert; fast alles ist Sekunden später Müll (B2)</span></div>
+<div class="fig1"><b>2,2 GB</b><span>lebende Daten nach einer vollen Bereinigung (B3)</span></div>
+<div class="fig1"><b>38 %</b><span>des Mülls aus einer Prüfung, die alle <code>task.json</code> liest (U1)</span></div>
+<div class="fig1"><b>4 von 734</b><span>Archivdateien passen in den Cache; 27 % des Mülls (U2)</span></div>
+<div class="fig1"><b>9,8 von 15 GiB</b><span>Heap-Grenze; heute kein akuter Engpass (B1)</span></div>
+</div>
+<nav class="toc"><a href="#bild">Mechanismus</a><a href="#bestand">Messwerte</a><a href="#ursachen">Woher der Müll kommt</a><a href="#caches">Was die API festhält</a><a href="#agt4744">AGT-4744</a><a href="#schritte">Schritte</a><a href="#entscheidungen">Entscheidungen</a><a href="#begriffe">Begriffe</a><a href="#methode">Methode</a></nav>
+</div></header>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Der Mechanismus: lesen, umwandeln, wegwerfen, aufräumen</h2>
+<p>Jede Anfrage links löst das Lesen ganzer Dateien aus. Die API wandelt den Inhalt in Text und dann in Objekte um, prüft ein einzelnes Feld und wirft alles weg. Der <span class="wort" tabindex="0" data-tip="Der Teil von .NET, der nicht mehr benutzte Objekte findet und ihren Speicher freigibt.">Garbage Collector</span> räumt erst auf, wenn genug Müll da ist. Bis dahin belegt der Müll Speicher.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 400" role="img" aria-label="Vier Auslöser lesen ganze Dateien. Der Inhalt wird zu Text und Objekten und gleich wieder Müll, 1,2 bis 1,75 GiB pro Sekunde. Der Garbage Collector räumt etwa alle 5 Sekunden voll auf; bis dahin belegen Müll und Lücken den Speicher.">
+<defs><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="s" x="20" y="24">AUSLÖSER</text><text class="s" x="300" y="24">LIEST GANZ</text><text class="s" x="600" y="24">FOLGE</text>
+<g class="kn fV" data-ref="U1" data-title="Prüfung: ist die Karte noch in ihrer Spalte?"><rect x="20" y="40" width="230" height="62" rx="8"/><text class="t" x="34" y="66">Runner fragt nach Arbeit</text><text class="s" x="34" y="88">jeder Claim, alle paar Sekunden</text></g>
+<g class="kn fV" data-ref="S2" data-title="coding-capacity: Überlappung einmal je Projekt"><rect x="20" y="118" width="230" height="62" rx="8"/><text class="t" x="34" y="144">coding-capacity</text><text class="s" x="34" y="166">einmal je Karte in Ready</text></g>
+<g class="kn fE" data-ref="U2" data-title="Archiv-Cache: 4 von 734 Dateien"><rect x="20" y="196" width="230" height="62" rx="8"/><text class="t" x="34" y="222">Verlauf einer Karte</text><text class="s" x="34" y="244">rund 30 Aufrufer im Code</text></g>
+<g class="kn fS" data-ref="U7" data-title="Telemetrie: ganze Datei je Heartbeat"><rect x="20" y="274" width="230" height="62" rx="8"/><text class="t" x="34" y="300">Heartbeat eines Hosts</text><text class="s" x="34" y="322">und Logs, Schattenläufe</text></g>
+<g class="kn fV"><rect x="300" y="40" width="250" height="140" rx="8"/><text class="t" x="314" y="66">3.778 task.json, 45 MB</text><text class="s" x="314" y="90">je Prüfung bis zu dreimal</text><text class="s" x="314" y="112">Text, dann JSON, dann ein Feld:</text><text class="s" x="314" y="132">„state“ vergleichen</text><text class="s" x="314" y="160">38 % des Mülls</text></g>
+<g class="kn fE"><rect x="300" y="196" width="250" height="62" rx="8"/><text class="t" x="314" y="222">Archivdateien bis 32 MB</text><text class="s" x="314" y="244">Cache: 4 Plätze · 27 %</text></g>
+<g class="kn fS"><rect x="300" y="274" width="250" height="62" rx="8"/><text class="t" x="314" y="300">Telemetrie bis 8 MB, Logs</text><text class="s" x="314" y="322">lesen, anhängen, neu schreiben</text></g>
+<path class="ar" d="M250 71H296" marker-end="url(#sp)"/><path class="ar" d="M250 149H296" marker-end="url(#sp)"/><path class="ar" d="M250 227H296" marker-end="url(#sp)"/><path class="ar" d="M250 305H296" marker-end="url(#sp)"/>
+<g class="kn fR" data-ref="B2" data-title="Speicheranforderungen pro Sekunde"><rect x="600" y="40" width="160" height="296" rx="8"/><text class="t" x="614" y="70">Müll</text><text class="t" x="614" y="98">1,1–1,75</text><text class="t" x="614" y="120">GiB je</text><text class="t" x="614" y="142">Sekunde</text><text class="s" x="614" y="176">davon 24 %</text><text class="s" x="614" y="196">große Objekte</text><text class="s" x="614" y="216">ab 85 KB</text></g>
+<path class="ar" d="M550 110H596" marker-end="url(#sp)"/><path class="ar" d="M550 227H596" marker-end="url(#sp)"/><path class="ar" d="M550 305H596" marker-end="url(#sp)"/>
+<g class="kn fK" data-ref="B4" data-title="Garbage Collector: volle Bereinigung alle 5 s"><rect x="800" y="40" width="140" height="130" rx="8"/><text class="t" x="814" y="66">Aufräumen</text><text class="s" x="814" y="90">voll alle ~5 s</text><text class="s" x="814" y="112">10 % Pausen</text><text class="s" x="814" y="134">~4 Kerne CPU</text></g>
+<g class="kn fK" data-ref="B1" data-title="Belegter Speicher"><rect x="800" y="196" width="140" height="140" rx="8"/><text class="t" x="814" y="222">Belegt</text><text class="s" x="814" y="246">11,3 GiB</text><text class="s" x="814" y="268">gebraucht</text><text class="s" x="814" y="290">2,2 GB</text></g>
+<path class="ar" d="M760 105H796" marker-end="url(#sp)"/><path class="ar" d="M760 266H796" marker-end="url(#sp)"/>
+<text class="s" x="20" y="378">Blau: Prüfung je Karte · Orange: Archiv · Gelb: Telemetrie und Logs · Rot: Müll · Grau: Folgen. Kästen mit ID sind anklickbar.</text>
+</svg></div>
+<figcaption>Die Anteile stammen aus der Aufzeichnung um 11:24 UTC (15 s, 135.327 Stichproben, je eine pro rund 100 KB angefordertem Speicher). Die Farben tragen in Bild und Tabelle dieselbe Bedeutung.</figcaption>
+</figure>
+
+<h3>Wohin die 11,3 GiB gehen</h3>
+<div class="stk" role="img" aria-label="11,3 GiB: 2,1 lebende Daten, 5,4 tote Objekte, 1,6 Lücken, 1,2 Reserve, 1,0 Laufzeit">
+<span style="flex:2.1;background:var(--goal)">Lebend 2,1</span><span style="flex:5.4;background:var(--red)">Tote Objekte 5,4</span><span style="flex:1.6;background:var(--kS);color:#1a1a1a">Lücken 1,6</span><span style="flex:1.2;background:var(--card)">Reserve 1,2</span><span style="flex:1.0;background:var(--kV)">Laufzeit 1,0</span>
+</div>
+<div class="legend"><span><i class="sw" style="background:var(--goal)"></i>Lebende Daten nach voller Bereinigung</span><span><i class="sw" style="background:var(--red)"></i>Tote Objekte, die auf die nächste volle Bereinigung warten</span><span><i class="sw" style="background:var(--kS)"></i>Lücken zwischen großen Objekten</span><span><i class="sw" style="background:var(--card)"></i>Vom GC reserviert, leer</span><span><i class="sw" style="background:var(--kV)"></i>Laufzeit, Code, nativer Speicher</span></div>
+<p class="mute">Angaben in GiB. Gerechnet aus den Zählern um 11:09 (Heap 9,0 GiB, davon Lücken 1,6; reserviert 10,2; Working Set 11,3) und dem Heap-Dump um 11:10 (lebend 2,24 GB = 2,1 GiB). Zwei Messungen eine Minute auseinander, daher eine Näherung.</p>
+</div></section>
+
+<section class="band alt" id="bestand"><div class="wrap">
+<h2>Messwerte am laufenden Studio</h2>
+<div class="grid">
+<article class="blk" data-ref="B1" data-title="Belegter Speicher"><h3><span class="punkt" style="background:var(--card)"></span>Belegter Speicher</h3><div class="zahl">11,3 GiB</div><p>Working Set der API um 11:09. Der Heap hat 10,2 GiB reserviert, um 11:29 waren es 9,8. Die Grenze liegt bei 15 GiB, das sind 75 % der 20 GiB des Containers.</p><p class="mute">Die Container-Anzeige stieg von 10,6 GiB (08:29) auf 15,7 GiB (11:27). Sie enthält 4 bis 5 GiB Datei-Cache aus dem ständigen Lesen. Den gibt der Kernel frei, bevor es knapp wird.</p></article>
+<article class="blk" data-ref="B2" data-title="Speicheranforderungen pro Sekunde"><h3><span class="punkt" style="background:var(--red)"></span>Angeforderter Speicher</h3><div class="zahl">1,1–1,75 GiB/s</div><p>1,75 GiB/s um 11:09, 1,1 um 11:24, 1,16 um 11:29. 24 % davon sind große Objekte ab 85 KB.</p><p class="mute">Nach Art: Texte 51 %, StringBuilder 19 %, Zeichenpuffer 17 %, Byte-Blöcke 6 %. Das ist das Muster „Datei als Text lesen und parsen“.</p></article>
+<article class="blk" data-ref="B3" data-title="Lebende Daten"><h3><span class="punkt" style="background:var(--goal)"></span>Lebende Daten</h3><div class="zahl">2,2 GB</div><p>Nach der vollen Bereinigung im Heap-Dump um 11:10. Das ist, was die API wirklich festhält; Abschnitt <a href="#caches">Was die API festhält</a>.</p><p class="mute">Ein synthetischer Lauf von AGT-4744 mit 4.400 Karten kam auf 0,35 GB.</p></article>
+<article class="blk" data-ref="B4" data-title="Garbage Collector: volle Bereinigung alle 5 s"><h3><span class="punkt" style="background:var(--card)"></span>Aufräumen</h3><div class="zahl">alle ~5 s voll</div><p>Eine volle Bereinigung (Generation 2) etwa alle 5 Sekunden, 10 % der Zeit in Pausen. Die API nutzte in der Messung 4,3 Kerne; <code>docker stats</code> zeigte über den Vormittag 3 bis 8.</p><p class="mute">Der GC läuft im Server-Modus: er lässt den Speicher wachsen, bevor er aufräumt, und ist so auf Durchsatz ausgelegt.</p></article>
+<article class="blk" data-ref="B5" data-title="Bereich für große Objekte"><h3><span class="punkt" style="background:var(--kS)"></span>Große Objekte</h3><div class="zahl">5,8–6,0 GiB</div><p>So groß ist der <span class="wort" tabindex="0" data-tip="Large Object Heap: eigener Bereich für Objekte ab 85 KB. Er wird nur bei der vollen Bereinigung aufgeräumt und standardmäßig nicht zusammengeschoben.">Bereich für große Objekte</span>, davon 1,0 GiB Lücken. Er wird nur bei der vollen Bereinigung aufgeräumt.</p></article>
+<article class="blk" data-ref="B6" data-title="Folgen für Antwortzeiten"><h3><span class="punkt" style="background:var(--kV)"></span>Folgen</h3><div class="zahl">28–47 s</div><p>So lange brauchte <code>/api/operator/coding-capacity</code>. <code>studio-op snap</code> lief 08:24–08:29 und 10:38–10:42 in Zeitüberschreitungen.</p><p class="mute">Host-Last auf runner-01 32 bei 12 Kernen; die Builds der Coding-Slots laufen auf demselben Rechner.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="ursachen"><div class="wrap">
+<h2>Woher der Müll kommt</h2>
+<p>Anteil am angeforderten Speicher in der Aufzeichnung um 11:24 UTC, je Stelle im Code. Die Datei- und Zeilenangaben beziehen sich auf den Stand <code>a01bcc72c1</code>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ID</th><th>Stelle</th><th class="n">Anteil</th><th style="width:16%"></th><th>Was passiert</th><th>Ausgelöst durch</th></tr></thead>
+<tbody>
+<tr data-ref="U1" data-title="Prüfung: ist die Karte noch in ihrer Spalte?"><td class="id">U1</td><td><code>OverlapComparisonSet.IsCurrentCard</code><br><span class="mute">OverlapComparisonSet.cs:153</span></td><td class="n">38,0 %</td><td><div class="track"><i style="width:100%;background:var(--kV)"></i></div></td><td>Liest die <code>task.json</code> jeder Karte des Projekts ganz, parst sie und vergleicht ein Feld. <code>ForProject</code> tut das für alle 3.778 Karten, bevor es erledigte aussortiert; <code>Collect</code> und <code>IsInFlight</code> lesen dieselben Dateien ein zweites und drittes Mal.</td><td>Jeder Claim eines Runners (LeaseEndpoints.cs:1363), der Dispatcher-Schatten, und <code>coding-capacity</code> <b>einmal je Ready-Karte</b> (CodingCapacityService.cs:96)</td></tr>
+<tr data-ref="U2" data-title="Archiv-Cache: 4 von 734 Dateien"><td class="id">U2</td><td><code>AttemptAuthorityService.LoadArchive</code><br><span class="mute">AttemptAuthorityService.cs:4441, 4584</span></td><td class="n">26,9 %</td><td><div class="track"><i style="width:71%;background:var(--kE)"></i></div></td><td>Der Verlauf einer Karte lädt jede stündliche Archivdatei, in der sie vorkommt. Der Cache hat 4 Plätze (<code>CachedArchiveShardLimit = 4</code>), es gibt 734 Dateien (208 MB, die größte 32 MB). Er verdrängt ständig und parst neu.</td><td><code>GetTaskProjection</code>, rund 30 Aufrufer: Batch Gate, Review, Integration, Board, Zyklus-Zeiten</td></tr>
+<tr data-ref="U3" data-title="Schattenläufe: Rollout-Datei je Lauf"><td class="id">U3</td><td><code>OrchestrationRolloutStore.Read</code><br><span class="mute">MonolithOrchestrationStore.cs:466</span></td><td class="n">8,1 %</td><td><div class="track"><i style="width:21%;background:var(--kS)"></i></div></td><td>Ein Hintergrunddienst vergleicht Schattenläufe und liest dafür die Rollout-Datei (192 KB) für jeden Lauf neu, auch für Läufe, die schon verglichen sind (<code>OrchestrationRolloutStore.Compare</code>, Zeile 385).</td><td>Schleife im <code>MonolithOrchestrationRecoveryService</code></td></tr>
+<tr data-ref="U4" data-title="Review-Subjekt je Abfrage neu"><td class="id">U4</td><td><code>AttemptAuthorityService.ResolveSubject</code></td><td class="n">6,2 %</td><td><div class="track"><i style="width:16%;background:var(--kE)"></i></div></td><td>Das Review-Subjekt einer Karte wird bei jeder Abfrage neu aufgelöst; 52 % davon sind große Objekte.</td><td><code>GetTaskProjection</code> und <code>ToDto</code></td></tr>
+<tr data-ref="U5" data-title="Verlaufs- und Logdateien ganz gelesen"><td class="id">U5</td><td><code>TimelineLog.ReadRecent</code>, <code>BoundedFileRead</code>, <code>OrchestratorLog.ReadEntries</code></td><td class="n">10,2 %</td><td><div class="track"><i style="width:27%;background:var(--kS)"></i></div></td><td>Das Ende einer Logdatei wird je Anfrage gelesen, dekodiert und in Zeilen zerlegt. Beim Orchestrator-Log sind 87 % große Objekte.</td><td>Runner-Endpunkte (<code>OwnerActivityProjection</code>), Kartenansicht</td></tr>
+<tr data-ref="U6" data-title="Git-Signatur je Karte"><td class="id">U6</td><td><code>TaskGitSignature.For</code></td><td class="n">3,1 %</td><td><div class="track"><i style="width:8%;background:var(--kV)"></i></div></td><td>Rechnet je Karte eine Signatur für die Git-Projektion der Kartenliste.</td><td><code>TaskListGitProjectionCache</code></td></tr>
+<tr data-ref="U7" data-title="Telemetrie: ganze Datei je Heartbeat"><td class="id">U7</td><td><code>HostTelemetryStore.Append</code><br><span class="mute">HostTelemetryStore.cs:38</span></td><td class="n">2,5 %</td><td><div class="track"><i style="width:7%;background:var(--kS)"></i></div></td><td>Jeder Heartbeat liest die ganze Telemetrie-Datei des Hosts (bis 8 MB), hängt einen Punkt an und schreibt alles neu. Das kostet auch Schreibzugriffe auf die Platte.</td><td>Lease- und Review-Endpunkte der Runner</td></tr>
+<tr data-ref="U8" data-title="Rest"><td class="id">U8</td><td>Übrige Stellen</td><td class="n">5,0 %</td><td><div class="track"><i style="width:13%;background:var(--card)"></i></div></td><td>Je unter 1,5 %: <code>DeliveryRefResolver.ReadCard</code>, Review-Settlement-Journal, Zugriffsspeicher und andere.</td><td></td></tr>
+</tbody></table></div>
+<p class="mute">Im Code gibt es weitere Stellen, die bei jeder Schreibaktion viel neu bauen: die Board-Antwort, den Kernindex aller Karten, die Wiki-Füllung, den Nachrichten-Bus. In den 15 Sekunden der Aufzeichnung lag jede davon bei höchstens 0,1 %. Sie können in Schüben auftreten, etwa wenn das Board im Browser offen ist; am 06.12. zählte AGT-4744 nach dem Neustart 93 langsame Board-Lesungen.</p>
+<p class="mute">Warum der synthetische Lauf von AGT-4744 das nicht sah: Er hatte keine Runner, die nach Arbeit fragen, kein echtes Archiv und keine Telemetrie. U1, U2 und U7 entstehen genau dort.</p>
+</div></section>
+
+<section class="band alt" id="caches"><div class="wrap">
+<h2>Was die API festhält: 2,2 GB, gut die Hälfte davon große Texte</h2>
+<p>Aus dem Heap-Dump um 11:10 UTC. Der Dump ist eine Stichprobe (10 Millionen Objekte, verlustbehaftet ab .NET 10); die Rangfolge gilt, die Zahlen sind Näherungen.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ID</th><th>Was</th><th class="n">Größe</th><th class="n">Anzahl</th><th>Woher, soweit bekannt</th></tr></thead>
+<tbody id="ctab">
+<tr data-ref="C1" data-title="Große Texte ab 10 KB"><td class="id">C1</td><td>Texte ab 10 KB</td><td class="n">890 MB</td><td class="n">8.507</td><td>Git-Ausgaben und Dateiinhalte (K1, K2), Suchtext je Karte (K4)</td></tr>
+<tr data-ref="C2" data-title="Byte-Blöcke ab 10 KB"><td class="id">C2</td><td>Byte-Blöcke ab 10 KB</td><td class="n">350 MB</td><td class="n">1.656</td><td>Fertige Board-Antworten (K3), Review-Subjekte (K5)</td></tr>
+<tr data-ref="C3" data-title="Kleine Texte"><td class="id">C3</td><td>Kleine Texte</td><td class="n">143 MB</td><td class="n">6,5 Mio.</td><td>Schlüssel, Namen, Felder aller Indizes</td></tr>
+<tr data-ref="C4" data-title="Pipeline-Schritte im Speicher"><td class="id">C4</td><td><code>PipelineStepExecution</code> und 101.457 kleine Dictionaries</td><td class="n">~95 MB</td><td class="n">101.612</td><td>Schritt-Historie aller Karten (K6); die Dictionaries gehören vermutlich zu den Verlaufsereignissen</td></tr>
+<tr data-ref="C5" data-title="Modellwahl-Ereignisse"><td class="id">C5</td><td><code>ModelSelectionEvent</code>, Quota, Route, Preis</td><td class="n">~20 MB</td><td class="n">39.375</td><td>Verlauf der Modellwahl</td></tr>
+<tr data-ref="C6" data-title="Verlauf, Nachrichten, Git-Fakten"><td class="id">C6</td><td><code>TimelineEvent</code>, <code>AgentMessage</code>, <code>GitCommitFileFact</code></td><td class="n">~21 MB</td><td class="n">241.000</td><td>Kartenverlauf, Bus-Nachrichten, Commit-Dateien</td></tr>
+<tr data-ref="C7" data-title="Dateiüberwachung"><td class="id">C7</td><td>Überwachte Verzeichnisse</td><td class="n">~3 MB</td><td class="n">27.681</td><td><code>FileSystemWatcher</code> über den Workspace; jede Schreibaktion eines Agenten löst Ereignisse aus</td></tr>
+<tr data-ref="C8" data-title="Dynamisch erzeugte Methoden"><td class="id">C8</td><td>Dynamisch erzeugte Methoden</td><td class="n">~5 MB</td><td class="n">18.199</td><td>Unklar. Vermutlich JSON-Zugriffe für viele Typen und Optionen plus 288 kompilierte Regex; im Code legen rund 50 Stellen Serializer-Optionen je Aufruf neu an</td></tr>
+</tbody></table></div>
+<h3>Wer die großen Daten hält: Caches im Code</h3>
+<p>Diese Caches halten Texte, Byte-Blöcke oder ganze Verläufe. Die Liste stammt aus dem Code; im Dump sind nur die Typen ausgewertet, nicht die Halter. Die Zuordnung zu C1 bis C6 ist daher wahrscheinlich, nicht bewiesen.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ID</th><th>Cache</th><th>Was er hält</th><th>Grenze</th><th>Passt zu</th></tr></thead>
+<tbody>
+<tr data-ref="K1" data-title="Git-Cache für Commit-Bereiche"><td class="id">K1</td><td><code>GitService._shaRangeCache</code><br><span class="mute">GitService.cs:847</span></td><td>Ganze <code>git diff</code>-Ausgaben und Dateiinhalte je Commit</td><td><span class="pill n">512 Einträge, keine Bytes</span><br><span class="mute">AGT-4744: 64 MiB, nicht live</span></td><td>C1, die Texte über 1 MB</td></tr>
+<tr data-ref="K2" data-title="Git-Cache je HEAD"><td class="id">K2</td><td><code>GitService._headKeyedCache</code><br><span class="mute">GitService.cs:908</span></td><td>Unter anderem den Testindex mit dem vollen Text aller Test-Dateien, Wiki-Historie, Suchindizes; neu bei jeder Bewegung von HEAD</td><td><span class="pill n">256 Einträge, keine Bytes</span></td><td>C1</td></tr>
+<tr data-ref="K3" data-title="Fertige Board-Antworten"><td class="id">K3</td><td><code>BoardReadConcurrencyGate._bodies</code><br><span class="mute">BoardReadConcurrencyGate.cs:17</span></td><td>Fertig serialisierte Board-Antworten, je rund 8,5 MB</td><td><span class="pill n">24 Einträge, keine Bytes</span></td><td>C2, bis 200 MB</td></tr>
+<tr data-ref="K4" data-title="Suchtext je Karte"><td class="id">K4</td><td><code>GlobalSearchIndexes._taskText</code><br><span class="mute">GlobalSearchIndexes.cs:33</span></td><td>Ein Text je Karte, auch Archiv, bis 32.000 Zeichen</td><td><span class="pill p">eine je Karte</span></td><td>C1, viele der Texte ab 10 KB</td></tr>
+<tr data-ref="K5" data-title="Review-Subjekte als Bytes"><td class="id">K5</td><td><code>AttemptAuthorityService._subjectBytes</code><br><span class="mute">AttemptAuthorityService.cs:165</span></td><td>Review-Subjekte als Byte-Blöcke</td><td><span class="pill n">wird nie geleert</span></td><td>C2</td></tr>
+<tr data-ref="K6" data-title="Schritt-Historie je Karte"><td class="id">K6</td><td><code>PipelineExecutionLog._readCache</code><br><span class="mute">PipelineExecutionLog.cs:53</span></td><td>Schritt-Historie je Karte, auch für archivierte</td><td><span class="pill n">ohne Grenze</span></td><td>C4, 101.612 Schritte</td></tr>
+<tr data-ref="K7" data-title="Nachrichten-Bus"><td class="id">K7</td><td><code>AgentMessageBusStore</code><br><span class="mute">AgentMessageBusStore.cs:37, 350</span></td><td>Alle Bus-Nachrichten. Jedes Anhängen kopiert die ganze Liste.</td><td><span class="pill n">ohne Grenze</span></td><td>C6, 35.000 Nachrichten</td></tr>
+<tr data-ref="K8" data-title="Commit-Fakten"><td class="id">K8</td><td><code>GitRepositoryFactCatalog</code><br><span class="mute">GitCardFactReader.cs:86</span></td><td>Dateien je Commit; wächst nur</td><td><span class="pill n">ohne Grenze</span></td><td>C6, 110.000 Fakten</td></tr>
+<tr data-ref="K9" data-title="Modellwahl-Ereignisse"><td class="id">K9</td><td><code>ModelSelectionLedger._events</code></td><td>Ereignisse der Modellwahl; jedes Anhängen schreibt die Tagesdatei neu</td><td><span class="pill p">90 Tage</span></td><td>C5, 39.000 Ereignisse</td></tr>
+<tr data-ref="K10" data-title="Verlauf je Karte"><td class="id">K10</td><td><code>TimelineLog</code>-Cache</td><td>Verlaufsereignisse</td><td><span class="pill y">100.000 Ereignisse, 10 min</span></td><td>C6, 96.000 Ereignisse</td></tr>
+</tbody></table></div>
+<p class="mute">Dateiüberwachung (C7): rekursiv über alle Kartenordner samt Archiv, über <code>docs/</code> und über die Projekt-Checkouts. Bei den Checkouts filtert erst der Handler <code>bin</code>, <code>obj</code> und <code>node_modules</code> aus, sodass jeder Build eine Flut von Ereignissen erzeugt. Ein Speicher-Cache mit 64 MB ist angemeldet, wird aber nirgends benutzt.</p>
+</div></section>
+
+<section class="band" id="agt4744"><div class="wrap">
+<h2>Was AGT-4744 schon bringt, und was nicht</h2>
+<div class="cols">
+<div>
+<p>AGT-4744 („Studio API ran out of memory at 21:54Z on 06.12.2026“) liegt in <b>Human review</b>, noch nicht live. Es hat geliefert:</p>
+<ul>
+<li>Der Git-Cache für Commit-Bereiche bekommt ein Budget von 64 MiB statt 512 Einträgen beliebiger Größe.</li>
+<li>Der Git-Status-Cache löscht abgelaufene Antworten.</li>
+<li>Das Nachtragen der Gate-Evidenz wiederholt sich nicht bei jedem Start.</li>
+<li>Uploads und das Hashen der Kartenstände laufen in Stücken statt in einem großen Block.</li>
+<li>Ein Speicher-Monitor warnt bei 70 % und 85 % und zeigt die größten Halter.</li>
+</ul>
+</div>
+<div>
+<p>Was offen blieb: Die Karte konnte runner-01 nicht erreichen, ein Heap-Dump aus Produktion fehlte. Dieser Dump liegt jetzt vor (<a href="#methode">Methode</a>).</p>
+<p>U1, U2, U3 und U7 behandelt AGT-4744 nicht. Sein Monitor misst den belegten Speicher, nicht die Rate der Anforderungen; die ist aber das frühere und bessere Signal.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="schritte"><div class="wrap">
+<h2>Schritte: zuerst die zwei großen Stellen</h2>
+<p>Die erwartete Wirkung ist aus den Anteilen geschätzt. Ob der belegte Speicher im gleichen Maß sinkt, zeigt erst die Messung danach; die Rate der Anforderungen sinkt sicher.</p>
+<div class="grid">
+<article class="blk" data-ref="S1" data-title="IsCurrentCard ohne Dateilesen"><h3>Prüfung ohne Dateilesen</h3><p><b>U1.</b> Erst die billigen Filter (Spalte, Projekt, in Arbeit), dann die Prüfung, und die nur einmal je Karte und Aufruf. Den Stand der Spalte aus dem Index nehmen, den die Dateiüberwachung schon aktuell hält; höchstens Änderungszeit und Größe der Datei vergleichen.</p><p><span class="pill y">bis −38 %</span> <span class="pill c">klein, eine Karte</span> <span class="pill y">AGT-4792</span></p></article>
+<article class="blk" data-ref="S2" data-title="coding-capacity: Überlappung einmal je Projekt"><h3>coding-capacity: einmal je Projekt</h3><p><b>U1.</b> Die Vergleichsmenge einmal je Projekt und Anfrage bilden, nicht einmal je Ready-Karte. Davon profitieren <code>studio-op why</code> und jede Kapazitätsanzeige.</p><p><span class="pill y">heute 28–47 s je Aufruf</span> <span class="pill c">klein, mit S1</span> <span class="pill y">AGT-4792</span></p></article>
+<article class="blk" data-ref="S3" data-title="Archiv: Verlauf je Karte statt ganzer Dateien"><h3>Archiv: Verlauf je Karte cachen</h3><p><b>U2.</b> Die kleinen Datensätze je Karte cachen statt ganzer Archivdateien, mit einem Budget in Bytes. Daneben die stündlichen Dateien zu Tages- oder Monatsdateien zusammenführen, damit eine Karte nicht 20 Dateien berührt.</p><p><span class="pill y">bis −27 %</span> <span class="pill c">mittel</span> <span class="pill y">AGT-4793</span></p></article>
+<article class="blk" data-ref="S4" data-title="Schattenläufe: Rollout-Datei einmal je Durchlauf"><h3>Schattenläufe: einmal lesen</h3><p><b>U3.</b> Die Rollout-Datei einmal je Durchlauf lesen, nicht je Lauf. Prüfen, ob der Schattenvergleich überhaupt noch laufen muss.</p><p><span class="pill y">bis −8 %</span> <span class="pill c">klein</span> <span class="pill y">AGT-4794</span></p></article>
+<article class="blk" data-ref="S5" data-title="Telemetrie nur anhängen"><h3>Telemetrie nur anhängen</h3><p><b>U7.</b> Punkte im Speicher halten und gesammelt schreiben, oder als Zeilen anhängen (JSONL) und selten verdichten. Spart auch die Schreiblast von bis zu 8 MB je Heartbeat.</p><p><span class="pill y">−2,5 %, weniger Plattenlast</span> <span class="pill c">klein</span> <span class="pill y">AGT-4795</span></p></article>
+<article class="blk" data-ref="S6" data-title="Logs: Ende lesen mit Stand"><h3>Logs: gelesenes Ende merken</h3><p><b>U5.</b> Für Timeline- und Orchestrator-Log die Position und Änderungszeit merken und nur Neues lesen.</p><p><span class="pill y">bis −10 %</span> <span class="pill c">klein bis mittel</span> <span class="pill y">AGT-4796</span></p></article>
+<article class="blk" data-ref="S7" data-title="Messen im Produkt und Last mit echter Datenform"><h3>Messen im Produkt</h3><p>Die Rate der Anforderungen und die Häufigkeit voller Bereinigungen in den Speicher-Monitor von AGT-4744 aufnehmen. Der Lasttest bekommt die Datenform von Produktion: Runner-Claims, Archiv, Telemetrie.</p><p><span class="pill p">verhindert Rückfall</span> <span class="pill c">mittel</span> <span class="pill y">AGT-4797</span></p></article>
+<article class="blk" data-ref="S9" data-title="Caches mit Byte-Budget"><h3>Caches mit Byte-Budget</h3><p><b>K1 bis K8.</b> Jeder Cache, der Texte oder Byte-Blöcke hält, bekommt ein Budget in Bytes statt einer Anzahl. Was nur wächst (K6, K7, K8), bekommt eine Grenze oder liest ältere Einträge bei Bedarf von der Platte.</p><p><span class="pill y">bis −1 GB lebende Daten</span> <span class="pill c">mittel, mehrere kleine Karten</span> <span class="pill y">AGT-4798, AGT-4799</span></p></article>
+<article class="blk" data-ref="S10" data-title="Dateiüberwachung eingrenzen"><h3>Dateiüberwachung eingrenzen</h3><p><b>C7.</b> Archivierte Kartenordner nicht überwachen. In Checkouts nur die Dateien beobachten, die wirklich etwas auslösen, statt den ganzen Baum samt Build-Ausgaben.</p><p><span class="pill p">weniger Ereignisse, weniger Neuaufbau</span> <span class="pill c">klein</span> <span class="pill y">AGT-4800</span></p></article>
+<article class="blk" data-ref="S8" data-title="GC-Einstellungen erst danach"><h3>GC-Einstellungen erst danach</h3><p>Nach S1 bis S3 neu messen. Erst dann entscheiden, ob Einstellungen wie <code>GCConserveMemory</code> nötig sind. Vorher würden sie nur den Müll anders verteilen.</p><p><span class="pill p">nach Messung</span> <span class="pill y">in AGT-4797</span></p></article>
+</div>
+</div></section>
+
+<section class="band" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))">
+<div class="blk" data-ref="E1" data-title="Wie setzen wir S1 bis S3 um?"><h3>Wie setzen wir S1 bis S3 um?</h3><p>S1 und S2 berühren <code>OverlapComparisonSet</code> und <code>CodingCapacityService</code>, S3 <code>AttemptAuthorityService</code>. Sie kommen sich nicht in die Quere.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Zwei Karten parallel: S1+S2, S3">Zwei Karten parallel<small>empfohlen</small></button><button class="option" type="button" data-wahl="Eine Karte für alles">Eine Karte für alles</button><button class="option" type="button" data-wahl="Erst ein Konzept">Erst ein Konzept</button></div>
+<p class="mute">Empfehlung, weil beide Stellen klar abgegrenzt sind und zusammen zwei Drittel ausmachen. S4 bis S7, S9 und S10 als Folgekarten danach.</p>
+<p><span class="pill y">entschieden 07.12.</span> Zwei Karten parallel: AGT-4792 (S1 und S2) und AGT-4793 (S3), beide sofort gestartet, Claude Opus 5.5 high. Die Folgekarten AGT-4794 bis AGT-4800 warten auf beide.</p></div>
+<div class="blk" data-ref="E2" data-title="Was passiert mit AGT-4744?"><h3>Was passiert mit AGT-4744?</h3><p>Seine Korrekturen stimmen und sein Monitor hilft. Offen war nur der Dump aus Produktion.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Annehmen; Messung als Nachtrag in api-memory.md über S7">Annehmen, Messung nachtragen<small>empfohlen</small></button><button class="option" type="button" data-wahl="Continue-Runde: AGT-4744 trägt Messung ein und behebt U1">Continue-Runde mit U1</button><button class="option" type="button" data-wahl="Zurückhalten">Zurückhalten</button></div>
+<p class="mute">Empfehlung, weil eine Erweiterung um U1 die gelieferte Arbeit verwässert; die neuen Stellen sind eigene Karten.</p>
+<p><span class="pill y">entschieden 07.12.</span> Annehmen. Der Klick bleibt bei dir: <code>studio-op accept</code> lehnt ab, weil die Review-Projektion keinen Versuch zeigt, und der Weg über deine Bestätigung braucht eine angemeldete Operator-Sitzung. Die Messung trägt AGT-4797 nach.</p></div>
+<div class="blk" data-ref="E3" data-title="Was tun bis zum Fix?"><h3>Was tun bis zum Fix?</h3><p>Der Heap steht bei 9,8 von 15 GiB. Ein Neustart gibt Speicher frei, kann aber bis AGT-4774 wieder Abschlüsse hängen lassen.</p>
+<div class="optionen"><button class="option" type="button" data-wahl="Nicht neu starten; Watch alarmiert, Polling von coding-capacity vermeiden">Beobachten, nicht neu starten<small>empfohlen</small></button><button class="option" type="button" data-wahl="API jetzt neu starten">Jetzt neu starten</button><button class="option" type="button" data-wahl="GC-Einstellung per Deploy ändern">GC-Einstellung ändern</button></div>
+<p class="mute">Meine Nachtwache fragt <code>coding-capacity</code> seit etwa 11:30 nicht mehr ab und meldet ab 17 GiB Container-Anzeige.</p>
+<p><span class="pill y">entschieden 07.12.</span> Kein Neustart. Die Nachtwache beobachtet weiter.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<div class="grid">
+<div class="blk" data-ref="W1" data-title="Heap"><h3>Heap</h3><p>Der Speicherbereich, in dem .NET die Objekte des Programms anlegt.</p></div>
+<div class="blk" data-ref="W2" data-title="Garbage Collector"><h3>Garbage Collector (GC)</h3><p>Findet Objekte, die niemand mehr benutzt, und gibt ihren Speicher frei. Im Server-Modus lässt er den Speicher länger wachsen und räumt dafür seltener auf.</p></div>
+<div class="blk" data-ref="W3" data-title="Volle Bereinigung"><h3>Volle Bereinigung (Generation 2)</h3><p>Der GC prüft dabei alle Objekte, auch die alten und großen. Sie ist teuer und sollte selten sein; hier läuft sie etwa alle 5 Sekunden.</p></div>
+<div class="blk" data-ref="W4" data-title="Bereich für große Objekte"><h3>Bereich für große Objekte (LOH)</h3><p>Objekte ab 85 KB liegen dort. Er wird nur bei der vollen Bereinigung aufgeräumt und nicht zusammengeschoben, daher entstehen Lücken.</p></div>
+<div class="blk" data-ref="W5" data-title="Angeforderter Speicher"><h3>Angeforderter Speicher (Allokation)</h3><p>Jedes neue Objekt fordert Speicher an. Viel Anforderung bei wenig lebenden Daten heißt: viel Müll.</p></div>
+<div class="blk" data-ref="W6" data-title="Working Set und Datei-Cache"><h3>Working Set und Datei-Cache</h3><p>Working Set ist der Speicher, den der Prozess gerade im RAM hat. Der Datei-Cache hält gelesene Dateien im RAM; Docker zählt ihn zum Container, der Kernel gibt ihn bei Bedarf frei.</p></div>
+<div class="blk" data-ref="W7" data-title="Heap-Dump"><h3>Heap-Dump</h3><p>Eine Momentaufnahme aller lebenden Objekte nach einer vollen Bereinigung, nach Typ gezählt.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+<h2>Methode und Quellen</h2>
+<ul>
+<li><b>Zähler:</b> <code>dotnet-counters collect --counters System.Runtime</code> über den Diagnose-Socket der API (<code>/proc/&lt;pid&gt;/root/tmp/dotnet-diagnostic-*-socket</code>), zweimal 10 bis 30 Sekunden. Werkzeuge liegen auf runner-01 unter <code>/opt/dotnet-diag</code>.</li>
+<li><b>Heap-Dump:</b> <code>dotnet-gcdump collect</code> um 11:10:57 UTC, 19 Sekunden, Datei <code>/var/tmp/api-20261207T111057Z.gcdump</code> (185 MB). Rangfolge über Größe mal Anzahl je Typ.</li>
+<li><b>Anforderungen:</b> <code>dotnet-trace</code> mit <code>Microsoft-Windows-DotNETRuntime:0x1:5</code> 15 Sekunden um 11:24, Datei <code>/var/tmp/api-alloc-112448.nettrace</code>. Ausgewertet mit einem kleinen Programm (TraceEvent) nach Typ und den ersten drei Rahmen aus dem Studio-Code; Bericht <code>/var/tmp/ma/alloc-report.txt</code>.</li>
+<li><b>Dateien gezählt:</b> 3.778 <code>task.json</code> (45 MB, Median 8 KB, größte 512 KB); 734 Archivdateien in <code>.metadata</code> (208 MB, Median 63 KB, größte 32 MB); Telemetrie 37 MB, bis 8 MB je Host.</li>
+<li><b>Code:</b> <code>git archive a01bcc72c1</code> aus der Server-Checkout, nur gelesen. AGT-4744: Ergebnis <code>3aee33bf37</code>, Dokument <code>docs/operations/api-memory.md</code>.</li>
+<li><b>Caches K1 bis K10:</b> aus einer Durchsicht des Codes auf <code>a01bcc72c1</code> (Caches, Dateiüberwachung, Stellen, die ganze Dateien lesen). Ihre Verdächtigen für den Müll habe ich gegen die Aufzeichnung geprüft: jeder unter 0,1 %.</li>
+<li><b>Nicht geprüft:</b> welche Objekte genau die großen Texte in C1 halten. Der Dump enthält die Wurzeln; ausgewertet sind nur Typen. Die Zuordnung K zu C ist daher eine begründete Annahme.</li>
+</ul>
+</div></section>
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="mute">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+<div id="tip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tip=$('#tip');
+addEventListener('scroll',()=>{tip.style.display='none'},{passive:true});
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px'});
+const datei=document.body.dataset.datei;const titel=document.title;const KEY='erklaerseite:'+datei;const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){el.tabIndex=0;if(el.classList.contains('blk')&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}}
+const optionenAus=ref=>{for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')};
+function render(){
+ for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+ const chips=$('#chips');chips.textContent='';
+ for(const [ref,v] of wahl){const c=document.createElement('span');c.className='chip';const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});c.append(s,b);chips.append(c)}
+ const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+ $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+ $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+ try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+const umschalten=el=>{const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()};
+document.addEventListener('click',e=>{
+ const opt=e.target.closest('.option');
+ if(opt){const box=opt.closest('[data-ref]');if(!box)return;const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';optionenAus(ref);if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);render();return}
+ if(e.target.closest('a,button,input,textarea,select,summary,.auswahl,.noref'))return;
+ const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+const text=()=>{const z=[`Bezug auf „${titel}“ (${datei}):`];for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);return z.join('\n')};
+$('#kopieren').addEventListener('click',async()=>{if(!wahl.size&&!kurz($('#notiz').value))return;const t=text(),b=$('#kopieren');try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select()}});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

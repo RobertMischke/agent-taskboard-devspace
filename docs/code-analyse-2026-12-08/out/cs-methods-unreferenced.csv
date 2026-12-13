@@ -1,0 +1,189 @@
+method,file,line,area,modifiers
+EmitCodexSilentCompletionAsync,backend/Features/Bus/AgentMessageBusBridge.cs,472,backend/Bus,public
+GetActiveJobsFile,backend/Features/Cli/Execution/BackendCarExecution.cs,1153,backend/Cli,public
+ResolveClaudeBinary,backend/Features/Cli/Execution/BuiltInCliBehaviors.cs,330,backend/Cli,internal static
+GetLastCommandExecution,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,502,backend/Cli,public
+IsSilentCompletionTripped,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,514,backend/Cli,public
+IsRunningForProject,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,523,backend/Cli,public
+TripSilentCompletion,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,692,backend/Cli,public
+GetOutputLogPath,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,877,backend/Cli,public
+ReapOrphans,backend/Features/Cli/Execution/CliExecutionServiceBase.cs,1089,backend/Cli,protected
+IsRunningForProject,backend/Features/Cli/Execution/ICliExecutionService.cs,128,backend/Cli,interface
+ProbeWithSnapshotAsync,backend/Features/Cli/Quota/QuotaProbeBase.cs,59,backend/Cli,protected async
+TryGetPrefix,backend/Features/Configuration/ProjectKeyPrefixService.cs,92,backend/Configuration,public
+TryGetProjectForPrefix,backend/Features/Configuration/ProjectKeyPrefixService.cs,102,backend/Configuration,public
+TryParseKey,backend/Features/Configuration/ProjectKeyPrefixService.cs,118,backend/Configuration,public static
+SetScopeProvider,backend/Features/Diagnostics/BackendFileLogger.cs,268,backend/Diagnostics,public
+WriteSseAsync,backend/Features/Diagnostics/DevToolsEndpoints.cs,329,backend/Diagnostics,private static async
+WriteSseAsync,backend/Features/Diagnostics/DevToolsEndpoints.cs,298,backend/Diagnostics,interface
+CreateServiceProvider,backend/Features/Diagnostics/HostTimeline/HostTimelineHostedService.cs,120,backend/Diagnostics,public
+ExtractPulseTaskKey,backend/Features/Docs/ProjectDocsService.cs,1127,backend/Docs,private static
+PersistEvidence,backend/Features/Git/CommitCandidateGate.cs,601,backend/Git,private static
+PersistEvidence,backend/Features/Git/CommitCandidateGate.cs,364,backend/Git,interface
+IsManagedBranch,backend/Features/Git/GitBranchRetention.cs,304,backend/Git,public static
+BranchRetentionRunReport,backend/Features/Git/GitBranchRetention.cs,366,backend/Git,public sealed
+ResetStats,backend/Features/Git/GitProcessTelemetry.cs,263,backend/Git,internal static
+GitStatusResult,backend/Features/Git/GitService.cs,20,backend/Git,public
+GenerateMessageResult,backend/Features/Git/GitService.cs,413,backend/Git,public
+WikiBranchSnapshot,backend/Features/Git/GitService.cs,441,backend/Git,public
+ManagedDescriptorCommitPaths,backend/Features/Git/GitService.cs,5242,backend/Git,private
+CheckoutTaskBranch,backend/Features/Git/GitService.cs,8181,backend/Git,public
+DetachHead,backend/Features/Git/GitService.cs,8210,backend/Git,public
+IsRetryablePushStatus,backend/Features/Git/GitService.cs,8881,backend/Git,private static
+CountCommitsInShaRange,backend/Features/Git/GitService.cs,9802,backend/Git,public
+SanitizeCommitMessage,backend/Features/Git/GitService.cs,9868,backend/Git,private static
+ReadTaskIntent,backend/Features/Git/GitService.cs,9878,backend/Git,private
+RunGitParallel,backend/Features/Git/GitService.cs,10166,backend/Git,private static
+GetLatestVersionTag,backend/Features/Git/GitService.cs,10418,backend/Git,public
+GetMainlineCommitsForScope,backend/Features/Git/GitService.cs,10497,backend/Git,public
+StopChildAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,700,backend/Management,private async
+ReleaseAdoptedForwardAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,708,backend/Management,private async
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,723,backend/Management,private async
+MaybeNotifyAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,758,backend/Management,private async
+StopChildAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,445,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,446,backend/Management,interface
+StopChildAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,462,backend/Management,interface
+ReleaseAdoptedForwardAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,463,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,464,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,485,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,490,backend/Management,interface
+MaybeNotifyAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,526,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,536,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,540,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,546,backend/Management,interface
+MaybeNotifyAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,552,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,570,backend/Management,interface
+StopChildAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,573,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,616,backend/Management,interface
+TransitionAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,692,backend/Management,interface
+StopChildAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,789,backend/Management,interface
+ReleaseAdoptedForwardAsync,backend/Features/Management/RunnerLinks/LinkSupervisor.cs,790,backend/Management,interface
+TaskKeyFromContext,backend/Features/Orchestrator/OrchestratorChatPersistence.cs,551,backend/Orchestrator,private static
+TaskKeyFromContext,backend/Features/Orchestrator/OrchestratorChatPersistence.cs,485,backend/Orchestrator,interface
+LastEvidence,backend/Features/Pipeline/BuildTestGateRunner.cs,2102,backend/Pipeline,private static
+FirstInfrastructureBudget,backend/Features/Pipeline/BuildTestGateRunner.cs,2470,backend/Pipeline,private static
+SaveDependencyCache,backend/Features/Pipeline/BuildTestGateRunner.cs,3303,backend/Pipeline,private static
+ShouldRetryFromScratch,backend/Features/Pipeline/BuildTestGateRunner.cs,3330,backend/Pipeline,private static
+CombineFromScratchRetry,backend/Features/Pipeline/BuildTestGateRunner.cs,3346,backend/Pipeline,private static
+LastEvidence,backend/Features/Pipeline/BuildTestGateRunner.cs,1883,backend/Pipeline,interface
+FirstInfrastructureBudget,backend/Features/Pipeline/BuildTestGateRunner.cs,2338,backend/Pipeline,interface
+FirstInfrastructureBudget,backend/Features/Pipeline/BuildTestGateRunner.cs,2384,backend/Pipeline,interface
+RecordPhase,backend/Features/Pipeline/ConceptPromotionService.cs,179,backend/Pipeline,public
+ReadForMigration,backend/Features/Pipeline/PipelineExecutionLog.cs,475,backend/Pipeline,public
+ReplaceForMigration,backend/Features/Pipeline/PipelineExecutionLog.cs,482,backend/Pipeline,public
+ImportResultPushesAsync,backend/Features/Pipeline/PipelineHealthService.cs,663,backend/Pipeline,interface
+ImportResultPushesAsync,backend/Features/Pipeline/PipelineHealthService.ResultPushes.cs,9,backend/Pipeline,private async
+SortSteps,backend/Features/Pipeline/ProjectPipelineOrder.cs,24,backend/Pipeline,public static
+BuildCandidates,backend/Features/Pipeline/TestSelectionPlanner.cs,319,backend/Pipeline,public static
+IsIntermediateCommitExcluded,backend/Features/Pipeline/WorkspaceEvidenceBatcher.cs,128,backend/Pipeline,internal
+FirstParentCommit,backend/Features/Pipeline/IntegrationVerification/IntegrationPublicationGatePolicy.cs,7,backend/Pipeline,public sealed
+SideOf,backend/Features/Pipeline/StepCost/DecisionCostRollup.cs,61,backend/Pipeline,public static
+CountAll,backend/Features/ProjectChat/ProjectChatStore.cs,141,backend/ProjectChat,public
+PublishPackageCore,backend/Features/Publishing/PublishActionService.cs,179,backend/Publishing,private
+PublishPackageCore,backend/Features/Publishing/PublishActionService.cs,176,backend/Publishing,interface
+AppCoverageRequired,backend/Features/Registry/ProjectRepositoryProvisioning.cs,257,backend/Registry,private static
+SeedBranchAsync,backend/Features/Registry/ProjectRepositoryProvisioning.cs,328,backend/Registry,private static
+AppCoverageRequired,backend/Features/Registry/ProjectRepositoryProvisioning.cs,240,backend/Registry,interface
+AppCoverageRequired,backend/Features/Registry/ProjectRepositoryProvisioning.cs,254,backend/Registry,interface
+SeedBranchAsync,backend/Features/Registry/ProjectRepositoryProvisioning.cs,322,backend/Registry,interface
+SeedBranchAsync,backend/Features/Registry/ProjectRepositoryProvisioning.cs,325,backend/Registry,interface
+FindWithNetstat,backend/Features/Registry/ProjectUrlPortInspector.cs,70,backend/Registry,private static
+FindWithNetstat,backend/Features/Registry/ProjectUrlPortInspector.cs,27,backend/Registry,interface
+WithReviewProjection,backend/Features/Review/ReviewProjectionEndpoints.cs,138,backend/Review,public static
+RecordEvidenceDigest,backend/Features/Runner/AttemptAuthorityService.cs,755,backend/Runner,public
+PostMergeDeadlineReached,backend/Features/Runner/MonolithTransitionAdapter.cs,92,backend/Runner,public static
+MergeReviewFindings,backend/Features/Runner/MonolithTransitionAdapter.cs,285,backend/Runner,public static
+BatchFlightLeaseDeadlinePassed,backend/Features/Runner/MonolithTransitionAdapter.cs,543,backend/Runner,public static
+BatchFlightLeaseDeadlineReason,backend/Features/Runner/MonolithTransitionAdapter.cs,565,backend/Runner,public static
+BatchFlightStageDeadline,backend/Features/Runner/MonolithTransitionAdapter.cs,583,backend/Runner,public static
+ReviewFollowUpPolicyExtractFindingSection,backend/Features/Runner/MonolithTransitionAdapter.cs,765,backend/Runner,public static
+EnrichWithLatencyAndContext,backend/Features/Runner/OrchestratorRunner.cs,567,backend/Runner,private
+EvaluateAdmissionQuota,backend/Features/Runner/ProjectRunner.cs,895,backend/Runner,public
+GetNextResumableProgressJob,backend/Features/Runner/ProjectRunner.cs,9562,backend/Runner,private
+IsTestSubject,backend/Features/Runner/RunnerRole.cs,79,backend/Runner,public static
+BuildSessionName,backend/Features/Runner/RunPlanner.cs,409,backend/Runner,public static
+PowerCreateRequest,backend/Features/Runner/SystemKeepAwake.cs,150,backend/Runner,private static extern
+PowerCreateRequest,backend/Features/Runner/SystemKeepAwake.cs,121,backend/Runner,interface
+ModelAcceptanceStatus,backend/Features/Runner/V1ReviewPlaneEndpoints.cs,6010,backend/Runner,public
+PrepareWithRetry,backend/Features/Runner/WorktreeTaskLifecycle.cs,322,backend/Runner,private
+PrepareWithRetry,backend/Features/Runner/WorktreeTaskLifecycle.cs,292,backend/Runner,interface
+PrepareWithRetry,backend/Features/Runner/WorktreeTaskLifecycle.cs,312,backend/Runner,interface
+ApiTokenPrincipal,backend/Features/Security/AccessSecurityModels.cs,291,backend/Security,public sealed
+BatchConfirmationLevel,backend/Features/Security/Iam/AccessSecurityStore.OperatorBatches.cs,54,backend/Security,public
+SeedLastNoteAt,backend/Features/Supervisor/ChatNoteHostedService.cs,306,backend/Supervisor,internal
+GetJobFolderPath,backend/Features/TaskAccess/ITaskAccess.cs,107,backend/TaskAccess,interface
+GetJobFolderPath,backend/Features/TaskAccess/TaskAccessService.cs,688,backend/TaskAccess,public
+EnsureUnique,backend/Features/Tasks/LaneSlug.cs,31,backend/Tasks,public static
+EnsureAtLeast,backend/Features/Tasks/TaskCounterService.cs,66,backend/Tasks,public
+ContentTypeFor,backend/Features/Tasks/TaskFileHistoryService.cs,129,backend/Tasks,new
+GetHistory,backend/Features/Tasks/TaskFileHistoryService.cs,254,backend/Tasks,public
+ContentTypeFor,backend/Features/Tasks/TaskFileHistoryService.cs,342,backend/Tasks,new
+ContentTypeFor,backend/Features/Tasks/TaskFileHistoryService.cs,641,backend/Tasks,new
+ContentTypeFor,backend/Features/Tasks/TaskFileHistoryService.cs,1007,backend/Tasks,private static
+IsFencedDeliveryIntegrated,backend/Features/Tasks/TaskIntegrationStatusService.cs,485,backend/Tasks,public
+ReadMap,backend/Features/Tasks/TaskLayoutIndex.cs,177,backend/Tasks,private static
+UpdateContextUsage,backend/Features/Tasks/TaskMutationService.cs,2033,backend/Tasks,public
+BuildViewAsync,backend/Features/Tasks/TaskProvenanceService.cs,69,backend/Tasks,public async
+MatchesStopTask,backend/Features/Tasks/TaskRunnerEndpoints.cs,652,backend/Tasks,private static
+RunJobAsync,backend/Features/Tasks/BatchMove/BatchMoveJob.cs,343,backend/Tasks,private async
+RunJobAsync,backend/Features/Tasks/BatchMove/BatchMoveJob.cs,339,backend/Tasks,interface
+ExplainBoardDifferenceRequest,backend/Features/Tasks/BoardSource/BoardShadowLedger.cs,70,backend/Tasks,public sealed
+MapValues,backend/Features/Telemetry/TelemetryRecords.cs,88,backend/Telemetry,public
+ReadFixed32,backend/Features/Telemetry/Otlp/ProtoWireReader.cs,60,backend/Telemetry,public
+HasStore,backend/Features/Telemetry/Storage/TelemetryStore.cs,66,backend/Telemetry,public
+PricedLedger,backend/Features/Tokens/TokenAggregationService.cs,277,backend/Tokens,private
+ProjectGaveUp,backend/Features/Watcher/WatcherActivityProjector.cs,104,backend/Watcher,public
+UnsubscribeFromConversation,backend/Host/Hubs/TaskHub.cs,120,backend/Host,public
+CreateStartInfo,backend/Shared/PlatformShellCommand.cs,12,backend/Shared,internal static
+CodexAccountIdentity,cli-hosting/SubscriptionQuotaParser.cs,171,cli-hosting,public static
+OffersGpt61,contracts/TaskServer.Contracts/CodexCliRelease.cs,27,contracts/TaskServer.Contracts,public static
+RestoreFullBackupRequest,contracts/TaskServer.Contracts/FullBackupContracts.cs,21,contracts/TaskServer.Contracts,public sealed
+ScopeSpecificity,contracts/TaskServer.Contracts/ProjectDeploymentDefinition.cs,802,contracts/TaskServer.Contracts,private static
+ScopesOverlap,contracts/TaskServer.Contracts/ProjectDeploymentDefinition.cs,823,contracts/TaskServer.Contracts,private static
+ReuseNote,contracts/TaskServer.Contracts/ReviewVerifyReceiptContracts.cs,255,contracts/TaskServer.Contracts,public static
+VerifyTotp,contracts/TaskServer.Contracts/SecondFactorCodes.cs,28,contracts/TaskServer.Contracts,public static
+StudioClientListResponse,contracts/TaskServer.Contracts/StudioHostsContracts.cs,27,contracts/TaskServer.Contracts,public sealed
+MapLegacyState,contracts/TaskServer.Contracts/TaskStates.cs,98,contracts/TaskServer.Contracts,public static
+ProjectRun,contracts/TaskServer.Contracts/TestQuarantinePolicy.cs,239,contracts/TaskServer.Contracts,public static
+ReadFileAsync,retention/FileTreeRetentionStore.cs,67,retention,public
+WriteManifestAsync,retention/FileTreeRetentionStore.cs,77,retention,public async
+ReadFileAsync,retention/RetentionContracts.cs,56,retention,interface
+WriteManifestAsync,retention/RetentionContracts.cs,57,retention,interface
+GetActiveJobsFile,runner/CarWorkerExecution.cs,418,runner,public
+BusyAttempts,runner/CodingDrainGuard.cs,38,runner,public static
+RecoverPersistedClaimAsync,runner/PostWorkDaemon.cs,279,runner,private async
+RecoverPersistedClaimAsync,runner/PostWorkDaemon.cs,125,runner,interface
+GetActiveJobsFile,runner/ReadOnlyCarTurn.cs,162,runner,public
+GitRequiredAsync,runner/RemoteReviewWorkspace.cs,4677,runner,private async
+SafeEnvironmentName,runner/RemoteReviewWorkspace.cs,5118,runner,private static
+ReuseNote,runner/RemoteReviewWorkspace.VerifyReceipts.cs,114,runner,new
+IndicatesNoUsableSession,runner/RunnerCapabilityProbe.cs,2171,runner,public static
+IsBackupId,runner/RunTargets/RunTargetNames.cs,63,runner,public static
+RestrictAsync,runner/WorkContainers/WindowsAttemptCredentialFiles.cs,82,runner,private static async
+RestrictAsync,runner/WorkContainers/WindowsAttemptCredentialFiles.cs,51,runner,interface
+RestrictAsync,runner/WorkContainers/WindowsAttemptCredentialFiles.cs,54,runner,interface
+RestrictAsync,runner/WorkContainers/WindowsAttemptCredentialFiles.cs,59,runner,interface
+ReadMaterial,runner/WorkContainers/WorkContainerCredentialSource.cs,132,runner,private static
+ReadMaterial,runner/WorkContainers/WorkContainerCredentialSource.cs,95,runner,interface
+ReadMaterial,runner/WorkContainers/WorkContainerCredentialSource.cs,120,runner,interface
+RunWithAttemptCredentialAsync,runner/WorkContainers/WorkProcessExecutor.cs,18,runner,public static async
+RunSetupAsync,setup/SetupApplication.cs,54,setup,private static async
+ConfigureAndInstallHostAsync,setup/SetupApplication.cs,240,setup,private static async
+CompleteRunnerRotationAsync,setup/SetupApplication.cs,585,setup,private static async
+CheckRootAsync,setup/SetupApplication.cs,623,setup,private static async
+CheckPlatformAsync,setup/SetupApplication.cs,634,setup,private static async
+VerifyCliAsync,setup/SetupApplication.cs,726,setup,private static async
+RunSetupAsync,setup/SetupApplication.cs,38,setup,interface
+CheckPlatformAsync,setup/SetupApplication.cs,71,setup,interface
+CheckRootAsync,setup/SetupApplication.cs,85,setup,interface
+CheckPlatformAsync,setup/SetupApplication.cs,86,setup,interface
+ConfigureAndInstallHostAsync,setup/SetupApplication.cs,122,setup,interface
+ConfigureAndInstallHostAsync,setup/SetupApplication.cs,220,setup,interface
+VerifyCliAsync,setup/SetupApplication.cs,286,setup,interface
+CompleteRunnerRotationAsync,setup/SetupApplication.cs,570,setup,interface
+RecordResultRefGcAttemptAsync,task-server/ResultRefGc.cs,307,task-server,private async
+RecordResultRefGcAttemptAsync,task-server/ResultRefGc.cs,223,task-server,interface
+ReadFileAsync,task-server/RetentionSqliteStore.cs,24,task-server,public
+WriteManifestAsync,task-server/RetentionSqliteStore.cs,27,task-server,public
+ReadWorkspaceExportAsync,task-server/TaskServerWorkspaceExportStore.cs,31,task-server,public async
+RemoveStaleTaskFiles,task-server/WorkspaceExportService.cs,190,task-server,private static

@@ -1,0 +1,189 @@
+<section class="band alt" id="doppelt"><div class="wrap">
+<span class="ebene">Ebene 3 · Befunde: Doppelt</span>
+<h2>Was redundant ist</h2>
+<p>Kopierter Code im Kleinen ist selten: bei Fenstern von 10 sinntragenden Zeilen sind 1,1 % des C#-Produktcodes und 0,8 % des TypeScript-Produktcodes Kopien. Die Doppelungen sind strukturell: dieselbe Sache existiert zweimal als eigenes Modul, eigener Vertrag oder eigener Weg.</p>
+<div class="grid">
+
+<article class="blk befund" id="f-D1" data-ref="D1" data-title="Zwei Wege für dieselbe API"><h3>Zwei Wege für dieselbe API</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1 K4 K2 K3</span></p><div class="zahl">73 Routen doppelt</div>
+<p>Die v1-API existiert zweimal: als lokale Adapter im Monolithen (<code>EndpointMapping.MapsLocalV1</code>) und im Task-Server. Drei Mechanismen entscheiden, wer eine Route beantwortet: <code>MapsLocalV1</code>, <code>TaskServerPlaneProxy</code> und <code>StudioV1LegacyRouteAlias</code>.</p>
+<p><code>TaskServerPlaneProxy.IsConfigured</code> steht 52-mal in 37 Dateien. Acht Schnittstellen haben je eine Monolith- und eine Task-Server-Implementierung, etwa <code>IBatchGateSubjectAuthority</code>, <code>IOrchestratorChatPersistence</code>, Board-Quelle und CPU-Monitor. Das Frontend schaltet über <code>standaloneTaskServer</code> in 4 Services zwischen <code>/api/…</code> und <code>/api/v1/studio/…</code>.</p>
+<p>In Produktion läuft nur der Monolith-Weg. Jede Änderung an Gate, Review oder Board muss trotzdem beide Wege kennen und testen.</p>
+<p class="besser"><b>Besser:</b> eine Implementierung der v1-API, und zwar der Task-Server-Code. Der Monolith bindet ihn als Bibliothek ein, statt eigene Adapter zu pflegen. Danach entfallen Alias, Adapterpaare und der Frontend-Schalter. Siehe <a href="#e1">E1</a>.</p>
+<p class="mute">Belege: Endpunkt-Bericht 06.12. (1.922 Routen, 73 in backend und task-server); <code>backend/Host/EndpointMapping.cs:103ff</code>, <code>:229</code>; <code>Host/StudioV1LegacyRouteAlias.cs</code> (162 Z.); <code>Host/TaskServerPlaneProxy.cs</code> (650 Z.); <code>frontend/src/app/services/auth.service.ts:36</code>.</p></article>
+
+<article class="blk befund" id="f-D2" data-ref="D2" data-title="Schalter Monolith/Shadow/Engine als Dauer-Doppelweg"><h3>Schalter Monolith, Shadow, Engine</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1 K8</span></p><div class="zahl">4.427 Zeilen</div>
+<p><code>OrchestrationExecutionMode { Monolith, Shadow, Engine }</code> entscheidet je Übergang, ob der Monolith oder die Engine entscheidet. Standard ist <code>Monolith</code>. <code>MonolithTransitionSwitch.For(…)</code> wird an mehr als 10 Stellen in Runner, Pipeline und Cli abgefragt.</p>
+<p>Sieben <code>Monolith*</code>-Dateien (Applier, Endpoints, Store, Gate, Adapter) haben 4.427 Zeilen. <code>MonolithTransitionAdapter</code> reicht oft nur an die Regel durch.</p>
+<p class="besser"><b>Besser:</b> die Migration mit Datum abschließen und den unterlegenen Zweig löschen. Bis dahin eine Schnittstelle <code>ITransitionOwner</code>, damit nicht jeder Aufrufer selbst verzweigt.</p>
+<p class="mute">Belege: <code>Features/Runner/OrchestrationExecutionMode.cs</code>; 762 Treffer des Wortes „Monolith“ im Backend. Ob ein Profil produktiv auf <code>Engine</code> steht, ist nicht geprüft.</p></article>
+
+<article class="blk befund" id="f-D3" data-ref="D3" data-title="Wire-Modelle kopiert, schon auseinander"><h3>Wire-Modelle kopiert, schon auseinander</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1 K3 K5</span></p><div class="zahl">54 Typen ≥ 90 % gleich</div>
+<p>135 Typnamen sind in mehr als einem Projekt deklariert. 54 davon sind im Rumpf zu mindestens 90 % gleich: rund 40 zwischen <code>backend/Shared/Lease/*WireModels.cs</code> und <code>runner/WireModels.cs</code>, dazu <code>RunTarget*</code> und <code>RemoteChatWork*</code>; rund 10 Backend-Request-DTOs liegen ein zweites Mal in <code>TaskServer.Contracts/StudioP2*Contracts.cs</code>.</p>
+<p>Die Kopien laufen schon auseinander. Der Runner schickt bei Claim und Heartbeat ein Feld <code>Inventory</code> (Prozessinventar). Der Task-Server wertet es aus (<code>TaskServerInvariantReconciliation</code>). Der Monolith, der in Produktion läuft, hat das Feld in seinen Records nicht. System.Text.Json verwirft es ohne Fehler, kein Test schlägt an.</p>
+<p class="besser"><b>Besser:</b> alle Wire-Typen in <code>TaskServer.Contracts</code>, Backend und Runner referenzieren dasselbe Projekt. Ein Vertragstest prüft, dass der Server jedes Feld liest, das der Runner sendet. Die <code>Inventory</code>-Lücke als eigene Bug-Karte.</p>
+<p class="mute">Belege: <code>runner/WireModels.cs:69</code>, <code>:154</code> gegen <code>backend/Shared/Lease/RunLeaseWireModels.cs:42</code>, <code>:133</code>; <code>runner/TaskServerClient.cs:865</code>, <code>:1969</code>. Nachgeprüft. Die zwei Zusatzfelder in <code>RunSpecDto</code> (<code>CardMode</code>, <code>LedgerProjectId</code>) füllt der Runner selbst nach; dort geht nichts verloren.</p></article>
+
+<article class="blk befund" id="f-D4" data-ref="D4" data-title="Analysis und Drift: zwei Report-Pipelines"><h3>Analysis und Drift: zwei Report-Pipelines</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">B-Analysis B-Drift</span></p><div class="zahl">25 % kopiert</div>
+<p>Beide Bereiche haben eigene <code>*ReportContract</code>, <code>*ReportPaths</code>, <code>*ReportStore</code>, <code>*ReportValidator</code> und Enums (8 Dateien, 1.189 Zeilen); der Kommentar in <code>DriftReportPaths.cs</code> sagt „Mirrors AnalysisReportPaths“. Die vier <code>*DriftAnalysisService</code>-Klassen sind zu 19 bis 58 % untereinander kopiert. Im Bereich Drift ist ein Viertel aller Zeilen Kopie.</p>
+<p class="besser"><b>Besser:</b> ein Report-Kern mit <code>kind = analysis | drift</code>, jede Analyse als dünne Strategie, beide Bereiche zusammen als „Reports“. Geschätzt 1.000 bis 1.500 Zeilen weniger.</p>
+<p class="mute">Belege: <code>clones-pairs-w10.csv</code> (DocsMarketing/SpecTask 105 Fenster, AdrCode/DocsMarketing 93, AdrCode/SpecTask 88).</p></article>
+
+<article class="blk befund" id="f-D5" data-ref="D5" data-title="Querschnittskonzepte an mehreren Orten"><h3>Querschnittskonzepte an mehreren Orten</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">Backend-Bereiche</span></p><div class="zahl">6 Konzepte</div>
+<ul>
+<li><b>Hosts:</b> <code>Clients</code>, <code>Management/RunnerLinks</code>, <code>Deploy/RunHostDirectory</code>.</li>
+<li><b>Credentials:</b> <code>Secrets</code>, <code>GitHubApp</code> (mit generischem Inventar), <code>Connector</code>, <code>Management/ProviderAuth*</code>.</li>
+<li><b>Quota:</b> <code>Quota</code> (Workspace-Budget), <code>Cli/Quota</code> (Provider-Quota, 26 Dateien), <code>Operator/Admission/QuotaChangeAdapter</code>.</li>
+<li><b>Nutzung und Token:</b> <code>Tokens</code>, <code>AdHoc</code> (eigenes JSONL-Log), <code>Magazine/ModelCallUsage*</code>, <code>Prompts/PromptCallTelemetryService</code>.</li>
+<li><b>Wächter:</b> <code>Supervisor</code>, <code>Watcher</code>, 8 Watchdogs in <code>Runner</code>, <code>PipelineHealthService</code>.</li>
+<li><b>Atomares Schreiben:</b> <code>AtomicJsonFileWriter</code> mit 22 Nutzern, daneben 120-mal <code>File.Move(tmp, path, overwrite: true)</code> selbst gebaut.</li>
+</ul>
+<p class="besser"><b>Besser:</b> je Konzept ein Bereich. Vorher je ein Datenmodell-Bild, damit die Zusammenlegung nichts verliert. Für das atomare Schreiben eine Analyzer-Regel.</p></article>
+
+<article class="blk befund" id="f-D6" data-ref="D6" data-title="Kleine Kopien zwischen Projekten und Klassen"><h3>Kleine Kopien</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K3 K18 K19</span></p><div class="zahl">5 Paare</div>
+<ul>
+<li>Windows-Job-Object-Interop: <code>Cli/Execution/Win/TaskProcessReaper.cs</code> und <code>runner/WorkContainers/WindowsProcessTreeBound.cs</code>, Strukturen und 5 <code>DllImport</code>s identisch.</li>
+<li><code>PromptText</code>: zweimal 20 Zeilen, nur Namespace verschieden.</li>
+<li><code>ClaudeSignIn.cs</code> (1.057 Z.) und <code>CodexSignIn.cs</code> (857 Z.): 44 gemeinsame Fenster, je ein Viertel Kopie.</li>
+<li><code>PromptEnhancementService</code> und <code>TitleGenerationService</code>: 20 Fenster.</li>
+<li><code>CliInvocationCentralizationGuardTests</code> in backend.Tests und runner.Tests: 265 Fenster.</li>
+</ul>
+<p class="besser"><b>Besser:</b> Interop und <code>PromptText</code> nach <code>cli-hosting</code>; eine <code>ProviderSignInFlow</code>-Basis mit Strategien; den Guard-Test einmal in <code>testsupport</code>.</p></article>
+
+<article class="blk befund" id="f-D7" data-ref="D7" data-title="Zwei Shells und zwei Layouts"><h3>Zwei Shells und zwei Layouts</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K2 U-shell U-studio-shell U-app</span></p><div class="zahl">818 Zeilen app.html</div>
+<p><code>app.html</code> enthält beide Layouts: Zeilen 10–433 das neue (Schalter <code>vsCodeLayout</code>, Standard an), Zeilen 434–818 das alte. Das alte lässt sich per localStorage zurückholen. <code>features/shell</code> hält altes Chrome und zugleich app-weiten Zustand, den <code>studio-shell</code> braucht; beide importieren einander. Die größte Frontend-Kopie liegt dort (<code>workspace-management.component.scss</code> und <code>studio-shell.component.scss</code>, 77 Fenster).</p>
+<p class="besser"><b>Besser:</b> altes Layout löschen (<a href="#e2">E2</a>), app-weiten Zustand nach <code>core/workspace</code>, dann <code>studio-shell</code> in <code>shell</code> umbenennen.</p>
+<p class="mute">Belege: <code>services/feature-flags.service.ts:35</code>; <code>features/shell/lazy.ts</code> nennt Teile selbst „Legacy-layout header and footer chrome“.</p></article>
+
+<article class="blk befund" id="f-D8" data-ref="D8" data-title="Zwei Orte für Komponenten"><h3>Zwei Orte für Komponenten</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">U-components U-studio-ui</span></p><div class="zahl">41 Shims</div>
+<p><code>src/app/components</code> (107 Dateien) steht neben der Bibliothek <code>projects/studio-ui</code>. 41 Dateien in <code>components/</code>, <code>services/</code>, <code>directives/</code>, <code>models/</code> und <code>utils/</code> sind dreizeilige Weiterleitungen („Compatibility path. New consumers import @studio/ui.“). 40 davon importiert niemand. Von den 75 echten Komponenten sind einige generisch (<code>chip</code>, <code>data-grid</code>, <code>page-section</code>), andere fachlich (<code>pickup-hold</code>, <code>cli-model-selector</code>, <code>tag-filters</code>).</p>
+<p class="besser"><b>Besser:</b> Shims in einem Commit löschen; generische Komponenten nach <code>studio-ui</code>, fachliche in ihr Feature; <code>components/</code> auflösen.</p></article>
+
+<article class="blk befund" id="f-D9" data-ref="D9" data-title="Polling und Timer doppelt"><h3>Polling und Timer doppelt</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">U-polling</span></p><div class="zahl">57 Dateien</div>
+<p><code>features/polling</code> hat eine Basis für 9 Poller und daneben einen eigenen (<code>cli-output-poll.service.ts</code>). Außerhalb rufen 57 Produktdateien <code>setInterval</code> direkt auf; 26 nutzen den sichtbarkeitsabhängigen Helfer <code>utils/visible-interval.ts</code>.</p>
+<p class="besser"><b>Besser:</b> eine Timer-Basis auf <code>visible-interval</code>, Poller registriert jedes Feature selbst, Lint-Regel gegen rohes <code>setInterval</code>.</p></article>
+
+<article class="blk befund" id="f-D10" data-ref="D10" data-title="e2e-Specs stark kopiert"><h3>e2e-Specs stark kopiert</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">U-e2e</span></p><div class="zahl">8,6 % kopiert</div>
+<p>689 Dateien, 160.036 Zeilen. Der Kopieranteil liegt bei 8,6 %, im TypeScript-Produktcode bei 0,8 %. Größte Paare: <code>helpers/ui-foundation-surfaces.ts</code> und <code>visual-evidence/status-indicator-surfaces.spec.ts</code> (298 Fenster), die Familie <code>task-detail/pipeline-*.spec.ts</code> (40 bis 96 Fenster je Paar). 48 e2e-Dateien importieren direkt aus <code>src/app</code>.</p>
+<p class="besser"><b>Besser:</b> gemeinsame Helfer, parametrisierte Specs statt Einzelkopien, Importe aus <code>src/app</code> nur über einen Test-Einstieg.</p></article>
+
+<article class="blk befund" id="f-D11" data-ref="D11" data-title="Werkzeuge doppelt im Repo"><h3>Werkzeuge doppelt im Repo</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">K17 K22</span></p><div class="zahl">5 Stellen</div>
+<ul>
+<li>Skill <code>visual-design</code> in <code>.agents/skills</code> und <code>.claude/skills</code>: 9 Dateien, identisch.</li>
+<li>DependencyMap zweimal: <code>docs/backend-cut-plan/analysis</code> und <code>tools/dependency-map</code>.</li>
+<li>10 Compose-Smoke- und Bootstrap-Skripte mit ähnlichem Zweck.</li>
+<li>Release-Logik in <code>scripts/release</code> (40 Dateien), <code>deploy/networked</code>, <code>deploy/release</code> und 750 Zeilen <code>release.yml</code>.</li>
+<li>Freie-Port-Suche an 9 Stellen, obwohl <code>scripts/find-free-port.mjs</code> existiert.</li>
+</ul>
+<p class="besser"><b>Besser:</b> eine Quelle je Werkzeug; <code>.claude/skills</code> per Sync aus <code>.agents</code>; Release-Workflow auf Aufrufe von Skripten reduzieren.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="organisation"><div class="wrap">
+<span class="ebene">Ebene 3 · Befunde: Organisation</span>
+<h2>Was schlecht organisiert ist</h2>
+<div class="grid">
+
+<article class="blk befund" id="f-O1" data-ref="O1" data-title="Backend: ein Projekt, ein Zyklus"><h3>Backend: ein Projekt, ein Zyklus</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1</span></p><div class="zahl">58 von 59</div>
+<p>Das Backend ist ein einziges Projekt mit 531.560 Zeilen C#. Weil der Compiler keine Richtung erzwingt, bilden 58 von 59 Bereichen einen Zyklus. Schon bei 10 verweisenden Dateien je Kante bleiben 8 Bereiche mit 315.193 Zeilen zyklisch. Die engsten Paare: Runner und Tasks (89 und 58 Dateien), Pipeline und Tasks (87 und 40), Runner und Pipeline (62 und 77).</p>
+<p>Folge: jede Änderung baut das ganze Projekt neu. Das deckt sich mit dem Zeitbericht vom 06.12.: Coding-Läufe verbringen 83 bis 88 % ihrer Zeit in Prüfbefehlen, ein Build dauert im Median 6 Minuten und unter Last bis zum Timeout von 25 Minuten.</p>
+<p class="besser"><b>Besser:</b> der Schichtenschnitt aus AGT-4752: dünner Host oben, 17 Projekte, von Shared aufwärts geschnitten; mittlere neu kompilierte Zeilen je Karte −36 %. Vorher die mechanischen Verschiebungen O4, O5 und O7, weil sie Kanten ohne Logikänderung entfernen.</p>
+<p class="mute">Belege: <code>docs/backend-cut-plan/</code> (Dossier, Status decision-pending, Entscheidungen „composition-root“ und „depth“ offen).</p></article>
+
+<article class="blk befund" id="f-O2" data-ref="O2" data-title="Backend referenziert das Task-Server-Webprojekt"><h3>Projektverweise in falscher Richtung</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K1 K4 K19 K20</span></p><div class="zahl">65.000 Zeilen mitgebaut</div>
+<p><code>OrchestratorApi.csproj:33</code> referenziert <code>TaskServer.csproj</code>, ein Webprojekt mit eigenem <code>Program</code>. Genutzt wird vor allem <code>TaskServerStore</code> in 6 Dateien, etwa <code>CombinedOneShotJobs.cs:25</code>. Folgen: das API-Image enthält den Task-Server, jede Task-Server-Änderung baut das Backend neu, und <code>backend.Isolated.Tests</code> existiert wegen der Kollision zweier <code>Program</code>-Klassen.</p>
+<p>Tests verweisen quer: <code>runner.Tests</code> und <code>task-server.Tests</code> referenzieren den Monolithen; <code>backend.Tests</code> referenziert 7 Projekte; der Runner öffnet seine Interna 4 Testprojekten (<code>InternalsVisibleTo</code>).</p>
+<p class="besser"><b>Besser:</b> <code>TaskServerStore</code> und was das Backend braucht in eine Bibliothek <code>TaskServer.Core</code>; beide Webprojekte referenzieren sie. Jedes Testprojekt referenziert nur sein Projekt und <code>testsupport</code>.</p></article>
+
+<article class="blk befund" id="f-O3" data-ref="O3" data-title="Quelldateien in mehrere Assemblies kompiliert"><h3>Quelldateien in mehreren Assemblies</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K1 K3 K7 K8</span></p><div class="zahl">3 Kopien zur Laufzeit</div>
+<p><code>cli-hosting/HostSources/ModelInvocationOutbox.cs</code> wird per <code>&lt;Compile Include&gt;</code> in Backend, Runner und Engine kompiliert: drei verschiedene Typen gleichen Namens. Der Runner kompiliert außerdem <code>backend/Features/Pipeline/MachineGateSlots.cs</code> und <code>GateFairness/GateSlotFairnessPolicy.cs</code> mit. Ein Umbau im Backend-Ordner kann damit den Runner brechen.</p>
+<p class="besser"><b>Besser:</b> die Outbox als echte Klasse in <code>cli-hosting</code> (das Projekt existiert), die Gate-Slot-Dateien in ein kleines gemeinsames Projekt.</p>
+<p class="mute">Belege: <code>AgentRunner.csproj:50-51</code>, <code>:74</code>; <code>OrchestratorApi.csproj:187</code>.</p></article>
+
+<article class="blk befund" id="f-O4" data-ref="O4" data-title="Review lebt im Bereich Runner"><h3>Review lebt im Bereich Runner</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">B-Runner B-Review</span></p><div class="zahl">41.000 Zeilen</div>
+<p>Im Bereich Runner liegen rund 41.000 Zeilen Review-Logik: <code>ReviewDecisionOrchestrator.cs</code> (9.144), <code>V1ReviewPlaneEndpoints.cs</code> (6.352), <code>AttemptAuthorityService*</code> (5.934), <code>RemoteReviewPlanBuilder</code> (1.910), <code>AspectRunnerService</code> (1.381). Der Bereich Review hat 8.100 Zeilen. Review-Routen verteilen sich auf Runner, Review, Tasks und Dispatch; Review-Stores liegen in Pipeline.</p>
+<p class="besser"><b>Besser:</b> Review-Entscheidung, Review-Plane und AttemptAuthority nach <code>Features/Review</code>. Namespace und Ordner stimmen überein, die Verschiebung ist mechanisch. Mit <code>AttemptAuthorityService</code> beginnen, weil Tasks, Pipeline und Runner darauf zeigen.</p></article>
+
+<article class="blk befund" id="f-O5" data-ref="O5" data-title="Runner-Protokoll lebt im Bereich Tasks"><h3>Runner-Protokoll lebt in Tasks</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">B-Tasks B-Runner</span></p><div class="zahl">1.738 Verweise</div>
+<p><code>Features/Tasks/LeaseEndpoints.cs</code> implementiert <code>/api/runner/claim</code>, <code>/api/runner/completion</code> und <code>/api/runner/project-chat/*</code>. Das ist Runner-Protokoll, keine Kartenablage. Daraus entsteht die Kante Tasks → Runner mit 58 Dateien und 1.738 Verweisen. Die 37 Routen unter <code>/api/runner/*</code> liegen in Pipeline (9), Tasks (9), Runner (7), Diagnostics (5) und weiteren Bereichen.</p>
+<p class="besser"><b>Besser:</b> <code>LeaseEndpoints</code>, <code>RunLeaseService</code> und <code>AttemptAuthorityEndpoints</code> in einen Bereich <code>RunnerProtocol</code>.</p></article>
+
+<article class="blk befund" id="f-O6" data-ref="O6" data-title="Sammelbereiche: Pipeline, Docs, Projects, Security, Registry"><h3>Sammelbereiche</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">B-Pipeline B-Docs B-Projects B-Security B-Registry</span></p><div class="zahl">5 Bereiche</div>
+<ul>
+<li><b>Pipeline</b> (319 Dateien): Step-Katalog, lokale und Remote-Gates, BatchGate (19.900 Z.), Integrations-Queues, Concept-Promotion, Wiki-Schritte, Modell-Routing, Review-Stores.</li>
+<li><b>Docs</b> (15.500 Z.): Wiki, Dossier (im Code „Workbench“), Steering-Docs, Style-Guide; <code>ProjectDocsService.cs</code> allein 3.875 Z.</li>
+<li><b>Projects</b> (22.300 Z.): Settings, Environments, Cycle-Time, Health-Checks, Hosted Data, Run-Targets.</li>
+<li><b>Security</b> (20.600 Z.): IAM, Sign-in, Audit, Kill-Switch, Posture, dazu fachfremd <code>SecurityReview*</code> und <code>PublicDemo*</code>.</li>
+<li><b>Registry</b> (7.900 Z.): Projekt- und Workspace-Registry, Project-URL-Vorschau (2.500 Z.), Quality-Studio-Registrierung.</li>
+</ul>
+<p class="besser"><b>Besser:</b> nach Teilthema teilen: Gates, Integration, Concept, ModelRouting; Wiki, Dossier, ProjectDocs; ProjectSettings, Environments, CycleTime; SecurityReview und PublicDemo heraus; ProjectPreview aus Registry.</p></article>
+
+<article class="blk befund" id="f-O7" data-ref="O7" data-title="Kleinbereiche, Shared mit Feature-Logik, falsche Namen"><h3>Kleinbereiche und ein unsauberes Shared</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">B-Shared und 11 Kleinbereiche</span></p><div class="zahl">11 unter 600 Z.</div>
+<p>11 Bereiche haben weniger als 600 Zeilen, <code>Conversation</code> nur 47. Shared zeigt 36-mal in Feature-Bereiche, meist über Records in Signaturen (<code>TaskInfo</code> → <code>Tasks.TaskCoreRecord</code>). <code>Shared/Runner</code> (3.000 Z.) enthält Feature-Policies, <code>ProjectSettings</code> hat rund 134 Eigenschaften. <code>State</code> ist ein generischer <code>InMemoryStore&lt;T&gt;</code>, <code>Persistence</code> sind Datei-Helfer.</p>
+<p class="besser"><b>Besser:</b> Admin → Prompts, HostSetup → Management, GeneratedFiles → Docs, ExecutionPreparation → Projects, RegressionRadar → Drift, Proposals → Design, Areas → Tags, DemoReplay → Security/PublicDemo, Conversation → Projection. Die 36 Records nach Shared, Policies zurück in ihre Bereiche, State und Persistence nach <code>Infrastructure</code>.</p></article>
+
+<article class="blk befund" id="f-O8" data-ref="O8" data-title="Host als Registrierungsskript"><h3>Host als Registrierungsskript</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">B-Host</span></p><div class="zahl">870 Registrierungen</div>
+<p><code>Program.cs</code> hat 3.048 Zeilen mit 870 Registrierungszeilen und 112 Hosted Services (129 im ganzen Backend), dazu 351 <code>GetRequiredService</code>-Aufrufe. Die 126 Typen des Bereichs Runner trägt der Host ein; im Bereich selbst sind es 12. Nur Dispatch hat ein eigenes <code>AddDispatch()</code>.</p>
+<p class="besser"><b>Besser:</b> <code>AddRunner()</code>, <code>AddPipeline()</code>, <code>AddTasks()</code>, <code>AddGit()</code> je Bereich. Das ist Voraussetzung für den Projektschnitt und senkt die Kante Host → Feature.</p></article>
+
+<article class="blk befund" id="f-O9" data-ref="O9" data-title="Basisschichten importieren Features"><h3>Frontend-Basisschichten zeigen nach oben</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">U-services U-models U-components</span></p><div class="zahl">46 Importe</div>
+<p><code>services/task.service.ts</code> (3.601 Zeilen, rund 216 Methoden, 230 HTTP-Aufrufe) importiert aus 14 Features, allein 11-mal aus <code>orchestrator</code>. <code>models/task.model.ts</code> (2.996 Zeilen) importiert aus 6 Features. <code>components/</code> importiert aus <code>cli</code>, <code>remote-hosts</code>, <code>git</code>, <code>tokens</code> und <code>board</code>. Weil fast jedes Feature diese Schichten nutzt, entsteht darüber der Zyklus O10.</p>
+<p class="besser"><b>Besser:</b> jedes Feature besitzt seinen Client und sein Modell (<code>features/x/api</code>), <code>task.service.ts</code> wird in Domänen-Clients zerlegt, <code>task.model.ts</code> schrumpft auf <code>task-core.model.ts</code>. Eine Lint-Regel verbietet Importe aus <code>features/**</code> in <code>models</code>, <code>services</code> und <code>components</code>.</p></article>
+
+<article class="blk befund" id="f-O10" data-ref="O10" data-title="28 von 50 Features in einem Importzyklus"><h3>28 Features in einem Zyklus</h3>
+<p><span class="pill n">hoch</span> <span class="pill c">K2</span></p><div class="zahl">28 von 50</div>
+<p>Features importieren einander über 174 Kanten. 28 davon bilden einen zusammenhängenden Zyklus. <code>shell</code> und <code>studio-shell</code> importieren sich direkt gegenseitig. <code>tokens</code> wird von 11 anderen Features importiert, <code>board</code>, <code>remote-hosts</code> und <code>studio-shell</code> von je 8: sie sind gemeinsamer Code unter falschem Namen.</p>
+<p class="besser"><b>Besser:</b> fünf Schnitte. (1) <code>workspace-overlays</code>, <code>workspace-manager</code>, <code>ui-preferences</code> nach <code>core/workspace</code>. (2) <code>studio-route</code>, <code>studio-tab-state</code> nach <code>core/navigation</code>. (3) Preise, Token-Tooltips und Run-Timeline-Typen nach <code>domain/tokens</code>. (4) <code>polling</code> umdrehen: Poller bekommen eine Abruffunktion. (5) <code>persona-team</code> und <code>orchestrator</code> entflechten. <code>git</code> und <code>screenshots</code> sind schon sauber und können nach <code>domain/</code>.</p></article>
+
+<article class="blk befund" id="f-O11" data-ref="O11" data-title="task-detail und project-detail sind mehrere Features"><h3>task-detail und project-detail</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">U-task-detail U-project-detail</span></p><div class="zahl">64.794 Zeilen</div>
+<p><code>task-detail</code>: 33.329 Zeilen Code, 29.098 Spec, 178 Dateien, Verschachtelung bis Tiefe 4 (<code>components/prompt-pane/overview-pane/card-pin-mode</code>). <code>project-detail</code>: 31.465 Code, 22.708 Spec, 210 Dateien. Sie enthalten Wiki, Deploy, Observability, Security, Pipeline, Steering-Docs, Git-Aufräumen bzw. Protokoll, Übersicht, Git, Eskalation, Aktivitätslog.</p>
+<p class="besser"><b>Besser:</b> eigene lazy Features: <code>project-wiki</code>, <code>project-deploy</code>, <code>project-security</code> usw.; <code>task-protocol</code>, <code>task-overview</code>, <code>task-git</code>. Heute importieren die beiden zusammen 45 andere Feature-Ordner; nach dem Teilen ist sichtbar, welcher Teil welche Abhängigkeit braucht, und die Größen-Baselines gelten je Teil.</p></article>
+
+<article class="blk befund" id="f-O12" data-ref="O12" data-title="Flache Sammelordner"><h3>Flache Sammelordner</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K18 K3 U-services K22 K23</span></p><div class="zahl">1.487 Dateien in einer Ebene</div>
+<ul>
+<li><code>backend.Tests/</code>: 1.487 von 1.578 Dateien in der Wurzel.</li>
+<li><code>runner/</code>: 279 Dateien, nur 4 Unterordner.</li>
+<li><code>frontend/src/app/services/</code>: 97 Dateien flach, gemischt aus Clients, Interceptors, UI-Diensten, Navigation und Hilfsfunktionen; <code>models/</code> 37 Dateien mit Präsentationslogik.</li>
+<li><code>scripts/</code>: 141 Einträge auf oberster Ebene; Präfixe wie <code>monolith-networked-*</code> (12) und <code>compose-*</code> (6) ersetzen Ordner.</li>
+<li><code>docs/</code>: 58 Wurzelordner, 28 davon nicht im Index.</li>
+</ul>
+<p class="besser"><b>Besser:</b> Unterordner nach Thema. Reine Verschiebungen, ohne Logikänderung, also die billigste Verbesserung der Lesbarkeit.</p></article>
+
+<article class="blk befund" id="f-O13" data-ref="O13" data-title="Testprojekte: ein Riesen-Assembly"><h3>Ein Riesen-Testprojekt</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K18</span></p><div class="zahl">rund 19.000 Tests</div>
+<p><code>backend.Tests</code> hat 469.524 Zeilen in einem Assembly. 25 Dateien haben mehr als 1.500 Zeilen, die größte <code>RemoteRunnerEndToEndTests.cs</code> 9.382 Zeilen mit 267 Testmethoden. AGT-4750 plant elf Testprojekte; die Nachprüfung zeigt, dass der Schnitt teils vom Backend-Schnitt abhängt.</p>
+<p class="besser"><b>Besser:</b> mit Guards (76 Dateien) und den Bereichen mit klarem Ziel beginnen, nicht mit dem Rest „Cross“. Testdateien über 2.000 Zeilen nach Szenario teilen.</p>
+<p class="mute">Belege: <code>docs/backend-cut-plan/data/recheck/test-projects.csv</code>.</p></article>
+
+<article class="blk befund" id="f-O14" data-ref="O14" data-title="Doku-Artefakte im Code-Repo"><h3>Doku-Artefakte im Code-Repo</h3>
+<p><span class="pill p">mittel</span> <span class="pill c">K23</span></p><div class="zahl">112 MB docs/</div>
+<p><code>docs/</code> hat 1.904 Dateien und 112 MB, davon 62 MB PNG. Eine einzelne Datei, <code>docs/quality/design/app-survey-2026-07-11.html</code>, hat 18,6 MB. 432 Dateien mit Datum oder Kartennummer im Pfad bringen 37,8 MB, etwa <code>docs/quality/remote-run-testsuite-report</code> mit 196 Dateien und Roh-JSON. Dazu <code>frontend/playwright-screenshots</code> mit 11 MB.</p>
+<p class="besser"><b>Besser:</b> Binärartefakte und Messläufe aus dem Code-Repo (eigenes Doku-Repo, Release-Assets oder LFS); eine Aufbewahrungsregel für Messläufe. Siehe <a href="#e4">E4</a>.</p></article>
+
+<article class="blk befund" id="f-O15" data-ref="O15" data-title="Frontend-Lint-Kette"><h3>Frontend-Lint-Kette</h3>
+<p><span class="pill c">niedrig</span> <span class="pill c">U-tooling</span></p><div class="zahl">11 Schritte</div>
+<p><code>npm run lint</code> hat 11 Schritte und läuft als <code>prestart</code> vor jedem <code>npm start</code>. <code>lint:css</code> und <code>lint:scss</code> sind derselbe Befehl, <code>check-style-tokens.mjs</code> läuft zweimal, oxlint und Template-Lint über <code>studio-ui</code> ebenfalls. Drei Schritte prüfen gar nicht das Frontend, sondern <code>../scripts</code> und <code>../.agents</code>.</p>
+<p class="besser"><b>Besser:</b> ein Lint-Skript mit Manifest und parallelen Schritten, Doppelte streichen, Fremdprüfungen an die Wurzel, kein Lint in <code>prestart</code>.</p></article>
+</div>
+</div></section>

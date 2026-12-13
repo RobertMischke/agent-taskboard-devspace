@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Research: System views | Agent Studio</title>
+<style>
+:root{--studio-bg-editor:#ffffff;--studio-bg-surface:#ffffff;--studio-bg-elevated:#ececec;--studio-fg:#333333;--studio-fg-strong:#1a1a1a;--studio-fg-muted:#626262;--studio-accent-teal:#0f766e;--studio-accent-3-strong:#1d4ed8;--studio-accent-warn-strong:#7b3d08;--head:#2c50d0;--paper:#fff;--studio-spacing-1:4px;--studio-spacing-2:8px;--studio-spacing-3:12px;--studio-spacing-4:16px;--studio-spacing-5:24px;--studio-spacing-6:32px;--studio-spacing-7:48px;--u:var(--studio-spacing-1);--s:var(--studio-spacing-2);--m:var(--studio-spacing-3);--l:var(--studio-spacing-4);--xl:var(--studio-spacing-5);--xx:var(--studio-spacing-6);--page:var(--studio-spacing-7);--bg:var(--studio-bg-surface);--ink:var(--studio-fg-strong);--text:var(--studio-fg);--dim:var(--studio-fg-muted);--teal:var(--studio-accent-teal);--blue:var(--studio-accent-3-strong);--warn:var(--studio-accent-warn-strong);--line:color-mix(in srgb,var(--dim) 30%,var(--bg));--soft:color-mix(in srgb,var(--dim) 5%,var(--bg));--tint:color-mix(in srgb,var(--teal) 7%,var(--bg));--sans:Inter,system-ui,sans-serif;--display:"Space Grotesk",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--studio-bg-editor:#0f0f1a;--studio-bg-surface:#0f0f1a;--studio-bg-elevated:#1e1e2e;--studio-fg:#e2e8f0;--studio-fg-strong:#f8fafc;--studio-fg-muted:#8b9bb0;--studio-accent-teal:#94e2d5;--studio-accent-3-strong:#93c5fd;--studio-accent-warn-strong:#fcd34d}
+*{box-sizing:border-box}html{scroll-padding:16px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans)}button,select,textarea{font:inherit;color:inherit}button,select,summary,a{touch-action:manipulation}button,select{cursor:pointer}button{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:var(--s) var(--m);font-weight:600}button:hover,select:hover,summary:hover{background:var(--soft)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}a{color:var(--blue);text-underline-offset:3px}h1,h2,h3,h4,p,pre,ul,ol{margin:0}h1,h2,h3,h4{font-family:var(--display);line-height:1.16;color:var(--ink)}h1{color:var(--paper);font-size:clamp(2rem,4vw,3.3rem);font-weight:590;letter-spacing:-.053em}h2{font-size:clamp(1.75rem,3vw,2.65rem);letter-spacing:-.045em;font-weight:620}h3{font-size:1.28rem;letter-spacing:-.03em}h4{font-size:1.02rem}small,.small{font-size:.83rem}.dim{color:var(--dim)}.mono,time,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.head{background:var(--head);color:var(--paper);padding:var(--l) var(--page) var(--xl)}.mast,.brand,.headrow,.line,.controls,.panehead,.actions,.subhead,.key,.tabs,.clock{display:flex;align-items:center;gap:var(--m)}.mast,.headrow,.subhead,.panehead,.actions{justify-content:space-between}.mast{font-size:.9rem;margin-bottom:var(--l)}.brand{font-weight:650}.symbol{display:inline-grid;width:22px;height:22px;place-content:center;grid-template-columns:6px 6px;gap:2px;transform:rotate(-3deg)}.symbol i{width:6px;height:6px;background:currentColor}.symbol i:last-child{border:1px solid currentColor;background:none}.slash{opacity:.6}.mastlink{color:inherit;text-decoration:none}.head p{margin-top:var(--s);font-size:1rem}.headbutton{background:transparent;color:white;border-color:color-mix(in srgb,white 52%,transparent);border-radius:24px;font-size:.82rem;padding:var(--u) var(--l)}.headbutton:hover{background:color-mix(in srgb,white 14%,transparent)}.head :focus-visible{outline-color:white}.navigation{padding:0 var(--page);display:flex;align-items:center;gap:var(--xx);border-bottom:1px solid var(--line);min-height:58px}.viewbtn{padding:var(--l) 0;border:0;border-radius:0;background:none;border-bottom:3px solid transparent;color:var(--dim);display:flex;gap:var(--s);align-items:center}.viewbtn[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}.viewbtn svg,.panehead svg{width:18px;height:18px}.navextra{margin-left:auto;font-size:.82rem;color:var(--dim)}.phone{display:none}.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(325px,1fr);align-items:start}.reading{padding:var(--xx) var(--page) var(--page);min-width:0}.scope{font:500 .76rem/1.4 var(--mono);color:var(--dim);margin-bottom:var(--s)}.subhead{flex-wrap:wrap;margin-bottom:var(--xl);gap:var(--l)}.controls{gap:var(--s);font-size:.83rem}.switch{display:inline-flex;gap:var(--s);align-items:center;border:0;padding:var(--u) 0;color:var(--dim)}.switch span{width:30px;height:18px;border-radius:20px;background:var(--dim);position:relative}.switch span:after{content:"";width:12px;height:12px;position:absolute;top:3px;left:3px;border-radius:50%;background:var(--bg)}.switch[aria-checked=true] span{background:var(--blue)}.switch[aria-checked=true] span:after{left:15px}.block{border-top:1px solid var(--line);padding:var(--xl) 0}.block:first-child{padding-top:0;border:0}.origin{display:flex;gap:var(--s);align-items:center;font-size:.78rem;font-weight:650;margin-bottom:var(--s);color:var(--teal)}.origin.persona{color:var(--blue)}.origin:before{content:"";width:7px;height:7px;border:1.5px solid currentColor;transform:rotate(45deg)}.origin.product:before{transform:none;background:currentColor;border-radius:2px}.lead{font:570 clamp(1.3rem,2.05vw,1.85rem)/1.2 var(--display);letter-spacing:-.037em;color:var(--ink)}.provenance{font-size:.79rem;margin-top:var(--s);color:var(--dim)}summary{cursor:pointer;width:fit-content}.provenance p{margin:var(--s) 0}.sourcebtn{font-size:.78rem;color:var(--teal);margin-right:var(--s);margin-bottom:var(--u);text-align:left}.chart{background:var(--tint);padding:var(--l) var(--xl);border:1px solid color-mix(in srgb,var(--teal) 24%,var(--bg));border-radius:8px;margin-top:var(--m)}.charttitle,.axis,.range{display:grid;grid-template-columns:106px minmax(0,1fr) 68px;align-items:center;gap:var(--m)}.charttitle{color:var(--teal);font:500 .73rem var(--mono);margin-bottom:var(--l)}.charttitle span{grid-column:2 / 4}.range{margin:var(--m) 0;font-weight:570}.track{height:12px;position:relative;border-radius:8px;background:color-mix(in srgb,var(--teal) 13%,var(--bg))}.interval{height:100%;background:var(--teal);position:absolute;border-radius:8px}.range b{font:600 1.1rem var(--mono);text-align:right;color:var(--ink)}.axis{font:.74rem var(--mono);color:var(--dim)}.ticks{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--u)}.chartnote,.caption{font-size:.83rem;color:var(--dim);margin-top:var(--m)}.compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--l);padding:var(--l) var(--xl);margin-top:var(--m);background:var(--tint);border-radius:8px}.compare b{font:570 clamp(1.2rem,2vw,1.85rem)/1.25 var(--display);color:var(--teal);display:block;letter-spacing:-.035em}.compare small{display:block;color:var(--dim);margin-bottom:var(--u)}.arrow{color:var(--teal)}table{width:100%;border-collapse:collapse;font-size:.89rem;margin-top:var(--m);text-align:left}th{font-size:.76rem;font-weight:570;color:var(--dim);background:var(--soft)}td,th{padding:var(--s) var(--m);vertical-align:top;border-bottom:1px solid var(--line)}td:first-child{font-weight:570;width:31%;color:var(--ink)}.prose{max-width:78ch;margin-top:var(--s)}.warn{color:var(--warn)}.rank{list-style:none;padding:0}.rank li{display:grid;grid-template-columns:3em 1fr;gap:var(--m);padding:var(--m) 0;border-bottom:1px solid var(--line)}.rank strong{font-family:var(--mono);color:var(--blue)}.fallback{background:var(--soft);border-radius:6px;padding:var(--s) var(--m);margin-bottom:var(--m);color:var(--warn);font-size:.88rem}.aside{position:sticky;top:0;background:var(--soft);border:1px solid var(--line);border-top:0;border-right:0;min-width:0;padding:var(--xx) var(--xl) var(--xl)}.panehead{margin-bottom:var(--l)}.panehead h3{font-size:1.35rem}.panehead .mono{font-size:.77rem;color:var(--dim)}.inspecttabs{display:flex;gap:var(--u);border-bottom:1px solid var(--line);margin-bottom:var(--m)}.inspecttabs button{font-size:.86rem;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;padding:var(--s) var(--m)}.inspecttabs [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}.codehead{display:flex;justify-content:space-between;align-items:center;gap:var(--s);padding:var(--s) var(--m);font-size:.79rem}.codehead b{overflow-wrap:anywhere}.code{border:1px solid var(--line);background:var(--bg);border-radius:8px;overflow:hidden}.code pre,.code textarea{display:block;width:100%;height:clamp(190px,32vh,390px);overflow:auto;overscroll-behavior:contain;margin:0;padding:var(--m);background:var(--bg);border:0;border-top:1px solid var(--line);font:12px/1.65 var(--mono);color:var(--dim);tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}.code textarea{resize:vertical;color:var(--ink);outline-offset:-3px}.code pre:focus-visible{outline-offset:-3px}.prop{color:var(--teal)}.str{color:var(--blue)}.actions{font-size:.8rem;align-items:center;min-height:35px}.actions button,.codehead button{font-size:.79rem;padding:var(--u) var(--s)}.tiny{font-size:.78rem}.clock{border-top:1px solid var(--line);margin-top:var(--l);padding-top:var(--m);flex-wrap:wrap;justify-content:space-between;font-size:.81rem}.clock select,.phone select{color:var(--text);border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:var(--s)}.context{font-size:.82rem;color:var(--dim);margin-top:var(--m)}.notes{border-top:1px solid var(--line);padding:var(--xl) var(--page) var(--xx);background:var(--soft)}.notes h2{font-size:1.45rem;margin-bottom:var(--m)}.notes summary{font-weight:600;margin:var(--m) 0}.notes p{max-width:88ch;margin:var(--s) 0}.links{display:flex;gap:var(--s) var(--xl);flex-wrap:wrap;font-size:.9rem}.support{padding:var(--l) 0;border-bottom:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:1100px){:root{--page:var(--xl)}.navigation{gap:var(--xl)}.layout{grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr)}.navextra{display:none}.aside{padding:var(--xl) var(--l)}}
+@media(max-width:750px){:root{--page:var(--l)}.head{padding:var(--m) var(--page) var(--l)}.head p{font-size:.9rem}.mast{margin-bottom:var(--s)}.layout{display:flex;flex-direction:column}.reading,.aside{width:100%}.aside{position:static;border:0;border-top:1px solid var(--line)}.desktopnav{display:none}.phone{display:flex;align-items:center;gap:var(--s)}.navigation{justify-content:space-between;gap:var(--s);min-height:54px}.phone select{max-width:60vw}.reading{padding-top:var(--xl)}.subhead{gap:var(--u);margin-bottom:var(--m)}.scope{font-size:.7rem}.chart{padding:var(--m)}.charttitle,.axis,.range{grid-template-columns:86px minmax(0,1fr) 46px;gap:var(--s)}.charttitle{margin-bottom:var(--s)}.range{font-size:.84rem}.range b{font-size:.96rem}.compare{gap:var(--s);padding:var(--l)}.block{padding:var(--l) 0}.code pre,.code textarea{height:320px}button,select,summary,.sourcebtn,.headbutton,.phone a{min-height:44px}.phone a,summary{align-content:center}.headbutton{min-height:44px}.scope{margin-bottom:var(--u)}th,td{padding:var(--s);overflow-wrap:anywhere}.brand{gap:var(--s)}.headrow{display:block}.inspecttabs button{flex:1}.notes .links a{display:inline-flex;align-items:center;min-height:44px}}
+.code pre,.code textarea{font-size:13px;line-height:1.56}.charttitle{font-family:var(--sans);font-size:.81rem;font-weight:600}.charttitle span{grid-column:1/-1}.range b{font-size:1.3rem}.axis,.scope{font-family:var(--sans);font-variant-numeric:tabular-nums}.ticks span{position:relative;padding-top:var(--u)}.ticks span:before{content:"";height:4px;width:1px;background:var(--dim);position:absolute;top:-4px;left:50%}
+@media(max-width:750px){.reading{position:relative}.reading>.scope{display:flex;align-items:center;min-height:44px;padding-right:118px;margin-top:calc(-1 * var(--m));margin-bottom:var(--u);font-size:.75rem}.controls{position:absolute;right:var(--page);top:var(--m)}.subhead{margin-bottom:var(--l)}.range b{font-size:1.04rem}.charttitle{margin-bottom:var(--m)}}
+#evidence{display:grid;gap:var(--m);margin-top:var(--m)}.evidencegroup b{font-size:.84rem}#evidence>a{width:fit-content}</style></head><body>
+<header class="head"><div class="mast"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Agent Studio <span class="slash">/</span> Operations</div><button class="headbutton" id="theme"></button></div><h1>Research: System views</h1><p>Read the overnight evidence, inspect each persona’s judgment and see which work needs attention.</p></header>
+<nav class="navigation" aria-label="System views"><div class="phone"><select id="viewselect" aria-label="System view"><option value="backup">Backup readiness</option><option value="capacity" selected>Capacity this morning</option><option value="gates">State of the gates</option></select></div><a class="phone" href="#inspector">Inspector ↓</a>
+<button class="viewbtn desktopnav" data-view="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Backup readiness</button>
+<button class="viewbtn desktopnav" data-view="capacity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M6 6.5h3m-3 11h3"/></svg>Capacity this morning</button>
+<button class="viewbtn desktopnav" data-view="gates"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M6 6v12m0-6h7a5 5 0 0 0 5-5"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="4" r="2"/></svg>State of the gates</button><a class="navextra" href="#research">Research notes ↓</a></nav>
+<main class="layout"><article class="reading" id="reading"><p class="scope" id="period"></p><div class="subhead"><h2 id="title"></h2><div class="controls"><button class="switch" role="switch" aria-checked="true" id="assess"><span aria-hidden="true"></span>Assessments</button></div></div><div id="blocks"></div></article>
+<aside class="aside" id="inspector"><div class="panehead"><h3>Source inspector</h3><span class="mono">Schema 1.0</span></div><div class="inspecttabs" aria-label="Source type"><button id="specTab">Model specification</button><button id="factsTab">Product facts</button></div><div class="code"><div class="codehead"><b class="mono" id="filename"></b><button id="edit">Edit JSON</button></div><pre id="preview" tabindex="0" aria-label="JSON source"></pre><textarea id="editor" aria-label="Edit view specification JSON" spellcheck="false" hidden maxlength="80000"></textarea></div><div class="actions"><span id="validation" role="status"></span><button id="reset">Reset example</button></div><div class="clock"><label for="clock">Replay time · UTC</label><select id="clock"><option value="2026-11-27T08:00:00Z">27 Nov · 08:00</option><option value="2026-11-29T08:00:00Z">29 Nov · after expiry</option></select></div><p class="context">Historical replay. Evidence comes from the handover and product records. Persona text and call receipts are illustrative.</p><a class="phone" href="#reading">↑ Return to view</a></aside></main>
+<section class="notes" id="research"><h2>Research notes</h2><p>On 17 November the owner proposed that a persona could choose how to present system data and revise its reading as conditions change. These three views replay the night of 26/27 November 2026.</p><details><summary>Research: Task prompt and design decision</summary><p>Build an offline prototype for backup readiness, morning capacity and gate stops. Show the facts the product can supply and the judgments a persona can make about them. Keep warnings, unfinished work and recommended next steps visible. Budget each refresh.</p><p>The product owns observations, chart values and labels. A persona selects named sources, orders blocks and writes attributed interpretations. The renderer checks the version, block schema, scope and expiry before showing a judgment. Disable assessments, change the replay time or edit a block to inspect the result.</p></details>
+<div class="support"><h4>Source contracts and implementation</h4><div class="links"><a href="status.md">Read models, cost and delivery slices</a><a href="view-spec.schema.json">JSON Schema</a><a href="fact-snapshots.json">Fact snapshots</a></div></div>
+<div class="support"><h4>Example specifications</h4><div class="links"><a href="backup.view.json">Backup readiness</a><a href="capacity.view.json">Capacity this morning</a><a href="gates.view.json">State of the gates</a></div></div>
+<div class="support"><h4>Visual evidence</h4><div class="links" id="evidence"></div></div></section>
+<script type="application/json" id="facts">{
+  "capacity": {
+    "flow.rates": {
+      "title": "Deliveries and integration",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Stage",
+        "Cards per hour"
+      ],
+      "rows": [
+        [
+          "Deliveries",
+          "8–10"
+        ],
+        [
+          "Serial merges",
+          "3–6"
+        ]
+      ],
+      "series": {
+        "unit": "cards / hour",
+        "max": 10,
+        "ranges": [
+          [
+            "Deliveries",
+            8,
+            10
+          ],
+          [
+            "Serial merges",
+            3,
+            6
+          ]
+        ]
+      }
+    },
+    "fleet.hosts": {
+      "title": "Hosts and coding slots",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Resource",
+        "Observed load",
+        "Assignment"
+      ],
+      "rows": [
+        [
+          "Run host · 12 cores",
+          "100–180",
+          "12 coding slots busy all night"
+        ],
+        [
+          "Review host · 24 cores",
+          "20–38",
+          "Reviews and gates shared this host"
+        ],
+        [
+          "Second coding host",
+          "Pending",
+          "Owner must supply an identity and provider credentials"
+        ]
+      ]
+    },
+    "flow.queues": {
+      "title": "Review and integration queues",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Queue",
+        "Evidence at handover"
+      ],
+      "rows": [
+        [
+          "Review",
+          "Infrastructure errors followed the lint failure. About 20 cards went back."
+        ],
+        [
+          "Integration",
+          "37 cards integrated. The post-merge suite was starved."
+        ],
+        [
+          "Queue depth",
+          "The handover gives no point-in-time count for either queue."
+        ]
+      ]
+    },
+    "quota.window": {
+      "title": "Codex quota over the night",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Observation",
+        "Quota used"
+      ],
+      "rows": [
+        [
+          "Night start",
+          "30%"
+        ],
+        [
+          "Morning handover",
+          "78%"
+        ]
+      ],
+      "states": [
+        [
+          "Night start",
+          "30%"
+        ],
+        [
+          "Morning handover",
+          "78%"
+        ]
+      ],
+      "detail": "Increase of 48 percentage points. The handover gives no sample times or reset time."
+    },
+    "run.outcomes": {
+      "title": "Delivery and review cost",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Measure",
+        "Night record"
+      ],
+      "rows": [
+        [
+          "Deployment",
+          "Two deploys"
+        ],
+        [
+          "Review input",
+          "Four aspect prompts of 40,000 characters per delivery. Review prompt ordering was fixed to allow cache reuse."
+        ],
+        [
+          "Follow-up round",
+          "A Codex follow-up cost as much as a first run."
+        ],
+        [
+          "Operator corrections",
+          "Three: merge-round guidance, an assumption about font files and the first diagnosis of review failures."
+        ]
+      ]
+    }
+  },
+  "backup": {
+    "backup.proof": {
+      "title": "Installation recovery evidence",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Evidence",
+        "Status on 27 November"
+      ],
+      "rows": [
+        [
+          "Scheduled archive and last good ID",
+          "Unreported"
+        ],
+        [
+          "Verified off-host archive ID",
+          "Unreported"
+        ],
+        [
+          "Independent key escrow",
+          "Unreported"
+        ],
+        [
+          "Fresh-host restore and sign-in",
+          "Unreported"
+        ]
+      ]
+    },
+    "backup.coverage": {
+      "title": "Archive coverage by design",
+      "origin": "Studio backup and restore runbook · archive contract",
+      "columns": [
+        "Data",
+        "Recovery path"
+      ],
+      "rows": [
+        [
+          "Workspace and task storage",
+          "Archive includes cards, metadata, sealed secrets and registered task storage."
+        ],
+        [
+          "Project history",
+          "Local refs travel as bundles. Rebuild checkouts from remotes and bundles."
+        ],
+        [
+          "Installation state",
+          "Archive includes data home, host certificates, stack configuration and Operations Server state."
+        ],
+        [
+          "Quality Studio",
+          "Quality data and registry are optional archive sources when present."
+        ],
+        [
+          "Working copies and logs",
+          "Uncommitted files and backend file logs are excluded. Task worktrees are recreated."
+        ],
+        [
+          "Recovery keys",
+          "Backup key, secret-store key and host CA keys require independent owner escrow."
+        ]
+      ]
+    },
+    "backup.history": {
+      "title": "Evidence at two dates",
+      "origin": "Persona team Dossier · 9 Nov observation; 27 Nov handover",
+      "columns": [
+        "Date",
+        "Evidence"
+      ],
+      "rows": [
+        [
+          "9 November",
+          "No schedule or destination was configured on the networked installation."
+        ],
+        [
+          "27 November",
+          "The supplied night record contains no newer backup overview."
+        ]
+      ],
+      "states": [
+        [
+          "9 Nov · Dossier",
+          "Schedule absent"
+        ],
+        [
+          "27 Nov · handover",
+          "Status unknown"
+        ]
+      ],
+      "detail": "The Dossier records a historical gap. The runbook describes capabilities; the morning handover supplies no new receipt."
+    },
+    "recovery.risks": {
+      "title": "State at risk across a restart",
+      "origin": "Reliability audit · 26/27 Nov 2026",
+      "columns": [
+        "Finding",
+        "Night record"
+      ],
+      "rows": [
+        [
+          "Restart audit",
+          "12 operations lose state on restart."
+        ],
+        [
+          "Concurrent writes",
+          "12 unsafe write paths identified."
+        ],
+        [
+          "Control-plane audit",
+          "Four entry losses during concurrent mutations. The alert could not be emitted. A fix was reported, awaiting deployment."
+        ]
+      ]
+    }
+  },
+  "gates": {
+    "gates.stops": {
+      "title": "Where cards stopped",
+      "origin": "Pipeline handover · week of 23–29 Nov, observations through 27 Nov",
+      "columns": [
+        "Stop",
+        "Observed effect"
+      ],
+      "rows": [
+        [
+          "Combined lint",
+          "Two individually green cards failed together. Integration lint stayed red for two hours."
+        ],
+        [
+          "Review infrastructure",
+          "Reviews then failed as infrastructure errors; about 20 cards were sent back."
+        ],
+        [
+          "Completion refusal",
+          "15 cards refused. Review and completion read different verdicts."
+        ],
+        [
+          "Stop-path census",
+          "73 families of paths can stop a card. This is a taxonomy, not a count of incidents."
+        ]
+      ]
+    },
+    "gates.verdict": {
+      "title": "Individual and combined checks",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Test subject",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "Two separate cards",
+          "Both green"
+        ],
+        [
+          "Combined integration tree",
+          "Lint red"
+        ]
+      ],
+      "states": [
+        [
+          "Individual cards",
+          "Both green"
+        ],
+        [
+          "Combined tree",
+          "Lint red"
+        ]
+      ],
+      "detail": "The combined lint failure held the integration branch for two hours."
+    },
+    "gates.automation": {
+      "title": "Checks and automatic responses",
+      "origin": "Night handover and pipeline domain contract",
+      "columns": [
+        "Control",
+        "What it covers"
+      ],
+      "rows": [
+        [
+          "Lint and review",
+          "The combined lint check detected the conflict. Review classified subsequent failures as infrastructure errors."
+        ],
+        [
+          "Completion check",
+          "Automatically refused 15 cards on verdict mismatch. No successful reconciliation was reported."
+        ],
+        [
+          "Batch isolation",
+          "Implemented path: split a red cohort and record child verdicts against the tested base. No execution count supplied for this week."
+        ],
+        [
+          "Image comparison",
+          "1,769 screenshot calls; zero automated comparisons."
+        ],
+        [
+          "Engine coverage",
+          "Three tests red since 10 November ran in no gate. Seven flaky tests were identified."
+        ]
+      ]
+    },
+    "gates.suite": {
+      "title": "Post-merge suite under load",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Setting",
+        "Observed result"
+      ],
+      "rows": [
+        [
+          "Idle 24-core host",
+          "17,694 backend tests in 8.5 minutes."
+        ],
+        [
+          "Review load",
+          "Backend suite unreliable. Post-merge suite starved."
+        ]
+      ]
+    },
+    "gates.work": {
+      "title": "Open work in the system",
+      "origin": "Security and design handovers · 26/27 Nov",
+      "columns": [
+        "Area",
+        "Reported state"
+      ],
+      "rows": [
+        [
+          "Security fixes",
+          "14 fix cards, five integrated. Open findings span launcher mount policy, release promotion, artifact access and preview isolation."
+        ],
+        [
+          "Authority fixes",
+          "Worker credential inheritance, proxy caller identity and project settings authority over storage were fixed."
+        ],
+        [
+          "Design tokens",
+          "Token source and runtime sets integrated. Three preview sets shipped; a fourth synthesis remained a prototype."
+        ],
+        [
+          "Token adoption",
+          "850 raw colours, 2,908 font sizes and 2,718 spacings outside tokens."
+        ]
+      ]
+    }
+  }
+}
+</script><script type="application/json" id="specimens">{"backup":{"version":"1.0","view":"backup","blocks":[{"type":"headline","source":"backup.proof","verdict":"Recovery still needs a witnessed restore.","attribution":{"author":"Operations warden","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-28T07:45:00Z","sources":["backup.proof","backup.history"]}},{"type":"comparison","source":"backup.history"},{"type":"assessment","source":"backup.proof","text":"The archive contract covers installation state and sealed secrets. To call this installation recoverable, I need to trace one archive from creation through an off-host copy to sign-in on a clean host.","attribution":{"author":"Operations warden","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-28T07:45:00Z","sources":["backup.proof","backup.coverage"]}},{"type":"factTable","source":"backup.proof"},{"type":"rankedList","source":"backup.proof","items":[{"importance":95,"action":"Read the schedule and last good archive ID. If either is missing, configure the schedule and record the first completed archive."},{"importance":90,"action":"Match that archive ID to the off-host receipt and have the owner confirm independent recovery-key escrow."},{"importance":85,"action":"Restore that copy on a clean host. Record sign-in, task and secret checks, elapsed time and the archive ID."}],"attribution":{"author":"Operations warden","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-28T07:45:00Z","sources":["backup.proof","backup.coverage","backup.history"]}},{"type":"factTable","source":"backup.coverage"},{"type":"factTable","source":"recovery.risks"}]},"capacity":{"version":"1.0","view":"capacity","blocks":[{"type":"headline","source":"flow.rates","verdict":"Deliveries outpace integration.","attribution":{"author":"Reliability engineer","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-27T09:00:00Z","sources":["flow.rates","flow.queues"]}},{"type":"diagram","source":"flow.rates"},{"type":"assessment","source":"flow.rates","text":"Even the slowest delivery rate exceeded the fastest merge rate by two cards an hour. A second coding host would feed that queue. Reserve time on the review host for the post-merge suite before adding slots.","attribution":{"author":"Reliability engineer","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-27T09:00:00Z","sources":["flow.rates","fleet.hosts","flow.queues"]}},{"type":"factTable","source":"fleet.hosts"},{"type":"comparison","source":"quota.window"},{"type":"factTable","source":"flow.queues"},{"type":"factTable","source":"run.outcomes"}]},"gates":{"version":"1.0","view":"gates","blocks":[{"type":"headline","source":"gates.stops","verdict":"Passing separately left a gap at integration.","attribution":{"author":"Quality lead","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-28T07:45:00Z","sources":["gates.stops","gates.verdict"]}},{"type":"comparison","source":"gates.verdict"},{"type":"warning","source":"gates.stops","text":"A review pass can still lead to a completion refusal when the two checks read different verdicts.","action":"Trace one of the 15 refusals to its reviewed tree and verdict record before returning the card for another coding round.","attribution":{"author":"Quality lead","model":"gpt-6.2-sol","writtenAt":"2026-11-27T07:45:00Z","expiresAt":"2026-11-28T07:45:00Z","sources":["gates.stops","gates.verdict"]}},{"type":"factTable","source":"gates.stops"},{"type":"factTable","source":"gates.automation"},{"type":"factTable","source":"gates.suite"},{"type":"factTable","source":"gates.work"}]}}</script><script>"use strict";var checks=(()=>{var R=(r,t)=>()=>{try{return t||r((t={exports:{}}).exports,t),t.exports}catch(p){throw t=0,p}};var G=R(F=>{"use strict";Object.defineProperty(F,"__esModule",{value:!0});function B(r){let t=r.length,p=0,l=0,m;for(;l<t;)p++,m=r.charCodeAt(l++),m>=55296&&m<=56319&&l<t&&(m=r.charCodeAt(l),(m&64512)===56320&&l++);return p}F.default=B;B.code='require("ajv/dist/runtime/ucs2length").default'});var J=R((ce,H)=>{"use strict";H.exports=function r(t,p){if(t===p)return!0;if(t&&p&&typeof t=="object"&&typeof p=="object"){if(t.constructor!==p.constructor)return!1;var l,m,i;if(Array.isArray(t)){if(l=t.length,l!=p.length)return!1;for(m=l;m--!==0;)if(!r(t[m],p[m]))return!1;return!0}if(t.constructor===RegExp)return t.source===p.source&&t.flags===p.flags;if(t.valueOf!==Object.prototype.valueOf)return t.valueOf()===p.valueOf();if(t.toString!==Object.prototype.toString)return t.toString()===p.toString();if(i=Object.keys(t),l=i.length,l!==Object.keys(p).length)return!1;for(m=l;m--!==0;)if(!Object.prototype.hasOwnProperty.call(p,i[m]))return!1;for(m=l;m--!==0;){var e=i[m];if(!r(t[e],p[e]))return!1}return!0}return t!==t&&p!==p}});var Q=R(M=>{"use strict";Object.defineProperty(M,"__esModule",{value:!0});var K=J();K.code='require("ajv/dist/runtime/equal").default';M.default=K});var fe=R(S=>{S.document=T;var ne={$schema:"http://json-schema.org/draft-07/schema#",$id:"urn:studio:research:system-view:1.0",title:"Persona system view 1.0",type:"object",properties:{version:{const:"1.0"},view:{enum:["backup","capacity","gates"]},blocks:{type:"array",items:{$ref:"#/definitions/block"},minItems:1,maxItems:24}},required:["version","view","blocks"],additionalProperties:!1,definitions:{source:{type:"string",pattern:"^[a-z][a-z0-9.-]{0,47}$"},text:{type:"string",minLength:1,maxLength:480,pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},utc:{type:"string",pattern:"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},attribution:{type:"object",properties:{author:{$ref:"#/definitions/text"},model:{$ref:"#/definitions/text"},writtenAt:{$ref:"#/definitions/utc"},expiresAt:{$ref:"#/definitions/utc"},sources:{type:"array",items:{$ref:"#/definitions/source"},minItems:1,maxItems:8,uniqueItems:!0}},required:["author","model","writtenAt","expiresAt","sources"],additionalProperties:!1},item:{type:"object",properties:{action:{$ref:"#/definitions/text"},importance:{type:"integer",minimum:0,maximum:100}},required:["action","importance"],additionalProperties:!1},headline:{type:"object",properties:{type:{const:"headline"},source:{$ref:"#/definitions/source"},attribution:{$ref:"#/definitions/attribution"},verdict:{$ref:"#/definitions/text"}},required:["type","source","attribution","verdict"],additionalProperties:!1},factTable:{type:"object",properties:{type:{const:"factTable"},source:{$ref:"#/definitions/source"}},required:["type","source"],additionalProperties:!1},assessment:{type:"object",properties:{type:{const:"assessment"},source:{$ref:"#/definitions/source"},attribution:{$ref:"#/definitions/attribution"},text:{$ref:"#/definitions/text"}},required:["type","source","attribution","text"],additionalProperties:!1},rankedList:{type:"object",properties:{type:{const:"rankedList"},source:{$ref:"#/definitions/source"},attribution:{$ref:"#/definitions/attribution"},items:{type:"array",items:{$ref:"#/definitions/item"},minItems:1,maxItems:6}},required:["type","source","attribution","items"],additionalProperties:!1},diagram:{type:"object",properties:{type:{const:"diagram"},source:{$ref:"#/definitions/source"}},required:["type","source"],additionalProperties:!1},warning:{type:"object",properties:{type:{const:"warning"},source:{$ref:"#/definitions/source"},attribution:{$ref:"#/definitions/attribution"},text:{$ref:"#/definitions/text"},action:{$ref:"#/definitions/text"}},required:["type","source","attribution","text","action"],additionalProperties:!1},comparison:{type:"object",properties:{type:{const:"comparison"},source:{$ref:"#/definitions/source"}},required:["type","source"],additionalProperties:!1},block:{oneOf:[{$ref:"#/definitions/headline"},{$ref:"#/definitions/factTable"},{$ref:"#/definitions/assessment"},{$ref:"#/definitions/rankedList"},{$ref:"#/definitions/diagram"},{$ref:"#/definitions/warning"},{$ref:"#/definitions/comparison"}]},envelope:{type:"object",properties:{version:{const:"1.0"},view:{enum:["backup","capacity","gates"]},blocks:{type:"array",items:{},minItems:1,maxItems:24}},required:["version","view","blocks"],additionalProperties:!1}}},b=new RegExp("^[a-z][a-z0-9.-]{0,47}$","u"),j=new RegExp("^(?=.*\\S)[^<>\\u0000-\\u001f]+$","u"),y=G().default,oe=Q().default,U=new RegExp("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$","u");function c(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let u;if(r.author===void 0&&(u="author")||r.model===void 0&&(u="model")||r.writtenAt===void 0&&(u="writtenAt")||r.expiresAt===void 0&&(u="expiresAt")||r.sources===void 0&&(u="sources"))return c.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:u},message:"must have required property '"+u+"'"}],!1;{let s=e;for(let n in r)if(!(n==="author"||n==="model"||n==="writtenAt"||n==="expiresAt"||n==="sources")){return c.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:n},message:"must NOT have additional properties"}],!1;break}if(s===e){if(r.author!==void 0){let n=r.author,f=e;if(e===e)if(typeof n=="string"){if(y(n)>480)return c.errors=[{instancePath:t+"/author",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(n)<1)return c.errors=[{instancePath:t+"/author",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(n))return c.errors=[{instancePath:t+"/author",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return c.errors=[{instancePath:t+"/author",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a){if(r.model!==void 0){let n=r.model,f=e;if(e===e)if(typeof n=="string"){if(y(n)>480)return c.errors=[{instancePath:t+"/model",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(n)<1)return c.errors=[{instancePath:t+"/model",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(n))return c.errors=[{instancePath:t+"/model",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return c.errors=[{instancePath:t+"/model",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a){if(r.writtenAt!==void 0){let n=r.writtenAt,f=e;if(e===e)if(typeof n=="string"){if(!U.test(n))return c.errors=[{instancePath:t+"/writtenAt",schemaPath:"#/definitions/utc/pattern",keyword:"pattern",params:{pattern:"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},message:'must match pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"'}],!1}else return c.errors=[{instancePath:t+"/writtenAt",schemaPath:"#/definitions/utc/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a){if(r.expiresAt!==void 0){let n=r.expiresAt,f=e;if(e===e)if(typeof n=="string"){if(!U.test(n))return c.errors=[{instancePath:t+"/expiresAt",schemaPath:"#/definitions/utc/pattern",keyword:"pattern",params:{pattern:"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},message:'must match pattern "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"'}],!1}else return c.errors=[{instancePath:t+"/expiresAt",schemaPath:"#/definitions/utc/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a)if(r.sources!==void 0){let n=r.sources,f=e;if(e===f)if(Array.isArray(n)){if(n.length>8)return c.errors=[{instancePath:t+"/sources",schemaPath:"#/properties/sources/maxItems",keyword:"maxItems",params:{limit:8},message:"must NOT have more than 8 items"}],!1;if(n.length<1)return c.errors=[{instancePath:t+"/sources",schemaPath:"#/properties/sources/minItems",keyword:"minItems",params:{limit:1},message:"must NOT have fewer than 1 items"}],!1;{var o=!0;let V=n.length;for(let d=0;d<V;d++){let w=n[d],C=e;if(e===e)if(typeof w=="string"){if(!b.test(w))return c.errors=[{instancePath:t+"/sources/"+d,schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return c.errors=[{instancePath:t+"/sources/"+d,schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var o=C===e;if(!o)break}if(o){let d=n.length,w;if(d>1){e:for(;d--;)for(w=d;w--;)if(oe(n[d],n[w])){return c.errors=[{instancePath:t+"/sources",schemaPath:"#/properties/sources/uniqueItems",keyword:"uniqueItems",params:{i:d,j:w},message:"must NOT have duplicate items (items ## "+w+" and "+d+" are identical)"}],!1;break e}}}}}else return c.errors=[{instancePath:t+"/sources",schemaPath:"#/properties/sources/type",keyword:"type",params:{type:"array"},message:"must be array"}],!1;var a=f===e}else var a=!0}}}}}}else return c.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return c.errors=i,e===0}function k(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.verdict===void 0&&(o="verdict"))return k.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="verdict")){return k.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="headline")return k.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"headline"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return k.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return k.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a)if(r.verdict!==void 0){let s=r.verdict,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return k.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return k.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return k.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return k.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}else return k.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return k.errors=i,e===0}function z(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return z.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return z.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="factTable")return z.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"factTable"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return z.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return z.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return z.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return z.errors=i,e===0}function P(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.text===void 0&&(o="text"))return P.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="text")){return P.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="assessment")return P.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"assessment"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return P.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return P.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a)if(r.text!==void 0){let s=r.text,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return P.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return P.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return P.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return P.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}else return P.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return P.errors=i,e===0}function g(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.action===void 0&&(o="action")||r.importance===void 0&&(o="importance"))return g.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="action"||s==="importance")){return g.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.action!==void 0){let s=r.action,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return g.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return g.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return g.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return g.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a)if(r.importance!==void 0){let s=r.importance,n=e;if(!(typeof s=="number"&&!(s%1)&&!isNaN(s)&&isFinite(s)))return g.errors=[{instancePath:t+"/importance",schemaPath:"#/properties/importance/type",keyword:"type",params:{type:"integer"},message:"must be integer"}],!1;if(e===n&&typeof s=="number"&&isFinite(s)){if(s>100||isNaN(s))return g.errors=[{instancePath:t+"/importance",schemaPath:"#/properties/importance/maximum",keyword:"maximum",params:{comparison:"<=",limit:100},message:"must be <= 100"}],!1;if(s<0||isNaN(s))return g.errors=[{instancePath:t+"/importance",schemaPath:"#/properties/importance/minimum",keyword:"minimum",params:{comparison:">=",limit:0},message:"must be >= 0"}],!1}var a=n===e}else var a=!0}}}else return g.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return g.errors=i,e===0}function $(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let u;if(r.type===void 0&&(u="type")||r.source===void 0&&(u="source")||r.attribution===void 0&&(u="attribution")||r.items===void 0&&(u="items"))return $.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:u},message:"must have required property '"+u+"'"}],!1;{let s=e;for(let n in r)if(!(n==="type"||n==="source"||n==="attribution"||n==="items")){return $.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:n},message:"must NOT have additional properties"}],!1;break}if(s===e){if(r.type!==void 0){let n=e;if(r.type!=="rankedList")return $.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"rankedList"},message:"must be equal to constant"}],!1;var a=n===e}else var a=!0;if(a){if(r.source!==void 0){let n=r.source,f=e;if(e===e)if(typeof n=="string"){if(!b.test(n))return $.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return $.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a){if(r.attribution!==void 0){let n=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=n===e}else var a=!0;if(a)if(r.items!==void 0){let n=r.items,f=e;if(e===f)if(Array.isArray(n)){if(n.length>6)return $.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/maxItems",keyword:"maxItems",params:{limit:6},message:"must NOT have more than 6 items"}],!1;if(n.length<1)return $.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/minItems",keyword:"minItems",params:{limit:1},message:"must NOT have fewer than 1 items"}],!1;{var o=!0;let V=n.length;for(let d=0;d<V;d++){let w=e;g(n[d],{instancePath:t+"/items/"+d,parentData:n,parentDataProperty:d,rootData:m})||(i=i===null?g.errors:i.concat(g.errors),e=i.length);var o=w===e;if(!o)break}}}else return $.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/type",keyword:"type",params:{type:"array"},message:"must be array"}],!1;var a=f===e}else var a=!0}}}}}else return $.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return $.errors=i,e===0}function L(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return L.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return L.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="diagram")return L.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"diagram"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return L.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return L.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return L.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return L.errors=i,e===0}function h(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.text===void 0&&(o="text")||r.action===void 0&&(o="action"))return h.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="text"||s==="action")){return h.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="warning")return h.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"warning"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return h.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return h.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a){if(r.text!==void 0){let s=r.text,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return h.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return h.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return h.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return h.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a)if(r.action!==void 0){let s=r.action,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return h.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return h.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return h.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return h.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}}else return h.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return h.errors=i,e===0}function N(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return N.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return N.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="comparison")return N.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"comparison"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return N.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return N.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return N.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return N.errors=i,e===0}function Z(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0,a=e,o=!1,u=null,s=e;k(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?k.errors:i.concat(k.errors),e=i.length);var f=s===e;f&&(o=!0,u=0);let n=e;z(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?z.errors:i.concat(z.errors),e=i.length);var f=n===e;if(f&&o)o=!1,u=[u,1];else{f&&(o=!0,u=1);let A=e;P(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?P.errors:i.concat(P.errors),e=i.length);var f=A===e;if(f&&o)o=!1,u=[u,2];else{f&&(o=!0,u=2);let d=e;$(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?$.errors:i.concat($.errors),e=i.length);var f=d===e;if(f&&o)o=!1,u=[u,3];else{f&&(o=!0,u=3);let C=e;L(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?L.errors:i.concat(L.errors),e=i.length);var f=C===e;if(f&&o)o=!1,u=[u,4];else{f&&(o=!0,u=4);let ie=e;h(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?h.errors:i.concat(h.errors),e=i.length);var f=ie===e;if(f&&o)o=!1,u=[u,5];else{f&&(o=!0,u=5);let ae=e;N(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?N.errors:i.concat(N.errors),e=i.length);var f=ae===e;f&&o?(o=!1,u=[u,6]):f&&(o=!0,u=6)}}}}}if(o)e=a,i!==null&&(a?i.length=a:i=null);else{let A={instancePath:t,schemaPath:"#/oneOf",keyword:"oneOf",params:{passingSchemas:u},message:"must match exactly one schema in oneOf"};return i===null?i=[A]:i.push(A),e++,Z.errors=i,!1}return Z.errors=i,e===0}function T(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let u;if(r.version===void 0&&(u="version")||r.view===void 0&&(u="view")||r.blocks===void 0&&(u="blocks"))return T.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:u},message:"must have required property '"+u+"'"}],!1;{let s=e;for(let n in r)if(!(n==="version"||n==="view"||n==="blocks")){return T.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:n},message:"must NOT have additional properties"}],!1;break}if(s===e){if(r.version!==void 0){let n=e;if(r.version!=="1.0")return T.errors=[{instancePath:t+"/version",schemaPath:"#/properties/version/const",keyword:"const",params:{allowedValue:"1.0"},message:"must be equal to constant"}],!1;var a=n===e}else var a=!0;if(a){if(r.view!==void 0){let n=r.view,f=e;if(!(n==="backup"||n==="capacity"||n==="gates"))return T.errors=[{instancePath:t+"/view",schemaPath:"#/properties/view/enum",keyword:"enum",params:{allowedValues:ne.properties.view.enum},message:"must be equal to one of the allowed values"}],!1;var a=f===e}else var a=!0;if(a)if(r.blocks!==void 0){let n=r.blocks,f=e;if(e===f)if(Array.isArray(n)){if(n.length>24)return T.errors=[{instancePath:t+"/blocks",schemaPath:"#/properties/blocks/maxItems",keyword:"maxItems",params:{limit:24},message:"must NOT have more than 24 items"}],!1;if(n.length<1)return T.errors=[{instancePath:t+"/blocks",schemaPath:"#/properties/blocks/minItems",keyword:"minItems",params:{limit:1},message:"must NOT have fewer than 1 items"}],!1;{var o=!0;let V=n.length;for(let d=0;d<V;d++){let w=e;Z(n[d],{instancePath:t+"/blocks/"+d,parentData:n,parentDataProperty:d,rootData:m})||(i=i===null?Z.errors:i.concat(Z.errors),e=i.length);var o=w===e;if(!o)break}}}else return T.errors=[{instancePath:t+"/blocks",schemaPath:"#/properties/blocks/type",keyword:"type",params:{type:"array"},message:"must be array"}],!1;var a=f===e}else var a=!0}}}}else return T.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return T.errors=i,e===0}S.envelope=O;var ue={type:"object",properties:{version:{const:"1.0"},view:{enum:["backup","capacity","gates"]},blocks:{type:"array",items:{},minItems:1,maxItems:24}},required:["version","view","blocks"],additionalProperties:!1};function O(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===e)if(r&&typeof r=="object"&&!Array.isArray(r)){let u;if(r.version===void 0&&(u="version")||r.view===void 0&&(u="view")||r.blocks===void 0&&(u="blocks"))return O.errors=[{instancePath:t,schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/required",keyword:"required",params:{missingProperty:u},message:"must have required property '"+u+"'"}],!1;{let s=e;for(let n in r)if(!(n==="version"||n==="view"||n==="blocks")){return O.errors=[{instancePath:t,schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:n},message:"must NOT have additional properties"}],!1;break}if(s===e){if(r.version!==void 0){let n=e;if(r.version!=="1.0")return O.errors=[{instancePath:t+"/version",schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/properties/version/const",keyword:"const",params:{allowedValue:"1.0"},message:"must be equal to constant"}],!1;var o=n===e}else var o=!0;if(o){if(r.view!==void 0){let n=r.view,f=e;if(!(n==="backup"||n==="capacity"||n==="gates"))return O.errors=[{instancePath:t+"/view",schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/properties/view/enum",keyword:"enum",params:{allowedValues:ue.properties.view.enum},message:"must be equal to one of the allowed values"}],!1;var o=f===e}else var o=!0;if(o)if(r.blocks!==void 0){let n=r.blocks,f=e;if(e===f)if(Array.isArray(n)){if(n.length>24)return O.errors=[{instancePath:t+"/blocks",schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/properties/blocks/maxItems",keyword:"maxItems",params:{limit:24},message:"must NOT have more than 24 items"}],!1;if(n.length<1)return O.errors=[{instancePath:t+"/blocks",schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/properties/blocks/minItems",keyword:"minItems",params:{limit:1},message:"must NOT have fewer than 1 items"}],!1}else return O.errors=[{instancePath:t+"/blocks",schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/properties/blocks/type",keyword:"type",params:{type:"array"},message:"must be array"}],!1;var o=f===e}else var o=!0}}}}else return O.errors=[{instancePath:t,schemaPath:"urn:studio:research:system-view:1.0#/definitions/envelope/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return O.errors=i,e===0}S.headline=W;function x(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.verdict===void 0&&(o="verdict"))return x.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="verdict")){return x.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="headline")return x.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"headline"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return x.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return x.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a)if(r.verdict!==void 0){let s=r.verdict,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return x.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return x.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return x.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return x.errors=[{instancePath:t+"/verdict",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}else return x.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return x.errors=i,e===0}function W(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return x(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?x.errors:i.concat(x.errors),e=i.length),W.errors=i,e===0}S.assessment=X;function _(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.text===void 0&&(o="text"))return _.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="text")){return _.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="assessment")return _.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"assessment"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return _.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return _.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a)if(r.text!==void 0){let s=r.text,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return _.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return _.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return _.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return _.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}else return _.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return _.errors=i,e===0}function X(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return _(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?_.errors:i.concat(_.errors),e=i.length),X.errors=i,e===0}S.warning=Y;function v(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source")||r.attribution===void 0&&(o="attribution")||r.text===void 0&&(o="text")||r.action===void 0&&(o="action"))return v.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source"||s==="attribution"||s==="text"||s==="action")){return v.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="warning")return v.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"warning"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a){if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return v.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return v.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a){if(r.attribution!==void 0){let s=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=s===e}else var a=!0;if(a){if(r.text!==void 0){let s=r.text,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return v.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return v.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return v.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return v.errors=[{instancePath:t+"/text",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0;if(a)if(r.action!==void 0){let s=r.action,n=e;if(e===e)if(typeof s=="string"){if(y(s)>480)return v.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/maxLength",keyword:"maxLength",params:{limit:480},message:"must NOT have more than 480 characters"}],!1;if(y(s)<1)return v.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/minLength",keyword:"minLength",params:{limit:1},message:"must NOT have fewer than 1 characters"}],!1;if(!j.test(s))return v.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/pattern",keyword:"pattern",params:{pattern:"^(?=.*\\S)[^<>\\u0000-\\u001f]+$"},message:'must match pattern "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"'}],!1}else return v.errors=[{instancePath:t+"/action",schemaPath:"#/definitions/text/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}}}}else return v.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return v.errors=i,e===0}function Y(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return v(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?v.errors:i.concat(v.errors),e=i.length),Y.errors=i,e===0}S.rankedList=ee;function q(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let u;if(r.type===void 0&&(u="type")||r.source===void 0&&(u="source")||r.attribution===void 0&&(u="attribution")||r.items===void 0&&(u="items"))return q.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:u},message:"must have required property '"+u+"'"}],!1;{let s=e;for(let n in r)if(!(n==="type"||n==="source"||n==="attribution"||n==="items")){return q.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:n},message:"must NOT have additional properties"}],!1;break}if(s===e){if(r.type!==void 0){let n=e;if(r.type!=="rankedList")return q.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"rankedList"},message:"must be equal to constant"}],!1;var a=n===e}else var a=!0;if(a){if(r.source!==void 0){let n=r.source,f=e;if(e===e)if(typeof n=="string"){if(!b.test(n))return q.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return q.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=f===e}else var a=!0;if(a){if(r.attribution!==void 0){let n=e;c(r.attribution,{instancePath:t+"/attribution",parentData:r,parentDataProperty:"attribution",rootData:m})||(i=i===null?c.errors:i.concat(c.errors),e=i.length);var a=n===e}else var a=!0;if(a)if(r.items!==void 0){let n=r.items,f=e;if(e===f)if(Array.isArray(n)){if(n.length>6)return q.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/maxItems",keyword:"maxItems",params:{limit:6},message:"must NOT have more than 6 items"}],!1;if(n.length<1)return q.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/minItems",keyword:"minItems",params:{limit:1},message:"must NOT have fewer than 1 items"}],!1;{var o=!0;let V=n.length;for(let d=0;d<V;d++){let w=e;g(n[d],{instancePath:t+"/items/"+d,parentData:n,parentDataProperty:d,rootData:m})||(i=i===null?g.errors:i.concat(g.errors),e=i.length);var o=w===e;if(!o)break}}}else return q.errors=[{instancePath:t+"/items",schemaPath:"#/properties/items/type",keyword:"type",params:{type:"array"},message:"must be array"}],!1;var a=f===e}else var a=!0}}}}}else return q.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return q.errors=i,e===0}function ee(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return q(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?q.errors:i.concat(q.errors),e=i.length),ee.errors=i,e===0}S.factTable=re;function D(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return D.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return D.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="factTable")return D.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"factTable"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return D.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return D.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return D.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return D.errors=i,e===0}function re(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return D(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?D.errors:i.concat(D.errors),e=i.length),re.errors=i,e===0}S.comparison=te;function I(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return I.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return I.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="comparison")return I.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"comparison"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return I.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return I.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return I.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return I.errors=i,e===0}function te(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return I(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?I.errors:i.concat(I.errors),e=i.length),te.errors=i,e===0}S.diagram=se;function E(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;if(e===0)if(r&&typeof r=="object"&&!Array.isArray(r)){let o;if(r.type===void 0&&(o="type")||r.source===void 0&&(o="source"))return E.errors=[{instancePath:t,schemaPath:"#/required",keyword:"required",params:{missingProperty:o},message:"must have required property '"+o+"'"}],!1;{let u=e;for(let s in r)if(!(s==="type"||s==="source")){return E.errors=[{instancePath:t,schemaPath:"#/additionalProperties",keyword:"additionalProperties",params:{additionalProperty:s},message:"must NOT have additional properties"}],!1;break}if(u===e){if(r.type!==void 0){let s=e;if(r.type!=="diagram")return E.errors=[{instancePath:t+"/type",schemaPath:"#/properties/type/const",keyword:"const",params:{allowedValue:"diagram"},message:"must be equal to constant"}],!1;var a=s===e}else var a=!0;if(a)if(r.source!==void 0){let s=r.source,n=e;if(e===e)if(typeof s=="string"){if(!b.test(s))return E.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/pattern",keyword:"pattern",params:{pattern:"^[a-z][a-z0-9.-]{0,47}$"},message:'must match pattern "^[a-z][a-z0-9.-]{0,47}$"'}],!1}else return E.errors=[{instancePath:t+"/source",schemaPath:"#/definitions/source/type",keyword:"type",params:{type:"string"},message:"must be string"}],!1;var a=n===e}else var a=!0}}}else return E.errors=[{instancePath:t,schemaPath:"#/type",keyword:"type",params:{type:"object"},message:"must be object"}],!1;return E.errors=i,e===0}function se(r,{instancePath:t="",parentData:p,parentDataProperty:l,rootData:m=r}={}){let i=null,e=0;return E(r,{instancePath:t,parentData:p,parentDataProperty:l,rootData:m})||(i=i===null?E.errors:i.concat(E.errors),e=i.length),se.errors=i,e===0}});return fe();})();
+
+/* Bundled Ajv runtime helper license:
+The MIT License (MIT)
+
+Copyright (c) 2015-2021 Evgeny Poberezkin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ */</script><script>'use strict';
+const byId = id => document.getElementById(id);
+const snapshots = JSON.parse(byId('facts').textContent);
+const examples = JSON.parse(byId('specimens').textContent);
+const titles = {backup:'Backup readiness of this installation',capacity:'Capacity this morning',gates:'State of the gates'};
+const drafts = Object.fromEntries(Object.entries(examples).map(([k,v])=>[k,JSON.stringify(v,null,2)]));
+const defaults = {...drafts};
+let view='capacity', tab='model', editing=false, withAssessments=true, selectedSource=null;
+const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function el(tag,cls,txt){
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(txt!==undefined) node.textContent=txt;
+  return node;
+}
+function action(label,cls,fn){const btn=el('button',cls,label);btn.onclick=fn;return btn}
+function showSource(id){
+  selectedSource=id;tab='facts';editing=false;inspect();byId('inspector').scrollIntoView({block:'nearest'});byId('preview').focus({preventScroll:true});
+}
+function sourceButton(id){return action(snapshots[view][id].title,'sourcebtn',()=>showSource(id))}
+function table(s){
+  const node=el('table');node.setAttribute('aria-label',s.title);
+  const head=node.createTHead().insertRow();
+  for(const name of s.columns){const th=el('th',null,name);th.scope='col';head.append(th)}
+  const body=node.createTBody();
+  for(const vals of s.rows){const tr=body.insertRow();for(const v of vals)tr.insertCell().textContent=v}
+  return node;
+}
+function chart(s){
+  const wrap=el('div','chart'); const unit=el('div','charttitle');unit.append(el('span',null,'Reported range · '+s.unit));wrap.append(unit);
+  for(const [label,low,high] of s.ranges){
+    const row=el('div','range'),track=el('div','track'),interval=el('div','interval');
+    interval.style.left=low/s.max*100+'%';interval.style.width=(high-low)/s.max*100+'%';track.append(interval);
+    row.append(el('span',null,label),track,el('b','num',low+'–'+high));wrap.append(row);
+  }
+  const axis=el('div','axis'), ticks=el('div','ticks');
+  for(let i=0;i<=s.max;i+=2)ticks.append(el('span',null,i));
+  axis.append(el('span'),ticks);wrap.append(axis,el('p','chartnote','Each span runs from the lowest to the highest reported rate.'));return wrap;
+}
+function comparison(s){
+  const wrap=el('div','compare');
+  for(const [i,[label,value]] of s.states.entries()){
+    if(i)wrap.append(el('span','arrow','→'));const part=el('div');part.append(el('small',null,label),el('b',null,value));wrap.append(part);
+  }return wrap;
+}
+function factBlock(id,kind='factTable'){
+  const s=snapshots[view][id],node=el('section','block');
+  node.append(el('div','origin product','Product facts'),el('h3',null,s.title));
+  if(kind==='diagram') node.append(chart(s.series));
+  else if(kind==='comparison')node.append(comparison(s),el('p','chartnote',s.detail));
+  else node.append(table(s));
+  const credit=el('details','provenance');credit.append(el('summary',null,s.origin),sourceButton(id));node.append(credit);return node;
+}
+const shortUTC=t=>t.slice(8,10)+' Nov '+t.slice(11,16)+' UTC';
+function assessment(b){
+  const node=el('section','block'),m=b.attribution;
+  node.append(el('div','origin persona',m.author+' · '+({headline:'Verdict',assessment:'Assessment',rankedList:'Priorities',warning:'Warning'})[b.type]));
+  if(b.type==='headline')node.append(el('p','lead',b.verdict));
+  if(b.type==='assessment')node.append(el('h3',null,'Where to act'),el('p','prose',b.text));
+  if(b.type==='warning')node.append(el('h3','warn','Recommended intervention'),el('p','prose',b.text),el('p','prose','Recommended action · '+b.action));
+  if(b.type==='rankedList'){
+    node.append(el('h3',null,b.items.length===3?'Next three steps':'Next steps'),el('p','caption','Importance on the persona team’s 0–100 scale.'));
+    const list=el('ol','rank');
+    for(const item of b.items){const li=el('li');li.append(el('strong',null,item.importance),el('span',null,item.action));list.append(li)}node.append(list);
+  }
+  const credit=el('details','provenance');
+  credit.append(el('summary',null,m.model+' · '+shortUTC(m.writtenAt)+' · '+m.sources.length+' sources'),
+    el('p',null,'Example author: '+m.author+'. Expires '+shortUTC(m.expiresAt)+'.'));
+  for(const s of m.sources)credit.append(sourceButton(s));
+  node.append(credit);return node;
+}
+function validDate(s){
+  const n=Date.parse(s);
+  return Number.isFinite(n) && new Date(n).toISOString().replace('.000','')===s;
+}
+function issue(b){
+  const s=snapshots[view],m=b.attribution;
+  if(!owns(s,b.source))return 'Unknown fact source for this view.';
+  if(b.type==='diagram'&&!s[b.source].series)return 'This source has no numeric series.';
+  if(b.type==='comparison'&&!s[b.source].states)return 'This source has no pair of states.';
+  if(!m)return '';
+  if(!m.sources.includes(b.source)||m.sources.some(id=>!owns(s,id)))return 'Assessment cites a missing or out-of-scope source.';
+  if(!validDate(m.writtenAt)||!validDate(m.expiresAt)||m.expiresAt<=m.writtenAt||m.writtenAt>byId('clock').value)return 'Invalid assessment time interval.';
+  const receipt=examples[view].blocks[0].attribution;
+  if(['model','author','writtenAt','expiresAt'].some(k=>m[k]!==receipt[k]))return 'Attribution differs from the example call receipt.';
+  if(b.type==='rankedList'&&b.items.some((x,i)=>i&&x.importance>b.items[i-1].importance))return 'Importance must run from highest to lowest.';
+  return '';
+}
+byId('preview').addEventListener('keydown',e=>{
+  const box=e.currentTarget,delta={ArrowUp:-32,ArrowDown:32,PageUp:-box.clientHeight,PageDown:box.clientHeight,Home:-box.scrollHeight,End:box.scrollHeight};
+  if(owns(delta,e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){box.scrollTop+=delta[e.key];e.preventDefault();e.stopPropagation()}
+});
+let validation='';
+function render(){
+  const s=snapshots[view],root=byId('blocks'), covered=new Set(),replaced=new Set();
+  const mark=txt=>root.append(el('p','fallback',txt));
+  root.replaceChildren();byId('title').textContent=titles[view];
+  byId('period').textContent=view==='gates'?'Week of 23 Nov 2026 / evidence through 27 Nov':'Overnight review / 26–27 Nov 2026';
+  let doc,problem,invalid=0,expired=0;
+  try{doc=JSON.parse(drafts[view]);if(!checks.envelope(doc)||doc.view!==view)problem='Unsupported version, view or document structure.'}catch{problem='JSON could not be parsed.'}
+  function showFacts(ids){
+    for(const id of ids){if(!owns(s,id)||replaced.has(id))continue;root.append(factBlock(id));covered.add(id);replaced.add(id)}
+  }
+  if(problem){mark(problem+' Showing the view’s fact snapshot.');validation='Invalid document · facts shown'}
+  else{
+    const structurallyValid=checks.document(doc);
+    const hasAssessment=doc.blocks.some(b=>b&&typeof b==='object'&&['headline','assessment','rankedList','warning'].includes(b.type));
+    if(!withAssessments||!hasAssessment)mark(withAssessments?'Assessment missing. Showing recorded facts.':'Assessments removed. Showing recorded facts.');
+    for(const [index,b] of doc.blocks.entries()){
+      const kind=b?.type,known=typeof kind==='string'&&['headline','assessment','rankedList','warning','comparison','diagram','factTable'].includes(kind);
+      const validator=known?checks[kind]:null;
+      const error=!validator?'Unknown block type.':!validator(b)?validator.errors.map(e=>(e.instancePath||'block')+' '+e.message).slice(0,1).join(''):issue(b);
+      const ids=b&&typeof b.source==='string'&&owns(s,b.source)?[b.source]:Object.keys(s);
+      if(error){invalid++;mark('Block '+(index+1)+' invalid. '+error+' Recorded facts are shown.');showFacts(ids);continue}
+      if(b.attribution){
+
+        if(b.attribution.expiresAt<=byId('clock').value){
+          expired++;if(withAssessments){mark('Expired assessment · '+b.attribution.author+' · expired '+shortUTC(b.attribution.expiresAt)+'. Showing its sources.');showFacts(b.attribution.sources)}
+        }else if(withAssessments)root.append(assessment(b));
+      }else if(!replaced.has(b.source)||kind!=='factTable'){root.append(factBlock(b.source,kind));covered.add(b.source)}
+    }
+    validation=invalid?invalid+' invalid '+(invalid===1?'block':'blocks')+' · facts shown':!structurallyValid?'Invalid specification':expired&&withAssessments?expired+' expired · facts shown':'Valid specification · '+doc.blocks.length+' blocks';
+  }
+  for(const id of Object.keys(s))if(!covered.has(id))root.append(factBlock(id));
+  byId('assess').setAttribute('aria-checked',String(withAssessments));
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  byId('viewselect').value=view;inspect();
+}
+function highlight(raw){
+  const pre=byId('preview');pre.replaceChildren();
+  const tokens=/"(?:\\.|[^"\\])*"(\s*:)?/g;let start=0,hit;
+  while((hit=tokens.exec(raw))!==null){pre.append(document.createTextNode(raw.slice(start,hit.index)),el('span',hit[1]?'prop':'str',hit[0]));start=tokens.lastIndex}
+  pre.append(document.createTextNode(raw.slice(start)));pre.scrollTop=0;
+}
+function inspect(){
+  const fact=tab==='facts';
+  byId('filename').textContent=fact?(selectedSource||view+'.facts.json'):view+'.view.json';
+  byId('specTab').setAttribute('aria-pressed',String(!fact));byId('factsTab').setAttribute('aria-pressed',String(fact));
+  byId('validation').textContent=editing?'Editing · apply to validate':validation;
+  byId('edit').hidden=fact;byId('edit').textContent=editing?'Apply JSON':'Edit JSON';
+  byId('preview').hidden=editing;byId('editor').hidden=!editing;
+  if(editing)byId('editor').value=drafts[view];
+  else highlight(fact?JSON.stringify(selectedSource?snapshots[view][selectedSource]:snapshots[view],null,2):drafts[view]);
+}
+function storeEdit(){if(editing)drafts[view]=byId('editor').value;editing=false}
+function changeView(next){storeEdit();view=next;selectedSource=null;render()}
+byId('edit').onclick=()=>{if(editing){storeEdit();render();byId('edit').focus()}else{editing=true;inspect();byId('editor').focus()}};
+byId('reset').onclick=()=>{drafts[view]=defaults[view];editing=false;selectedSource=null;tab='model';render()};
+byId('specTab').onclick=()=>{storeEdit();tab='model';render()};
+byId('factsTab').onclick=()=>{storeEdit();tab='facts';selectedSource=null;render()};
+byId('clock').onchange=()=>{storeEdit();render()};
+byId('assess').onclick=()=>{storeEdit();withAssessments=!withAssessments;render()};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>changeView(button.dataset.view));byId('viewselect').onchange=e=>changeView(e.target.value);
+function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';byId('theme').textContent=dark?'Light theme':'Dark theme'}
+let chosen=false;const media=matchMedia('(prefers-color-scheme:dark)');media.addEventListener('change',e=>{if(!chosen)theme(e.matches)});theme(media.matches);
+byId('theme').onclick=()=>{chosen=true;theme(document.documentElement.dataset.theme!=='dark')};
+const evidence=byId('evidence');
+function addLink(parent,label,link){const a=el('a',null,label);a.href=link;parent.append(a)}
+for(const key of ['capacity','backup','gates']){
+  const group=el('div','evidencegroup');group.append(el('b',null,titles[key]));
+  const links=el('div','links');
+  for(const form of ['desktop','phone'])for(const tone of ['light','dark']){
+    const prefix=key==='capacity'?'':key+'-';
+    addLink(links,form+' · '+tone,prefix+form+'-'+tone+'--mocked.png');
+  }group.append(links);evidence.append(group);
+}
+addLink(evidence,'Visual review and interaction checks','visual-review.md');
+addLink(evidence,'Offline browser checks','verify.cjs');
+addLink(evidence,'Run preparation','preparation-manifest.json');
+render();
+</script></body></html>

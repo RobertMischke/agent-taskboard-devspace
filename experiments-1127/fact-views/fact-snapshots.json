@@ -1,0 +1,385 @@
+{
+  "capacity": {
+    "flow.rates": {
+      "title": "Deliveries and integration",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Stage",
+        "Cards per hour"
+      ],
+      "rows": [
+        [
+          "Deliveries",
+          "8–10"
+        ],
+        [
+          "Serial merges",
+          "3–6"
+        ]
+      ],
+      "series": {
+        "unit": "cards / hour",
+        "max": 10,
+        "ranges": [
+          [
+            "Deliveries",
+            8,
+            10
+          ],
+          [
+            "Serial merges",
+            3,
+            6
+          ]
+        ]
+      }
+    },
+    "fleet.hosts": {
+      "title": "Hosts and coding slots",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Resource",
+        "Observed load",
+        "Assignment"
+      ],
+      "rows": [
+        [
+          "Run host · 12 cores",
+          "100–180",
+          "12 coding slots busy all night"
+        ],
+        [
+          "Review host · 24 cores",
+          "20–38",
+          "Reviews and gates shared this host"
+        ],
+        [
+          "Second coding host",
+          "Pending",
+          "Owner must supply an identity and provider credentials"
+        ]
+      ]
+    },
+    "flow.queues": {
+      "title": "Review and integration queues",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Queue",
+        "Evidence at handover"
+      ],
+      "rows": [
+        [
+          "Review",
+          "Infrastructure errors followed the lint failure. About 20 cards went back."
+        ],
+        [
+          "Integration",
+          "37 cards integrated. The post-merge suite was starved."
+        ],
+        [
+          "Queue depth",
+          "The handover gives no point-in-time count for either queue."
+        ]
+      ]
+    },
+    "quota.window": {
+      "title": "Codex quota over the night",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Observation",
+        "Quota used"
+      ],
+      "rows": [
+        [
+          "Night start",
+          "30%"
+        ],
+        [
+          "Morning handover",
+          "78%"
+        ]
+      ],
+      "states": [
+        [
+          "Night start",
+          "30%"
+        ],
+        [
+          "Morning handover",
+          "78%"
+        ]
+      ],
+      "detail": "Increase of 48 percentage points. The handover gives no sample times or reset time."
+    },
+    "run.outcomes": {
+      "title": "Delivery and review cost",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Measure",
+        "Night record"
+      ],
+      "rows": [
+        [
+          "Deployment",
+          "Two deploys"
+        ],
+        [
+          "Review input",
+          "Four aspect prompts of 40,000 characters per delivery. Review prompt ordering was fixed to allow cache reuse."
+        ],
+        [
+          "Follow-up round",
+          "A Codex follow-up cost as much as a first run."
+        ],
+        [
+          "Operator corrections",
+          "Three: merge-round guidance, an assumption about font files and the first diagnosis of review failures."
+        ]
+      ]
+    }
+  },
+  "backup": {
+    "backup.proof": {
+      "title": "Installation recovery evidence",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Evidence",
+        "Status on 27 November"
+      ],
+      "rows": [
+        [
+          "Scheduled archive and last good ID",
+          "Unreported"
+        ],
+        [
+          "Verified off-host archive ID",
+          "Unreported"
+        ],
+        [
+          "Independent key escrow",
+          "Unreported"
+        ],
+        [
+          "Fresh-host restore and sign-in",
+          "Unreported"
+        ]
+      ]
+    },
+    "backup.coverage": {
+      "title": "Archive coverage by design",
+      "origin": "Studio backup and restore runbook · archive contract",
+      "columns": [
+        "Data",
+        "Recovery path"
+      ],
+      "rows": [
+        [
+          "Workspace and task storage",
+          "Archive includes cards, metadata, sealed secrets and registered task storage."
+        ],
+        [
+          "Project history",
+          "Local refs travel as bundles. Rebuild checkouts from remotes and bundles."
+        ],
+        [
+          "Installation state",
+          "Archive includes data home, host certificates, stack configuration and Operations Server state."
+        ],
+        [
+          "Quality Studio",
+          "Quality data and registry are optional archive sources when present."
+        ],
+        [
+          "Working copies and logs",
+          "Uncommitted files and backend file logs are excluded. Task worktrees are recreated."
+        ],
+        [
+          "Recovery keys",
+          "Backup key, secret-store key and host CA keys require independent owner escrow."
+        ]
+      ]
+    },
+    "backup.history": {
+      "title": "Evidence at two dates",
+      "origin": "Persona team Dossier · 9 Nov observation; 27 Nov handover",
+      "columns": [
+        "Date",
+        "Evidence"
+      ],
+      "rows": [
+        [
+          "9 November",
+          "No schedule or destination was configured on the networked installation."
+        ],
+        [
+          "27 November",
+          "The supplied night record contains no newer backup overview."
+        ]
+      ],
+      "states": [
+        [
+          "9 Nov · Dossier",
+          "Schedule absent"
+        ],
+        [
+          "27 Nov · handover",
+          "Status unknown"
+        ]
+      ],
+      "detail": "The Dossier records a historical gap. The runbook describes capabilities; the morning handover supplies no new receipt."
+    },
+    "recovery.risks": {
+      "title": "State at risk across a restart",
+      "origin": "Reliability audit · 26/27 Nov 2026",
+      "columns": [
+        "Finding",
+        "Night record"
+      ],
+      "rows": [
+        [
+          "Restart audit",
+          "12 operations lose state on restart."
+        ],
+        [
+          "Concurrent writes",
+          "12 unsafe write paths identified."
+        ],
+        [
+          "Control-plane audit",
+          "Four entry losses during concurrent mutations. The alert could not be emitted. A fix was reported, awaiting deployment."
+        ]
+      ]
+    }
+  },
+  "gates": {
+    "gates.stops": {
+      "title": "Where cards stopped",
+      "origin": "Pipeline handover · week of 23–29 Nov, observations through 27 Nov",
+      "columns": [
+        "Stop",
+        "Observed effect"
+      ],
+      "rows": [
+        [
+          "Combined lint",
+          "Two individually green cards failed together. Integration lint stayed red for two hours."
+        ],
+        [
+          "Review infrastructure",
+          "Reviews then failed as infrastructure errors; about 20 cards were sent back."
+        ],
+        [
+          "Completion refusal",
+          "15 cards refused. Review and completion read different verdicts."
+        ],
+        [
+          "Stop-path census",
+          "73 families of paths can stop a card. This is a taxonomy, not a count of incidents."
+        ]
+      ]
+    },
+    "gates.verdict": {
+      "title": "Individual and combined checks",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Test subject",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "Two separate cards",
+          "Both green"
+        ],
+        [
+          "Combined integration tree",
+          "Lint red"
+        ]
+      ],
+      "states": [
+        [
+          "Individual cards",
+          "Both green"
+        ],
+        [
+          "Combined tree",
+          "Lint red"
+        ]
+      ],
+      "detail": "The combined lint failure held the integration branch for two hours."
+    },
+    "gates.automation": {
+      "title": "Checks and automatic responses",
+      "origin": "Night handover and pipeline domain contract",
+      "columns": [
+        "Control",
+        "What it covers"
+      ],
+      "rows": [
+        [
+          "Lint and review",
+          "The combined lint check detected the conflict. Review classified subsequent failures as infrastructure errors."
+        ],
+        [
+          "Completion check",
+          "Automatically refused 15 cards on verdict mismatch. No successful reconciliation was reported."
+        ],
+        [
+          "Batch isolation",
+          "Implemented path: split a red cohort and record child verdicts against the tested base. No execution count supplied for this week."
+        ],
+        [
+          "Image comparison",
+          "1,769 screenshot calls; zero automated comparisons."
+        ],
+        [
+          "Engine coverage",
+          "Three tests red since 10 November ran in no gate. Seven flaky tests were identified."
+        ]
+      ]
+    },
+    "gates.suite": {
+      "title": "Post-merge suite under load",
+      "origin": "Operator handover · 26/27 Nov 2026",
+      "columns": [
+        "Setting",
+        "Observed result"
+      ],
+      "rows": [
+        [
+          "Idle 24-core host",
+          "17,694 backend tests in 8.5 minutes."
+        ],
+        [
+          "Review load",
+          "Backend suite unreliable. Post-merge suite starved."
+        ]
+      ]
+    },
+    "gates.work": {
+      "title": "Open work in the system",
+      "origin": "Security and design handovers · 26/27 Nov",
+      "columns": [
+        "Area",
+        "Reported state"
+      ],
+      "rows": [
+        [
+          "Security fixes",
+          "14 fix cards, five integrated. Open findings span launcher mount policy, release promotion, artifact access and preview isolation."
+        ],
+        [
+          "Authority fixes",
+          "Worker credential inheritance, proxy caller identity and project settings authority over storage were fixed."
+        ],
+        [
+          "Design tokens",
+          "Token source and runtime sets integrated. Three preview sets shipped; a fourth synthesis remained a prototype."
+        ],
+        [
+          "Token adoption",
+          "850 raw colours, 2,908 font sizes and 2,718 spacings outside tokens."
+        ]
+      ]
+    }
+  }
+}

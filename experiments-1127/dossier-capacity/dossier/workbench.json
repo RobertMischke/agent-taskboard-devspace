@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "id": "fast-delivery-review-integration-capacity",
+  "title": "Research: Review and integration capacity under fast",
+  "summary": "Research draft: exact checked-prefix candidates, bounded parallel checks and ordered publication; no product integration or decision approval.",
+  "entrypoint": "index.html",
+  "status": "decision-pending",
+  "phase": "decision-ready",
+  "pattern": "concept",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "sourceTaskKeys": [
+    "AGT-4151"
+  ],
+  "relatedTaskKeys": [],
+  "implementationTasks": [
+    {
+      "id": "S01",
+      "title": "S01 · Reject train reuse for an uncompiled member tree",
+      "dependsOn": [],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nMake train reuse require a receipt for the member’s exact candidate, not only a compiled descendant. Keep per-member compile as the fallback; do not publish unchecked intermediate tips.\n\nAcceptance: A prefix that fails compile while the final combined tip passes is refused until its own check passes.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S01: Reject train reuse for an uncompiled member tree",
+        "criteria": [
+          "A prefix that fails compile while the final combined tip passes is refused until its own check passes."
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "title": "S02 · Record dispatch-to-checkout phase boundaries",
+      "dependsOn": [],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nExtend the existing integration/gate events with enqueue, claim, admission, materialization, checkout, prepare and first-command times, host and subject IDs. Preserve missing values as unknown.\n\nAcceptance: One receipt separates every observed wait from command execution across retry and restart.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S02: Record dispatch-to-checkout phase boundaries",
+        "criteria": [
+          "One receipt separates every observed wait from command execution across retry and restart."
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "title": "S03 · Expose useful throughput and queue age",
+      "dependsOn": [
+        "S02"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAdd one existing Flow/API projection for unique remote-confirmed published cards, oldest pending age, p50/p90 review-pass-to-push, phase sample counts and failure causes. Include unpublished pending cards.\n\nAcceptance: Duplicate retries do not raise throughput; an unpublished old card stays visible in the age metric.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S03: Expose useful throughput and queue age",
+        "criteria": [
+          "Duplicate retries do not raise throughput; an unpublished old card stays visible in the age metric."
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "title": "S04 · Bound review admission across one physical host",
+      "dependsOn": [],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAggregate sibling review executors by physical host for admission; apply the existing advisor against the shared role CPU, memory and load budget. Start at three total review slots on the shared VM while gate is colocated.\n\nAcceptance: Three containers cannot each spend the same three-slot physical-host budget; active reviews are not killed when the ceiling falls.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S04: Bound review admission across one physical host",
+        "criteria": [
+          "Three containers cannot each spend the same three-slot physical-host budget; active reviews are not killed when the ceiling falls."
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "title": "S05 · Reserve post-merge compute independently",
+      "dependsOn": [
+        "S04"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nConfigure and document one gate:post-merge executor on a separate CPU and memory budget, preferably a dedicated host. Prove discovery, claim, start, completed tip measurement and restart recovery; preserve the existing deadline fallback.\n\nAcceptance: A due run completes while all coding slots are occupied, and merge checks retain their reserved capacity.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S05: Reserve post-merge compute independently",
+        "criteria": [
+          "A due run completes while all coding slots are occupied, and merge checks retain their reserved capacity."
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "title": "S06 · Activate the existing affected-selection map",
+      "dependsOn": [],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAfter reader-version verification, activate the guarded candidate in testdata/project-test-selection.project.yml through the project-definition process. Preserve full fallback for unknown/global inputs.\n\nAcceptance: Docs-only checks avoid .NET/Node preparation; a shared build input selects every declared requirement.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S06: Activate the existing affected-selection map",
+        "criteria": [
+          "Docs-only checks avoid .NET/Node preparation; a shared build input selects every declared requirement."
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "title": "S07 · Remove one measured registry conflict hotspot",
+      "dependsOn": [
+        "S02"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nUse the conflict ledger to select and name one highest-count registry file in the promoted card. Replace its shared edit point with deterministic fragments or generation while retaining the current consumer contract.\n\nAcceptance: Two independent additions compose deterministically and removal/duplicate behavior remains explicit.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S07: Remove one measured registry conflict hotspot",
+        "criteria": [
+          "Two independent additions compose deterministically and removal/duplicate behavior remains explicit."
+        ]
+      }
+    },
+    {
+      "id": "S08",
+      "title": "S08 · Persist immutable integration candidate identity",
+      "dependsOn": [
+        "S01"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nDefine one candidate record with project, branch, base, ordered delivery SHAs, review generations, candidate commit/tree, gate plan/toolchain/environment fingerprints and lifecycle. Put pure admission rules in orchestration-decisions.\n\nAcceptance: Changing a delivery, predecessor or plan produces a different candidate identity; stale authority is rejected.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S08: Persist immutable integration candidate identity",
+        "criteria": [
+          "Changing a delivery, predecessor or plan produces a different candidate identity; stale authority is rejected."
+        ]
+      }
+    },
+    {
+      "id": "S09",
+      "title": "S09 · Assemble one candidate without moving integration",
+      "dependsOn": [
+        "S08"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nUse VirtualMerge and pinned temporary refs to assemble one candidate under platform ownership. Keep local integration and remote integration refs at the published tip throughout check execution.\n\nAcceptance: A red candidate leaves both integration refs unchanged and can be reconstructed after restart.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S09: Assemble one candidate without moving integration",
+        "criteria": [
+          "A red candidate leaves both integration refs unchanged and can be reconstructed after restart."
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "title": "S10 · Check and receipt one pinned candidate",
+      "dependsOn": [
+        "S09"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nSubmit the exact candidate through existing gate authority and disposable gate workspace. Persist exact commit/tree, actual command coverage, plan/environment hashes and immutable origin evidence.\n\nAcceptance: Wrong tree, dirty checkout, omitted required build or infrastructure failure cannot produce an admissible receipt.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S10: Check and receipt one pinned candidate",
+        "criteria": [
+          "Wrong tree, dirty checkout, omitted required build or infrastructure failure cannot produce an admissible receipt."
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "title": "S11 · Publish only the exact green candidate",
+      "dependsOn": [
+        "S10"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nUse RefMutationLeaseService for a short publication transaction. Recheck expected remote predecessor, review generation, incident holds and receipt; advance to the already checked SHA through ordinary non-force publication.\n\nAcceptance: A moved base, lost fence or superseded review refuses publication; successful publication confirms the exact remote SHA.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S11: Publish only the exact green candidate",
+        "criteria": [
+          "A moved base, lost fence or superseded review refuses publication; successful publication confirms the exact remote SHA."
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "title": "S12 · Recover candidate publication idempotently",
+      "dependsOn": [
+        "S11"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nPersist publication intent and reconcile the remote ref after crash or ambiguous push response. Retain existing immediate bounded push retry and typed operator failure.\n\nAcceptance: Crash before push, after push and before local receipt produces no duplicate publication and no lost obligation.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S12: Recover candidate publication idempotently",
+        "criteria": [
+          "Crash before push, after push and before local receipt produces no duplicate publication and no lost obligation."
+        ]
+      }
+    },
+    {
+      "id": "S13",
+      "title": "S13 · Build a bounded ordered prefix manifest",
+      "dependsOn": [
+        "S12"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nExtend candidate assembly to at most six ordered prefixes. Each record pins its predecessor; retain the current delivery ordering and current-generation admission.\n\nAcceptance: C2 names the exact C1 commit; newly arriving cards do not mutate an existing candidate.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S13: Build a bounded ordered prefix manifest",
+        "criteria": [
+          "C2 names the exact C1 commit; newly arriving cards do not mutate an existing candidate."
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "title": "S14 · Run two independent candidate checks concurrently",
+      "dependsOn": [
+        "S13"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAllow two gate flights with private workspaces and bounded executor grants. Replace singleton merge-priority admission for independent candidates with a bounded candidate-lane pool; preserve per-subject namespaces and restore/build isolation.\n\nAcceptance: Two pinned candidates overlap their check phase without shared mutable build state or exceeding host grants.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S14: Run two independent candidate checks concurrently",
+        "criteria": [
+          "Two pinned candidates overlap their check phase without shared mutable build state or exceeding host grants."
+        ]
+      }
+    },
+    {
+      "id": "S15",
+      "title": "S15 · Drain green prefixes in publication order",
+      "dependsOn": [
+        "S14"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nPublish only the next prefix with its own admissible receipt; a later green receipt waits for its predecessor. Release publication custody between short transactions.\n\nAcceptance: Out-of-order finishes still publish C1 then C2; an unchecked C1 is never published using C2’s receipt.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S15: Drain green prefixes in publication order",
+        "criteria": [
+          "Out-of-order finishes still publish C1 then C2; an unchecked C1 is never published using C2’s receipt."
+        ]
+      }
+    },
+    {
+      "id": "S16",
+      "title": "S16 · Invalidate and rebuild a rejected suffix",
+      "dependsOn": [
+        "S15"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nOn a failed, conflicting or withdrawn member, retain independent green predecessors and rebuild the affected suffix from the last admissible prefix. Bound retries with visible hold reasons.\n\nAcceptance: Ejecting the head invalidates every dependent receipt and permits later independent deliveries to be checked on the new base.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S16: Invalidate and rebuild a rejected suffix",
+        "criteria": [
+          "Ejecting the head invalidates every dependent receipt and permits later independent deliveries to be checked on the new base."
+        ]
+      }
+    },
+    {
+      "id": "S17",
+      "title": "S17 · Reuse equivalent exact-tree review evidence",
+      "dependsOn": [
+        "S12"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAdd a coverage-superset decision for a current passing review whose tested tree, required commands, dependencies, toolchain, environment and target context match the candidate. Preserve the actual review receipt SHA; otherwise run the candidate gate.\n\nAcceptance: An affected-test pass cannot satisfy an omitted required build; a different tree or plan misses the reuse cache.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S17: Reuse equivalent exact-tree review evidence",
+        "criteria": [
+          "An affected-test pass cannot satisfy an omitted required build; a different tree or plan misses the reuse cache."
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "title": "S18 · Show candidate waits and coverage to operators",
+      "dependsOn": [
+        "S03",
+        "S16"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nExtend the existing integration queue view with prefix identity, predecessor wait, slot/materialization wait, speculative waste, invalidation cause and tip-measurement age. Use existing Studio style tokens.\n\nAcceptance: An operator can distinguish a green candidate waiting for its predecessor from a candidate waiting for CPU and an unmeasured published tip.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S18: Show candidate waits and coverage to operators",
+        "criteria": [
+          "An operator can distinguish a green candidate waiting for its predecessor from a candidate waiting for CPU and an unmeasured published tip."
+        ]
+      }
+    },
+    {
+      "id": "S19",
+      "title": "S19 · Qualify and enable four to six check lanes",
+      "dependsOn": [
+        "S05",
+        "S06",
+        "S16",
+        "S18"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nRun a bounded representative capacity experiment through the platform on reserved gate hosts. Increase from two to four then six only while useful throughput and latency improve within resource budgets.\n\nAcceptance: Sustain at least 25 useful candidate passes/hour at target load, with no unsafe ref advance; retain raw phase and resource evidence.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S19: Qualify and enable four to six check lanes",
+        "criteria": [
+          "Sustain at least 25 useful candidate passes/hour at target load, with no unsafe ref advance; retain raw phase and resource evidence."
+        ]
+      }
+    },
+    {
+      "id": "S20",
+      "title": "S20 · Qualify six review slots on separate hosts",
+      "dependsOn": [
+        "S04",
+        "S06"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nPlace three review slots on each of two dedicated 24-core hosts, then measure code-card and mixed-card cohorts at matched toolchain/cache state.\n\nAcceptance: At least 25 useful passed deliveries/hour with all required aspects and commands retained, or an explicit measured capacity shortfall.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S20: Qualify six review slots on separate hosts",
+        "criteria": [
+          "At least 25 useful passed deliveries/hour with all required aspects and commands retained, or an explicit measured capacity shortfall."
+        ]
+      }
+    },
+    {
+      "id": "S21",
+      "title": "S21 · Qualify end-to-end twenty-per-hour service",
+      "dependsOn": [
+        "S19",
+        "S20"
+      ],
+      "promptMarkdown": "Research draft proposal. Implement only after the owner selects the relevant Dossier defaults. Read results/dossier/index.html, the named source files, AGENTS.md and the decision-library contract.\n\nAdmit a controlled backlog of current reviewed deliveries to measure drain, then sustain twenty fresh eligible deliveries/hour using existing orchestrator gates. Include conflicts and a restart.\n\nAcceptance: Four-hour steady-load window achieves ≥20 unique reviewed remote-confirmed deliveries/hour, p50 review-pass-to-push ≤10 min and p90 ≤20 min; backlog and safety evidence are included.\n\nOut of scope: other slices. Keep Git and workspace mutations platform-owned. Add verification appropriate to this slice and update the affected public contract when implemented.",
+      "acceptanceScope": {
+        "deliveryMode": "bounded-slice",
+        "slice": "S21: Qualify end-to-end twenty-per-hour service",
+        "criteria": [
+          "Four-hour steady-load window achieves ≥20 unique reviewed remote-confirmed deliveries/hour, p50 review-pass-to-push ≤10 min and p90 ≤20 min; backlog and safety evidence are included."
+        ]
+      }
+    }
+  ]
+}

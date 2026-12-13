@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="An offline decision desk for the Studio owner, with a source audit and tested prototype."
+    />
+    <title>Research: Decision desk | Agent Studio</title>
+    <style>
+      :root {
+        --studio-bg-editor: #fff;
+        --studio-bg-sidebar: #f8f8f8;
+        --studio-bg-surface: #fff;
+        --studio-bg-elevated: #ececec;
+        --studio-fg-strong: #1a1a1a;
+        --studio-fg: #333;
+        --studio-fg-dim: #555;
+        --studio-fg-muted: #626262;
+        --studio-border: #d4d4d4;
+        --studio-accent: #d97757;
+        --studio-accent-strong: #8d5a3d;
+        --studio-accent-3-strong: #1d4ed8;
+        --studio-accent-success-strong: #15803d;
+        --studio-compat-radius-1: 7px;
+        --studio-compat-radius-5: 8px;
+        --studio-compat-radius-6: 4px;
+        --studio-compat-space-2: 6px;
+        --studio-compat-space-3: 14px;
+        --s: var(--studio-compat-space-2);
+        --pad: calc(var(--s) * 4);
+        --ink: var(--studio-fg-strong);
+        --copy: var(--studio-fg);
+        --muted: var(--studio-fg-muted);
+        --line: var(--studio-border);
+        --paper: var(--studio-bg-surface);
+        --ground: var(--studio-bg-sidebar);
+        --brand: var(--studio-accent-strong);
+        --tint: color-mix(in srgb, var(--studio-accent) 11%, var(--paper));
+        --soft: color-mix(in srgb, var(--studio-fg-dim) 6%, var(--paper));
+        --rule: color-mix(in srgb, var(--studio-fg-dim) 19%, var(--paper));
+        --info: var(--studio-accent-3-strong);
+        --good: var(--studio-accent-success-strong);
+        --sans:
+          Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial,
+          sans-serif;
+        --display: "Space Grotesk", Inter, Arial, sans-serif;
+        --mono:
+          "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --studio-bg-editor: #0f0f1a;
+        --studio-bg-sidebar: #181825;
+        --studio-bg-surface: #0f0f1a;
+        --studio-bg-elevated: #1e1e2e;
+        --studio-fg-strong: #f8fafc;
+        --studio-fg: #e2e8f0;
+        --studio-fg-dim: #94a3b8;
+        --studio-fg-muted: #8b9bb0;
+        --studio-border: rgba(255, 255, 255, 0.1);
+        --studio-accent-strong: #ecaf95;
+        --studio-accent-3-strong: #93c5fd;
+        --studio-accent-success-strong: #86efac;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 15px/1.45 var(--sans);
+        background: var(--ground);
+        color: var(--copy);
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.55;
+      }
+      button {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--studio-compat-radius-1);
+        padding: 8px 13px;
+        font-weight: 600;
+      }
+      button:hover:not(:disabled),
+      summary:hover {
+        background: var(--soft);
+      }
+      a {
+        color: var(--info);
+        text-underline-offset: 0.2em;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--info);
+        outline-offset: 2px;
+      }
+      a,
+      button,
+      summary {
+        transition: background 120ms ease;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        vertical-align: middle;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--ink);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+      }
+      .mono,
+      .label,
+      .badge,
+      .unit small,
+      .kicker,
+      time {
+        font-family: var(--mono);
+      }
+      .label,
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        font-weight: 650;
+        text-transform: uppercase;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      .iconbtn {
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        width: 36px;
+        height: 36px;
+      }
+      .top {
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        height: 54px;
+        padding: 0 clamp(20px, 3.4vw, 52px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .bread,
+      .topright,
+      .brand,
+      .inline,
+      .btnrow,
+      .cardmeta,
+      .tabs,
+      .navbtn,
+      .book,
+      .context {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .brand {
+        font-family: var(--display);
+        font-size: 17px;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+        font-weight: 720;
+      }
+      .mark {
+        border-radius: 6px;
+        background: var(--ink);
+        color: var(--paper);
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+      }
+      .mark svg {
+        width: 21px;
+        height: 21px;
+      }
+      .slash {
+        opacity: 0.4;
+        margin: 0 5px;
+      }
+      .bread,
+      .topright {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .topright {
+        gap: 18px;
+      }
+      .topright time {
+        font-size: 12px;
+      }
+      .wrap {
+        padding: 0 clamp(20px, 3.4vw, 52px) 30px;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 28px 0 22px;
+      }
+      .kicker {
+        display: block;
+        color: var(--brand);
+        margin: 0 0 5px;
+      }
+      .mast h1 {
+        line-height: 1.04;
+        font-size: clamp(36px, 3.4vw, 52px);
+        letter-spacing: -0.055em;
+      }
+      .mast h1 .kicker {
+        letter-spacing: 0.09em;
+      }
+      .mast p {
+        font-size: 15px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .book {
+        font-size: 13px;
+        flex: none;
+      }
+      .tabs {
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      .navbtn {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        color: var(--muted);
+        padding: 12px 14px;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      .navbtn.active {
+        color: var(--ink);
+        border-bottom-color: var(--studio-accent);
+      }
+      .badge {
+        font-size: 11px;
+        line-height: 1.45;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        padding: 0 6px;
+        border-radius: 4px;
+      }
+      .active .badge {
+        background: var(--tint);
+        color: var(--brand);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(278px, 0.46fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        margin-top: 22px;
+      }
+      .index,
+      .sheet,
+      .record,
+      .research {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--studio-compat-radius-5);
+        overflow: hidden;
+      }
+      .indexhead,
+      .sheethead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .indexhead {
+        padding: 14px 17px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .indexhead h2 {
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .indexhead .inline {
+        font-size: 12px;
+        color: var(--muted);
+        gap: 5px;
+      }
+      .indexhead svg {
+        width: 15px;
+      }
+      .queueitem {
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        border-radius: 0;
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        width: 100%;
+        padding: 12px 16px;
+        line-height: 1.3;
+      }
+      .queueitem:last-child {
+        border-bottom: 0;
+      }
+      .queueitem.sel {
+        background: var(--tint);
+      }
+      .queueitem.sel .qicon {
+        color: var(--brand);
+        border-color: color-mix(in srgb, var(--brand) 30%, var(--paper));
+        background: var(--paper);
+      }
+      .qicon {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--rule);
+        border-radius: var(--studio-compat-radius-1);
+        color: var(--muted);
+      }
+      .qtext strong,
+      .qtext small {
+        display: block;
+      }
+      .qtext strong {
+        font-size: 14px;
+        color: var(--ink);
+      }
+      .qtext small {
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 3px;
+      }
+      .unit {
+        text-align: right;
+        color: var(--ink);
+        font: 600 17px/1 var(--mono);
+      }
+      .unit small {
+        display: block;
+        font-size: 10px;
+        font-weight: 400;
+        margin-top: 4px;
+      }
+      .mobpick {
+        display: none;
+      }
+      .notices {
+        margin-top: 12px;
+        font-size: 13px;
+        border: 1px solid var(--line);
+        border-radius: var(--studio-compat-radius-1);
+        background: var(--ground);
+      }
+      summary {
+        cursor: pointer;
+      }
+      summary .inline {
+        display: inline-flex;
+      }
+      .notices summary {
+        padding: 12px;
+      }
+      .notices p {
+        margin: 0 16px 12px;
+      }
+      .notices b {
+        margin-right: 3px;
+      }
+      .sheet {
+        padding: 23px 25px;
+      }
+      .sheethead {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--tint);
+        color: var(--brand);
+        font-weight: 650;
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: var(--studio-compat-radius-6);
+      }
+      .chip svg {
+        width: 15px;
+        height: 15px;
+      }
+      .sheethead .mono {
+        font-size: 11px;
+      }
+      .sheet h2 {
+        font-size: clamp(26px, 2.5vw, 38px);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+      .why {
+        margin-top: 10px;
+        color: var(--muted);
+        max-width: 78ch;
+      }
+      .impact {
+        margin: 20px 0;
+        background: var(--ground);
+        border: 1px solid var(--rule);
+        border-radius: var(--studio-compat-radius-1);
+        padding: 14px 16px;
+      }
+      .impact .label {
+        color: var(--muted);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        margin-top: 11px;
+      }
+      .metric {
+        padding: 0 16px;
+        border-inline-start: 1px solid var(--rule);
+      }
+      .metric:first-child {
+        padding-left: 0;
+        border: 0;
+      }
+      .metric:last-child {
+        padding-right: 0;
+      }
+      .metric b {
+        display: block;
+        font: 600 23px/1.1 var(--display);
+        letter-spacing: -0.04em;
+        color: var(--ink);
+      }
+      .metric small {
+        display: block;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .teeth {
+        display: inline-flex;
+        gap: 2px;
+        align-items: end;
+        margin-top: 8px;
+      }
+      .teeth i {
+        width: 6px;
+        height: 9px;
+        background: var(--studio-accent);
+        border-radius: 1px;
+      }
+      .teeth i:nth-child(5n) {
+        margin-right: 3px;
+      }
+      .advice {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 11px;
+        align-items: start;
+      }
+      .glyph {
+        width: 32px;
+        height: 32px;
+        background: var(--tint);
+        color: var(--brand);
+        display: grid;
+        place-items: center;
+        border-radius: var(--studio-compat-radius-1);
+      }
+      .advice h3 {
+        font-size: 18px;
+        letter-spacing: -0.025em;
+        margin: 2px 0 3px;
+      }
+      .advice .label {
+        color: var(--brand);
+      }
+      .advice p,
+      .fallback {
+        font-size: 14px;
+      }
+      .fallback {
+        display: flex;
+        align-items: start;
+        gap: 10px;
+        border-top: 1px solid var(--rule);
+        margin-top: 16px;
+        padding-top: 12px;
+        color: var(--muted);
+      }
+      .fallback svg {
+        margin-top: 1px;
+        width: 16px;
+      }
+      .fallback b {
+        color: var(--copy);
+      }
+      .actions {
+        border-top: 1px solid var(--rule);
+        margin-top: 16px;
+        padding-top: 14px;
+      }
+      .btnrow {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btnrow button,
+      .plain {
+        font-size: 13px;
+      }
+      .primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+      button.primary:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--ink) 85%, var(--paper));
+      }
+      .safe {
+        font: 500 10px var(--mono);
+        border: 1px solid currentColor;
+        border-radius: 3px;
+        padding: 1px 4px;
+        margin-left: 6px;
+        vertical-align: 1px;
+      }
+      .sheetfoot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        gap: 8px;
+      }
+      .link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        color: var(--info);
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 550;
+      }
+      .link svg {
+        width: 15px;
+      }
+      .link.neutral {
+        color: var(--muted);
+      }
+      .noticefoot {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 16px;
+      }
+      .record,
+      .research {
+        margin-top: 20px;
+        padding: var(--pad);
+      }
+      .record h2,
+      .research h2,
+      dialog h2 {
+        font-size: 26px;
+        letter-spacing: -0.04em;
+      }
+      .record h3,
+      .research h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+      .record p,
+      .research p {
+        max-width: 85ch;
+      }
+      .record article,
+      .research section {
+        border-top: 1px solid var(--rule);
+        padding: 16px 0;
+      }
+      .record article:first-of-type,
+      .research section:first-of-type {
+        margin-top: 15px;
+      }
+      .record .meta {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .record .btnrow,
+      .research .btnrow {
+        margin-top: 12px;
+      }
+      .research ul {
+        padding-left: 20px;
+      }
+      .research li {
+        margin: 5px 0;
+      }
+      .research details {
+        margin: 12px 0;
+      }
+      .research details p {
+        margin-top: 8px;
+      }
+      details.members {
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      details.members summary {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .memberList {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0;
+      }
+      .memberList li {
+        padding: 6px 0;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .memberList code {
+        font: 11px var(--mono);
+        color: var(--muted);
+        flex: none;
+      }
+      .memberList span {
+        flex: 1;
+      }
+      .memberList small {
+        font-size: 11px;
+      }
+      .hidden,
+      [hidden] {
+        display: none !important;
+      }
+      dialog {
+        color: var(--copy);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 22px;
+        border-radius: var(--studio-compat-radius-5);
+        max-width: min(560px, calc(100% - 26px));
+        width: 100%;
+        max-height: 88dvh;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.4);
+      }
+      dialog header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      dialog p {
+        margin-bottom: 12px;
+      }
+      dialog .label {
+        color: var(--brand);
+        margin-bottom: 4px;
+      }
+      dialog .btnrow {
+        margin-top: 16px;
+      }
+      dialog .mono {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      input,
+      textarea,
+      select {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--ground);
+        padding: 8px;
+      }
+      input {
+        width: 90px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      #live {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .doclinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+      }
+      .deskfooter {
+        font: 11px var(--mono);
+        color: var(--muted);
+        margin-top: 20px;
+      }
+      .receipt {
+        padding: 12px;
+        background: var(--soft);
+        border-radius: 4px;
+        margin-top: 8px;
+      }
+      .receipt b {
+        color: var(--ink);
+      }
+      @media (max-width: 880px) {
+        .layout {
+          grid-template-columns: minmax(225px, 0.47fr) minmax(0, 1fr);
+          gap: 12px;
+        }
+        .wrap {
+          padding-inline: 16px;
+        }
+        .queueitem {
+          gap: 8px;
+          padding: 10px;
+        }
+        .sheet {
+          padding: 18px;
+        }
+        .unit {
+          font-size: 15px;
+        }
+        .metric {
+          padding-inline: 10px;
+        }
+      }
+      @media (max-width: 680px) {
+        .wrap {
+          padding-inline: 12px;
+        }
+        .top {
+          height: 48px;
+          padding: 0 14px;
+        }
+        .topright {
+          gap: 6px;
+        }
+        .topright time {
+          display: none;
+        }
+        .bread {
+          gap: 5px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .mast {
+          padding: 17px 2px 12px;
+          align-items: end;
+        }
+        .mast h1 {
+          font-size: 35px;
+        }
+        .mast p {
+          font-size: 13px;
+          max-width: 35ch;
+        }
+        .mast .book {
+          width: 42px;
+          height: 44px;
+          justify-content: center;
+        }
+        .book span {
+          display: none;
+        }
+        .kicker {
+          font-size: 10px;
+        }
+        .tabs {
+          gap: 0;
+          justify-content: space-between;
+        }
+        .navbtn {
+          padding: 10px 3px;
+          gap: 5px;
+          font-size: 12px;
+          min-height: 44px;
+        }
+        .navbtn svg {
+          width: 15px;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+          margin-top: 12px;
+          gap: 10px;
+        }
+        .queuewrap,
+        .sheet {
+          width: 100%;
+        }
+        .index {
+          border: 0;
+          background: none;
+        }
+        .indexhead,
+        .qlist {
+          display: none;
+        }
+        .mobpick {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+          font-size: 13px;
+        }
+        .mobpick select {
+          background: var(--paper);
+          flex: 1;
+          min-width: 0;
+          height: 44px;
+        }
+        .mobpick .label {
+          font-size: 10px;
+        }
+        .queuewrap {
+          display: contents;
+        }
+        .index {
+          width: 100%;
+        }
+        .notices {
+          order: 2;
+          width: 100%;
+          margin: 0;
+        }
+        .sheet {
+          padding: 15px;
+        }
+        .sheethead {
+          margin-bottom: 9px;
+        }
+        .sheet h2 {
+          font-size: clamp(21px, 5.8vw, 29px);
+        }
+        .why {
+          font-size: 13px;
+          margin-top: 7px;
+        }
+        .impact {
+          padding: 11px;
+          margin: 13px 0;
+        }
+        .metrics {
+          grid-template-columns: 1.1fr 1fr 1fr;
+          margin-top: 8px;
+        }
+        .metric {
+          padding-inline: 8px;
+        }
+        .metric b {
+          font-size: 18px;
+        }
+        .metric small {
+          font-size: 11px;
+          line-height: 1.2;
+        }
+        .teeth {
+          gap: 1px;
+        }
+        .teeth i {
+          width: 4px;
+          height: 7px;
+        }
+        .advice {
+          grid-template-columns: 26px 1fr;
+          gap: 8px;
+        }
+        .glyph {
+          width: 26px;
+          height: 26px;
+        }
+        .glyph svg {
+          width: 15px;
+        }
+        .advice h3 {
+          font-size: 16px;
+        }
+        .advice p,
+        .fallback {
+          font-size: 13px;
+        }
+        .fallback {
+          margin-top: 10px;
+          padding-top: 10px;
+        }
+        .actions {
+          padding-top: 10px;
+          margin-top: 10px;
+        }
+        .sheetfoot {
+          margin-top: 5px;
+        }
+        .btnrow button,
+        .link,
+        .iconbtn,
+        .notices summary,
+        details.members summary,
+        .research summary {
+          min-height: 44px;
+        }
+        .iconbtn {
+          width: 44px;
+        }
+        .btnrow {
+          gap: 6px;
+        }
+        .btnrow button {
+          padding: 7px 9px;
+        }
+        .record,
+        .research {
+          padding: 15px;
+        }
+        .unit small {
+          font-size: 10px;
+        }
+        .memberList li {
+          gap: 6px;
+        }
+        .deskfooter {
+          line-height: 1.5;
+        }
+        .sheetfoot .link {
+          font-size: 12px;
+        }
+        .sheetfoot svg {
+          width: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      @media print {
+        .topright,
+        .book,
+        .deskfooter {
+          display: none;
+        }
+        .wrap {
+          padding: 0;
+        }
+        .layout {
+          display: block;
+        }
+        .index,
+        .notices,
+        .tabs {
+          display: none;
+        }
+        .sheet {
+          margin: 12px 0;
+        }
+      }
+      .mobileNotes {
+        display: none;
+      }
+      .sampletag {
+        font-size: 12px;
+      }
+      .mast {
+        padding-top: 22px;
+        padding-bottom: 15px;
+      }
+      .queueitem {
+        padding-block: 10px;
+      }
+      .sheet {
+        background: var(--paper);
+      }
+      .sheethead .mono,
+      .label,
+      .kicker,
+      .unit small,
+      .deskfooter,
+      .topright time {
+        font-family: var(--sans);
+      }
+      .sheethead .mono,
+      .topright time {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.045em;
+      }
+      .unit {
+        font: 600 19px/1 var(--display);
+      }
+      .unit small {
+        font-size: 11px;
+      }
+      .teeth {
+        gap: 3px;
+      }
+      .teeth i {
+        width: 7px;
+        height: 10px;
+        border-radius: 2px;
+        background: color-mix(in srgb, var(--studio-accent) 22%, var(--paper));
+        border: 1px solid var(--brand);
+      }
+      .teeth i:nth-child(5n) {
+        margin-right: 4px;
+      }
+      .metric b {
+        font-size: 25px;
+      }
+      .sheethead .mono {
+        font-size: 12px;
+      }
+      .label {
+        font-size: 10px;
+      }
+      .sampletag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sampletag:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+      }
+      .topright time {
+        padding-left: 15px;
+        border-left: 1px solid var(--line);
+      }
+      .layout {
+        margin-top: 16px;
+      }
+      .safe {
+        font: 550 10px var(--sans);
+      }
+      .kicker {
+        font-size: 11px;
+      }
+      .deskfooter {
+        font-size: 12px;
+      }
+      @media (max-width: 680px) {
+        .sampletag {
+          font-size: 11px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        .mast {
+          align-items: center;
+          padding: 11px 2px 8px;
+        }
+        .mast p {
+          font-size: 12px;
+          margin-top: 4px;
+          max-width: 35ch;
+        }
+        .mast .book {
+          width: auto;
+          gap: 5px;
+          border: 0;
+          background: transparent;
+          padding-inline: 4px;
+        }
+        .mobileNotes {
+          display: inline;
+          font-weight: 550;
+          font-size: 12px;
+        }
+        .layout {
+          margin-top: 8px;
+          gap: 7px;
+        }
+        .sheethead {
+          margin-bottom: 7px;
+        }
+        .metric b {
+          font-size: 18px;
+        }
+        .teeth {
+          gap: 1px;
+        }
+        .teeth i {
+          width: 4px;
+          height: 8px;
+          border-radius: 1px;
+        }
+        .teeth i:nth-child(5n) {
+          margin-right: 2px;
+        }
+        .impact {
+          margin-block: 10px;
+        }
+        .fallback {
+          padding-top: 7px;
+          margin-top: 8px;
+        }
+        .sheetfoot {
+          margin: 0;
+        }
+        .sheetfoot .link {
+          font-size: 13px;
+        }
+        .sheet {
+          padding: 12px;
+        }
+        .actions {
+          padding-top: 8px;
+          margin-top: 0;
+        }
+        details.members {
+          margin-top: 5px;
+        }
+        details.members summary {
+          padding-top: 10px;
+        }
+        .mobpick {
+          padding: 2px;
+        }
+        .sampletag:before {
+          display: none;
+        }
+        .record .meta {
+          font: 12px var(--sans);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bread">
+        <span class="brand"
+          ><span class="mark" data-icon="studio"></span>Agent Studio</span
+        ><span class="slash">/</span><span>Operations</span>
+      </div>
+      <div class="topright">
+        <span class="sampletag">Offline case study</span
+        ><time datetime="2026-11-27">27 NOV 2026</time
+        ><button id="theme" class="iconbtn" aria-label="Switch theme"></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <header class="mast">
+        <div>
+          <h1><span class="kicker">Research:</span>Decision desk</h1>
+          <p>Needs you, ordered by the work each answer releases.</p>
+        </div>
+        <button class="book" id="research" aria-label="Research notes">
+          <i data-icon="book"></i><span>Research notes</span
+          ><b class="mobileNotes">Notes</b>
+        </button>
+      </header>
+      <nav class="tabs" aria-label="Desk views" id="tabs"></nav>
+      <div id="view"></div>
+      <article class="research" id="researchDocument" hidden>
+        <h2>Research notes</h2>
+        <section>
+          <h3>Problem and proposed change</h3>
+          <p>
+            Needs you counts open facts in a fixed class order. A person can see
+            a suggested operation and still have to open another surface to
+            understand who is waiting or whether completion will succeed. Give
+            each actionable occurrence a question, a consequence of waiting and
+            a verifiable receipt. Put information-only events in the notices
+            strip.
+          </p>
+        </section>
+        <section>
+          <h3>Reading the queue</h3>
+          <p>
+            The sample puts current delivery holds first, by affected card
+            count. Release scope precedes its dependent deploy, then idle host
+            capacity, then trials and design work. The two selection cases each
+            hold one next step, with the larger shortlist first. A policy for
+            future deliveries comes last. This is a disclosed editorial order.
+            CPU cores, alternatives and hours have different units.
+          </p>
+        </section>
+        <section>
+          <h3>What the product can supply today</h3>
+          <p>
+            The attention stream carries occurrence identity, reason, affected
+            keys and evidence. Native decision cards already pair
+            recommendations with reasons and record applied task keys. Readiness
+            distinguishes six routine completions from a written override. A
+            shared impact estimate, timed fallback and daily grant allowance
+            still need explicit contracts.
+          </p>
+          <p style="margin-top: 8px">
+            <a href="status.md"
+              >Read the field-by-field source audit and delivery slices</a
+            >
+          </p>
+        </section>
+        <section>
+          <h3>Research: task prompt and sample</h3>
+          <details>
+            <summary>Read the research brief and fixture assumptions</summary>
+            <p>
+              Build an offline desk for the Studio owner from the 27 November
+              2026 cases. Each decision needs a question, cause, recommendation,
+              cost of delay, no-answer behavior, safe choice and evidence.
+              Support answering a group, limiting delegated authority and seeing
+              what an answer did. Check light and dark at 1440 and 390 pixels.
+            </p>
+            <p>
+              The brief supplies 15 refusals, four escalations, an idle 24-core
+              machine, a reported acceptance default, three directions, five
+              prototypes, launcher fixes and a waiting deploy. The separate
+              six-card batch is the brief’s interaction example. Specimen
+              identifiers, titles, choices, two notices, the 12-minute triage
+              estimate and recorded effects are illustrative. No live
+              installation was queried. A reload restores the case study.
+            </p>
+          </details>
+          <p>
+            The prototype runs entirely in this page. Evidence packets identify
+            the local case, the read model and the relevant API. Every state
+            change represents a simulation.
+          </p>
+        </section>
+        <section>
+          <h3>Visual verification</h3>
+          <p>Final desk captures at the requested sizes and themes.</p>
+          <div class="doclinks">
+            <a href="visual-review/desk-desktop-light.png">1440 · light</a
+            ><a href="visual-review/desk-desktop-dark.png">1440 · dark</a
+            ><a href="visual-review/desk-phone-light.png">390 · light</a
+            ><a href="visual-review/desk-phone-dark.png">390 · dark</a>
+          </div>
+          <p style="margin-top: 10px">
+            <a href="visual-review.md"
+              >Inspection log, interaction evidence and first-round captures</a
+            >
+            ·
+            <a href="preparation-manifest.json">Runner preparation manifest</a>
+          </p>
+          <details>
+            <summary>Capture archive and interaction evidence</summary>
+            <div class="doclinks">
+              <a href="visual-review/batch-preview.png">Batch preview</a
+              ><a href="visual-review/batch-receipt.png">Batch receipt</a
+              ><a href="visual-review/rule-active.png">Standing rule</a
+              ><a href="visual-review/initial-capture.json"
+                >First capture measurements</a
+              ><a href="visual-review/desk-capture.json"
+                >Final capture measurements</a
+              >
+            </div>
+            <p>
+              First inspection at
+              <a href="visual-review/initial-desktop-light.png">desktop light</a
+              >,
+              <a href="visual-review/initial-desktop-dark.png">desktop dark</a>,
+              <a href="visual-review/initial-phone-light.png">phone light</a>,
+              <a href="visual-review/initial-phone-dark.png">phone dark</a>.
+            </p>
+          </details>
+        </section>
+        <button data-tab="desk">Return to decisions</button>
+      </article>
+      <noscript
+        ><section class="research">
+          <h2>Research: A desk for owner decisions</h2>
+          <p>
+            In the November case, 15 cards had an accept verdict and still
+            failed completion. Grouping them by the decision they require puts
+            the unresolved concerns ahead of routine notices. The prototype
+            pairs each question with its evidence, the safe answer and the work
+            that will remain afterward.
+          </p>
+          <p>
+            Enable JavaScript to use the simulation. The
+            <a href="status.md">source audit</a> and
+            <a href="visual-review/desk-desktop-light.png">desk screenshot</a>
+            can be read separately.
+          </p>
+        </section></noscript
+      >
+      <footer class="deskfooter">
+        27 NOV 2026 &nbsp;·&nbsp; Offline case study &nbsp;·&nbsp; Changes last
+        until reload
+      </footer>
+    </main>
+    <div id="live" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="mt">
+      <header>
+        <div>
+          <div class="label" id="eyebrow"></div>
+          <h2 id="mt"></h2>
+        </div>
+        <button
+          id="close"
+          class="iconbtn"
+          aria-label="Close dialog"
+          data-icon="close"
+        ></button>
+      </header>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script>
+      const paths = {
+        studio: "M3 7 12 2l9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5",
+        stack: "M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4",
+        check: "m4 12 5 5L20 6",
+        checkstack: "M3 7l9-4 9 4-9 4z M3 12l6 3 M3 17l6 3 m2-4 3 3 7-7",
+        shield: "M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M12 7v6 M12 16h.01",
+        gate: "M4 20V5h16v15 M8 20V9h8v11 M2 20h20",
+        host: "M3 4h18v6H3z M3 14h18v6H3z M6 7h1 M6 17h1",
+        rule: "M4 5h6m4 0h6 M4 12h12m4 0h1 M4 19h3m4 0h9 M10 2v6 M16 9v6 M7 16v6",
+        branch: "M5 4v15m0-6c8 0 10-2 10-8 M12 5l3-3 3 3 M2 16l3 3 3-3",
+        lab: "M8 3h8 M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3 M7 15h10",
+        pen: "m4 16 12-12 4 4L8 20l-5 1z M13 7l4 4",
+        clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 6v6l4 2",
+        inbox: "M3 15l3-10h12l3 10v5H3z M3 15h5l2 3h4l2-3h5",
+        log: "M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",
+        book: "M3 4h6q3 0 3 3 0-3 3-3h6v15h-6q-3 0-3 2 0-2-3-2H3z M12 7v14",
+        moon: "M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11",
+        sun: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1",
+        sort: "M4 5h16 M4 11h11 M4 17h6",
+        link: "M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-3 3 M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 1 0 6 6l3-3",
+        operator: "M3 6h18v12H3z M7 10l3 2-3 2 M13 14h4",
+        close: "m6 6 12 12 M18 6 6 18",
+        note: "M4 4h16v16H4z M8 9h8 M8 14h5",
+        arrow: "M4 12h16m-6-6 6 6-6 6",
+      };
+      const svg = (k) =>
+        `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"></path></svg>`;
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const sample = (prefix, n, names) =>
+        Array.from({ length: n }, (_, i) => ({
+          key: prefix + "-" + String(i + 1).padStart(2, "0"),
+          name: names?.[i] || "Refused completion",
+          state:
+            prefix === "OK"
+              ? "Ready"
+              : prefix === "EX"
+                ? "Escalated"
+                : "Concerns",
+        }));
+      const refused = sample("REV", 15),
+        ready = sample("OK", 6, [
+          "Evidence link labels",
+          "Review summary layout",
+          "Timeline cursor",
+          "Dossier index",
+          "Gate receipt display",
+          "Host status copy",
+        ]),
+        overrides = sample("EX", 4, [
+          "Integration receipt",
+          "Gate evidence panel",
+          "Revision history",
+          "Completion summary",
+        ]);
+      // Case counts come from the brief. Specimen names, planning assumptions and receipts belong to this session.
+      const cases = [
+        {
+          id: "review",
+          title: "Review refusals",
+          origin: "Pipeline",
+          group: "Completion",
+          icon: "stack",
+          n: 15,
+          unit: "cards",
+          q: "Resolve 15 review refusals?",
+          why: "Review returned “accept” on 15 cards. Completion still found open concerns after the review budget was spent.",
+          metrics: [
+            ["15 cards", "in Human Review"],
+            ["3 h", "triage estimate"],
+            ["Spent", "review budget"],
+          ],
+          rec: "Triage the concerns first",
+          reason:
+            "Give the operator each refusal. A new round needs a specific gap and fresh review budget.",
+          idle: "All 15 stay in Human Review until the owner acts. No retry is scheduled.",
+          actions: [
+            [
+              "Send for triage",
+              "A triage handoff with the 15 refusal records was added to the operator log. All 15 cards remain in Human Review.",
+            ],
+            [
+              "Keep on hold",
+              "The owner kept all 15 cards in Human Review. No review round was requested.",
+            ],
+          ],
+          safe: 0,
+          recIx: 0,
+          members: refused,
+          proof: [
+            "The aggregate accept verdict and the completion check answer different questions. Read the current aspect concern and result reference on each card before buying another round.",
+            "AcceptanceReadinessItem · readiness, stage, concern, reviewAttemptId, latestResultRef",
+            "POST /api/tasks/acceptance-readiness · GET /api/tasks/{id}/review-projection",
+            "Planning assumption: 15 cards × 12 minutes to triage = 3 person-hours. The case supplies the spent review budget. Further provider quota is unknown.",
+          ],
+        },
+        {
+          id: "ready",
+          title: "Routine acceptance",
+          origin: "Pipeline",
+          group: "Completion",
+          icon: "checkstack",
+          n: 6,
+          unit: "cards",
+          q: "Accept six integrated cards?",
+          why: "Six example deliveries are integrated and pass completion checks. Each is waiting for the same owner action.",
+          metrics: [
+            ["6 cards", "ready for completion"],
+            ["1 batch", "same project and action"],
+            ["0 rounds", "further review requested"],
+          ],
+          rec: "Accept the six together",
+          reason:
+            "All six have a current ready result. The four escalated deliveries need separate override decisions.",
+          idle: "These six remain in Human Review while manual acceptance is in effect. No expiry is set.",
+          actions: [
+            [
+              "Accept six cards",
+              "All six selected cards moved from Human Review to Completed.",
+            ],
+            [
+              "Keep in review",
+              "The six deliveries stayed in Human Review and no batch move was submitted.",
+            ],
+          ],
+          safe: 0,
+          members: ready,
+          proof: [
+            "This is a separate batch fixture for the six-card example in the brief. Every member has a ready completion check and a current integrated result. The refused and escalated cohorts are excluded.",
+            "AcceptanceReadinessReport.items → BatchMove job → per-card results",
+            "POST /api/tasks/acceptance-readiness · POST /api/tasks/batch-move · GET /api/tasks/batch-move/{batchId}",
+            "The six specimen keys and titles illustrate selection and receipts. A production batch must recheck readiness on submission and retain individual failures.",
+          ],
+        },
+        {
+          id: "override",
+          title: "Acceptance overrides",
+          origin: "Operator",
+          group: "Escalated",
+          icon: "shield",
+          n: 4,
+          unit: "cards",
+          q: "Override an escalation?",
+          why: "The case began with four integrated deliveries in Escalated. Integration alone does not settle the refusal on any one of them.",
+          metrics: [
+            ["4 cards", "awaiting individual review"],
+            ["1 reason", "per override"],
+            ["Unknown", "quota for rework"],
+          ],
+          rec: "Inspect each refusal",
+          reason:
+            "Keep an exception tied to the delivery and evidence the owner reviewed. A written reason is required for each override.",
+          idle: "Each card stays Escalated indefinitely until its exception is resolved.",
+          actions: [
+            [
+              "Request inspection",
+              "An inspection handoff was recorded. The remaining escalated deliveries retain their current state.",
+            ],
+            [
+              "Override one card",
+              "The chosen delivery moved from Escalated to Completed by owner override.",
+            ],
+          ],
+          safe: 0,
+          members: overrides,
+          proof: [
+            "The case reports four integrated, escalated deliveries. Their actual keys and refusals were not supplied. The interactive samples assume an override is permitted for the selected delivery.",
+            "TaskInfo · integration state and current lane; completion admission · refusal and override reason",
+            "GET /api/tasks/{id} · POST /api/tasks/{id}/move",
+            "The backend checks scope, the reason and admission on the specific card. A non-overrideable gate requires a repair.",
+          ],
+        },
+        {
+          id: "launcher",
+          title: "Launcher security fixes",
+          origin: "Operator",
+          group: "Release review",
+          icon: "shield",
+          n: 1,
+          unit: "release",
+          q: "Inspect the launcher first?",
+          why: "Security fixes change the privileged work-container launcher. The owner can inspect the change first or include it in the next release.",
+          metrics: [
+            ["1 release", "awaiting a scope choice"],
+            ["Root", "launcher privilege"],
+            ["Unknown", "inspection time"],
+          ],
+          rec: "Inspect the privileged change",
+          reason:
+            "The launcher starts work containers with host authority. Review its new boundaries before including the fixes in a release.",
+          idle: "The fixes stay outside the release plan until inspected or explicitly included. No deployment timer starts.",
+          actions: [
+            [
+              "Request inspection",
+              "A launcher review was requested. The fixes remain outside the release plan pending inspection.",
+            ],
+            [
+              "Include next release",
+              "The fixes were included in the next release plan. Deployment still waits for a clear preflight.",
+            ],
+          ],
+          safe: 0,
+          proof: [
+            "The host runbook documents a socket-activated root launcher and the work zone it serves. The case identifies the changed component. An actual patch and its reviewed release revision are needed to approve deployment.",
+            "Host runbook · contained work-container launcher; release scope",
+            "docs/operations/setup/linux-runner-host.md · GET /api/operator/preflight/deploy",
+            "The prototype records release intent. It neither opens a host session nor deploys the launcher.",
+          ],
+        },
+        {
+          id: "deploy",
+          title: "Deploy window",
+          origin: "Pipeline",
+          group: "Integration lane",
+          icon: "gate",
+          n: 1,
+          unit: "deploy",
+          q: "Wait for a quiet lane?",
+          why: "The release is waiting for integration to settle. Starting a deployment now would cross an active integration boundary.",
+          metrics: [
+            ["1 deploy", "waiting on integration"],
+            ["Unknown", "time to clear"],
+            ["1 check", "before planning"],
+          ],
+          rec: "Recheck at the next quiet window",
+          reason:
+            "A fresh preflight can confirm that no pending push, publishing flight or mid-commit card still holds the lane.",
+          idle: "The deploy remains pending until the lane clears and the owner schedules it. No start time is known.",
+          actions: [
+            [
+              "Recheck when quiet",
+              "A fresh preflight was requested for the next quiet lane. The deployment remains pending.",
+            ],
+            [
+              "Defer release",
+              "The release was deferred to a later window. The current plan was set aside.",
+            ],
+          ],
+          safe: 0,
+          proof: [
+            "The case supplies a busy integration lane. The exact blocker is unknown. Restart and deploy preflight publish the blocker code, project, subject and detail.",
+            "DeployPreflightSnapshot · allowed and blockers[]",
+            "GET /api/operator/preflight/deploy · POST /api/operator/deploy/plan",
+            "A clear read is instantaneous. The plan rechecks the preflight and has its own expiry. Neither operation executes a deployment.",
+          ],
+        },
+        {
+          id: "host",
+          title: "Second coding host",
+          origin: "Operator",
+          group: "Coding capacity",
+          icon: "host",
+          n: 24,
+          unit: "cores",
+          q: "Prepare a second host?",
+          why: "An idle 24-core machine could host a second coding runner. It needs its own host identity and provider credentials before it can claim work.",
+          metrics: [
+            ["24 cores", "idle machine"],
+            ["1 host", "awaiting enrollment"],
+            ["Unknown", "available provider quota"],
+          ],
+          rec: "Prepare separate enrollment",
+          reason:
+            "Give the new coding host its own identity and credential binding. Check coding slots after registration.",
+          idle: "The machine stays idle until enrollment and credential setup finish. There is no enrollment deadline.",
+          actions: [
+            [
+              "Prepare enrollment",
+              "A setup handoff was created for a new host identity and provider credential binding. The runner remains offline.",
+            ],
+            [
+              "Keep host idle",
+              "The machine was left idle. No enrollment handoff was created.",
+            ],
+          ],
+          safe: 0,
+          proof: [
+            "Host telemetry, configured coding slots and provider bindings describe an enrolled host. The owner supplied the core count for the idle machine. Cores do not equal concurrent coding slots.",
+            "CodingCapacityResponse · freeSlots, cards; CredentialInventoryItem · hostId, state, binding",
+            "GET /api/operator/coding-capacity · GET /api/clients · GET /api/v1/management/credential-inventory",
+            "Enrollment and credential changes require their own authority. Preparing the handoff grants neither.",
+          ],
+        },
+        {
+          id: "experiment",
+          title: "Experiment shortlist",
+          origin: "Operator",
+          group: "Experiments",
+          icon: "lab",
+          n: 5,
+          unit: "prototypes",
+          q: "Which prototype advances?",
+          why: "Five experiment prototypes are ready to compare. One follow-up experiment needs a choice from the owner.",
+          metrics: [
+            ["5 options", "prototype shortlist"],
+            ["1 trial", "awaiting selection"],
+            ["Unknown", "next trial cost"],
+          ],
+          rec: "Trial the comparison view",
+          reason:
+            "A side-by-side comparison makes differences between runs visible before the team funds a wider trial.",
+          idle: "The follow-up trial stays unassigned until a prototype is chosen. No option wins on timeout.",
+          actions: [
+            "Comparison view",
+            "Run replay",
+            "Quota timeline",
+            "Gate explorer",
+            "Host sampler",
+            "Defer trial",
+          ].map((s, i) => [
+            s,
+            i === 5
+              ? "The trial was deferred. All five prototypes remain available."
+              : `“${s}” was selected for the trial. A follow-up was added to Preparation.`,
+          ]),
+          safe: 5,
+          proof: [
+            "The five-prototype count comes from the case. The option names and operator preference illustrate the comparison workflow. The original artifacts and measured results were not supplied.",
+            "WorkbenchDocument · decision detail and available choices",
+            "GET /api/workbenches · GET /api/projects/{project}/workbenches/{id}",
+            "The five choices are alternatives for one experiment. Counting them as five blocked cards would inflate its rank.",
+          ],
+        },
+        {
+          id: "design",
+          title: "Design directions",
+          origin: "Operator",
+          group: "Design review",
+          icon: "pen",
+          n: 3,
+          unit: "directions",
+          q: "Which direction ships?",
+          why: "Three design directions are awaiting an owner choice before implementation can start.",
+          metrics: [
+            ["3 options", "design directions"],
+            ["1 brief", "awaiting direction"],
+            ["Unknown", "implementation hours"],
+          ],
+          rec: "Choose the split view",
+          reason:
+            "The queue and its evidence can stay visible together when the owner compares several decisions.",
+          idle: "Implementation stays in Preparation until the owner picks a direction. An overdue reminder leaves the choice open.",
+          actions: [
+            "Split view",
+            "List view",
+            "Focus view",
+            "Hold the brief",
+          ].map((s, i) => [
+            s,
+            i === 3
+              ? "The brief stayed in Preparation. All three directions remain available."
+              : `The implementation brief now specifies “${s}”. The linked work moved to Ready.`,
+          ]),
+          safe: 3,
+          proof: [
+            "The case supplies three directions. Split, list and focus are illustrative alternatives. Compare the original design dossier before recording an actual preference.",
+            "DecisionContent · question, options, recommendationReason, appliesTo",
+            "GET /api/tasks/{id} · POST /api/tasks/{id}/decision",
+            "A native decision card supports two to four options. A settled history entry can name linked or created implementation cards.",
+          ],
+        },
+        {
+          id: "auto",
+          title: "Automatic acceptance",
+          origin: "Operator",
+          group: "Project policy",
+          icon: "rule",
+          n: 1,
+          unit: "policy",
+          q: "Change acceptance policy?",
+          why: "Automatic acceptance is built. The case reports that an effective default leaves eligible deliveries waiting for a person.",
+          metrics: [
+            ["1 policy", "future eligible cards"],
+            ["Unknown", "future card count"],
+            ["0", "overrides authorized"],
+          ],
+          rec: "Trace the effective setting",
+          reason:
+            "The checked-in rail is enabled and Balanced autonomy permits acceptance. Find which setting or hold keeps this project manual before changing it.",
+          idle: "At each rail sweep the current policy remains in force. No setting changes when the owner is silent.",
+          actions: [
+            [
+              "Trace the setting",
+              "An inspection of effective autonomy, rail configuration and holds was requested. The policy remains as observed.",
+            ],
+            [
+              "Enable for eligible cards",
+              "The owner authorized automatic acceptance for verified deliveries in this project. The operator must confirm effective settings before applying the change.",
+            ],
+            [
+              "Keep manual acceptance",
+              "Manual acceptance was retained for this project. Eligible cards still require an owner decision.",
+            ],
+          ],
+          safe: 0,
+          proof: [
+            "The reported off-by-default behavior is an observation from the brief. This revision enables the rail by default and permits automatic acceptance at Balanced or above. The installation override, project autonomy and hold list were not observed.",
+            "AcceptanceRailSnapshot · enabled, last run; AutomaticAcceptancePolicy · minimum level 2",
+            "GET /api/pipeline/acceptance-rail · GET /api/projects/{project}/autonomy",
+            "Resolve effective settings and hold ownership before explaining a skipped acceptance. Neither the reported case nor a source default proves the running configuration.",
+          ],
+        },
+      ];
+      const closed = new Set(),
+        answered = [],
+        rules = [],
+        doneOverrides = new Set();
+      let selected = "review",
+        tab = "desk",
+        noticesOpen = false,
+        returnTo = null;
+      const openCases = () => cases.filter((c) => !closed.has(c.id));
+      const current = () => cases.find((c) => c.id === selected);
+      const remaining = (c) =>
+        c.id === "override"
+          ? c.members.filter((m) => !doneOverrides.has(m.key))
+          : c.members || [];
+      const count = (c) => (c.id === "override" ? remaining(c).length : c.n);
+      const announce = (s) => {
+        $("#live").textContent = s;
+      };
+      const memberList = (rows, state) =>
+        `<ul class="memberList">${rows.map((m) => `<li><code>${m.key}</code><span>${esc(m.name)}</span><small>${esc(state || m.state)}</small></li>`).join("")}</ul>`;
+      function applyTheme(t) {
+        document.documentElement.dataset.theme = t;
+        $("#theme").innerHTML = svg(t === "dark" ? "sun" : "moon");
+        $("#theme").setAttribute(
+          "aria-label",
+          "Switch to " + (t === "dark" ? "light" : "dark") + " theme",
+        );
+      }
+      const scheme = matchMedia("(prefers-color-scheme: dark)");
+      let pinned = false;
+      applyTheme(scheme.matches ? "dark" : "light");
+      scheme.addEventListener("change", (e) => {
+        if (!pinned) applyTheme(e.matches ? "dark" : "light");
+      });
+      $("#theme").onclick = () => {
+        pinned = true;
+        applyTheme(
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark",
+        );
+      };
+      document
+        .querySelectorAll("[data-icon]")
+        .forEach((e) => (e.innerHTML = svg(e.dataset.icon)));
+      function tabs() {
+        const data = [
+          ["desk", "inbox", "Open", openCases().length],
+          ["answered", "log", "Answered", answered.length],
+          [
+            "rules",
+            "rule",
+            "Standing rules",
+            rules.filter((r) => r.active).length,
+          ],
+        ];
+        $("#tabs").innerHTML = data
+          .map(
+            ([key, icon, title, num]) =>
+              `<button data-tab="${key}" class="navbtn ${tab === key ? "active" : ""}" aria-current="${tab === key ? "page" : "false"}">${svg(icon)} ${title} <span class="badge">${num}</span></button>`,
+          )
+          .join("");
+        $("#research").setAttribute(
+          "aria-current",
+          tab === "notes" ? "page" : "false",
+        );
+      }
+      function index() {
+        const items = openCases();
+        return `<div class="queuewrap"><aside class="index" aria-label="Queue ordered by impact"><div class="indexhead"><h2>Decision queue</h2><span class="inline">${svg("sort")}By impact</span></div><div class="qlist">${items.map((c) => `<button class="queueitem ${c.id === selected ? "sel" : ""}" data-case="${c.id}" aria-pressed="${c.id === selected}"><span class="qicon">${svg(c.icon)}</span><span class="qtext"><strong>${c.title}</strong><small>${c.origin} · ${c.group}</small></span><span class="unit">${count(c)}<small>${c.unit}</small></span></button>`).join("")}</div><label class="mobpick"><span class="label">By impact</span><select id="choose" aria-label="Decision queue ordered by impact">${items.map((c) => `<option value="${c.id}" ${selected === c.id ? "selected" : ""}>${c.title} · ${count(c)} ${c.unit}</option>`).join("")}</select></label></aside><details class="notices" ${noticesOpen ? "open" : ""}><summary><b>Notices</b> <span class="badge">2</span> &nbsp; No decision needed</summary><p><b>Review receipt indexed.</b> The example review reports are available in the evidence packet.</p><p><b>Host inventory refreshed.</b> The example inventory still shows one enrolled coding host.</p></details></div>`;
+      }
+      function detail(c) {
+        const rows = remaining(c),
+          metrics = c.metrics.map((x) => x.slice());
+        if (c.id === "override")
+          metrics[0][0] =
+            rows.length + " " + (rows.length === 1 ? "card" : "cards");
+        return `<article class="sheet" aria-labelledby="question"><div class="sheethead"><span class="context"><span class="chip">${svg(c.icon)}${c.group}</span><span>${c.origin} request</span></span><span class="mono">PROJ-002</span></div><h2 id="question" tabindex="-1">${c.q}</h2><p class="why">${c.why}</p><section class="impact"><div class="label">What waits behind this</div><div class="metrics">${metrics.map(([v, k], i) => `<div class="metric"><b>${v}</b><small>${k}</small>${i === 0 && c.members ? `<span class="teeth" title="One mark per affected card" aria-hidden="true">${rows.map(() => "<i></i>").join("")}</span>` : ""}</div>`).join("")}</div></section><section class="advice"><div class="glyph">${svg("operator")}</div><div><div class="label">Operator recommendation</div><h3>${c.rec}</h3><p>${c.reason}</p></div></section><p class="fallback">${svg("clock")}<span><b>If unanswered.</b> ${c.id === "override" ? `${rows.length} ${rows.length === 1 ? "card stays" : "cards stay"} Escalated until individually resolved. No expiry is set.` : c.idle}</span></p>${rows.length ? `<details class="members"><summary>View ${rows.length} affected ${rows.length === 1 ? "card" : "cards"}</summary><small>Illustrative identifiers and titles</small>${memberList(rows)}</details>` : ""}<div class="actions"><div class="btnrow">${c.actions.map(([label], i) => `<button class="${i === (c.recIx ?? 0) ? "primary" : ""}" data-answer="${i}">${label}${i === c.safe ? '<span class="safe">Safe default</span>' : ""}</button>`).join("")}</div><div class="sheetfoot"><a class="link" href="#evidence-${c.id}" data-evidence="${c.id}">${svg("link")}View evidence</a>${c.id === "review" ? `<button class="link neutral" data-rule="new">${svg("rule")}Delegate triage</button>` : ""}</div></div></article>`;
+      }
+      function historyView() {
+        return `<section class="record"><h2>Answered decisions</h2><p class="muted">Choices and their effects in this session.</p>${answered.length ? answered.map((r) => `<article><div class="meta mono">${r.actor} · 27 NOV 2026 · Session entry ${r.seq}</div><h3>${esc(r.question)}</h3><p>${esc(r.label)}</p><div class="receipt"><b>Result.</b> ${esc(r.effect)}</div>${r.note ? `<p><b>Owner reason.</b> ${esc(r.note)}</p>` : ""}${r.rows.length ? `<details class="members"><summary>${r.rows.length} affected ${r.rows.length === 1 ? "card" : "cards"}</summary>${memberList(r.rows, r.resultState)}</details>` : ""}<a href="#evidence-${r.id}" class="link" data-evidence="${r.id}">${svg("link")}View evidence</a></article>`).join("") : '<article><h3>No answers recorded yet</h3><p>Answer an open decision to see its effect and affected cards here.</p><button class="link" data-tab="desk">Open decision queue</button></article>'}</section>`;
+      }
+      function ruleView() {
+        return `<section class="record"><h2>Standing rules</h2><p class="muted">Owner grants for the project operator. Daily limits use UTC.</p>${rules.length ? rules.map((r) => `<article><div class="meta mono">PROJ-002 · ${r.active ? "Active" : "Revoked"} · ${r.used} of ${r.cap} used today</div><h3>Send refused completions for triage</h3><p>The operator may append one handoff per refusal group, up to ${r.cap} a day. Every card keeps its current lane. This grant expires on 4 December 2026 at 00:00 UTC.</p><p class="noticefoot">${r.active ? "Applies only when concerns remain and the review budget is spent." : "Revoked by the owner. Subsequent handoffs need a new grant or an owner answer."}</p>${r.active ? `<div class="btnrow"><button class="plain" data-match="${r.id}" ${r.used >= r.cap ? "disabled" : ""}>${r.used >= r.cap ? "Daily limit reached" : "Simulate next matching group"}</button><button class="link" data-revoke="${r.id}">Revoke rule</button></div>` : ""}</article>`).join("") : `<article><h3>No standing rules yet</h3><p>The review-refusal decision can delegate a bounded triage handoff to the operator.</p>${!closed.has("review") ? '<button class="link" data-case="review">Open review refusals</button>' : ""}</article>`}</section>`;
+      }
+
+      function render() {
+        tabs();
+        const view = $("#view");
+        $("#researchDocument").hidden = tab !== "notes";
+        if (tab === "notes") view.innerHTML = "";
+        else if (tab === "answered") view.innerHTML = historyView();
+        else if (tab === "rules") view.innerHTML = ruleView();
+        else if (!openCases().length)
+          view.innerHTML = `<div class="layout">${index()}<article class="sheet"><h2>All decisions answered</h2><button class="link" data-tab="answered">View recorded effects</button></article></div>`;
+        else {
+          if (closed.has(selected)) selected = openCases()[0].id;
+          view.innerHTML = `<div class="layout">${index()}${detail(current())}</div>`;
+        }
+        const notices = $(".notices");
+        if (notices) notices.ontoggle = () => (noticesOpen = notices.open);
+        const choose = $("#choose");
+        if (choose) choose.onchange = () => selectCase(choose.value, true);
+      }
+      function setTab(t) {
+        tab = t;
+        render();
+        window.scrollTo(0, 0);
+        const focus =
+          tab === "notes"
+            ? $("#research")
+            : document.querySelector(`#tabs [data-tab="${t}"]`);
+        focus?.focus({ preventScroll: true });
+      }
+      function selectCase(id, viaSelect = false) {
+        tab = "desk";
+        selected = id;
+        render();
+        const target = viaSelect
+          ? $("#choose")
+          : document.querySelector(`.queueitem[data-case="${id}"]`);
+        (target?.offsetWidth ? target : $("#question"))?.focus({
+          preventScroll: true,
+        });
+        announce(current().q);
+      }
+      function dialog(kicker, title, html) {
+        returnTo = document.activeElement;
+        $("#eyebrow").textContent = kicker;
+        $("#mt").textContent = title;
+        $("#dialogBody").innerHTML = html;
+        $("#modal").showModal();
+      }
+      function closeModal() {
+        if ($("#modal").open) $("#modal").close();
+      }
+      $("#close").onclick = closeModal;
+      $("#modal").addEventListener("close", () => {
+        if (returnTo?.isConnected) returnTo.focus({ preventScroll: true });
+      });
+      $("#modal").onclick = (e) => {
+        if (e.target === $("#modal")) {
+          const r = e.target.getBoundingClientRect();
+          if (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          )
+            closeModal();
+        }
+      };
+      function evidence(id) {
+        const c = cases.find((x) => x.id === id);
+        dialog(
+          "Evidence packet · 27 Nov 2026",
+          c.title,
+          `<p>${c.proof[0]}</p><p><b>Product read model</b><br>${c.proof[1]}</p><p class="mono">${c.proof[2]}</p><p>${c.proof[3]}</p>${c.members ? `<details class="members"><summary>Case inventory · ${c.members.length} specimens</summary>${memberList(c.members)}</details>` : ""}<button class="link" id="toAudit">Read research notes</button>`,
+        );
+        $("#toAudit").onclick = () => {
+          closeModal();
+          setTab("notes");
+        };
+      }
+      function record(
+        c,
+        i,
+        {
+          rows = remaining(c),
+          note = "",
+          actor = "Owner",
+          effect = c.actions[i][1],
+          resultState = "",
+          finish = true,
+        } = {},
+      ) {
+        if (finish) closed.add(c.id);
+        answered.unshift({
+          id: c.id,
+          seq: answered.length + 1,
+          question: c.q,
+          label: c.actions[i][0],
+          actor,
+          effect,
+          note,
+          rows: rows.slice(),
+          resultState,
+        });
+        closeModal();
+        setTab("answered");
+        announce(effect);
+      }
+      function answer(i) {
+        const c = current(),
+          isOverride = c.id === "override" && i === 1;
+        const rows = remaining(c);
+        const content = `<form id="answerForm"><p>${isOverride ? "Select the delivery whose evidence you inspected. The other deliveries will remain Escalated." : "<b>Result after confirmation.</b> " + esc(c.actions[i][1])}</p>${isOverride ? `<label class="field">Integrated delivery<select id="one">${rows.map((m) => `<option value="${m.key}">${m.key} · ${m.name}</option>`).join("")}</select></label><label class="field" style="margin-top:12px">Reason for override<textarea id="reason" required minlength="8" rows="3" placeholder="Record the evidence and the accepted exception."></textarea></label>` : rows.length ? `<p class="label">${rows.length} affected cards · sample inventory</p>${memberList(rows)}` : ""}<div class="btnrow"><button type="submit" class="primary">${isOverride ? "Confirm one override" : c.id === "ready" && i === 0 ? "Confirm six acceptances" : "Confirm answer"}</button><button type="button" data-cancel>Cancel</button></div></form>`;
+        dialog("Preview outcome · simulation", c.actions[i][0], content);
+        $("#answerForm").onsubmit = (e) => {
+          e.preventDefault();
+          if (isOverride) {
+            const note = $("#reason").value.trim();
+            if (note.length < 8) {
+              $("#reason").setCustomValidity(
+                "Write at least 8 characters describing the exception.",
+              );
+              $("#reason").reportValidity();
+              $("#reason").oninput = () => $("#reason").setCustomValidity("");
+              return;
+            }
+            const m = rows.find((m) => m.key === $("#one").value);
+            doneOverrides.add(m.key);
+            record(c, i, {
+              rows: [m],
+              note,
+              resultState: "Completed",
+              effect: `${m.key} moved from Escalated to Completed. Its override reason was recorded. ${remaining(c).length} escalated deliveries remain.`,
+              finish: !remaining(c).length,
+            });
+          } else
+            record(c, i, {
+              resultState:
+                c.id === "ready"
+                  ? i === 0
+                    ? "Completed"
+                    : "Human Review"
+                  : c.id === "review"
+                    ? "Human Review"
+                    : c.id === "override"
+                      ? "Escalated"
+                      : "",
+            });
+        };
+      }
+      function delegate() {
+        dialog(
+          "Standing rule · new grant",
+          "Delegate triage handoffs",
+          `<form id="grant"><p>The PROJ-002 operator may send a refusal group for triage when its review budget is spent and concerns remain. Each group uses one handoff. The grant only permits an operator log entry.</p><label class="field">Maximum handoffs per UTC day<input id="cap" required type="number" min="1" max="100" step="1" value="3"></label><p class="noticefoot">Starts with this group of 15. Expires 4 Dec 2026 at 00:00 UTC. The owner can revoke the rule at any time.</p><div class="btnrow"><button type="submit" class="primary">Delegate and apply once</button><button type="button" data-cancel>Cancel</button></div></form>`,
+        );
+        $("#grant").onsubmit = (e) => {
+          e.preventDefault();
+          const cap = $("#cap").valueAsNumber;
+          if (!Number.isInteger(cap) || cap < 1 || cap > 100) return;
+          const r = { id: rules.length + 1, cap, used: 1, active: true };
+          rules.unshift(r);
+          record(current(), 0, {
+            actor: "Operator · standing rule " + r.id,
+            effect: `One triage handoff covering 15 refusals was recorded under the new rule (${r.used} of ${cap} today). All 15 cards remain in Human Review.`,
+            resultState: "Human Review",
+          });
+        };
+      }
+      function matchRule(id) {
+        const r = rules.find((rule) => rule.id === id);
+        if (!r?.active || r.used >= r.cap) return;
+        r.used++;
+        const seq = answered.length + 1;
+        const key = "SIM-" + seq;
+        answered.unshift({
+          id: "review",
+          seq,
+          question: "Send the next refusal for triage?",
+          label: "Send for triage",
+          actor: "Operator · standing rule " + id,
+          effect:
+            "The operator logged a triage handoff for " +
+            key +
+            " without asking the owner. The card remains in Human Review.",
+          note: "",
+          rows: [
+            {
+              key,
+              name: "Additional simulated refusal",
+              state: "Human Review",
+            },
+          ],
+          resultState: "Human Review",
+        });
+        render();
+        announce(
+          "Matching group sent for triage. " +
+            r.used +
+            " of " +
+            r.cap +
+            " handoffs used today.",
+        );
+      }
+      function revoke(id) {
+        const r = rules.find((r) => r.id === id);
+        if (!r?.active) return;
+        dialog(
+          "Standing rule",
+          "Revoke triage authority?",
+          `<p>Future triage handoffs will need owner approval. The operator already used ${r.used} of ${r.cap} handoffs today.</p><div class="btnrow"><button id="confirmRevoke" class="primary">Revoke rule</button><button data-cancel>Keep rule</button></div>`,
+        );
+        $("#confirmRevoke").onclick = () => {
+          r.active = false;
+          closeModal();
+          setTab("rules");
+          announce("Standing rule revoked.");
+        };
+      }
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("button,a");
+        if (!a) return;
+        const d = a.dataset;
+        if (d.evidence) {
+          e.preventDefault();
+          evidence(d.evidence);
+        } else if (d.tab) setTab(d.tab);
+        else if (d.case) selectCase(d.case);
+        else if (d.answer !== undefined) answer(Number(d.answer));
+        else if (d.rule) delegate();
+        else if (d.match) matchRule(Number(d.match));
+        else if (d.revoke) revoke(Number(d.revoke));
+        else if (d.cancel !== undefined) closeModal();
+      });
+      $("#research").onclick = () => setTab("notes");
+      render();
+    </script>
+  </body>
+</html>

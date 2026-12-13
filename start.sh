@@ -19,10 +19,10 @@ fi
 (cd "${TARGET_DIR}" && PORT="${BACKEND_PORT}" ./api.sh start)
 kill_port "${FRONTEND_PORT}"
 if [[ "${DETACH:-0}" != 1 ]]; then
-  exec node "${ROOT_DIR}/serve-prebuilt-frontend.mjs" "${FRONTEND_PREBUILT_DIR}" "${FRONTEND_PORT}" "http://127.0.0.1:${BACKEND_PORT}"
+  exec node "${ROOT_DIR}/serve-prebuilt-frontend.mjs" "${FRONTEND_PREBUILT_DIR}" "${FRONTEND_PORT}" "http://127.0.0.1:${OPERATOR_PORT:-${BACKEND_PORT}}"
 fi
 FE_LOG="${TARGET_DIR}/.frontend.log"
-nohup node "${ROOT_DIR}/serve-prebuilt-frontend.mjs" "${FRONTEND_PREBUILT_DIR}" "${FRONTEND_PORT}" "http://127.0.0.1:${BACKEND_PORT}" > "${FE_LOG}" 2>&1 < /dev/null &
+nohup node "${ROOT_DIR}/serve-prebuilt-frontend.mjs" "${FRONTEND_PREBUILT_DIR}" "${FRONTEND_PORT}" "http://127.0.0.1:${OPERATOR_PORT:-${BACKEND_PORT}}" > "${FE_LOG}" 2>&1 < /dev/null &
 FE_PID=$!
 disown "${FE_PID}" 2>/dev/null || true
 printf '%s\n' "${FE_PID}" > "${TARGET_DIR}/.frontend.pid"

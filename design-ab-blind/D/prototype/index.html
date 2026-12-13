@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Structure - Agent Studio installation, live site plan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="bar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 2 1 2"/><rect x="5" y="5" width="6" height="10" fill="currentColor"/><rect x="12.5" y="5" width="2.5" height="4.5" fill="currentColor"/></svg>
+        <span class="brand-name">Structure</span>
+        <span class="brand-sub">Agent Studio, self-hosted installation</span>
+      </div>
+      <nav class="crumbs" id="crumbs" aria-label="Position in the installation"></nav>
+      <div class="bar-right">
+        <div class="live" id="live" title="Simulated metrics, one sample per second">
+          <span class="live-dot" id="liveDot"></span>
+          <span class="live-label" id="liveLabel">Live</span>
+          <span class="live-clock num" id="clock">00:00:00</span>
+        </div>
+        <button class="iconbtn" id="pauseBtn" type="button" aria-pressed="false" aria-label="Pause live updates" title="Pause live updates (Space)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M6 4.5h2.6v11H6zM11.4 4.5H14v11h-2.6z"/><path class="i-play" d="M6.5 4.2l9 5.8-9 5.8z"/></svg>
+        </button>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme (T)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="plan" tabindex="0" role="application" aria-label="Site plan of the installation. Drag to pan, scroll or pinch to zoom, press Enter on the outline in the panel to select a node."></canvas>
+
+      <div class="toolbar" id="toolbar">
+        <div class="layers" id="layers" role="group" aria-label="Layers"></div>
+        <button class="stackbtn" id="stackBtn" type="button" aria-pressed="false" title="Pull the layers apart into stacked sheets (S)">
+          <svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 2.5l8 3.6-8 3.6-8-3.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 10l8 3.6 8-3.6M3 13.9l8 3.6 8-3.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span>Stack</span>
+        </button>
+      </div>
+
+      <div class="navctl" id="navctl">
+        <div class="ladder" id="ladder" role="group" aria-label="Zoom level">
+          <button type="button" data-level="0"><span class="rung"></span><span class="ladder-label">Installation</span></button>
+          <button type="button" data-level="1"><span class="rung"></span><span class="ladder-label">Machine</span></button>
+          <button type="button" data-level="2"><span class="rung"></span><span class="ladder-label">Container</span></button>
+        </div>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+          <button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+          <button type="button" id="zoomFit" aria-label="Fit the whole installation" title="Fit the whole installation (0)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <div class="legend" id="legend" aria-label="Legend"></div>
+
+      <button class="summary" id="summary" type="button" title="Open the installation summary">
+        <span class="sd" id="sumDot"></span><span id="sumWarn">0 warnings</span>
+        <span class="sum-sep" aria-hidden="true"></span><span class="num" id="sumSlots">0/0</span><span class="sum-k">slots</span>
+        <span class="sum-sep" aria-hidden="true"></span><span class="num" id="sumQueue">0</span><span class="sum-k">queued</span>
+      </button>
+
+      <aside class="inspector" id="inspector" aria-label="Details">
+        <button class="sheet-handle" id="sheetHandle" type="button" aria-label="Expand or collapse details"><span></span></button>
+        <div class="insp-scroll" id="inspScroll" tabindex="0"></div>
+      </aside>
+    </main>
+  </div>
+
+  <noscript><p style="padding:2rem">This prototype needs JavaScript to draw the site plan.</p></noscript>
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

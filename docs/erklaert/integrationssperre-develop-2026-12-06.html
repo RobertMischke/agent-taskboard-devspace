@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrationssperre auf develop, 6. Dezember</title>
+<style>
+/* VOICE: nüchtern und einfach; kurze Sätze, ein Gedanke pro Satz
+   IDEA: ein Arbeitsblatt, auf dem man Stellen anklickt und als Bezug in den Chat mitnimmt
+   PICTURE: ein Hauptbild, das den Mechanismus zeigt (vorher/nachher, Fluss, Schichten)
+   COLOUR and TYPE: ruhiges Royal-Blau als Kopfband, dunkle Schrift, wenige bunte Punkte; Systemschrift
+   LAYOUT: Kopfband, Kernaussage, Hauptbild, Abschnitte mit anklickbaren Kästen, Auswahlleiste unten */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1220);--ink:light-dark(#111827,#e7eaf3);--mute:light-dark(#4b5563,#a4adc0);
+--line:light-dark(#d8dde8,#2a3248);--soft:light-dark(#f2f4f9,#161c2d);
+--blue:light-dark(#2c50d0,#8aa2ff);--teal:light-dark(#0e7c7e,#4fd1c5);--orange:light-dark(#b8560f,#ffa55c);
+--red:light-dark(#c02c48,#ff8095);--green:light-dark(#2b8a3e,#6fdc83);--grey:light-dark(#8a93a5,#7d8699);
+--band:#2c50d0;--sel:light-dark(#2c50d0,#9fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:150px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.alt{background:var(--soft)}
+header.kopf{background:var(--band);color:#fff}
+.kopf h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:750;text-wrap:balance}
+.kopf p{margin:0;max-width:68ch;font-size:18px}
+.kopf .meta{margin-top:16px;font-size:14px;opacity:.85}
+.kern{font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:650;max-width:62ch;margin:0}
+nav.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+nav.inhalt a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+nav.inhalt a:hover{border-color:var(--blue)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+p{max-width:70ch}
+a{color:var(--blue)}
+code{font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.karten,ol.ablauf,dl.begriffe{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.karte{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.karte p,.karte dd{margin:0 0 6px}.karte p:last-child{margin-bottom:0}
+.karte h3,.karte dt,.entscheidung h3{padding-right:52px}
+.karte dt{font-weight:700}
+[data-ref]{position:relative;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.karte[data-ref]:hover,.entscheidung:hover{border-color:var(--sel)}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ref{position:absolute;top:12px;right:12px;font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.zahl{display:block;font-size:30px;font-weight:750;line-height:1.1;margin:4px 0}
+.klein{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.gut{color:var(--green)}.weg{color:var(--grey)}.pruefen{color:var(--orange)}.wichtig{color:var(--red)}
+.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}.c-red{background:var(--red)}.c-orange{background:var(--orange)}.c-grey{background:var(--grey)}.c-green{background:var(--green)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;font-weight:400}
+figure.bild{margin:0}
+.bild .scroll{overflow-x:auto;padding-bottom:4px}
+.bild svg{display:block;width:100%;min-width:680px;height:auto;color:var(--ink)}
+.bild figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:70ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .r{font:600 11px ui-monospace,Consolas,monospace;fill:var(--mute)}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .15s}
+svg .flaeche{fill:var(--soft);stroke:var(--line)}
+svg .gruppe{fill:none;stroke:var(--mute);stroke-dasharray:5 5}
+svg .pfeil{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .f-blue{fill:var(--blue)}svg .f-teal{fill:var(--teal)}svg .f-red{fill:var(--red)}svg .f-orange{fill:var(--orange)}svg .f-grey{fill:var(--grey)}svg .f-green{fill:var(--green)}
+svg g[data-ref]:hover .box,svg g.sel .box{stroke:var(--sel);stroke-width:3}
+svg g.sel{box-shadow:none}
+.entscheidung{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.entscheidung p{margin:0 0 6px}
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.8;margin-left:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+tr[data-ref]:hover td{background:var(--soft)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--mute);white-space:nowrap}
+footer{color:var(--mute);font-size:14px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:120px}
+@media(max-width:600px){body{padding-bottom:210px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.auswahl textarea{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/integrationssperre-develop-2026-12-06.html">
+<!-- INHALT START: Alles bis INHALT ENDE ist Beispielinhalt und wird ersetzt.
+     Jeder Block mit data-ref ist anklickbar. IDs: Buchstabe je Abschnitt + Nummer (B1, S1, E1 ...).
+     Die ID-Plakette oben rechts setzt das Skript selbst. -->
+<header class="kopf band"><div class="wrap">
+<h1>Die Integrationssperre auf develop am 6. Dezember</h1>
+<p>Warum Agent Studio ab 20:26 nichts mehr nach develop bringen konnte, wie die Sperre gelöst wurde und wann sie wiederkommen kann.</p>
+<p class="meta">Stand: 06.12.2026, 22:55 UTC · Zeiten in UTC, deutsche Zeit = UTC + 1 · Quelle: API-Log auf runner-01, Dateien im API-Container, Code des laufenden Stands 79fb2bfb4</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Karte AGT-4732 hat um 20:26 den einzigen Schlüssel für develop genommen. Ihr Push nach GitHub scheiterte an einer fehlenden Einstellung, und Studio gab den Schlüssel nicht zurück. Seit 22:46 ist er von Hand zurückgegeben. Wiederkommen kann die Sperre, sobald eine Karte mit Laufzeit-Dateien integriert oder ein anderer Fehler nach der Prüfung auftritt.</p>
+<nav class="inhalt" aria-label="Abschnitte"><a href="#bild">Ablauf</a><a href="#bestand">Befunde</a><a href="#wieder">Kann es wiederkommen</a><a href="#schritte">Workaround</a><a href="#dauerhaft">Dauerhafte Lösung</a><a href="#entscheidungen">Entscheidungen</a><a href="#begriffe">Begriffe</a><a href="#quellen">Quellen</a></nav>
+</div></section>
+
+<section class="band" id="bild"><div class="wrap">
+<h2>Ablauf</h2>
+<p class="lead">Obere Reihe: wie die Sperre entstand. Mitte: die Folgen. Unten: die Lösung heute Nacht.</p>
+<figure class="bild"><div class="scroll">
+<svg viewBox="0 0 960 425" role="img" aria-label="AGT-4732 nimmt um 20:26 den Schlüssel für develop, die Prüfung ist um 20:32 grün, der Push scheitert an einer fehlenden Einstellung, der Schlüssel bleibt liegen. Andere Karten werden abgewiesen, der API-Neustart erkennt den Fall nicht. Um 22:46 wird der Schlüssel von Hand zurückgegeben, AGT-4732 geparkt und vier Karten neu geliefert.">
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g data-ref="A1" data-title="AGT-4732 nimmt den Schlüssel"><rect class="box" x="20" y="40" width="190" height="92" rx="10"/><circle class="f-blue" cx="40" cy="66" r="5"/><text class="t" x="54" y="71">AGT-4732</text><text class="r" x="198" y="60" text-anchor="end">A1</text><text class="s" x="34" y="98">20:26 nimmt Schlüssel</text><text class="s" x="34" y="118">merged auf develop</text></g>
+<line class="pfeil" x1="212" y1="86" x2="256" y2="86" marker-end="url(#spitze)"/><text class="s" x="235" y="76" text-anchor="middle">prüfen</text>
+<g data-ref="A2" data-title="Prüfung auf kori-gate"><rect class="box" x="260" y="40" width="190" height="92" rx="10"/><circle class="f-blue" cx="280" cy="66" r="5"/><text class="t" x="294" y="71">Prüfung kori-gate</text><text class="r" x="438" y="60" text-anchor="end">A2</text><text class="s" x="274" y="98">20:32 Ergebnis grün</text><text class="s" x="274" y="118">Lauf f0b75e7c</text></g>
+<line class="pfeil" x1="452" y1="86" x2="496" y2="86" marker-end="url(#spitze)"/><text class="s" x="475" y="76" text-anchor="middle">grün</text>
+<g data-ref="A3" data-title="Push nach GitHub scheitert"><rect class="box" x="500" y="40" width="190" height="92" rx="10"/><circle class="f-red" cx="520" cy="66" r="5"/><text class="t" x="534" y="71">Push zu GitHub</text><text class="r" x="678" y="60" text-anchor="end">A3</text><text class="s" x="514" y="98">Einstellung fehlt</text><text class="s" x="514" y="118">immer wieder versucht</text></g>
+<line class="pfeil" x1="692" y1="86" x2="736" y2="86" marker-end="url(#spitze)"/><text class="s" x="715" y="76" text-anchor="middle">Fehler</text>
+<g data-ref="A4" data-title="Schlüssel bleibt liegen"><rect class="box" x="740" y="40" width="190" height="92" rx="10"/><circle class="f-red" cx="760" cy="66" r="5"/><text class="t" x="774" y="71">Schlüssel liegt</text><text class="r" x="918" y="60" text-anchor="end">A4</text><text class="s" x="754" y="98">nicht zurückgegeben</text><text class="s" x="754" y="118">20:26 bis 22:46</text></g>
+<g data-ref="A6" data-title="API-Neustart um 21:57"><rect class="box" x="500" y="180" width="190" height="92" rx="10"/><circle class="f-grey" cx="520" cy="206" r="5"/><text class="t" x="534" y="211">API-Neustart</text><text class="r" x="678" y="200" text-anchor="end">A6</text><text class="s" x="514" y="238">21:57, von außen</text><text class="s" x="514" y="258">erkennt Fall nicht</text></g>
+<line class="pfeil" x1="660" y1="180" x2="768" y2="137" marker-end="url(#spitze)"/><text class="s" x="700" y="150" text-anchor="end">übersieht</text>
+<g data-ref="A5" data-title="Andere Karten werden abgewiesen"><rect class="box" x="740" y="180" width="190" height="92" rx="10"/><circle class="f-orange" cx="760" cy="206" r="5"/><text class="t" x="774" y="211">Andere Karten</text><text class="r" x="918" y="200" text-anchor="end">A5</text><text class="s" x="754" y="238">ab 21:59 abgewiesen</text><text class="s" x="754" y="258">4 eskaliert</text></g>
+<line class="pfeil" x1="835" y1="178" x2="835" y2="136" marker-end="url(#spitze)"/><text class="s" x="845" y="162">warten</text>
+<rect class="gruppe" x="10" y="290" width="940" height="128" rx="12"/><text class="s" x="26" y="310">Lösung heute Nacht, 22:46 bis 22:52</text>
+<g data-ref="A7" data-title="Schlüssel von Hand zurückgegeben"><rect class="box" x="20" y="322" width="190" height="84" rx="10"/><circle class="f-green" cx="40" cy="348" r="5"/><text class="t" x="54" y="353">Freigabe</text><text class="r" x="198" y="342" text-anchor="end">A7</text><text class="s" x="34" y="384">22:46, mit deinem Ja</text></g>
+<line class="pfeil" x1="212" y1="364" x2="256" y2="364" marker-end="url(#spitze)"/><text class="s" x="235" y="354" text-anchor="middle">dann</text>
+<g data-ref="A8" data-title="AGT-4732 geparkt"><rect class="box" x="260" y="322" width="190" height="84" rx="10"/><circle class="f-green" cx="280" cy="348" r="5"/><text class="t" x="294" y="353">AGT-4732 geparkt</text><text class="r" x="438" y="342" text-anchor="end">A8</text><text class="s" x="274" y="384">Backlog, bis Fix</text></g>
+<line class="pfeil" x1="452" y1="364" x2="496" y2="364" marker-end="url(#spitze)"/><text class="s" x="475" y="354" text-anchor="middle">dann</text>
+<g data-ref="A9" data-title="Vier Karten neu geliefert"><rect class="box" x="500" y="322" width="190" height="84" rx="10"/><circle class="f-green" cx="520" cy="348" r="5"/><text class="t" x="534" y="353">Neu liefern</text><text class="r" x="678" y="342" text-anchor="end">A9</text><text class="s" x="514" y="384">4 Karten, je 1 Runde</text></g>
+<line class="pfeil" x1="692" y1="364" x2="736" y2="364" marker-end="url(#spitze)"/><text class="s" x="715" y="354" text-anchor="middle">dann</text>
+<g data-ref="A10" data-title="Merges kommen wieder durch"><rect class="box" x="740" y="322" width="190" height="84" rx="10"/><circle class="f-green" cx="760" cy="348" r="5"/><text class="t" x="774" y="353">Sperre weg</text><text class="r" x="918" y="342" text-anchor="end">A10</text><text class="s" x="754" y="384">seit 22:47</text></g>
+</svg></div>
+<figcaption>Blau ist der normale Ablauf, Rot der Fehler, Orange die Folge für andere Karten, Grau ein Versuch ohne Wirkung, Grün die Lösung. Der eigentliche Fehler sitzt zwischen A3 und A4: Nach dem gescheiterten Push gibt Studio den Schlüssel nicht zurück.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="bestand"><div class="wrap">
+<h2>Befunde</h2>
+<p class="lead">Was gesichert ist. Jeder Befund nennt seine Quelle.</p>
+<div class="karten">
+<article class="karte" data-ref="B1"><h3><span class="punkt c-red"></span>Ursache: fehlende Einstellung</h3><span class="zahl">222</span><p>So oft scheiterte der Push von AGT-4732 zwischen 21:20 und 22:50, alle mit „runtime-compatibility-unavailable“. Zum ersten Mal um 20:32:22, direkt nach der grünen Prüfung.</p><p>AGT-4732 ändert <span class="wort" tabindex="0" data-tip="Dateien, die Runner beim Arbeiten laden. Für solche Änderungen prüft Studio vor dem Push, ob alle laufenden Runner sie verstehen.">Laufzeit-Dateien</span>. Dafür braucht Studio einen Ordner mit einem Katalog der Laufzeit-Stände. Die Einstellung dafür fehlt auf dem Server.</p><p class="klein">Einstellung: <code>RuntimeCompatibility:ArtifactRoot</code> · Prüfung: <code>cli-hosting/RuntimeAssets/RuntimeAssetPublication.cs</code>, Zeile 106</p></article>
+<article class="karte" data-ref="B2"><h3><span class="punkt c-red"></span>Schlüssel nicht zurückgegeben</h3><span class="zahl">2 h 20 min</span><p>So lange hielt AGT-4732 den Schlüssel, von 20:26:58 bis 22:46:53. Nach dem gescheiterten Push gibt Studio ihn nicht frei. Das ist ein Produktfehler.</p><p class="klein">Schlüsseldatei: <code>ref-mutation-leases/…/handoff-9477…</code>, Besitzer 9e75da85, Zählerstand 1903</p></article>
+<article class="karte" data-ref="B3"><h3><span class="punkt c-orange"></span>Folge: vier Karten eskaliert</h3><span class="zahl">4</span><p>AGT-4725 und AGT-4737 um 22:00, AGT-4715 um 22:01, AGT-4581 um 22:17. Alle mit „Repository ref mutation hold“. AGT-4737 ist eine Reparaturkarte und hätte den Develop-Stopp lösen können.</p><p class="klein">Ort: Spalte Escalated, Grund „acceptance-integration-failed“</p></article>
+<article class="karte" data-ref="B4"><h3><span class="punkt c-grey"></span>Neustart half nicht</h3><span class="zahl">0</span><p>Um 21:57 wurde die API neu gestartet, weder von mir noch von der anderen Sitzung. Die Wiederherstellung fand die hängende Integration, tat aber nichts: zurückgerollt 0, neu eingereiht 0, eskaliert 0.</p><p class="klein">Log 21:59:10: „interrupted-integration-gate startup recovery branches=1 rolledBack=0 requeued=0 escalated=0“</p></article>
+<article class="karte" data-ref="B5"><h3><span class="punkt c-grey"></span>Meine erste Vermutung war falsch</h3><p>Ich hatte vermutet, dass mein Neustart der KORI-VM gegen 20:40 die Prüfung abgebrochen hat. Die Prüfung war aber schon um 20:32 fertig, mit Ergebnis. Der VM-Neustart war nicht die Ursache.</p><p class="klein">Laufordner auf kori-gate: <code>/var/tmp/agentstudio-remote-gates/f0b75e7c…</code> mit <code>response.json</code> und <code>exited</code></p></article>
+<article class="karte" data-ref="B6"><h3><span class="punkt c-blue"></span>Getrennt davon: Develop-Stopp</h3><p>Der rote Test um 20:55 lief auf KORI ohne die vorgeschriebene Prüfumgebung. Das ist ein Umgebungsfehler und hat mit der Sperre nichts zu tun. Er hält develop weiter an, bis runner-01 grün testet oder du entscheidest.</p><p class="klein">Stand der letzten grünen Version: 143445c94</p></article>
+<article class="karte" data-ref="B7"><h3><span class="punkt c-blue"></span>Getrennt davon: Server-develop veraltet</h3><span class="zahl">1 / 11</span><p>Der develop auf dem Server hat 1 eigenen Commit (Tags für die Werkbank) und kennt 11 neuere Integrationen von GitHub nicht. Der Tags-Push scheitert seit 17:18. Die Karten-Integration stört das nicht, weil sie auf dem GitHub-Stand aufsetzt.</p><p class="klein">Server f6ad1b80, GitHub 2bc014b2</p></article>
+</div>
+</div></section>
+
+<section class="band" id="wieder"><div class="wrap">
+<h2>Kann es wiederkommen</h2>
+<p class="lead">Ja. Zwei Wege führen wieder in die Sperre.</p>
+<div class="karten">
+<article class="karte" data-ref="G1"><h3><span class="punkt c-red"></span>Karte mit Laufzeit-Dateien</h3><p>Jede Karte, die Laufzeit-Dateien ändert, scheitert beim Push wie AGT-4732, solange die Einstellung fehlt. Sie nimmt dann den Schlüssel und behält ihn.</p><p>AGT-4732 liegt deshalb im Backlog. Welche anderen Karten solche Dateien ändern, sehe ich erst, wenn sie integrieren.</p><span class="pill wichtig">bis die Einstellung gesetzt ist</span></article>
+<article class="karte" data-ref="G2"><h3><span class="punkt c-orange"></span>Jeder Fehler nach der Prüfung</h3><p>Der Produktfehler ist allgemein: Scheitert der Schritt nach der grünen Prüfung, bleibt der Schlüssel liegen. Ein anderer Push-Fehler hätte dieselbe Folge.</p><span class="pill pruefen">bis AGT-4749 integriert ist</span></article>
+<article class="karte" data-ref="G3"><h3><span class="punkt c-blue"></span>Woran du es erkennst</h3><p>Mehrere Karten landen kurz hintereinander in Escalated. Der Grund beginnt mit „The delivery could not be integrated: Repository ref mutation hold“.</p><p class="klein">Ich prüfe das in meiner Wache und melde es.</p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="schritte"><div class="wrap">
+<h2>Workaround</h2>
+<p class="lead">So habe ich es heute gelöst. Genau so geht es beim nächsten Mal.</p>
+<ol class="ablauf">
+<li class="karte" data-ref="S1"><h3>Besitzer des Schlüssels finden</h3><p>Die Schlüsseldatei im API-Container nennt einen Besitzer. Die Karte dazu steht in ihrer Datei <code>post-steps/integration-gate.inflight.json</code>.</p><p class="klein">Ergebnis: Kartenschlüssel, hier AGT-4732.</p><span class="pill gut">5 Minuten</span></li>
+<li class="karte" data-ref="S2"><h3>Ursache im Log lesen</h3><p>Im API-Log nach dem Kartennamen suchen. Hier stand dort der Push-Fehler „runtime-compatibility-unavailable“.</p><p class="klein">Ergebnis: Ich weiß, ob die Karte es wieder versucht.</p><span class="pill gut">5 Minuten</span></li>
+<li class="karte" data-ref="S3"><h3>Die auslösende Karte parken</h3><p>Die Karte ins Backlog schieben. Sonst nimmt sie beim nächsten Versuch den Schlüssel wieder. Ihre Lieferung bleibt gespeichert.</p><p class="klein">Ergebnis: Sie versucht keine Integration mehr.</p><span class="pill gut">1 Minute</span></li>
+<li class="karte" data-ref="S4"><h3>Schlüssel freigeben</h3><p>Die Schlüsseldatei in den Ordner <code>ref-mutation-leases-released</code> verschieben. Nicht löschen, damit es umkehrbar bleibt. Das ist ein Eingriff von Hand in Studios Zustand und braucht dein Ja.</p><p class="klein">Ergebnis: Der nächste Merge kommt an der Sperre vorbei.</p><span class="pill wichtig">nur mit deinem Ja</span></li>
+<li class="karte" data-ref="S5"><h3>Eskalierte Karten neu liefern lassen</h3><p>Der Knopf „Retry integration“ lehnt diese Karten ab, weil sie für eine Person geparkt sind. Stattdessen bekommt jede Karte eine Runde „unverändert neu liefern“. Danach laufen Review und Integration normal.</p><p class="klein">Ergebnis: AGT-4737, AGT-4725, AGT-4715, AGT-4581 sind wieder unterwegs. Vorlage: <code>orch-tools/r-redeliver-integration.txt</code></p><span class="pill gut">10 Minuten</span></li>
+<li class="karte" data-ref="S6"><h3>Prüfen</h3><p>Im API-Log steht beim nächsten Merge kein „ref mutation hold“ mehr. Um 22:47 war das so.</p><span class="pill gut">2 Minuten</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="dauerhaft"><div class="wrap">
+<h2>Dauerhafte Lösung</h2>
+<p class="lead">Vier Änderungen, damit der Workaround nicht mehr nötig ist.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Was</th><th>Wirkung</th><th>Stand</th></tr></thead><tbody>
+<tr data-ref="L1" data-title="Einstellung setzen"><td class="id">L1</td><td>Einstellung <code>RuntimeCompatibility:<wbr>ArtifactRoot</code> setzen und den Katalog der Laufzeit-Stände bereitstellen</td><td>Karten mit Laufzeit-Dateien können pushen. AGT-4732 kann zurück.</td><td><span class="pill pruefen">offen, siehe E1</span></td></tr>
+<tr data-ref="L2" data-title="Schlüssel bei Fehler zurückgeben"><td class="id">L2</td><td>Studio gibt den Schlüssel zurück, wenn der Schritt nach der Prüfung scheitert, und die Wiederherstellung erkennt diesen Fall</td><td>Die Sperre kann nicht mehr entstehen.</td><td><span class="pill pruefen">Karte AGT-4749</span></td></tr>
+<tr data-ref="L3" data-title="Eskalierte Karten automatisch zurück"><td class="id">L3</td><td>Karten, die nur wegen der Sperre eskaliert sind, gehen nach der Freigabe von selbst zurück in die Integration</td><td>Kein Neuliefern von Hand.</td><td><span class="pill pruefen">Teil von AGT-4749</span></td></tr>
+<tr data-ref="L4" data-title="Server-develop angleichen"><td class="id">L4</td><td>Den develop auf dem Server wieder auf GitHub-Stand bringen</td><td>Der Tags-Push hört auf zu scheitern.</td><td><span class="pill pruefen">offen, siehe E2</span></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band alt" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen</h2>
+<div class="entscheidung" data-ref="E1" data-title="Wie kommt die fehlende Einstellung auf den Server?"><h3>Wie kommt die fehlende Einstellung auf den Server?</h3><p>Ohne sie bleibt jede Karte mit Laufzeit-Dateien hängen. Der Ordner braucht einen Katalog der Laufzeit-Stände. Wie er gefüllt wird, muss eine Karte erst klären.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Karte jetzt anlegen, auf Claude">Karte jetzt anlegen, auf Claude<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Erst morgen zusammen ansehen">Erst morgen zusammen ansehen</button></div></div>
+<div class="entscheidung" data-ref="E2" data-title="Soll der Server-develop wieder an GitHub angeglichen werden?"><h3>Soll der Server-develop wieder an GitHub angeglichen werden?</h3><p>Es geht um einen Tags-Commit, der seit 17:18 nicht nach GitHub kommt. Karten stört das nicht. Angleichen heißt: GitHub-Stand hineinmergen und pushen. Das ist Git im Projektordner und braucht dein Ja oder eine Karte.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Als Karte erledigen">Als Karte erledigen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Du gleichst es von Hand an">Du gleichst es von Hand an</button><button type="button" class="option" aria-pressed="false" data-wahl="So lassen">So lassen</button></div></div>
+</div></section>
+
+<section class="band" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<dl class="begriffe">
+<div class="karte" data-ref="W1"><dt>develop</dt><dd>Der Arbeitszweig von Agent Studio. Jede fertige Karte wird dort hineingemergt.</dd></div>
+<div class="karte" data-ref="W2"><dt>Schlüssel</dt><dd>Eine kleine Datei, die festhält, welche Integration gerade an develop schreiben darf. Technisch heißt sie Handoff.</dd></div>
+<div class="karte" data-ref="W3"><dt>Integrationsprüfung</dt><dd>Build und Tests des gemergten Stands auf dem Prüfrechner kori-gate, bevor er nach GitHub geht. Neuer Name: Integration check.</dd></div>
+<div class="karte" data-ref="W4"><dt>Laufzeit-Dateien</dt><dd>Dateien, die Runner beim Arbeiten laden. Für solche Änderungen prüft Studio vor dem Push, ob alle laufenden Runner sie verstehen.</dd></div>
+<div class="karte" data-ref="W5"><dt>Escalated</dt><dd>Spalte für Karten, die Studio allein nicht weiterbringt. Eine Person entscheidet dort.</dd></div>
+<div class="karte" data-ref="W6"><dt>Develop-Stopp</dt><dd>Nach einem roten Test auf develop dürfen nur Reparaturkarten integrieren, bis wieder alles grün ist.</dd></div>
+</dl>
+</div></section>
+
+<section class="band alt" id="quellen"><div class="wrap">
+<h2>Quellen</h2>
+<p class="klein">API-Log des Containers <code>agent-studio-website-api-1</code> auf runner-01, gelesen 22:36 bis 22:52 UTC.</p>
+<p class="klein">Schlüsseldatei und Prüf-Journal: <code>/data/home/.local/share/agentstudio/ref-mutation-leases/f5c37fa2…/</code> und <code>/data/workspace/projects/agent-taskboard/tasks/004/AGT-4732/post-steps/integration-gate.inflight.json</code>.</p>
+<p class="klein">Code im laufenden Stand 79fb2bfb4: <code>RefMutationLeaseService.cs</code>, <code>InterruptedIntegrationGateRecoveryService.cs</code>, <code>RemoteGateTransport.cs</code>, <code>cli-hosting/RuntimeAssets/RuntimeAssetPublication.cs</code>, <code>backend/Host/Program.cs</code> Zeile 1517.</p>
+<p class="klein">Betriebslog: <code>~/.claude/orch-tools/night-watch.log</code>, Einträge ab 22:20 UTC.</p>
+</div></section>
+
+<footer class="band alt"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+
+<!-- INHALT ENDE -->
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="klein">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){if(!document.querySelector(sel(ref)))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

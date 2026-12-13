@@ -1,0 +1,527 @@
+{
+  "seed": 26112026,
+  "horizon": 600,
+  "defaults": {
+    "slots": 12,
+    "gateSlots": 1,
+    "reviewSlots": 7,
+    "strategy": "before",
+    "overlap": "serial",
+    "shape": "chains",
+    "handling": "human",
+    "humanDelay": 75,
+    "arrivalRate": 0,
+    "wave": 19,
+    "runMin": 25,
+    "runMode": 60,
+    "runMax": 140,
+    "reviewMin": 5,
+    "reviewMax": 14,
+    "fixShare": 0.22,
+    "gateDuration": 35,
+    "mergeDuration": 3,
+    "postDuration": 35,
+    "redProbability": 0.09,
+    "baseConflict": 0.035,
+    "waitRisk": 0.0012,
+    "areaRisk": 0.11,
+    "quota": 1600,
+    "reset": 600,
+    "forcedHead": true
+  },
+  "runs": {
+    "baseline": {
+      "config": {},
+      "metrics": {
+        "done": 4,
+        "integrated": 4,
+        "arrived": 19,
+        "throughput": 0.4,
+        "p50": 342.0406232513634,
+        "p90": 522.729989553396,
+        "unfinished": 15,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 1083.4193293289777,
+        "util": {
+          "code": 0.06589419444998129,
+          "review": 0.02369523078663319,
+          "gate": 0.49333333333333323,
+          "merge": 0.04
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 572.5593463767569,
+          "Dependency B1 not integrated": 600,
+          "Dependency C1 not integrated": 147.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 282.9530895371732,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 393.12815696555356,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Person answers at minute 182": 75,
+          "Gate/test slot": 27.91753710812563,
+          "Person answers at minute 323": 75,
+          "Person answers at minute 510": 75,
+          "Person answers at minute 606": 69.12429354814981
+        }
+      },
+      "headIntegrated": 572.5593463767569,
+      "headHumanMinutes": 225
+    },
+    "overlap_off": {
+      "config": {
+        "overlap": "off"
+      },
+      "metrics": {
+        "done": 6,
+        "integrated": 7,
+        "arrived": 19,
+        "throughput": 0.6,
+        "p50": 320.9530895371732,
+        "p90": 487.0461137155346,
+        "unfinished": 13,
+        "conflicts": 3,
+        "quotaLeft": 1600,
+        "quotaAtReset": 679.9081764189369,
+        "util": {
+          "code": 0.11417177141512012,
+          "review": 0.03495652264790676,
+          "gate": 0.6601961307155716,
+          "merge": 0.05
+        },
+        "wait": {
+          "Dependency A1 not integrated": 600,
+          "Dependency B1 not integrated": 142.4450172173834,
+          "Dependency C1 not integrated": 177.4450172173834,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 282.9530895371732,
+          "Dependency C2 not integrated": 317.9530895371732,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 414.0461137155346,
+          "Dependency C3 not integrated": 449.0461137155346,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 580.882321570657,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Gate/test slot": 392.1458506899269,
+          "Person answers at minute 182": 75,
+          "Person answers at minute 323": 75,
+          "Person answers at minute 559": 75
+        }
+      },
+      "headIntegrated": null,
+      "headHumanMinutes": 225
+    },
+    "automatic": {
+      "config": {
+        "handling": "auto"
+      },
+      "metrics": {
+        "done": 5,
+        "integrated": 5,
+        "arrived": 19,
+        "throughput": 0.5,
+        "p50": 391.11245489693135,
+        "p90": 452.3211887739336,
+        "unfinished": 14,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 902.993681002607,
+        "util": {
+          "code": 0.09241411409779099,
+          "review": 0.03656217466283124,
+          "gate": 0.5683366017393813,
+          "merge": 0.04499999999999995
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 355.11245489693135,
+          "Dependency B1 not integrated": 486.46034469193506,
+          "Dependency C1 not integrated": 147.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 257.3285788755261,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 390.11245489693135,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Gate/test slot": 130.4079704785868
+        }
+      },
+      "headIntegrated": 355.11245489693135,
+      "headHumanMinutes": 0
+    },
+    "tests_after": {
+      "config": {
+        "strategy": "after"
+      },
+      "metrics": {
+        "done": 5,
+        "integrated": 7,
+        "arrived": 19,
+        "throughput": 0.5,
+        "p50": 465.26631993027837,
+        "p90": 564.7888900546393,
+        "unfinished": 14,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 751.066983678651,
+        "util": {
+          "code": 0.10638192079778593,
+          "review": 0.03878420772826454,
+          "gate": 0.3853518499089344,
+          "merge": 0.055
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 430.26631993027837,
+          "Dependency B1 not integrated": 526.6142097252821,
+          "Dependency C1 not integrated": 112.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 187.32857887552612,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 262.5036463039065,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 508.78889005463935,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 586.3097667237786,
+          "Dependency A6 not integrated": 600,
+          "Person answers at minute 147": 75,
+          "Person answers at minute 253": 75,
+          "Same-area lock: Pipeline": 250.15597949474457,
+          "Person answers at minute 403": 75,
+          "Person answers at minute 440": 75,
+          "Gate/test slot": 75.32574308717756
+        }
+      },
+      "headIntegrated": 430.26631993027837,
+      "headHumanMinutes": 225
+    },
+    "slots_24": {
+      "config": {
+        "slots": 24
+      },
+      "metrics": {
+        "done": 4,
+        "integrated": 4,
+        "arrived": 19,
+        "throughput": 0.4,
+        "p50": 342.0406232513634,
+        "p90": 522.729989553396,
+        "unfinished": 15,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 1083.4193293289777,
+        "util": {
+          "code": 0.032947097224990646,
+          "review": 0.02369523078663319,
+          "gate": 0.49333333333333323,
+          "merge": 0.04
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 572.5593463767569,
+          "Dependency B1 not integrated": 600,
+          "Dependency C1 not integrated": 147.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 282.9530895371732,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 393.12815696555356,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Person answers at minute 182": 75,
+          "Gate/test slot": 27.91753710812563,
+          "Person answers at minute 323": 75,
+          "Person answers at minute 510": 75,
+          "Person answers at minute 606": 69.12429354814981
+        }
+      },
+      "headIntegrated": 572.5593463767569,
+      "headHumanMinutes": 225
+    },
+    "gate_slots_3": {
+      "config": {
+        "gateSlots": 3
+      },
+      "metrics": {
+        "done": 4,
+        "integrated": 4,
+        "arrived": 19,
+        "throughput": 0.4,
+        "p50": 316.41611258971625,
+        "p90": 513.4375178423668,
+        "unfinished": 15,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 1060.0480601126824,
+        "util": {
+          "code": 0.06895555981890841,
+          "review": 0.02369523078663319,
+          "gate": 0.16444444444444445,
+          "merge": 0.03999999999999995
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 570.2663199302783,
+          "Dependency B1 not integrated": 600,
+          "Dependency C1 not integrated": 147.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 257.3285788755261,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 367.50364630390646,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Person answers at minute 182": 75,
+          "Person answers at minute 323": 75,
+          "Person answers at minute 508": 75,
+          "Person answers at minute 580": 75
+        }
+      },
+      "headIntegrated": 570.2663199302783,
+      "headHumanMinutes": 225
+    },
+    "quota_5000": {
+      "config": {
+        "quota": 5000
+      },
+      "metrics": {
+        "done": 4,
+        "integrated": 4,
+        "arrived": 19,
+        "throughput": 0.4,
+        "p50": 342.0406232513634,
+        "p90": 522.729989553396,
+        "unfinished": 15,
+        "conflicts": 4,
+        "quotaLeft": 5000,
+        "quotaAtReset": 4483.419329328978,
+        "util": {
+          "code": 0.06589419444998129,
+          "review": 0.02369523078663319,
+          "gate": 0.49333333333333323,
+          "merge": 0.04
+        },
+        "wait": {
+          "Same-area lock: Runner": 600,
+          "Dependency A1 not integrated": 572.5593463767569,
+          "Dependency B1 not integrated": 600,
+          "Dependency C1 not integrated": 147.7992245038262,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 600,
+          "Dependency C2 not integrated": 282.9530895371732,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 600,
+          "Dependency C3 not integrated": 393.12815696555356,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Person answers at minute 182": 75,
+          "Gate/test slot": 27.91753710812563,
+          "Person answers at minute 323": 75,
+          "Person answers at minute 510": 75,
+          "Person answers at minute 606": 69.12429354814981
+        }
+      },
+      "headIntegrated": 572.5593463767569,
+      "headHumanMinutes": 225
+    },
+    "rule_off_automatic": {
+      "config": {
+        "overlap": "off",
+        "handling": "auto"
+      },
+      "metrics": {
+        "done": 7,
+        "integrated": 7,
+        "arrived": 19,
+        "throughput": 0.7,
+        "p50": 343.38685054914436,
+        "p90": 476.0798747275058,
+        "unfinished": 12,
+        "conflicts": 4,
+        "quotaLeft": 1600,
+        "quotaAtReset": 617.1277254165495,
+        "util": {
+          "code": 0.13123226035881255,
+          "review": 0.043479266937883086,
+          "gate": 0.7396209596436626,
+          "merge": 0.055
+        },
+        "wait": {
+          "Dependency A1 not integrated": 434.4798747275058,
+          "Dependency B1 not integrated": 142.4450172173834,
+          "Dependency C1 not integrated": 177.4450172173834,
+          "Dependency A2 not integrated": 600,
+          "Dependency B2 not integrated": 268.38685054914436,
+          "Dependency C2 not integrated": 303.38685054914436,
+          "Dependency A3 not integrated": 600,
+          "Dependency B3 not integrated": 399.4798747275058,
+          "Dependency C3 not integrated": 469.4798747275058,
+          "Dependency A4 not integrated": 600,
+          "Dependency B4 not integrated": 600,
+          "Dependency C4 not integrated": 600,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 600,
+          "Dependency C5 not integrated": 600,
+          "Dependency A6 not integrated": 600,
+          "Gate/test slot": 502.742228491243
+        }
+      },
+      "headIntegrated": 434.4798747275058,
+      "headHumanMinutes": 0
+    },
+    "all_three": {
+      "config": {
+        "overlap": "off",
+        "handling": "auto",
+        "strategy": "after"
+      },
+      "metrics": {
+        "done": 12,
+        "integrated": 14,
+        "arrived": 19,
+        "throughput": 1.2,
+        "p50": 379.78972312676467,
+        "p90": 533.7897231267647,
+        "unfinished": 7,
+        "conflicts": 6,
+        "quotaLeft": 1507.0870249335505,
+        "quotaAtReset": 46.66298705645147,
+        "util": {
+          "code": 0.20579285743952097,
+          "review": 0.07057193042880583,
+          "gate": 0.8045171281220589,
+          "merge": 0.1
+        },
+        "wait": {
+          "Dependency A1 not integrated": 205.26631993027837,
+          "Dependency B1 not integrated": 96.34788979500371,
+          "Dependency C1 not integrated": 112.7992245038262,
+          "Dependency A2 not integrated": 361.4838236669726,
+          "Dependency B2 not integrated": 187.28972312676467,
+          "Dependency C2 not integrated": 190.28972312676467,
+          "Dependency A3 not integrated": 461.74482434208517,
+          "Dependency B3 not integrated": 283.3827473051261,
+          "Dependency C3 not integrated": 265.46479055514504,
+          "Dependency A4 not integrated": 579.2283234140048,
+          "Dependency B4 not integrated": 415.2189551602485,
+          "Dependency C4 not integrated": 436.7500343058779,
+          "Dependency A5 not integrated": 600,
+          "Dependency B5 not integrated": 518.6049861342257,
+          "Dependency C5 not integrated": 514.2709109750172,
+          "Dependency A6 not integrated": 600,
+          "Gate/test slot": 437.8969554403085,
+          "Serial integration lane": 2.961144251238551,
+          "Quota until reset": 20.771676585995237
+        }
+      },
+      "headIntegrated": 205.26631993027837,
+      "headHumanMinutes": 0
+    }
+  },
+  "ensemble": {
+    "baseline": {
+      "n": 200,
+      "meanDone": 3.65,
+      "p10Done": 2,
+      "p90Done": 5,
+      "meanThroughput": 0.365
+    },
+    "overlap_off": {
+      "n": 200,
+      "meanDone": 5.93,
+      "p10Done": 4,
+      "p90Done": 8,
+      "meanThroughput": 0.593
+    },
+    "automatic": {
+      "n": 200,
+      "meanDone": 5.22,
+      "p10Done": 4,
+      "p90Done": 6,
+      "meanThroughput": 0.522
+    },
+    "tests_after": {
+      "n": 200,
+      "meanDone": 6.81,
+      "p10Done": 6,
+      "p90Done": 8,
+      "meanThroughput": 0.681
+    },
+    "slots_24": {
+      "n": 200,
+      "meanDone": 3.65,
+      "p10Done": 2,
+      "p90Done": 5,
+      "meanThroughput": 0.365
+    },
+    "gate_slots_3": {
+      "n": 200,
+      "meanDone": 4.155,
+      "p10Done": 3,
+      "p90Done": 5,
+      "meanThroughput": 0.4155
+    },
+    "quota_5000": {
+      "n": 200,
+      "meanDone": 3.65,
+      "p10Done": 2,
+      "p90Done": 5,
+      "meanThroughput": 0.365
+    },
+    "rule_off_automatic": {
+      "n": 200,
+      "meanDone": 6.715,
+      "p10Done": 5,
+      "p90Done": 8,
+      "meanThroughput": 0.6715
+    },
+    "all_three": {
+      "n": 200,
+      "meanDone": 12.39,
+      "p10Done": 11,
+      "p90Done": 14,
+      "meanThroughput": 1.239
+    }
+  }
+}

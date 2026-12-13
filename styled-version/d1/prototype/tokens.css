@@ -1,0 +1,293 @@
+/* Studio foundations. Both themes share geometry, type and motion. */
+
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --studio-bg-surface: #ffffff;
+  --studio-bg-sidebar: #f8f8f8;
+  --studio-bg-editor: #ffffff;
+  --studio-bg-elevated: #ffffff;
+  --studio-bg-hover: #f3f3f3;
+  --studio-bg-selected: #ececec;
+  --studio-fg-strong: #1a1a1a;
+  --studio-fg: #333333;
+  --studio-fg-dim: #555555;
+  --studio-fg-muted: #626262;
+  --studio-border-muted: #e1e1e1;
+  --studio-border-strong: #888888;
+  --studio-accent: #2c50d0;
+  --studio-on-accent: #ffffff;
+  --studio-link: var(--studio-accent);
+  --studio-focus-ring: var(--studio-link);
+  --studio-nav-active-bg: #e9eefc;
+  --studio-nav-active-fg: var(--studio-link);
+  --studio-status-running: var(--studio-link);
+  --studio-status-success: #166534;
+  --studio-status-warning: #965009;
+  --studio-status-danger: #b91c1c;
+  --studio-status-neutral: var(--studio-fg-muted);
+  --studio-status-info: #0f766e;
+  --lane-human-review: #6d28d9;
+  --model-family-codex: #0369a1;
+  --model-family-claude: #c2410c;
+  --model-family-gemini: #6d28d9;
+  --studio-model-copilot: #0f766e;
+  --studio-scrim: rgba(15, 15, 26, 0.38);
+  --elevation-popover: 0 8px 28px rgba(15, 15, 26, 0.13);
+  --font-ui:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --studio-font-size-xs: 11px;
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-lead: 16px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  --studio-font-size-title: 44px;
+  --studio-weight-body: 400;
+  --studio-weight-medium: 550;
+  --studio-weight-heading: 650;
+
+  --studio-leading: 1.48;
+  --studio-leading-tight: 1.25;
+  --studio-leading-title: 1.08;
+  --studio-track-title: -0.055em;
+  --studio-track-heading: -0.027em;
+  --studio-track-meta: 0.055em;
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-6: 32px;
+  --studio-spacing-7: 48px;
+  --studio-inset-page: var(--studio-spacing-6);
+  --studio-inset-head: var(--studio-spacing-6);
+  --studio-row-pad-block-default: 6px;
+
+  --studio-row-min-h-interactive-default: 36px;
+  --studio-row-min-h-interactive-compact: 32px;
+  --studio-stroke: 1px;
+  --studio-ring: 2px;
+  --studio-radius-sm: 4px;
+  --studio-radius-md: 8px;
+  --studio-radius-pill: 999px;
+  --studio-motion-fast: 120ms;
+  --studio-motion-ease: ease-out;
+  --studio-icon: 16px;
+  --studio-icon-lg: 20px;
+  --studio-mark: 27px;
+  --studio-dot: 7px;
+  --studio-side: 192px;
+  --studio-header: 54px;
+  --studio-footer: 33px;
+  --studio-lanes: 4;
+  --studio-catalog-cols: 2;
+  --studio-mobile-display: none;
+  --studio-wide-display: flex;
+  --studio-side-display: flex;
+  --studio-grid-template: var(--studio-side) minmax(0, 1fr);
+  --studio-table-display: table-cell;
+  --studio-detail-grid: minmax(0, 1.7fr) minmax(0, 1fr);
+  --studio-activity-label: 124px;
+  --studio-plot-h: 13px;
+  --studio-menu-width: 210px;
+  --studio-dialog-width: 460px;
+  --studio-page-min: 100dvh;
+  --studio-above: 5;
+  --studio-front: 10;
+  --studio-col: minmax(0, 1fr);
+  --studio-measure: 68ch;
+  --studio-plot-line: 1.8;
+  --studio-control-line: 1.65;
+  --studio-state-wash: 8%;
+  --studio-toolbar-gap: var(--studio-spacing-3);
+  --studio-action-height-sm: 28px;
+  --studio-bright-hover: 0.92;
+  --studio-activity-bar: 7px;
+  --studio-activity-radius: 2px;
+  --studio-protocol-line: 58px;
+  --studio-clock-w: 43px;
+  --studio-action-col: 44px;
+  --studio-search-w: 132px;
+  --studio-menu-max: 75dvh;
+
+  --studio-stage-min: 66px;
+  --studio-minimap-width: 54px;
+  --studio-tooltip-bg: var(--studio-fg-strong);
+  --studio-tooltip-fg: var(--studio-bg-surface);
+  --studio-leading-card: 1.38;
+  --studio-diagram-h: 224px;
+  --studio-diagram-node-w: 24%;
+  --studio-diagram-node-h: 66px;
+  --studio-diagram-pad: 12px;
+  --studio-port-a: 16.5%;
+  --studio-port-b: 50%;
+  --studio-port-c: 83.5%;
+  --studio-port-top: 24%;
+  --studio-port-bottom: 76%;
+  --studio-dash: 5 4;
+  --studio-half: 50%;
+  --studio-sr-clip: inset(50%);
+  --studio-grid-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='1' cy='1' r='.7' fill='%23626262' opacity='.32'/%3E%3C/svg%3E");
+  --studio-activity-grid: minmax(0, 1fr) 174px;
+  --studio-read-border: 1px;
+  --studio-read-top: 0px;
+  --studio-read-gap: var(--studio-spacing-5);
+  --studio-read-columns: minmax(0, 1fr);
+  --studio-run-clock: 32px;
+  --studio-minimap-cols: 12;
+  --studio-detail-lanes: 2;
+  --studio-node-source-x: var(--studio-port-a);
+  --studio-node-source-y: var(--studio-half);
+  --studio-node-int-x: var(--studio-port-b);
+  --studio-node-int-y: var(--studio-half);
+  --studio-node-dev-x: var(--studio-port-c);
+  --studio-node-dev-y: var(--studio-port-top);
+  --studio-node-stable-x: var(--studio-port-c);
+  --studio-node-stable-y: var(--studio-port-bottom);
+  --studio-legend-pos: 33%;
+  --studio-read-divider: var(--studio-border-muted);
+  --studio-title-actions: row;
+  --studio-head-align: end;
+  --studio-action-radius-sm: var(--studio-radius-pill);
+  --studio-modal-padding: var(--studio-spacing-5);
+  --studio-activity-meta: inline;
+  --studio-activity-state: inline-flex;
+  --studio-node-title: var(--studio-font-size-md);
+  --studio-node-glyph: var(--studio-icon);
+  --studio-avatar-display: inline-grid;
+  --studio-project-margin: 0;
+  --studio-top-end-margin: auto;
+  --studio-owner-room: none;
+  --studio-head-w: auto;
+  --studio-axis-label-display: block;
+}
+
+[data-studio-theme="dark"] {
+  color-scheme: dark;
+  --studio-bg-surface: #1e1e2e;
+  --studio-bg-sidebar: #181825;
+  --studio-bg-editor: #181825;
+  --studio-bg-elevated: #252537;
+  --studio-bg-hover: #313244;
+  --studio-bg-selected: #45475a;
+  --studio-fg-strong: #f8fafc;
+  --studio-fg: #cdd6f4;
+  --studio-fg-dim: #bac2de;
+  --studio-fg-muted: #a6adc8;
+  --studio-border-muted: #45475a;
+  --studio-border-strong: #7f849c;
+  --studio-link: #a9bcff;
+  --studio-nav-active-bg: #282e49;
+  --studio-status-success: #a6e3a1;
+  --studio-status-warning: #f9e2af;
+  --studio-status-danger: #f38ba8;
+  --studio-status-info: #94e2d5;
+  --lane-human-review: #cba6f7;
+  --model-family-codex: #89b4fa;
+  --model-family-claude: #fab387;
+  --model-family-gemini: #cba6f7;
+  --studio-model-copilot: #94e2d5;
+  --studio-scrim: rgba(0, 0, 0, 0.65);
+  --elevation-popover: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --studio-side: 164px;
+    --studio-lanes: 2;
+    --studio-inset-page: var(--studio-spacing-5);
+    --studio-inset-head: var(--studio-spacing-5);
+    --studio-activity-grid: minmax(0, 1fr) 142px;
+    --studio-read-gap: var(--studio-spacing-4);
+    --studio-catalog-cols: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --studio-grid-template: var(--studio-col);
+    --studio-wide-display: none;
+    --studio-side-display: none;
+    --studio-mobile-display: flex;
+    --studio-lanes: 1;
+    --studio-catalog-cols: 1;
+    --studio-detail-grid: var(--studio-col);
+    --studio-inset-page: var(--studio-spacing-4);
+    --studio-inset-head: var(--studio-spacing-5);
+    --studio-font-size-title: 36px;
+    --studio-table-display: none;
+    --studio-activity-label: 78px;
+    --studio-toolbar-gap: var(--studio-spacing-2);
+    --studio-header: 48px;
+    --studio-footer: 32px;
+    --studio-diagram-h: 320px;
+    --studio-diagram-node-w: 44%;
+    --studio-diagram-node-h: 70px;
+    --studio-diagram-pad: 4px;
+    --studio-plot-h: 10px;
+    --studio-activity-grid: var(--studio-col);
+    --studio-read-border: 0px;
+    --studio-read-top: 1px;
+    --studio-read-gap: var(--studio-spacing-2);
+    --studio-read-columns: auto auto minmax(0, 1fr);
+    --studio-run-clock: var(--studio-font-size-lead);
+    --studio-title-actions: column;
+    --studio-detail-lanes: 1;
+    --studio-node-source-x: 50%;
+    --studio-node-source-y: 13.5%;
+    --studio-node-int-x: 50%;
+    --studio-node-int-y: 42.5%;
+    --studio-node-dev-x: 25%;
+    --studio-node-dev-y: 84.5%;
+    --studio-node-stable-x: 75%;
+    --studio-node-stable-y: 84.5%;
+    --studio-head-align: flex-start;
+    --studio-activity-meta: none;
+    --studio-activity-state: none;
+    --studio-owner-room: block;
+    --studio-head-w: 100%;
+    --studio-axis-label-display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --studio-node-title: var(--studio-font-size-xs);
+    --studio-node-glyph: var(--studio-font-size-sm);
+    --studio-avatar-display: none;
+    --studio-project-margin: auto;
+    --studio-top-end-margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --studio-motion-fast: 0ms;
+  }
+}
+
+/* Expose the extra metadata slot when its card has reading room. */
+@container (min-width: 300px) {
+  .cardextra {
+    --studio-owner-room: block;
+  }
+}

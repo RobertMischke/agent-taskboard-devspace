@@ -1,0 +1,777 @@
+{
+  "baseCommit": "772fc4c0d793e57e9b4a7b7f079060d60470ffd7",
+  "date": "2026-11-27",
+  "sources": [
+    {
+      "evidenceId": "E01",
+      "path": "docs/dynamic-placement/index.html",
+      "sha256": "3148eafec5899c17abe411fcf7ae6cf0b3c9832ce43c95ca361e914dd10b9496",
+      "ranges": [
+        [
+          317,
+          406
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E01",
+      "path": "docs/dynamic-placement/workbench.json",
+      "sha256": "745d05c6c171085567a6f359b48b4b6150077432a92632b6028ecfad6003513d",
+      "ranges": [
+        [
+          1,
+          80
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E02",
+      "path": "docs/credentials-and-logins/index.html",
+      "sha256": "7027a8200795ac1d18f08efb13c217c7105b8f68e2e6c6adf4a6d29f37b7cf0e",
+      "ranges": [
+        [
+          303,
+          405
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E03",
+      "path": "docs/operations/setup/identity-and-project-bootstrap.md",
+      "sha256": "342f062f55d97b316161f21354c4d57dad50f9a4f20f7dedb57d61df4df26506",
+      "ranges": [
+        [
+          1,
+          240
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E04",
+      "path": "task-server/HostJoinTokenEndpoints.cs",
+      "sha256": "fe3d403491ca003aef796dc909ca119d8c3a4c666f0be3ec3c4aa0c3fec2e270",
+      "ranges": [
+        [
+          1,
+          90
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E04",
+      "path": "task-server/IdentityBootstrapEndpoints.cs",
+      "sha256": "7fd9043bc89b2106bcd36b8a98b150d0a55f96e6f136c36b047e64fb91cb8a8c",
+      "ranges": [
+        [
+          1,
+          36
+        ],
+        [
+          110,
+          146
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E05",
+      "path": "frontend/src/app/features/shell/components/first-run-checklist/first-run-checklist.component.ts",
+      "sha256": "b4812213396e670b1e72ed0d93c3eb15a9117e8666222559c183c8f93bb13651",
+      "ranges": [
+        [
+          65,
+          80
+        ],
+        [
+          275,
+          305
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E05",
+      "path": "frontend/src/app/features/remote-hosts/components/add-host-wizard/add-host-wizard.ts",
+      "sha256": "a93535ea73511f1e00eaaefd491607b58315af18ae3389b8b67fcb59ab511fbd",
+      "ranges": [
+        [
+          20,
+          105
+        ],
+        [
+          175,
+          220
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E06",
+      "path": "runner/RunnerHostRecord.cs",
+      "sha256": "06728e8d96378a13cbd223f21201739993f9252c5e53549f00bba67200e75d2f",
+      "ranges": [
+        [
+          1,
+          200
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E06",
+      "path": "setup/NativeInstaller.cs",
+      "sha256": "b7bae2d51d7c1bba405e19b369856a9576693de16e99c6a4d62fe04302bef29b",
+      "ranges": [
+        [
+          120,
+          208
+        ],
+        [
+          595,
+          625
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E07",
+      "path": "setup/Preflight.cs",
+      "sha256": "f256b860c896e36513346f38ab6a6198c5be44ae4b835845ec4aa18e86651aaf",
+      "ranges": [
+        [
+          42,
+          141
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E07",
+      "path": "scripts/remote-runner-onboard.sh",
+      "sha256": "87e668cc3c8bca397c2f94c89055d1474db60d9839a696301c210b7d1ee2d4b0",
+      "ranges": [
+        [
+          150,
+          175
+        ],
+        [
+          234,
+          253
+        ],
+        [
+          302,
+          356
+        ],
+        [
+          422,
+          451
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E08",
+      "path": "task-server/DeviceLoginEndpoints.cs",
+      "sha256": "8f7f2ad7ed14232768efaef19d1d815c44baf606f50340c63e6dd6e6c32cdaa8",
+      "ranges": [
+        [
+          1,
+          120
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E08",
+      "path": "docs/system/domains/runner.md",
+      "sha256": "8e618d987cd0be3de8cae3a9cdcc3249e31d7e0929e184e0eb75c2944739f671",
+      "ranges": [
+        [
+          293,
+          390
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E09",
+      "path": "task-server/RunnerGitSetupEndpoints.cs",
+      "sha256": "9b6758d1c3a88077390ac518ad5027ed64a2050a9984fc8e0d121a017708db3d",
+      "ranges": [
+        [
+          1,
+          90
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E09",
+      "path": "runner/RunnerProjectRepositoryProbe.cs",
+      "sha256": "98f945fdb8701732f040b736c2f2969a7351bbe7908330a198b7874ac92bca73",
+      "ranges": [
+        [
+          1,
+          115
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E09",
+      "path": "runner/GitPushProbe.cs",
+      "sha256": "b4f4d5088bd31afa57a78ad002be951461d6384ce471d905107d84f58458fbef",
+      "ranges": [
+        [
+          1,
+          124
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E10",
+      "path": "task-server/TaskServerHostEnrolmentStore.cs",
+      "sha256": "7259fe365cd96f1240e7dbed7ca976aec06117e8b945eb1c7c63a5abb5080b11",
+      "ranges": [
+        [
+          12,
+          45
+        ],
+        [
+          110,
+          157
+        ],
+        [
+          175,
+          213
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E10",
+      "path": "contracts/TaskServer.Contracts/HostEnrolmentContracts.cs",
+      "sha256": "909e7d12c219f57179e06d8413b7b34434d9d9a8ef12eee81327eb143b041137",
+      "ranges": [
+        [
+          1,
+          200
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E11",
+      "path": "task-server/RuntimeCapacitySettingsService.cs",
+      "sha256": "ca3d8dd4c8df4a88632b24d57867fb9d06427330b4cc55ea924e82bf6d4a7f8b",
+      "ranges": [
+        [
+          165,
+          249
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E11",
+      "path": "runner/RuntimeCapacityCache.cs",
+      "sha256": "ee4fc9711e2e4a6b0266e466254f724e3db1037c90d16ad4e6c2226ffb5a8b93",
+      "ranges": [
+        [
+          1,
+          45
+        ],
+        [
+          113,
+          141
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E11",
+      "path": "task-server/TaskServerGateStore.cs",
+      "sha256": "1c89a554d64dff8529e60d1bedebf95e8036186a54f9b23896832ba7b718627a",
+      "ranges": [
+        [
+          739,
+          748
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E11",
+      "path": "task-server/GateGrantAdmissionPolicy.cs",
+      "sha256": "5d26ad8f17bcd9edb5edab8a15f2cf922bafb227282e2789f1de7b3ed928ad42",
+      "ranges": [
+        [
+          1,
+          84
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E12",
+      "path": "task-server/TaskServerStore.cs",
+      "sha256": "ace2d9fa4d3d0b1acdd76fff9bdb317e8249b4631de985c7acfcdd26cdda5e77",
+      "ranges": [
+        [
+          1490,
+          1548
+        ],
+        [
+          1580,
+          1700
+        ],
+        [
+          1758,
+          1802
+        ],
+        [
+          1805,
+          1824
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E13",
+      "path": "task-server/TaskServerPlacementStore.cs",
+      "sha256": "15fe9d6c27d0584df0eedc7020c0a0ac3afa19d27ddb025a44fd69af89b79bef",
+      "ranges": [
+        [
+          333,
+          385
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E13",
+      "path": "task-server/HostProjectPolicyService.cs",
+      "sha256": "f3b28056779fe44caec750ef53ab7574720429cbc55bf2ca79c4a08591574cc3",
+      "ranges": [
+        [
+          1,
+          126
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E14",
+      "path": "task-server/HostPlacementPolicy.cs",
+      "sha256": "6dd13025dc9812c31129b16cf11335b269bab50453d80b03855e8d05b0dff39a",
+      "ranges": [
+        [
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E14",
+      "path": "task-server/TaskServerHostPlacementStore.cs",
+      "sha256": "4bf639003ff2b6df3ac42bb3829baf4ef3b790ffa032ab35f52dca8d51a0557f",
+      "ranges": [
+        [
+          13,
+          89
+        ],
+        [
+          101,
+          152
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E14",
+      "path": "task-server/TaskServerOptions.cs",
+      "sha256": "fc673758cb3a22036aa0c4f2f2d3eea895d0ed21362409c8a6094d30cde54fa6",
+      "ranges": [
+        [
+          6,
+          43
+        ],
+        [
+          75,
+          92
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E15",
+      "path": "runner/RunnerOptions.cs",
+      "sha256": "e978750c4cedfc966676118678a984fc54d0f22e4b6a02c662495c825bcb1916",
+      "ranges": [
+        [
+          325,
+          334
+        ],
+        [
+          650,
+          675
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E15",
+      "path": "runner/RunnerLoadGate.cs",
+      "sha256": "9b1f6f37788d872cb74030034f6e76bc111e5fc835b80af0a3b2a3654962c2ac",
+      "ranges": [
+        [
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E15",
+      "path": "runner/ReviewSlotAdmissionPolicy.cs",
+      "sha256": "97c47bf53d67cc0dfb9672b2c09630f608b0f910561407c512928319b437bd14",
+      "ranges": [
+        [
+          1,
+          115
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E16",
+      "path": "runner/WorkerResourceEnvelope.cs",
+      "sha256": "b9af8fe70863d743c4b810e1c3f300093ee430f83e7b70c27b2e4d3d7c691cde",
+      "ranges": [
+        [
+          1,
+          182
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E17",
+      "path": "runner/HostAgentSupervisor.cs",
+      "sha256": "3d9332e54d8439d9636cac252c5527020485e484930f13ce3497205e0994acdf",
+      "ranges": [
+        [
+          1,
+          150
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E17",
+      "path": "docs/system/domains/runner.md",
+      "sha256": "8e618d987cd0be3de8cae3a9cdcc3249e31d7e0929e184e0eb75c2944739f671",
+      "ranges": [
+        [
+          130,
+          151
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E18",
+      "path": "runner/RemoteTaskRunner.cs",
+      "sha256": "2de30453a128f7867719da3954bb15fac1dbc75529d193518cc7b18cb73c0d3b",
+      "ranges": [
+        [
+          87,
+          164
+        ],
+        [
+          2425,
+          2490
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E18",
+      "path": "runner/GitWorkspace.cs",
+      "sha256": "367a0cf85fa38a98ffee0abff7398e3c3e1d018c11a809fc0ba41acb06c2029c",
+      "ranges": [
+        [
+          96,
+          109
+        ],
+        [
+          300,
+          322
+        ],
+        [
+          378,
+          397
+        ],
+        [
+          586,
+          610
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E19",
+      "path": "runner/HostSourceObjectCache.cs",
+      "sha256": "714d193b0b6460762e1ebae5f6a82347fc88c0e484acdcaf75b5a1e4e247d579",
+      "ranges": [
+        [
+          1,
+          122
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E20",
+      "path": "runner/HostQuotaPoller.cs",
+      "sha256": "3997c603466679d974b5c6b51e25fadd91937047b74f7dd026d337e95ccb51c8",
+      "ranges": [
+        [
+          10,
+          138
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E20",
+      "path": "contracts/TaskServer.Contracts/HostQuotaCoordinator.cs",
+      "sha256": "7d1b780a5006e479f6a1a52078e0b95d5fd7c36179de99f2556b4dec87d1ea7e",
+      "ranges": [
+        [
+          1,
+          149
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E21",
+      "path": "backend/Host/HostQuotaSyncService.cs",
+      "sha256": "c497f4cc63118026f0f99df8b2bbca3f0e9d008b5094ba01c71ea6054c7bb797",
+      "ranges": [
+        [
+          1,
+          60
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E21",
+      "path": "backend/Features/Cli/Quota/QuotaService.cs",
+      "sha256": "84a55a3e3f0b3cb133e7f6f2a1a804d186830b316fc0e989d609e5f717a4dc20",
+      "ranges": [
+        [
+          94,
+          180
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E21",
+      "path": "backend/Features/Cli/Selection/ModelSelectionService.cs",
+      "sha256": "17901480a4e27140d5c82ad894a1b80d243f6bfcf3f4e82a445979d3758ec3a2",
+      "ranges": [
+        [
+          193,
+          218
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E22",
+      "path": "task-server/WorkspaceQuotaAdmission.cs",
+      "sha256": "44748c5e0b96636444698724364e81ca63f89e778fd6b41285955a2aedb4826e",
+      "ranges": [
+        [
+          10,
+          24
+        ],
+        [
+          92,
+          120
+        ],
+        [
+          129,
+          171
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E22",
+      "path": "task-server/HttpModelRouteAdmission.cs",
+      "sha256": "e7eb87284cfddbd848271fb2583f6f439b7687a88222b6d0c8d2a957efd31cc2",
+      "ranges": [
+        [
+          1,
+          126
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E22",
+      "path": "docs/system/domains/model-routing-policy.md",
+      "sha256": "1722786fa54c796654fd56f8a07631371aab44472ce65ce3dfa66cf938e1d896",
+      "ranges": [
+        [
+          285,
+          380
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E23",
+      "path": "docs/system/domains/runner.md",
+      "sha256": "8e618d987cd0be3de8cae3a9cdcc3249e31d7e0929e184e0eb75c2944739f671",
+      "ranges": [
+        [
+          152,
+          292
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E23",
+      "path": "runner/WorkContainers/AttemptContainmentPolicy.cs",
+      "sha256": "eb82a9ba0484a9fee54751038a08c5c502d5e16b9408a58d6d511e8ebe5ebda2",
+      "ranges": [
+        [
+          1,
+          95
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E23",
+      "path": "runner/WorkContainers/WorkContainerAdmissionPolicy.cs",
+      "sha256": "1debbe884a806117a63109a25b7adbbd70ace499b34cecb83576557bd06fdaed",
+      "ranges": [
+        [
+          1,
+          95
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E24",
+      "path": "task-server/AttemptCredentials/TaskServerAttemptCredentialStore.cs",
+      "sha256": "fc2cf5f68b36766b32992b55a72f02338b7cd87b58d4efcd3736e9969cccc53d",
+      "ranges": [
+        [
+          24,
+          78
+        ],
+        [
+          132,
+          160
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E24",
+      "path": "runner/WorkContainers/WorkContainerCredentialSource.cs",
+      "sha256": "7e523c11198e3c4d3dbe17f061c56a29ed96942fa99e07cfb7aff2392ef62bdb",
+      "ranges": [
+        [
+          1,
+          83
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E25",
+      "path": "docs/operations/remote-hosts.md",
+      "sha256": "32bd3b0719f8db3700a9e56862afcd46faa514946d614a955068057a0cd5a1c4",
+      "ranges": [
+        [
+          45,
+          142
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E25",
+      "path": "docs/system/domains/runner.md",
+      "sha256": "8e618d987cd0be3de8cae3a9cdcc3249e31d7e0929e184e0eb75c2944739f671",
+      "ranges": [
+        [
+          239,
+          272
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E26",
+      "path": "task-server/StudioHostsEndpoints.cs",
+      "sha256": "2643e7676c7f581efd8e1a24913b68a3bd3a1bf27a8e1be5dbe63f2202fcf5ff",
+      "ranges": [
+        [
+          34,
+          80
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E26",
+      "path": "task-server/TaskServerStudioHostsStore.cs",
+      "sha256": "7c18160df30afb6387313c0f60552ba423e2af616362b781f32f373c9d71ab64",
+      "ranges": [
+        [
+          195,
+          315
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E26",
+      "path": "task-server/TaskServerPrincipalStore.cs",
+      "sha256": "416da6888c299fe96432b92b003019d3e3e543ac9cdb67a2d62bfb06a0667dc9",
+      "ranges": [
+        [
+          97,
+          129
+        ],
+        [
+          255,
+          272
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E27",
+      "path": "docs/operations/setup/structure-placement.md",
+      "sha256": "3d0d095916bee74f0e9135818bdecf26287243cde1fdbd73f170f69019dfe57b",
+      "ranges": [
+        [
+          1,
+          93
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E28",
+      "path": "backend/Shared/Models/ConceptWorkbench.cs",
+      "sha256": "57851991053c93188e292703293b49ebe9e0924a4ed83e36ff5d82a8d4b30227",
+      "ranges": [
+        [
+          19,
+          88
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E28",
+      "path": "backend/Features/Pipeline/ConceptWorkbenchContract.cs",
+      "sha256": "3a5ebc5612b1e7d3ca77078bc58128ecf90df247a78144ac84285fcd23620a09",
+      "ranges": [
+        [
+          17,
+          40
+        ],
+        [
+          195,
+          246
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E28",
+      "path": "docs/system/contracts/orchestration-decisions.md",
+      "sha256": "d3b5d140d5c1cbc70a7937c71911034633885ebf8f913a9f2566f031f0643115",
+      "ranges": [
+        [
+          1,
+          85
+        ]
+      ]
+    },
+    {
+      "evidenceId": "E29",
+      "path": "docs/fluid-capacity/index.html",
+      "sha256": "5cc6c9517ddac9260ccde525db2c1d67e9972ef922cb1dbb3a00478ed693d323",
+      "ranges": [
+        [
+          330,
+          361
+        ]
+      ]
+    }
+  ]
+}

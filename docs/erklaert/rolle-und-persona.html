@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolle und Team-Mitglied</title>
+<meta name="claude:search" content="Konzeptseite in einfacher deutscher Sprache: Eine Rolle ist die Vorlage für eine Agentenaufgabe, ein Team-Mitglied (früher Persona) ist ihre Instanz mit eigenem Namen, Goals, Memory, Decisions und Log. Mit Namensstrategien, Profil mit Kontext und Kosten je Sitzung, Einstellungsablauf mit Kandidaten, Schichtendiagramm und Mockups sowie anklickbaren Entscheidungen, die man als Text in den Chat kopiert. Ähnlich einem Architektur-Konzept oder Design-Dossier.">
+<style>
+/* Fassung 1 vom 09.12.2026. Stil wie docs/erklaert/dokumente-und-ziele.html (Zeitbericht-Stil mit Klick-Bezügen) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1a33,#e8ecf8);--mute:light-dark(#4a5672,#a9b3cc);--blue:#2c50d0;--blue2:light-dark(#e8edfb,#16214a);--line:light-dark(#d5dbea,#2a3766);--track:light-dark(#eef1f8,#1a2552);--red:light-dark(#c4162a,#ff6b7d);--link:light-dark(#2c50d0,#9fb4ff);--sel:light-dark(#2c50d0,#9fb4ff);
+--kV:light-dark(#257de0,#338ced);--kE:light-dark(#f47230,#e76624);--kL:light-dark(#00b894,#00a888);--kS:light-dark(#f2a600,#d28e05);--kB:light-dark(#ee7fac,#e24d8b);--goal:light-dark(#008a17,#0aac23);--pers:light-dark(#7b5cd6,#a58cff);--card:light-dark(#8a93a5,#7d8699)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;padding-bottom:140px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--blue);color:#fff}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700;max-width:30ch}
+header p{font-size:18px;max-width:72ch;margin:0 0 8px}
+header .mute{color:#dfe6ff;font-size:14px}
+header code{background:rgba(255,255,255,.18);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:22px}
+.fig1{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
+.fig1 b{display:block;font-size:clamp(26px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig1 span{font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:20px}
+.toc a{color:#fff}
+.kern{font-size:clamp(19px,2.2vw,24px);line-height:1.38;font-weight:600;max-width:64ch;margin:0}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;max-width:48ch}
+h3{font-size:18px;margin:22px 0 8px}
+p,li{max-width:78ch}
+.lead{color:var(--mute);margin:0 0 18px;max-width:78ch}
+.mute{color:var(--mute);font-size:14px}
+a{color:var(--link)}
+.alt{background:var(--blue2)}
+code{font:14px/1.4 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere;background:var(--blue2);padding:1px 4px;border-radius:3px}
+.alt code{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+td.yes{background:color-mix(in srgb,var(--goal) 15%,transparent);font-weight:600}
+td.part{background:color-mix(in srgb,var(--kS) 20%,transparent)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}
+.stk{display:flex;gap:2px;height:34px}
+.stk span{display:flex;align-items:center;padding-left:8px;height:100%;color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.stk span:first-child{border-radius:4px 0 0 4px}.stk span:last-child{border-radius:0 4px 4px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.y{color:var(--goal)}.pill.p{color:light-dark(#8a5d00,#f2a600)}.pill.n{color:var(--red)}.pill.c{color:var(--link)}.pill.g{color:var(--mute)}
+.wort{border-bottom:1px dotted currentColor;cursor:help;position:relative}
+.wort:hover::after,.wort:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:min(300px,80vw);padding:9px 11px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.45;font-weight:400}
+/* Bezüge */
+[data-ref]{cursor:pointer}
+[data-ref]:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.blk{position:relative;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.blk h3{margin:0 0 6px;font-size:17px;padding-right:46px}
+.blk p{margin:0 0 6px}.blk p:last-child{margin-bottom:0}
+.blk:hover{border-color:var(--sel)}
+.blk .zahl{display:block;font-size:30px;font-weight:700;line-height:1.1;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:10px;right:10px;font:600 12px/1 Consolas,monospace;padding:4px 7px;border-radius:999px;background:var(--track);color:var(--mute)}
+.sel{border-color:var(--sel)!important;box-shadow:0 0 0 2px var(--sel)}
+.sel>.ref{background:var(--sel);color:#fff}
+tr[data-ref]:hover td{background:var(--track)}
+tr.sel{box-shadow:none}tr.sel td{background:color-mix(in srgb,var(--sel) 14%,transparent)}
+td.id{font:600 12px Consolas,monospace;color:var(--mute);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:14px}
+.punkt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+/* Diagramme */
+figure{margin:0}
+.dia{overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:84ch}
+svg text{fill:currentColor;font-family:inherit}
+svg .t{font-size:15px;font-weight:700}svg .s{font-size:13px;fill:var(--mute)}svg .v{font-size:13px;font-weight:600}
+svg .r{font:600 11px Consolas,monospace;fill:var(--mute)}
+svg .lt{font-size:16px;font-weight:700}
+svg .el{font-size:12.5px;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lane{fill:var(--track)}
+svg rect.k{stroke-width:2;transition:stroke-width .15s}
+svg .kR rect.k{fill:color-mix(in srgb,var(--kV) 13%,var(--bg));stroke:var(--kV)}
+svg .kP rect.k{fill:color-mix(in srgb,var(--pers) 12%,var(--bg));stroke:var(--pers)}
+svg .kJ rect.k{fill:color-mix(in srgb,var(--kE) 12%,var(--bg));stroke:var(--kE)}
+svg .kN rect.k{fill:var(--bg);stroke:var(--line)}
+svg .kG rect.k{fill:color-mix(in srgb,var(--goal) 12%,var(--bg));stroke:var(--goal)}
+svg .kO rect.k{fill:color-mix(in srgb,var(--kS) 14%,var(--bg));stroke:var(--kS)}
+svg g[data-ref]:hover rect.k,svg g.sel rect.k{stroke-width:3.5;stroke:var(--sel)}
+svg g.sel{box-shadow:none}
+svg .pf{stroke:currentColor;stroke-width:1.6;fill:none}
+svg .pf2{stroke:var(--mute);stroke-width:1.4;fill:none;stroke-dasharray:4 4}
+svg .d-role{fill:var(--kV)}svg .d-pers{fill:var(--pers)}svg .d-proj{fill:var(--kE)}
+svg .d-goal{fill:var(--goal)}svg .d-note{fill:var(--kL)}svg .d-dec{fill:var(--kS)}svg .d-log{fill:var(--card)}svg .d-bud{fill:var(--kB)}
+/* Entscheidungen und Auswahlleiste */
+.optionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.option{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.option:hover{border-color:var(--blue)}
+.option[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.option small{opacity:.85;margin-left:6px;font-size:13px}
+.auswahl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgb(0 0 0 / .08);padding:10px max(5vw,16px)}
+.auswahl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.auswahl .hinweis{color:var(--mute);font-size:15px;flex:1 1 260px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 300px;padding-bottom:2px}
+.chips:empty{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--track);border:1px solid var(--line);font-size:14px}
+.chip span{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:var(--mute);font-size:17px;cursor:pointer;min-width:30px;min-height:30px}
+.auswahl textarea{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;max-height:120px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.knopf{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.knopf.zweit{background:none;color:var(--ink);border-color:var(--line)}
+.kopierfeld{display:none;width:100%}.kopierfeld.offen{display:block}
+.kopierfeld textarea{width:100%;min-height:110px}
+/* Mockups */
+.mocks{display:grid;gap:26px}
+.mk{position:relative}
+.mk>h3{margin:0 0 4px;padding-right:46px}
+.mk>p{margin:0 0 10px}
+.mk>.ref{top:2px;right:0}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 2px 12px rgb(0 0 0 / .07);font-size:14px;cursor:default}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:6px 12px;background:var(--track);font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line)}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.mock .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock .in{padding:14px 16px}
+.mock table{font-size:13.5px}
+.mock th,.mock td{padding:6px 8px}
+.mh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.mh b.tt{font-size:20px;letter-spacing:-.01em}
+.ch{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.6;background:color-mix(in srgb,var(--k) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--k) 60%,var(--bg));white-space:nowrap;color:var(--ink)}
+.tR{--k:var(--kV)}.tP{--k:var(--pers)}.tJ{--k:var(--kE)}.tG{--k:var(--goal)}.tN{--k:var(--kL)}.tD{--k:var(--kS)}.tL{--k:var(--card)}.tX{--k:var(--red)}
+.btn{display:inline-block;padding:3px 12px;border-radius:999px;border:1px solid var(--blue);color:var(--link);font-weight:600;font-size:13px;white-space:nowrap}
+.btn.f{background:var(--blue);color:#fff}
+.btn.q{border-color:var(--line);color:var(--ink)}
+.right{margin-left:auto}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pers);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:middle}
+.av.big{width:40px;height:40px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);font-size:13.5px;margin:8px 0 12px}
+.tabs span{padding:6px 11px;color:var(--mute)}
+.tabs .on{color:var(--ink);border-bottom:2px solid var(--blue);font-weight:600}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}}
+.side{border-left:1px solid var(--line);padding-left:16px}
+@media(max-width:860px){.side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
+.mock h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:12px 0 6px;font-weight:700}
+.mock h4:first-child{margin-top:0}
+.row2{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.row2:last-child{border-bottom:0}
+.mini{height:6px;width:90px;flex:none;background:var(--track);border-radius:3px;position:relative;overflow:hidden;display:inline-block;vertical-align:middle}
+.mini i{position:absolute;inset:0 auto 0 0;background:var(--kV)}
+.mute2{color:var(--mute);font-size:12.5px}
+.ex{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line);border-radius:4px;padding:0 6px}
+.notes{display:grid;gap:8px}
+.note{border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:grid;gap:4px}
+.note.hl{border-color:var(--kE);box-shadow:inset 4px 0 0 var(--kE)}
+.note .nm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);align-items:center}
+.note .acts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--link)}
+.obj{border-left:4px solid var(--pers);background:color-mix(in srgb,var(--pers) 7%,var(--bg));border-radius:6px;padding:10px 12px;display:grid;gap:6px}
+.obj ol{margin:0;padding-left:20px}
+pre.term{margin:0;background:light-dark(#0f1a33,#060b1c);color:#e8ecf8;border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 Consolas,"SFMono-Regular",monospace}
+pre.term .p{color:#9fb4ff}pre.term .c{color:#8b95ad}pre.term .h{color:#7fe3c4}
+footer{color:var(--mute);font-size:14px}
+.blk.done{border-left:5px solid var(--goal)}
+.wahl{font-weight:600;color:var(--goal);margin:8px 0 0!important}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.op{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.op.no{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}.op.yes{box-shadow:inset 4px 0 0 var(--goal)}
+.quote{border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 16px;font-size:17px;max-width:72ch}
+@media(max-width:600px){body{padding-bottom:200px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.auswahl .hinweis{display:none}.auswahl textarea{flex:1 1 140px}.stk span{font-size:11.5px;padding-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-datei="docs/erklaert/rolle-und-persona.html">
+
+<header class="band"><div class="wrap">
+<h1>Die Rolle ist die Vorlage, das Team-Mitglied die Instanz mit Geschichte</h1>
+<p>Konzept: Ein Team-Mitglied, bis 10.12. Persona genannt, ist eine Rolle, die an einem Ort arbeitet. Es hat einen eigenen Namen, eigene Goals, ein eigenes Memory, eigene Decisions und ein Log.</p>
+<p class="mute">Fassung 11 vom 13.12.2026: Karten für das bereits Entschiedene ohne Karte, AGT-4982 bis AGT-4987 (Entscheidungsweg, Goals und Regeln ins Daten-Repo, Mitarbeitergespräch und Abschied, Namensstrategie, gespeicherte Namen, Aliase). Fassung 10 vom 13.12.2026: <a href="#folgen" style="color:#fff">E53 bis E59</a> entschieden, alle wie empfohlen; Karten AGT-4975 bis AGT-4980. Fassung 9 vom 12.12.2026: neuer Abschnitt <a href="#folgen" style="color:#fff">Änderungen und ihre Folgen</a> zu deiner Vorgabe vom 12.12.: Versionen für alles, was Entscheidungen formt, Folgen vor und nach einer Änderung, ein Team-Mitglied als Beobachter. E53 bis E59 offen. Fassung 8 vom 10.12.2026: <a href="#offen" style="color:#fff">E41 bis E48</a> entschieden, E45 abweichend von der Empfehlung (alles wird umbenannt, auch Code und API-Pfade). Neu E52 aus deiner Notiz: Die Spitze eines Teams darf einstellen und das Team bearbeiten, wenn du es ihr erlaubst. Fünf Karten AGT-4967 bis AGT-4971. Fassung 7: E40 entschieden (Team member statt Persona). Fassung 6: E1 bis E27 entschieden, E16 bis E20 mit deinen Vorgaben vom 10.12. Karten AGT-4905 bis AGT-4910 und AGT-4917 bis AGT-4922, Konzeptkarte AGT-4911. Weiter mit Teams, Team-Editor und Entscheidungsspur auf der Seite <a href="https://claude.ai/artifact/4vLcwCHH189a5RKuQ1hMQ8" style="color:#fff">Teams und Entscheidungsspur</a> (E28 bis E39). Gelesen: Code auf develop <code>9b9c53b624</code> (08.12. 23:00Z), <code>backend/Features/Personas</code>, <code>backend/Policies/personas</code> (19 Dateien), Dossier <code>docs/persona-team</code> (PT-D13, PT-D14, PT-D19). Beispieldaten in Bildern und Mockups sind als „Beispiel“ markiert.</p>
+<div class="figs">
+<div class="fig1"><b>19</b><span>Rollen-Dateien auf develop</span></div>
+<div class="fig1"><b>19 von 19</b><span>gelten für alle Projekte</span></div>
+<div class="fig1"><b>1</b><span>Aktivierung je Rolle und Workspace</span></div>
+<div class="fig1"><b>0</b><span>Personas mit eigenem Memory</span></div>
+<div class="fig1"><b>29 Tage</b><span>ist PT-D13 offen, seit 10.11.</span></div>
+</div>
+<nav class="toc" aria-label="Abschnitte"><a href="#folgen"><b>Neu entschieden: Änderungen und Folgen, E53 bis E59</b></a><a href="#offen">Entschieden E40 bis E48, E52</a><a href="#mitglieder">Team-Mitglieder</a><a href="#modell">Modell</a><a href="#wohin">Was wohin gehört</a><a href="#bestand">Bestand</a><a href="#memory">Memory</a><a href="#lauf">Ein Lauf</a><a href="#fall">Fall vom 09.12.</a><a href="#aussehen">So könnte es aussehen</a><a href="#andere">Wie andere</a><a href="#zweit">Zweitmeinungen</a><a href="#hierarchie">Hierarchie</a><a href="#abteilungen">Fachabteilungen</a><a href="#entscheidungen">Entscheidungen</a><a href="#schritte">Schritte</a><a href="#begriffe">Begriffe</a></nav>
+</div></header>
+
+<section class="band"><div class="wrap">
+<p class="kern">Eine Rolle beschreibt eine Aufgabe. Ein Team-Mitglied führt sie an einem Ort aus, trägt einen eigenen Namen und erinnert sich an seine Goals, seine Decisions und das, was es dort gelernt hat. Verbindliche Regeln bleiben Projektdaten: Das Team-Mitglied prüft gegen sie und schlägt Änderungen per Karte vor.</p>
+</div></section>
+
+<section class="band" id="folgen"><div class="wrap">
+<h2>Änderungen und ihre Folgen</h2>
+<p class="quote">„Wenn Team-Mitglieder sich ändern, dann müssen auch die Folgen davon betrachtet werden. […] Jede Art von Dokument braucht eine Version, und wenn ich Entscheidungen historisch sehe, beziehen sie sich auf die konkrete Version eines Dokuments. […] Hierfür soll es ein Monitoring geben und jemand, der das Team im Blick behält und Änderungen versteht.“<br><span class="mute">Du, 12.12.2026</span></p>
+<p class="lead">Vorschlag: Alles, was einen Lauf oder eine Entscheidung formt, hat Versionen. Jeder Lauf merkt sich, mit welchen Versionen er gearbeitet hat, und jede Entscheidung übernimmt diese Liste. Jede neue Version ist eine Änderung mit eigenem Datensatz. Vor dem Speichern zeigt das Studio, wen die Änderung trifft. Danach misst es, was sie bewirkt hat, und ein Team-Mitglied beurteilt das.</p>
+
+<figure><div class="dia">
+<svg viewBox="0 0 960 318" role="img" aria-label="Eine Änderung an Mitglied, Rolle, Prompt, Skill, Goal, Team oder Regel. Vor dem Speichern zeigt das Studio die Folgen. Dann entsteht eine neue Version mit Änderungsdatensatz. Läufe und Entscheidungen merken sich ihre Fassungsliste. Das Studio misst die Wirkung vorher und nachher. Ein Team-Mitglied urteilt. Das Urteil steht im Decision log, im Magazin und im Profil. Bei schlechter Wirkung schlägt es die Rücknahme vor.">
+<defs><marker id="pf9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g class="kN" data-ref="C1" data-title="Änderung"><rect class="k" x="8" y="30" width="222" height="96" rx="8"/><text class="t" x="22" y="56">Änderung</text><text class="r" x="220" y="48" text-anchor="end">C1</text><text class="s" x="22" y="82">Mitglied, Rolle, Prompt,</text><text class="s" x="22" y="100">Skill, Goal, Team, Regel</text></g>
+<line class="pf" x1="232" y1="78" x2="244" y2="78" marker-end="url(#pf9)"/>
+<g class="kO" data-ref="C2" data-title="Folgen vorher"><rect class="k" x="246" y="30" width="222" height="96" rx="8"/><text class="t" x="260" y="56">Folgen vorher</text><text class="r" x="458" y="48" text-anchor="end">C2</text><text class="s" x="260" y="82">wer es nutzt</text><text class="s" x="260" y="100">Beziehungen · Kosten</text></g>
+<line class="pf" x1="470" y1="78" x2="482" y2="78" marker-end="url(#pf9)"/>
+<g class="kN" data-ref="C3" data-title="Neue Version"><rect class="k" x="484" y="30" width="222" height="96" rx="8"/><text class="t" x="498" y="56">Neue Version</text><text class="r" x="696" y="48" text-anchor="end">C3</text><text class="s" x="498" y="82">v6 → v7</text><text class="s" x="498" y="100">Änderungsdatensatz</text></g>
+<line class="pf" x1="708" y1="78" x2="720" y2="78" marker-end="url(#pf9)"/>
+<g class="kN" data-ref="C4" data-title="Läufe und Entscheidungen"><rect class="k" x="722" y="30" width="230" height="96" rx="8"/><text class="t" x="736" y="56">Läufe, Entscheidungen</text><text class="r" x="942" y="48" text-anchor="end">C4</text><text class="s" x="736" y="82">merken sich ihre</text><text class="s" x="736" y="100">Fassungsliste</text></g>
+<line class="pf" x1="837" y1="128" x2="837" y2="166" marker-end="url(#pf9)"/>
+<g class="kO" data-ref="C5" data-title="Wirkung messen"><rect class="k" x="722" y="168" width="230" height="96" rx="8"/><text class="t" x="736" y="194">Wirkung messen</text><text class="r" x="942" y="186" text-anchor="end">C5</text><text class="s" x="736" y="220">vorher / nachher</text><text class="s" x="736" y="238">über ein Fenster</text></g>
+<line class="pf" x1="720" y1="216" x2="708" y2="216" marker-end="url(#pf9)"/>
+<g class="kO" data-ref="C6" data-title="Urteil"><rect class="k" x="484" y="168" width="222" height="96" rx="8"/><text class="t" x="498" y="194">Urteil</text><text class="r" x="696" y="186" text-anchor="end">C6</text><text class="s" x="498" y="220">besser · schlechter</text><text class="s" x="498" y="238">keine Wirkung · unklar</text></g>
+<line class="pf" x1="482" y1="216" x2="470" y2="216" marker-end="url(#pf9)"/>
+<g class="kN" data-ref="C7" data-title="Sichtbar"><rect class="k" x="246" y="168" width="222" height="96" rx="8"/><text class="t" x="260" y="194">Sichtbar</text><text class="r" x="458" y="186" text-anchor="end">C7</text><text class="s" x="260" y="220">Decision log · Magazin</text><text class="s" x="260" y="238">Profil · Versionsverlauf</text></g>
+<path class="pf2" d="M595 266V296H119V128" marker-end="url(#pf9)"/><text class="el" x="357" y="300" text-anchor="middle">bei schlechter Wirkung: Rücknahme vorschlagen</text>
+</svg></div>
+<figcaption>Gelb ist ganz neu. C3, C4 und C7 gibt es in Teilen: Prompts und Goals haben Versionen, ein Lauf speichert seine Prompt-Version, und Team-Änderungen der Spitze bekommen mit AGT-4971 einen Datensatz. Der gestrichelte Pfeil führt zur nächsten Änderung.</figcaption></figure>
+
+<h3 style="margin-top:26px">Was heute schon eine Version hat</h3>
+<p class="mute" style="margin:0 0 8px">Stand develop vom 11.12. (73e8a1413d) und die Karten in Ready.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Was</th><th>Version heute</th><th>Steht im Lauf oder in der Entscheidung?</th></tr></thead><tbody>
+<tr data-ref="J1" data-title="Prompts"><td class="id">J1</td><td>Prompts</td><td>Inhalts-Hash je Vorlage; ein Override gilt vor dem Default.</td><td><span class="pill y">ja</span> Jeder Lauf speichert die Prompt-Version. Engine-Entscheidungen nennen Prompt- und Regel-Version.</td></tr>
+<tr data-ref="J2" data-title="Skills, Agent docs, Charter"><td class="id">J2</td><td>Skills, Agent docs, Charter</td><td>Instructions-Ansicht (AGT-4787): Owner, letzter Commit, Release, Produktstand.</td><td><span class="pill p">teils</span> Der Lauf hält fest, welche Regel-Blöcke er bekam und woher, aber nicht deren Commit.</td></tr>
+<tr data-ref="J3" data-title="Goals"><td class="id">J3</td><td>Goals</td><td>Revision und Verlauf der Zustände; die Datei liegt in Git.</td><td><span class="pill n">nein</span></td></tr>
+<tr data-ref="J4" data-title="Documents"><td class="id">J4</td><td>Documents (Plan, Decision, Research, Guide, Story)</td><td>Commit der Datei in Git.</td><td><span class="pill c">geplant</span> Gelesene Quellen mit Revision (AGT-4957).</td></tr>
+<tr data-ref="J5" data-title="Team"><td class="id">J5</td><td>Team</td><td>Geplant: Commit der Team-Datei ist die Team-Version (AGT-4962).</td><td><span class="pill c">geplant</span> Feld Team-Version im Decision record (AGT-4955).</td></tr>
+<tr data-ref="J6" data-title="Team member"><td class="id">J6</td><td>Team member: Einstellungen, Modell, Goals, Notes</td><td>Keine eigene Version. Einstellungen und Notes kommen ins Daten-Repo (AGT-4961).</td><td><span class="pill n">nein</span></td></tr>
+<tr data-ref="J7" data-title="Agent role"><td class="id">J7</td><td>Agent role</td><td>Rollen-Datei mit Revision, Kopien mit eigener Revisionskette.</td><td><span class="pill n">nein</span></td></tr>
+<tr data-ref="J8" data-title="Owner preferences und Regeln"><td class="id">J8</td><td>Owner preferences, Regeln für Agenten</td><td>Geplant im Daten-Repo (E49).</td><td><span class="pill n">nein</span></td></tr>
+<tr data-ref="J9" data-title="Modell und Plattform"><td class="id">J9</td><td>Modell und Plattform</td><td>Modell und Stufe je Lauf im Ledger; Plattform als Release-Datensatz je Deploy.</td><td><span class="pill p">teils</span> Modell ja, Plattform-Version nein.</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:10px">Es fehlt eine gemeinsame Form. Ein Lauf kennt seine Prompt-Version. Die geplante Entscheidungsspur nennt Team-Version und gelesene Quellen. Mitglied, Rolle, Goals, Skills und Plattform fehlen. Eine Änderung hat keinen eigenen Datensatz, außer den Team-Änderungen der Spitze (AGT-4971). Ihre Wirkung misst niemand.</p>
+
+<h3 style="margin-top:26px">Das Modell</h3>
+<div class="grid">
+<article class="blk" data-ref="O1"><h3><span class="punkt" style="background:var(--kV)"></span>Version</h3><p>Jedes Objekt aus J1 bis J9 hat Versionen. Technisch ist das der Commit (Git-Dateien), der Inhalts-Hash (Prompts) oder eine Revisionsnummer (Datenbank). Du siehst eine laufende Nummer mit Datum, etwa „v7 · 10.12.“. Alte Fassungen bleiben lesbar, auch für Objekte in der Datenbank.</p></article>
+<article class="blk" data-ref="O2"><h3><span class="punkt" style="background:var(--card)"></span>Fassungsliste</h3><p>Jeder Lauf schreibt die Liste aller Versionen, mit denen er gearbeitet hat: Team, Mitglied, Rolle, Goals, Prompt, Skills, gelesene Dokumente, Modell, Plattform. Eine Entscheidung übernimmt die Listen der Läufe, die zu ihr beigetragen haben. Die Liste wird gespeichert, sie geht nicht in den Prompt und kostet keine Tokens.</p></article>
+<article class="blk" data-ref="O3"><h3><span class="punkt" style="background:var(--kS)"></span>Historisch lesen</h3><p>Auf der Detailseite einer Entscheidung öffnet jeder Eintrag genau die Fassung von damals. Daneben steht, was sich seitdem geändert hat, zum Beispiel „Prompt v12, heute v14“. So siehst du, worauf eine Entscheidung damals beruhte.</p></article>
+<article class="blk" data-ref="O4"><h3><span class="punkt" style="background:var(--pers)"></span>Änderungsdatensatz</h3><p>Jede bewusste neue Version schreibt einen Datensatz: was, vorher und nachher, wer, warum, Kurzfassung des Unterschieds und erwartete Wirkung. Er ist ein Decision record der Art <code>change</code>, also Teil derselben Spur wie alle Entscheidungen (E20). Die Team-Änderungen aus E52 sind ein Fall davon.</p></article>
+<article class="blk" data-ref="O5"><h3><span class="punkt" style="background:var(--kE)"></span>Folgen vorher</h3><p>Vor dem Speichern zeigt das Studio, wer das Objekt nutzt (Mitglieder, Teams, Vorlagen) und welche Beziehungen leer würden. Es zeigt auch betroffene Karten und laufende Entscheidungen sowie die Kosten je Woche vorher und nachher. Laufende Entscheidungen enden auf ihrer alten Version (E33).</p></article>
+<article class="blk" data-ref="O6"><h3><span class="punkt" style="background:var(--goal)"></span>Wirkung nachher</h3><p>Das Studio vergleicht Kennzahlen des betroffenen Bereichs vor und nach der Änderung. Das sind die neun Team-Kennzahlen aus AGT-4965 und je Mitglied Annahmequote, Runden je Karte, Überstimmungen, Kosten je Lauf und spätere Fehler. Liegen zwei Änderungen im selben Fenster, steht das beim Ergebnis.</p></article>
+<article class="blk" data-ref="O7"><h3><span class="punkt" style="background:var(--kB)"></span>Wer das Team im Blick behält</h3><p>Ein Team-Mitglied schreibt zu jeder Änderung vorab, was es erwartet. Nach dem Fenster urteilt es: besser, schlechter, keine sichtbare Wirkung oder nicht zuordenbar. Plattform-Deploys und Modell-Updates der Anbieter liest es als Umfeld mit. Wer das ist, entscheidest du in E58.</p></article>
+</div>
+
+<div class="mocks" style="margin-top:26px">
+<div class="mk" data-ref="M9" data-title="Mockup Änderung an einem Team-Mitglied"><h3>Änderung an einem Team-Mitglied</h3><p class="mute">Links, was das Studio vor dem Speichern zeigt. Rechts das Urteil nach 14 Tagen. Zahlen und Namen sind erfunden.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projects · AGT · Team · Quinn · Change CH-AGT-31</span></div><div class="in">
+<div class="mh"><span class="av big">QU</span><b class="tt">Model change</b><span class="ch tP">Quinn · Quality lead</span><span class="ch tR">v6 → v7</span><span class="ex">Beispiel</span><span class="btn q right">Propose revert</span></div>
+<div class="mgrid"><div>
+<h4>Change</h4>
+<div class="row2"><span>Model</span><span>Opus 5.5 → gpt-6.2-sol</span></div>
+<div class="row2"><span>By</span><span>Owner · 09.12. 22:00</span></div>
+<div class="row2"><span>Why</span><span>same tier, lower cost · DEC-AGT-112</span></div>
+<h4>Affects (shown before saving)</h4>
+<div class="row2"><span>Relations</span><span>second opinion for Mara · reports to Lead</span></div>
+<div class="row2"><span>Running decisions</span><span>2 · finish on v6</span></div>
+<div class="row2"><span>Open cards</span><span>0</span></div>
+<div class="row2"><span>Cost per week</span><span>$4.10 → $2.90</span></div>
+<div class="row2"><span>Fixed limits</span><span>none violated</span></div>
+</div><div class="side">
+<h4>Expected · Ellis (Organisation)</h4>
+<div class="row2"><span>Acceptance</span><span class="mute2">about the same</span></div>
+<div class="row2"><span>Cost per run</span><span class="mute2">−30 %</span></div>
+<h4>After 14 days · 31 runs</h4>
+<div class="row2"><span>Acceptance</span><span>83 % → 79 %</span></div>
+<div class="row2"><span>Rounds per card</span><span>1.4 → 1.5</span></div>
+<div class="row2"><span>Overrides</span><span style="color:var(--red);font-weight:600">2 → 4</span></div>
+<div class="row2"><span>Cost per run</span><span style="color:var(--goal);font-weight:600">−29 %</span></div>
+<h4>Overlap</h4>
+<div class="row2"><span>Prompt card-steward v12 → v13</span><span class="mute2">11.12.</span></div>
+<h4>Verdict</h4>
+<p style="margin:0">Cheaper as expected. Overrides doubled, not separable from the prompt change on 11.12. Keep and watch 14 more days.</p>
+</div></div>
+</div></div></div>
+
+<div class="mk" data-ref="M10" data-title="Mockup Entscheidung mit den Versionen von damals"><h3>Entscheidung mit den Versionen von damals</h3><p class="mute">Detailseite eines Decision record, Abschnitt Versions. Jede Version öffnet die Fassung von damals. Fett: seitdem geändert.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Decisions · DEC-AGT-118</span></div><div class="in">
+<div class="mh"><b class="tt">Hold AGT-4883 in Preparation</b><span class="ch tD">decided 09.12.</span><span class="ch tP">Card steward · Rowan</span><span class="ex">Beispiel</span></div>
+<table><thead><tr><th>Object</th><th>Version then</th><th>Today</th></tr></thead><tbody>
+<tr><td>Team AGT</td><td><a href="#O3">v4 · 09.12.</a></td><td><b>v6</b> · 2 changes</td></tr>
+<tr><td>Team member Rowan</td><td><a href="#O3">v3</a></td><td>v3</td></tr>
+<tr><td>Agent role Card steward</td><td><a href="#O3">2026.12.1</a></td><td><b>2026.12.2</b></td></tr>
+<tr><td>Goal G5</td><td><a href="#O3">rev 3</a></td><td><b>rev 4</b></td></tr>
+<tr><td>Prompt card-steward.md</td><td><a href="#O3">v12 · a41f</a></td><td><b>v14</b></td></tr>
+<tr><td>Note N-4 „Project rules are project data“</td><td><a href="#O3">v1</a></td><td>v1</td></tr>
+<tr><td>Document docs/erklaert/rolle-und-persona.html</td><td><a href="#O3">3f2a · Fassung 3</a></td><td><b>Fassung 9</b></td></tr>
+<tr><td>Model</td><td>gpt-6.2-sol · high</td><td>same</td></tr>
+<tr><td>Platform</td><td>Deploy 78</td><td><b>Deploy 81</b></td></tr>
+</tbody></table>
+</div></div></div>
+</div>
+
+<h3 style="margin-top:30px">Entschieden am 13.12.: E53 bis E59</h3>
+<p class="lead">Du hast alle sieben wie empfohlen gewählt. Karten AGT-4975 bis AGT-4980 unter <a href="#schritte">Schritte</a>, auf Claude Opus 5.5. AGT-4955 speichert Versionen schon als Liste; das Feld ist auf develop, aber noch leer.</p>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E53" data-title="Was bekommt eine Version und steht in der Fassungsliste?"><h3>Was bekommt eine Version und steht in der Fassungsliste?</h3><p>Empfehlung A: Eine Wirkung lässt sich nur zuordnen, wenn auch Modell und Plattform in der Liste stehen. Sonst sieht ein Modellwechsel aus wie die Wirkung eines Prompts.</p>
+<p class="wahl">Entschieden am 13.12.2026: Alles aus J1 bis J9, auch Modell und Plattform. Karte AGT-4975: Fassungsliste je Lauf und je Entscheidung, alte Fassungen lesbar, Abschnitt Versions auf der Detailseite. Sie liefert auch die Team-Version, auf die AGT-4965 wartet.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Alles aus J1 bis J9: Team, Team member, Agent role, Goals, Instructions, Documents, Owner preferences, Regeln, Modell, Plattform">Alles aus J1 bis J9, auch Modell und Plattform<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Dateien in Git (Daten-Repo und Produkt-Repo), Datenbank-Objekte ohne Version">Nur Dateien in Git</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Team und Team member zusätzlich zum Bestand">Nur Team und Team member dazu</button></div></div>
+<div class="blk done" data-ref="E54" data-title="Welche Änderungen werden beobachtet?"><h3>Welche Änderungen werden beobachtet?</h3><p>Empfehlung A: Mitglieder schreiben bis zu 3 Notes je Lauf. Ein Urteil je Note würde das Bild fluten. Notes sind Lernen; der Monatsbericht betrachtet sie als Ganzes.</p>
+<p class="wahl">Entschieden am 13.12.2026: Bewusste Änderungen; Notes nur im Monatsbericht. Karte AGT-4976: ein Datensatz je Änderung (Team-Änderungen behalten ihren Datensatz aus AGT-4971), auch für Änderungen per Commit außerhalb des Studios; Versionsverlauf an Profil, Goals, Prompts, Skills, Rollen und Teams; Magazin-Rubrik „Changes and effects“.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Bewusste Änderungen (Einstellen, Ausscheiden, Modell, Rolle, Goals, Prompt, Skill, Team, Regeln, Owner preferences); Notes nur im Monatsbericht">Bewusste Änderungen; Notes nur im Monatsbericht<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Jede neue Version, auch jede Note">Jede neue Version, auch jede Note</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Änderungen an Team und Team-Mitgliedern">Nur Team und Team-Mitglieder</button></div></div>
+<div class="blk done" data-ref="E55" data-title="Was passiert vor dem Speichern?"><h3>Was passiert vor dem Speichern?</h3><p>Empfehlung A: Die Folgen zu sehen kostet nichts. Eine Bestätigung bei jeder Änderung bremst nur. Feste Grenzen blockieren ohnehin, zum Beispiel wenn danach niemand mehr Widersprüche entscheidet.</p>
+<p class="wahl">Entschieden am 13.12.2026: Folgen immer anzeigen, nur feste Grenzen blockieren. Karte AGT-4977: Rückwärtsindex „used by“ und Vorschau an allen Speicherstellen; die gezeigten Folgen stehen danach im Änderungsdatensatz.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Folgen immer anzeigen; nur Verstöße gegen feste Grenzen blockieren">Folgen immer anzeigen, nur feste Grenzen blockieren<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Folgen anzeigen und jede Änderung ausdrücklich bestätigen lassen">Jede Änderung bestätigen lassen</button><button type="button" class="option" aria-pressed="false" data-wahl="Folgen nur bei Team-Änderungen anzeigen">Nur bei Team-Änderungen</button></div></div>
+<div class="blk done" data-ref="E56" data-title="Wie wird Wirkung gemessen?"><h3>Wie wird Wirkung gemessen?</h3><p>Empfehlung A: Vorher und nachher über ein Fenster von 14 Tagen oder 20 betroffenen Läufen, je nachdem, was später erreicht ist. Überlappende Änderungen werden markiert, das Urteil heißt dann „nicht zuordenbar“. B misst sauberer, hält aber Änderungen auf.</p>
+<p class="wahl">Entschieden am 13.12.2026: Vorher/Nachher, Fenster 14 Tage oder 20 Läufe, Überlappung markiert. Karte AGT-4978: Ein Fenster schließt erst, wenn beides erreicht ist; Fenster, die nach 60 Tagen noch offen sind, nennt der Monatsbericht.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Vorher/Nachher, Fenster 14 Tage oder 20 Läufe, Überlappung markiert">Vorher/Nachher, Überlappung markiert<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Gestaffelt: je Bereich nur eine Änderung gleichzeitig, weitere warten bis zum Ende des Fensters">Gestaffelt: eine Änderung je Bereich gleichzeitig</button><button type="button" class="option" aria-pressed="false" data-wahl="Kein Urteil je Änderung, nur im Monatsbericht">Nur im Monatsbericht</button></div></div>
+<div class="blk done" data-ref="E57" data-title="Vergleichslauf für Prompts und Skills?"><h3>Vergleichslauf für Prompts und Skills?</h3><p>Empfehlung A: Alte und neue Fassung laufen auf denselben Stichproben, das zeigt die Wirkung schneller und sauberer. Es kostet aber Läufe, darum nur auf Klick und mit Kosten vorab, wie bei der Probeaufgabe (E47). Beim Design-Blindvergleich im November hat ein Skill Ergebnisse verschlechtert.</p>
+<p class="wahl">Entschieden am 13.12.2026: Optional je Änderung, Kosten vorher sichtbar. Karte AGT-4979: fünf letzte Fälle (bis 20 wählbar) mit gespeicherten Eingaben, alte und neue Fassung im Shadow, blind bewertet.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Optional je Änderung, Kosten vorher sichtbar">Optional je Änderung, Kosten vorher sichtbar<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Immer bei Prompts und Skills">Immer bei Prompts und Skills</button><button type="button" class="option" aria-pressed="false" data-wahl="Nie">Nie</button></div></div>
+<div class="blk done" data-ref="E58" data-title="Wer behält das Team im Blick?"><h3>Wer behält das Team im Blick?</h3><p>Empfehlung A: Die Abteilung „Organisation“ (E32, AGT-4965) liest schon die Kennzahlen ihres Teams und schreibt den Monatsbericht. Sie kennt die Geschichte des Teams. Was in anderen Teams gewirkt hat, kann People partner aus den Urteilen lesen.</p>
+<p class="wahl">Entschieden am 13.12.2026: Abteilung „Organisation“ je Team. Karte AGT-4980; die Abteilung selbst kommt mit AGT-4965.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Abteilung Organisation je Team: erwartete Wirkung vorab, Urteil nach dem Fenster, Monatsbericht bleibt">Abteilung „Organisation“ je Team<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Eigene Agent role Change analyst je Installation, über alle Teams">Eigene Rolle „Change analyst“ je Installation</button><button type="button" class="option" aria-pressed="false" data-wahl="People partner übernimmt es zusätzlich">People partner übernimmt es</button></div></div>
+<div class="blk done" data-ref="E59" data-title="Was darf der Beobachter bei schlechter Wirkung?"><h3>Was darf der Beobachter bei schlechter Wirkung?</h3><p>Empfehlung A: Wer geändert hat, entscheidet auch über die Rücknahme. Das ist du oder die Spitze mit <code>team.edit</code> (E52). Der Vorschlag kommt mit Urteil und Zahlen und hat einen Knopf zum Rückgängigmachen.</p>
+<p class="wahl">Entschieden am 13.12.2026: Rücknahme vorschlagen, als offene Entscheidung an den, der geändert hat. Karte AGT-4980: Die Abteilung darf selbst nichts zurücknehmen; der Vorschlag bleibt im Decision Desk angeheftet, bis entschieden ist.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Rücknahme vorschlagen, als offene Entscheidung an den, der geändert hat">Rücknahme vorschlagen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Selbst zurücknehmen, wenn klar schlechter, und sofort berichten">Selbst zurücknehmen und berichten</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur berichten">Nur berichten</button></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="mitglieder"><div class="wrap">
+<h2>Team-Mitglied statt Persona, mit eigenem Namen</h2>
+<p class="quote">„Ich neige dazu, den Personas Namen zu geben. Sie sind dann nicht mehr Personas, sondern Team-Mitglieder: Namen werden automatisch verteilt und können gesetzt werden. Hier gibt es verschiedene Namensstrategien, die man wählen kann.“<br><span class="mute">Du, 10.12.2026</span></p>
+<p class="lead">Entschieden (E40): Die Instanz einer Agent role heißt im Produkt <b>Team member</b>. Jedes Team-Mitglied bekommt beim Anlegen einen Namen nach der Namensstrategie seines Teams. Du kannst den Namen jederzeit ändern. Rolle und Ort stehen immer neben dem Namen, damit man sieht, wer was tut.</p>
+<div class="grid">
+<article class="blk" data-ref="I1"><h3><span class="punkt" style="background:var(--pers)"></span>Warum nicht mehr Persona</h3><p>Persona heißt Maske. Im UX-Design ist eine Persona ein ausgedachter Muster-Nutzer. Beides ist eine Vorlage, und die Vorlage ist bei uns die Agent role. Ein Team-Mitglied hat dagegen ein Alter, sammelt Erfahrung und trifft eigene Entscheidungen.</p></article>
+<article class="blk" data-ref="I2"><h3><span class="punkt" style="background:var(--goal)"></span>Was gleich bleibt</h3><p>E1 bis E39 gelten weiter: ein Ort, eigenes Memory, Goals, Decisions, Log, Budget und Beziehungen im Team. Es ändern sich nur der Begriff und der Name. Die Abschnitte weiter unten sagen noch Persona, gemeint ist dasselbe.</p></article>
+<article class="blk" data-ref="I3"><h3><span class="punkt" style="background:var(--kV)"></span>Name und Anzeige</h3><p>Lang: „Quinn · Quality lead · AGT“. Kurz in Listen: „Quinn (Quality)“. Handle: <code>@quinn-agt</code> (Vorschlag E43). Der bisherige Name „Quality · AGT“ aus E3 bleibt als Strategie V1 wählbar.</p></article>
+<article class="blk" data-ref="I4"><h3><span class="punkt" style="background:var(--card)"></span>Der Name bleibt</h3><p>Der Name bleibt, wenn das Modell oder die Rollen-Revision wechselt. Eine Umbenennung steht im Log, der alte Name bleibt suchbar. Ein ausgeschiedenes Mitglied behält seinen Namen, das Team vergibt ihn nicht neu. So bleibt die Entscheidungsspur eindeutig. Bestehende Instanzen bekommen beim Umstellen einen Namen nach der Vorgabe.</p></article>
+</div>
+
+<h3>Namensstrategien (Vorschlag)</h3>
+<p class="mute" style="margin:0 0 8px">Die Strategie verteilt Namen automatisch beim Anlegen. Von Hand setzen geht bei jeder Strategie.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Strategie</th><th>Beispiel</th><th>So vergibt sie</th><th>Haken</th></tr></thead><tbody>
+<tr data-ref="V1" data-title="Role and place"><td class="id">V1</td><td><b>Role and place</b></td><td>Quality · AGT</td><td>Kein Personenname, wie bisher in E3.</td><td>Wirkt wie eine Funktion, nicht wie ein Mitglied.</td></tr>
+<tr data-ref="V2" data-title="Neutral first names"><td class="id">V2</td><td><b>Neutral first names</b></td><td>Robin, Noa, Kim, Sam, Jules</td><td>Aus einer Liste internationaler Vornamen, die kein Geschlecht nahelegen.</td><td>Der Name sagt nichts über die Rolle, die steht daneben.</td></tr>
+<tr data-ref="V3" data-title="Alliteration with role"><td class="id">V3</td><td><b>Alliteration with role</b></td><td>Quinn (Quality), Sasha (Security), Bo (Budget)</td><td>Anfangsbuchstabe wie die Rolle. Man merkt sich leicht, wer was tut.</td><td>Bei seltenen Buchstaben wie Q, X oder Y ist die Liste kurz.</td></tr>
+<tr data-ref="V4" data-title="Theme set"><td class="id">V4</td><td><b>Theme set</b></td><td>Sterne: Vega, Lyra, Altair · Flüsse: Isar, Elbe · Minerale: Jade, Onyx</td><td>Das Team wählt ein Thema.</td><td>Keine Namen echter Personen, damit niemand für eine reale Person gehalten wird.</td></tr>
+<tr data-ref="V5" data-title="Own list"><td class="id">V5</td><td><b>Own list</b></td><td>vom Team eingetragen</td><td>In Reihenfolge oder zufällig aus der Liste des Teams.</td><td>Das Team pflegt die Liste selbst.</td></tr>
+</tbody></table></div>
+
+<h3>Was ein Team-Mitglied über sich zeigt</h3>
+<p class="mute" style="margin:0 0 8px">Dein Wunsch vom 10.12.: Alter, Erfahrung, Entscheidungen, Entwicklung, Modell, welchen Kontext es liest und wie teuer seine Sitzungen sind.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Wert</th><th>Beispiel</th><th>Woher</th><th>Heute</th></tr></thead><tbody>
+<tr data-ref="P1" data-title="Alter"><td class="id">P1</td><td><b>Alter</b></td><td>Member since 09.12.2026 · 214 Läufe · 38 aktive Tage</td><td>Log. Kalenderzeit allein sagt wenig, Pausen zählen nicht als Erfahrung.</td><td><span class="pill p">Log da</span></td></tr>
+<tr data-ref="P2" data-title="Erfahrung"><td class="id">P2</td><td><b>Erfahrung</b></td><td>18 Notes, davon 6 Lessons</td><td>Notes (E4)</td><td><span class="pill y">da</span> seit AGT-4907</td></tr>
+<tr data-ref="P3" data-title="Entscheidungen"><td class="id">P3</td><td><b>Entscheidungen</b></td><td>23 Decisions · 19 angenommen · 2 überstimmt</td><td>Decisions (E4), Entscheidungsspur auf der Teams-Seite</td><td><span class="pill p">teilweise</span> Quote fehlt</td></tr>
+<tr data-ref="P4" data-title="Entwicklung"><td class="id">P4</td><td><b>Entwicklung</b></td><td>Notes, Annahmequote und Kosten je Woche als Verlauf</td><td>Kennzahlen-Verlauf (AGT-4919)</td><td><span class="pill c">in Arbeit</span></td></tr>
+<tr data-ref="P5" data-title="Modell"><td class="id">P5</td><td><b>Modell</b></td><td>gpt-6.2-sol seit 09.12., davor Opus 5.5</td><td>Jede Decision speichert das Modell, das sie getroffen hat. Ein Wechsel steht im Log. So sieht man, ob die Entscheidungen danach besser oder schlechter wurden.</td><td><span class="pill n">neu</span></td></tr>
+<tr data-ref="P6" data-title="Kontext je Sitzung"><td class="id">P6</td><td><b>Kontext je Sitzung</b>: was es liest</td><td>Letzte Sitzung 62k Tokens: Fakten 36k (Reviews 21k, Batches 15k), Notes 9k, Regeln 8k, Decisions 5k, Charter 4k</td><td>Beim Kontext packen (S2) zählt das Studio die Tokens je Quelle und schreibt sie ins Log. Du siehst, was das Mitglied gelesen hat, was es weglassen musste und ob es die richtigen Quellen nutzt. Die Obergrenze setzt das Kontextfenster des Modells.</td><td><span class="pill p">teilweise</span> Quellen ja, Tokens je Quelle nicht geprüft</td></tr>
+<tr data-ref="P7" data-title="Kosten je Sitzung"><td class="id">P7</td><td><b>Kosten je Sitzung</b></td><td>0,41 $ letzte Sitzung · Ø 0,38 $ · 2,90 $ von 5,00 $ diese Woche</td><td>Kosten je Modellaufruf aus dem Aufruf-Ledger, summiert je Sitzung und Woche, gegen das Budget (T6). Teure Sitzungen zeigen, welche Quelle sie teuer macht.</td><td><span class="pill p">teilweise</span> Budget ja, Ledger teilweise (AGT-4435 ff.)</td></tr>
+</tbody></table></div>
+
+<div class="mk" data-ref="M7" data-title="Mockup Profil eines Team-Mitglieds" style="margin-top:22px"><h3>Profil eines Team-Mitglieds</h3><p class="mute">Kopf der Seite eines Team-Mitglieds mit den Werten P1 bis P7.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projects · AGT · Team · Quinn</span></div><div class="in">
+<div class="mh"><span class="av big">QU</span><b class="tt">Quinn</b><span class="ch tP">Team member</span><span class="ch tR">Role: Quality lead 2026.11.1</span><span class="ch tJ">Project AGT</span><span class="ch tL">Named by: neutral first names</span><span class="ex">Beispiel</span><span class="btn q right">Rename</span></div>
+<div class="mgrid"><div>
+<h4>Experience</h4>
+<div class="row2"><span>Member since</span><span>09.12.2026 · 214 runs · 38 active days</span></div>
+<div class="row2"><span>Notes</span><span>18 · 6 lessons</span></div>
+<div class="row2"><span>Decisions</span><span>23 · 19 accepted · 2 overridden</span></div>
+<div class="row2"><span>Acceptance last 4 weeks</span><span><span class="mini"><i style="width:83%"></i></span> 83 %</span></div>
+</div><div class="side">
+<h4>Model</h4>
+<div class="row2"><span>gpt-6.2-sol</span><span class="mute2">since 09.12.</span></div>
+<div class="row2"><span class="mute2">before: Opus 5.5</span><span class="mute2">9 decisions</span></div>
+<h4>Last session read</h4>
+<div class="row2"><span>Facts: reviews, batches</span><span class="mute2">36k</span></div>
+<div class="row2"><span>Notes · rules · decisions</span><span class="mute2">22k</span></div>
+<div class="row2"><span>Charter</span><span class="mute2">4k</span></div>
+<h4>Cost</h4>
+<div class="row2"><span>$0.41 last session</span><span class="mute2">avg $0.38</span></div>
+<div class="row2"><span>$2.90 of $5.00 this week</span><span class="mini"><i style="width:58%"></i></span></div>
+<h4>Name history</h4>
+<div class="row2"><span class="mute2">Quality · AGT → Quinn</span><span class="mute2">10.12., strategy change</span></div>
+</div></div>
+</div></div></div>
+
+<h3 style="margin-top:28px">Ein Team-Mitglied einstellen</h3>
+<p class="quote">„Beim Hinzufügen einer Rolle wäre es sinnvoll, Fragen zu stellen und auch hier eine HR-Rolle eine Vorauswahl treffen zu lassen. Das darf gerne auch Spaß machen.“<br><span class="mute">Du, 10.12.2026</span></p>
+<p class="lead">Vorschlag: Ein Mitglied hinzufügen läuft wie eine Einstellung. Eine eigene Agent role <b>People partner</b> sieht, wo im Team etwas fehlt, stellt dir ein paar Fragen und legt drei Kandidaten vor. Jeder Kandidat ist ein fertig eingestelltes Team-Mitglied im Entwurf: Name, Modell, Takt, Autonomie und geschätzte Kosten. Die Schritte aus dem Personalwesen bilden fast nur Teile ab, die es im Konzept schon gibt.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Schritt</th><th>Was passiert</th><th>Entspricht</th></tr></thead><tbody>
+<tr data-ref="X1" data-title="Bedarf"><td class="id">X1</td><td><b>Bedarf</b></td><td>People partner sieht eine Lücke: ein Goal ohne Owner, eine Fachabteilung ohne Mitglied, ein Thema ohne Bericht. Oder du klickst „Add team member“.</td><td>Goals (E7), Fachabteilungen (E26)</td></tr>
+<tr data-ref="X2" data-title="Gespräch"><td class="id">X2</td><td><b>Gespräch</b></td><td>Sechs Fragen (Q1 bis Q6), jede mit einer vorgeschlagenen Antwort aus den Projektdaten. Du bestätigst oder änderst.</td><td><span class="pill n">neu</span></td></tr>
+<tr data-ref="X3" data-title="Vorauswahl"><td class="id">X3</td><td><b>Vorauswahl</b></td><td>Drei Kandidaten mit verschiedenem Zuschnitt: sparsam, ausgewogen, gründlich. Je Kandidat ein kurzes Anschreiben in der Ich-Form, wie er hier arbeiten würde, und Werte für Gründlichkeit, Tempo und Kosten je Woche.</td><td>Agent role, Modellkategorie (T4), Takt (T5), Budget (T6)</td></tr>
+<tr data-ref="X4" data-title="Probeaufgabe"><td class="id">X4</td><td><b>Probeaufgabe</b></td><td>Ein echter Lauf auf echten Daten ohne Wirkung. Ergebnis ist ein Beispielbericht. Die Kosten stehen vorher da.</td><td>Shadow (W9)</td></tr>
+<tr data-ref="X5" data-title="Einstellen"><td class="id">X5</td><td><b>Einstellen</b></td><td>Ein Mensch mit Owner-Recht bestätigt (E48), oder die Spitze des Teams, wenn du ihr das Recht gibst (E52).</td><td>Aktivierung braucht heute einen Menschen</td></tr>
+<tr data-ref="X6" data-title="Probezeit"><td class="id">X6</td><td><b>Probezeit</b></td><td>Die erste Berichtsperiode läuft in Shadow. Danach: übernehmen, nachschärfen oder verabschieden.</td><td>Shadow (W9)</td></tr>
+<tr data-ref="X7" data-title="Onboarding"><td class="id">X7</td><td><b>Onboarding</b></td><td>Owner preferences übernehmen, Goals als Draft vorschlagen, Beziehungen im Team belegen.</td><td>E7, E8, E14</td></tr>
+<tr data-ref="X8" data-title="Mitarbeitergespräch"><td class="id">X8</td><td><b>Mitarbeitergespräch</b></td><td>Monatlich mit P1 bis P7. People partner schlägt vor: Modell wechseln, Takt ändern, Quellen kürzen, wenn Sitzungen zu teuer sind.</td><td>Monatsreview auf der Teams-Seite (Vorschlag)</td></tr>
+<tr data-ref="X9" data-title="Abschied"><td class="id">X9</td><td><b>Abschied</b></td><td>Ruhestand mit Übergabe: Notes gehen an die Nachfolge, der Name wird nicht neu vergeben.</td><td><code>retire</code> (AGT-4908), I4</td></tr>
+</tbody></table></div>
+
+<h3>Die Fragen beim Einstellen</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Frage</th><th>Vorgeschlagene Antwort (Beispiel)</th><th>Wird zu</th></tr></thead><tbody>
+<tr data-ref="Q1" data-title="Was soll besser werden?"><td class="id">Q1</td><td><b>Was soll besser werden?</b></td><td>Weniger Bugs: 14 offen, 5 mehr als vor 7 Tagen</td><td>Schwerpunkt im Charter, Goal als Draft</td></tr>
+<tr data-ref="Q2" data-title="Wo arbeitet es?"><td class="id">Q2</td><td><b>Wo arbeitet es?</b></td><td>Projekt AGT</td><td>Ort (T8)</td></tr>
+<tr data-ref="Q3" data-title="Wie selbstständig?"><td class="id">Q3</td><td><b>Wie selbstständig?</b></td><td>Vorschlagen, nicht selbst entscheiden</td><td>Autonomie A0, A1 oder A2</td></tr>
+<tr data-ref="Q4" data-title="Wie oft nachsehen?"><td class="id">Q4</td><td><b>Wie oft soll es nachsehen?</b></td><td>Zweimal pro Woche, öfter wenn es schlecht aussieht</td><td>Takt (T5, E22)</td></tr>
+<tr data-ref="Q5" data-title="Wie viel darf es kosten?"><td class="id">Q5</td><td><b>Wie viel darf es kosten?</b></td><td>bis 5 $ pro Woche; ähnliche Mitglieder brauchen 2 bis 14 $</td><td>Budget (T6)</td></tr>
+<tr data-ref="Q6" data-title="Wem berichtet es, was nie?"><td class="id">Q6</td><td><b>Wem berichtet es, und was darf es nie tun?</b></td><td>berichtet an Lead · AGT; ändert nie selbst Code</td><td>Beziehung Reports to (Y3), Charter (T1)</td></tr>
+</tbody></table></div>
+
+<div class="mk" data-ref="M8" data-title="Mockup Einstellung mit People partner" style="margin-top:22px"><h3>Einstellung mit People partner</h3><p class="mute">Nach den Fragen legt People partner drei Kandidaten vor. Namen nach Strategie V2.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projects · AGT · Team · Add team member</span></div><div class="in">
+<div class="obj"><div><span class="av">PP</span> <b>Pat · People partner · Installation</b> <span class="mute2">10.12. 16:05</span><span class="ex" style="margin-left:8px">Beispiel</span></div><div>Team AGT has nobody who owns <b>G5 Delivery is good</b>. Open bugs: 14, up 5 in 7 days. You answered six questions; here are three candidates for <b>Quality lead</b>.</div></div>
+<div class="grid" style="margin-top:12px">
+<div class="op"><div><span class="av">KI</span> <b>Kim</b> <span class="mute2">lean</span></div><div class="mute2">gpt-6.2-sol low · Tue, Fri 07:00 · A1</div>
+<div class="row2"><span>Thoroughness</span><span class="mini"><i style="width:40%"></i></span></div><div class="row2"><span>Speed</span><span class="mini"><i style="width:90%"></i></span></div><div class="row2"><span>Cost</span><span>$2 / week</span></div>
+<div>“I read red batches and flaky tests twice a week and write only when the bug count moves.”</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="btn q">Trial task $0.20</span><span class="btn">Hire</span></div></div>
+<div class="op yes"><div><span class="av">RO</span> <b>Robin</b> <span class="mute2">balanced · suggested</span></div><div class="mute2">gpt-6.2-sol medium · Tue, Fri 07:00, closer when bad · A1</div>
+<div class="row2"><span>Thoroughness</span><span class="mini"><i style="width:70%"></i></span></div><div class="row2"><span>Speed</span><span class="mini"><i style="width:65%"></i></span></div><div class="row2"><span>Cost</span><span>$5 / week</span></div>
+<div>“I also read review findings and rollbacks, group bugs by file and propose one card per cluster.”</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="btn q">Trial task $0.40</span><span class="btn f">Hire</span></div></div>
+<div class="op"><div><span class="av">NO</span> <b>Noa</b> <span class="mute2">thorough</span></div><div class="mute2">Opus 5.5 high · daily 07:00 · A1</div>
+<div class="row2"><span>Thoroughness</span><span class="mini"><i style="width:95%"></i></span></div><div class="row2"><span>Speed</span><span class="mini"><i style="width:35%"></i></span></div><div class="row2"><span>Cost</span><span>$14 / week</span></div>
+<div>“I read every review round and test log daily and keep a running list of risky files.”</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="btn q">Trial task $1.10</span><span class="btn">Hire</span></div></div>
+</div>
+</div></div></div>
+
+<h2 id="offen" style="margin-top:36px">Entschieden am 10.12.: E40 bis E48 und E52</h2>
+<p class="lead">E41 bis E45 betreffen Namen und Begriff, E46 bis E48 das Einstellen, E52 die Rechte der Spitze eines Teams. Karten dazu unter <a href="#schritte">Schritte</a>.</p>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E40" data-title="Wie heißt die Instanz im Produkt?"><h3>Wie heißt die Instanz im Produkt?</h3><p>„Agent“ hätte gut zu „Agent role“ gepasst, heißt im Studio aber schon der kurzlebige Coding-Agent einer Karte. „Team member“ passt zu Team-Editor und Team-Katalog.</p>
+<p class="wahl">Entschieden am 10.12.2026: Team member (Team-Mitglied) mit eigenem Namen. Löst E3 ab.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Team member mit eigenem Namen">Team member mit eigenem Namen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Agent">Agent</button><button type="button" class="option" aria-pressed="false" data-wahl="Persona wie bisher">Persona wie bisher</button></div></div>
+<div class="blk done" data-ref="E41" data-title="Welche Namensstrategie ist die Vorgabe?"><h3>Welche Namensstrategie ist die Vorgabe?</h3><p>Empfehlung A: Ein Vorname macht das Mitglied sofort ansprechbar und legt kein Geschlecht nahe. Die Rolle steht ohnehin daneben.</p>
+<p class="wahl">Entschieden am 10.12.2026: V2 Neutral first names.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="V2 Neutral first names">V2 Neutral first names<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="V3 Alliteration with role">V3 Alliteration with role</button><button type="button" class="option" aria-pressed="false" data-wahl="V1 Role and place">V1 Role and place</button></div></div>
+<div class="blk done" data-ref="E42" data-title="Wo wählt man die Strategie?"><h3>Wo wählt man die Strategie?</h3><p>Empfehlung A: Teams legen ihre Struktur seit 10.12. selbst fest (E16 bis E20). Die Namensstrategie gehört dazu.</p>
+<p class="wahl">Entschieden am 10.12.2026: Vorgabe der Installation, je Team im Team-Editor änderbar. Karte AGT-4968 liest die Einstellung; die Auswahl im Editor folgt in einer eigenen Karte, sobald alle Hosts die Einstellung lesen können.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Vorgabe der Installation, je Team im Team-Editor änderbar">Vorgabe der Installation, je Team im Team-Editor änderbar<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur für die ganze Installation">Nur für die ganze Installation</button><button type="button" class="option" aria-pressed="false" data-wahl="Je Mitglied beim Anlegen">Je Mitglied beim Anlegen</button></div></div>
+<div class="blk done" data-ref="E43" data-title="Wie eindeutig ist ein Name?"><h3>Wie eindeutig ist ein Name?</h3><p>Empfehlung A: Im Team ist der Name eindeutig, über Projekte hinweg trennt der Ort im Handle. So dürfen zwei Teams eine Quinn haben, und Namenslisten reichen länger.</p>
+<p class="wahl">Entschieden am 10.12.2026: Eindeutig im Team, Handle mit Ort (@quinn-agt), nie neu vergeben. Ist eine Liste aufgebraucht, gilt V2, danach V2 mit Nummer („Quinn 2“).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eindeutig im Team, Handle mit Ort (@quinn-agt), nie neu vergeben">Eindeutig im Team, Handle mit Ort (@quinn-agt), nie neu vergeben<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Eindeutig in der Installation, Handle @quinn">Eindeutig in der Installation, Handle @quinn</button><button type="button" class="option" aria-pressed="false" data-wahl="Nicht eindeutig, nur interne ID">Nicht eindeutig, nur interne ID</button></div></div>
+<div class="blk done" data-ref="E44" data-title="Welche Strategien gibt es zum Start?"><h3>Welche Strategien gibt es zum Start?</h3><p>Empfehlung A: Jede Strategie ist eine Namensliste und eine Vergaberegel. Alle fünf kosten zusammen wenig mehr als eine.</p>
+<p class="wahl">Entschieden am 10.12.2026: Alle fünf, V1 bis V5.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Alle fünf, V1 bis V5">Alle fünf, V1 bis V5<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="V1, V2 und V5">V1, V2 und V5</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur V2, sonst von Hand">Nur V2, sonst von Hand</button></div></div>
+<div class="blk done" data-ref="E45" data-title="Was wird umbenannt?"><h3>Was wird umbenannt?</h3><p>Empfehlung A: Wie bei Dossier und workbench ändert sich der Begriff dort, wo Menschen ihn lesen. Code und API-Pfade umzubenennen kostet viele Dateien und bricht bestehende Aufrufe.</p>
+<p class="wahl">Entschieden am 10.12.2026: Alles, auch Code und API-Pfade (abweichend von der Empfehlung). Karte AGT-4967 benennt um. Alte API-Pfade und <code>studio-op persona</code> bleiben als Alias, bis alle Hosts und studio-op-Installationen die neue Version haben. Gespeicherte Daten behalten zunächst ihre alten Feldnamen; das Umstellen und Entfernen der Aliase folgt in einer eigenen Karte. Dossier-Ordner und -IDs wie <code>docs/persona-team</code> bleiben.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Oberfläche, Doku, Magazin und studio-op (studio-op member, persona als Alias); Code und API-Pfade bleiben persona">Oberfläche, Doku, Magazin und studio-op (<code>studio-op member</code>, <code>persona</code> als Alias); Code und API-Pfade bleiben persona<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Alles, auch Code und API-Pfade">Alles, auch Code und API-Pfade</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur die Oberfläche">Nur die Oberfläche</button></div></div>
+<div class="blk done" data-ref="E46" data-title="Wer trifft die Vorauswahl?"><h3>Wer trifft die Vorauswahl beim Einstellen?</h3><p>Empfehlung A: Eine eigene Rolle für die Installation kennt alle Teams und vergleicht, was ähnliche Mitglieder kosten und leisten. Sie führt auch das Mitarbeitergespräch (X8).</p>
+<p class="wahl">Entschieden am 10.12.2026: Eigene Agent role „People partner“, eine je Installation.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eigene Agent role People partner, eine je Installation">Eigene Agent role „People partner“, eine je Installation<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Der Chief of staff übernimmt das">Der Chief of staff übernimmt das</button><button type="button" class="option" aria-pressed="false" data-wahl="Kein Mitglied, fester Fragebogen im Studio">Kein Mitglied, fester Fragebogen im Studio</button></div></div>
+<div class="blk done" data-ref="E47" data-title="Probeaufgabe vor dem Einstellen?"><h3>Probeaufgabe vor dem Einstellen?</h3><p>Empfehlung A: Ein Beispielbericht auf echten Daten zeigt mehr als das Anschreiben. Er kostet aber einen Lauf, darum nur auf Klick.</p>
+<p class="wahl">Entschieden am 10.12.2026: Optional je Kandidat, Kosten vorher sichtbar.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Optional je Kandidat, Kosten vorher sichtbar">Optional je Kandidat, Kosten vorher sichtbar<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Immer für alle drei Kandidaten">Immer für alle drei Kandidaten</button><button type="button" class="option" aria-pressed="false" data-wahl="Nie">Nie</button></div></div>
+<div class="blk done" data-ref="E48" data-title="Wer stellt ein?"><h3>Wer stellt ein?</h3><p>Empfehlung A: Ein neues Mitglied bringt neues Budget und neue Rechte mit. Das ist eine Grenze, die heute schon ein Mensch freigibt.</p>
+<p class="wahl">Entschieden am 10.12.2026: Ein Mensch mit Owner-Recht, wie heute. Ausnahme nach E52: die Spitze eines Teams, wenn du ihr das Recht gibst.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Ein Mensch mit Owner-Recht, wie heute">Ein Mensch mit Owner-Recht, wie heute<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Die Spitze des Teams in ihren Grenzen, du siehst es nachträglich">Die Spitze des Teams in ihren Grenzen, du siehst es nachträglich</button><button type="button" class="option" aria-pressed="false" data-wahl="People partner selbst bis zu einem Budget">People partner selbst bis zu einem Budget</button></div></div>
+<div class="blk done" data-ref="E52" data-title="Darf die Spitze eines Teams einstellen und das Team bearbeiten?"><h3>Darf die Spitze eines Teams einstellen und das Team bearbeiten?</h3><p>Deine Notiz vom 10.12.: Die Spitze eines Teams kann das Recht bekommen, selbst neue Team-Mitglieder einzustellen und das Team zu bearbeiten. Das soll im Magazin und im Decision Log deutlich sichtbar sein.</p>
+<p class="wahl">Entschieden am 10.12.2026 als deine Ergänzung. Karte AGT-4971: zwei Rechte <code>team.hire</code> und <code>team.edit</code>, nur du vergibst sie, nur an die Spitze, je Team, jederzeit widerrufbar. Grenzen: Ein neues Mitglied bekommt kein Recht, das die Spitze nicht hat, und nie diese beiden Rechte. Eine Einstellung über dem Wochenbudget des Teams geht als Entscheidung an dich. Die Spitze kann ihre eigenen Rechte und die festen Grenzen nicht ändern. Sichtbar: Jede Einstellung, jedes Ausscheiden und jede Team-Änderung wird ein Decision record mit Vorher/Nachher und Kostenänderung, bekommt einen eigenen Eintrag in der Magazin-Rubrik „Team changes“ und bleibt im Decision Desk oben angeheftet, bis du sie gesehen hast. Du kannst jede Änderung von ihrer Detailseite aus rückgängig machen.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="modell" style="padding-top:0"><div class="wrap">
+<h2>Drei Ebenen: Rolle, Persona, Projekt</h2>
+<p class="lead">Zwei Rollen, drei Personas, zwei Projekte (Beispiel). Ein Klick auf einen Kasten nimmt ihn als Bezug mit.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 560" role="img" aria-label="Oben zwei Rollen im Katalog: Card steward und Quality lead. Darunter drei Personas als Instanzen: Card steward AGT, Quality AGT und Quality Website. Jede Persona hat eigene Goals, Notes, Decisions, Log und Budget. Unten die Projekte AGT und Website mit Regeln, Build-Profil, Goals und Karten. Personas lesen Regeln und Fakten aus dem Projekt und schlagen Karten vor.">
+<defs><marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="lane" x="0" y="8" width="960" height="136" rx="10"/>
+<rect class="lane" x="0" y="160" width="960" height="230" rx="10"/>
+<rect class="lane" x="0" y="406" width="960" height="146" rx="10"/>
+<text class="lt" x="20" y="62">Rolle</text><text class="s" x="20" y="84">Vorlage</text><text class="s" x="20" y="102">im Katalog</text>
+<text class="lt" x="20" y="256">Persona</text><text class="s" x="20" y="278">Instanz</text><text class="s" x="20" y="296">an einem Ort</text>
+<text class="lt" x="20" y="466">Projekt</text><text class="s" x="20" y="488">Daten,</text><text class="s" x="20" y="506">verbindlich</text>
+
+<g class="kR" data-ref="A1" data-title="Rolle Card steward (neu)"><rect class="k" x="150" y="28" width="250" height="100" rx="8"/><circle class="d-role" cx="168" cy="52" r="5"/><text class="t" x="180" y="57">Card steward</text><text class="r" x="388" y="48" text-anchor="end">A1</text><text class="s" x="166" y="82">Charter · Rechte · Orte</text><text class="s" x="166" y="101">Modell · Takt · Budget</text><text class="s" x="166" y="119">neu, nicht im Katalog</text></g>
+<g class="kR" data-ref="A2" data-title="Rolle Quality lead"><rect class="k" x="560" y="28" width="380" height="100" rx="8"/><circle class="d-role" cx="578" cy="52" r="5"/><text class="t" x="590" y="57">Quality lead</text><text class="r" x="928" y="48" text-anchor="end">A2</text><text class="s" x="576" y="82">Charter · Rechte · Orte</text><text class="s" x="576" y="101">Modell · Takt · Budget</text><text class="s" x="576" y="119">Revision 2026.11.1, kein Zustand</text></g>
+
+<line class="pf" x1="275" y1="130" x2="275" y2="174" marker-end="url(#pf)"/><text class="el" x="268" y="157" text-anchor="end">Instanz</text>
+<line class="pf" x1="690" y1="130" x2="560" y2="174" marker-end="url(#pf)"/>
+<line class="pf" x1="810" y1="130" x2="825" y2="174" marker-end="url(#pf)"/>
+
+<g class="kP" data-ref="A3" data-title="Persona Card steward · AGT"><rect class="k" x="150" y="176" width="250" height="200" rx="8"/><circle class="d-pers" cx="168" cy="200" r="5"/><text class="t" x="180" y="205">Card steward · AGT</text><text class="r" x="388" y="196" text-anchor="end">A3</text><text class="s" x="166" y="226">@card-steward-agt · shadow</text>
+<rect class="d-goal" x="166" y="246" width="10" height="10" rx="2"/><text x="184" y="255">Goals</text><text class="v" x="386" y="255" text-anchor="end">–</text>
+<rect class="d-note" x="166" y="268" width="10" height="10" rx="2"/><text x="184" y="277">Notes</text><text class="v" x="386" y="277" text-anchor="end">6</text>
+<rect class="d-dec" x="166" y="290" width="10" height="10" rx="2"/><text x="184" y="299">Decisions</text><text class="v" x="386" y="299" text-anchor="end">3</text>
+<rect class="d-log" x="166" y="312" width="10" height="10" rx="2"/><text x="184" y="321">Log</text><text class="v" x="386" y="321" text-anchor="end">41</text>
+<rect class="d-bud" x="166" y="334" width="10" height="10" rx="2"/><text x="184" y="343">Budget</text><text class="v" x="386" y="343" text-anchor="end">22 %</text></g>
+
+<g class="kP" data-ref="A4" data-title="Persona Quality · AGT"><rect class="k" x="425" y="176" width="250" height="200" rx="8"/><circle class="d-pers" cx="443" cy="200" r="5"/><text class="t" x="455" y="205">Quality · AGT</text><text class="r" x="663" y="196" text-anchor="end">A4</text><text class="s" x="441" y="226">@quality-agt · active</text>
+<rect class="d-goal" x="441" y="246" width="10" height="10" rx="2"/><text x="459" y="255">Goals</text><text class="v" x="661" y="255" text-anchor="end">G5</text>
+<rect class="d-note" x="441" y="268" width="10" height="10" rx="2"/><text x="459" y="277">Notes</text><text class="v" x="661" y="277" text-anchor="end">18</text>
+<rect class="d-dec" x="441" y="290" width="10" height="10" rx="2"/><text x="459" y="299">Decisions</text><text class="v" x="661" y="299" text-anchor="end">23</text>
+<rect class="d-log" x="441" y="312" width="10" height="10" rx="2"/><text x="459" y="321">Log</text><text class="v" x="661" y="321" text-anchor="end">612</text>
+<rect class="d-bud" x="441" y="334" width="10" height="10" rx="2"/><text x="459" y="343">Budget</text><text class="v" x="661" y="343" text-anchor="end">61 %</text></g>
+
+<g class="kP" data-ref="A5" data-title="Persona Quality · Website"><rect class="k" x="700" y="176" width="250" height="200" rx="8"/><circle class="d-pers" cx="718" cy="200" r="5"/><text class="t" x="730" y="205">Quality · Website</text><text class="r" x="938" y="196" text-anchor="end">A5</text><text class="s" x="716" y="226">@quality-web · active</text>
+<rect class="d-goal" x="716" y="246" width="10" height="10" rx="2"/><text x="734" y="255">Goals</text><text class="v" x="936" y="255" text-anchor="end">W2</text>
+<rect class="d-note" x="716" y="268" width="10" height="10" rx="2"/><text x="734" y="277">Notes</text><text class="v" x="936" y="277" text-anchor="end">7</text>
+<rect class="d-dec" x="716" y="290" width="10" height="10" rx="2"/><text x="734" y="299">Decisions</text><text class="v" x="936" y="299" text-anchor="end">4</text>
+<rect class="d-log" x="716" y="312" width="10" height="10" rx="2"/><text x="734" y="321">Log</text><text class="v" x="936" y="321" text-anchor="end">88</text>
+<rect class="d-bud" x="716" y="334" width="10" height="10" rx="2"/><text x="734" y="343">Budget</text><text class="v" x="936" y="343" text-anchor="end">35 %</text></g>
+
+<line class="pf" x1="250" y1="378" x2="250" y2="418" marker-end="url(#pf)"/><text class="el" x="243" y="403" text-anchor="end">schlägt Karten vor</text>
+<line class="pf" x1="300" y1="418" x2="300" y2="378" marker-end="url(#pf)"/><text class="el" x="307" y="403">liest Regeln, Fakten</text>
+<line class="pf" x1="525" y1="378" x2="525" y2="418" marker-end="url(#pf)"/><line class="pf" x1="575" y1="418" x2="575" y2="378" marker-end="url(#pf)"/>
+<line class="pf" x1="800" y1="378" x2="800" y2="418" marker-end="url(#pf)"/><line class="pf" x1="850" y1="418" x2="850" y2="378" marker-end="url(#pf)"/>
+
+<g class="kJ" data-ref="A6" data-title="Projekt AGT"><rect class="k" x="150" y="420" width="525" height="118" rx="8"/><circle class="d-proj" cx="168" cy="444" r="5"/><text class="t" x="180" y="449">Projekt AGT</text><text class="r" x="663" y="440" text-anchor="end">A6</text><text class="s" x="166" y="476">Regeln · Build-Profil · Goals (G1 bis G8)</text><text class="s" x="166" y="496">Karten · Code · docs/ und prompts/ im Git</text><text class="s" x="166" y="516">Änderung nur per Karte</text></g>
+<g class="kJ" data-ref="A7" data-title="Projekt Website"><rect class="k" x="700" y="420" width="250" height="118" rx="8"/><circle class="d-proj" cx="718" cy="444" r="5"/><text class="t" x="730" y="449">Projekt Website</text><text class="r" x="938" y="440" text-anchor="end">A7</text><text class="s" x="716" y="476">Regeln · Goals</text><text class="s" x="716" y="496">Karten · Code</text><text class="s" x="716" y="516">eigenes Git</text></g>
+</svg></div>
+<figcaption>Blau: Rollen im Katalog. Sie sind versioniert und haben keinen Zustand. Violett: Personas. Jede ist eine Instanz einer Rolle an genau einem Ort und hat eigenen Zustand (farbige Kästchen, siehe <a href="#memory">Memory</a>). Orange: Projektdaten, verbindlich für alle. Quality lead läuft hier zweimal, in AGT und in Website, mit getrenntem Memory. Card steward ist eine neue Rolle für den <a href="#fall">Fall vom 09.12.</a> Zahlen in den Persona-Kästen sind Beispiel.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="wohin"><div class="wrap">
+<h2>Was gehört wohin</h2>
+<p class="lead">Je Eigenschaft eine Zeile. Grün markiert, wo sie festgelegt wird. Gelb: Die Persona darf innerhalb der Vorgabe abweichen.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Eigenschaft</th><th><span class="sw" style="background:var(--kV)"></span>Rolle (Vorlage)</th><th><span class="sw" style="background:var(--pers)"></span>Persona (Instanz)</th><th><span class="sw" style="background:var(--kE)"></span>Projekt (Daten)</th></tr></thead><tbody>
+<tr data-ref="T1" data-title="Charter"><td class="id">T1</td><td><b>Charter</b>: Auftrag und was sie nie selbst tut</td><td class="yes">legt fest</td><td>übernimmt; du kannst ihn einengen</td><td></td></tr>
+<tr data-ref="T2" data-title="Rechte"><td class="id">T2</td><td><b>Rechte</b> (Operations, Schnittstellen)</td><td class="yes">Obergrenze, nur T0 und T1</td><td class="part">Teilmenge, von dir gewährt</td><td></td></tr>
+<tr data-ref="T3" data-title="Erlaubte Orte und Anzahl"><td class="id">T3</td><td><b>Erlaubte Orte und Anzahl</b></td><td class="yes">z. B. „nur Installation, einmal“ für Chief of staff</td><td></td><td></td></tr>
+<tr data-ref="T4" data-title="Modell"><td class="id">T4</td><td><b>Modell</b></td><td class="yes">Kategorie, z. B. balanced (AGT-4892)</td><td class="part">darf überschreiben</td><td></td></tr>
+<tr data-ref="T5" data-title="Takt und Auslöser"><td class="id">T5</td><td><b>Takt und Auslöser</b></td><td class="yes">Vorgabe</td><td class="part">darf anpassen</td><td></td></tr>
+<tr data-ref="T6" data-title="Budget"><td class="id">T6</td><td><b>Budget</b></td><td>Standardwert</td><td class="yes">eigenes Konto, eigener Verbrauch</td><td></td></tr>
+<tr data-ref="T7" data-title="Name, Handle, Principal"><td class="id">T7</td><td><b>Name, Handle, Principal</b></td><td></td><td class="yes">eigen, z. B. @quality-agt</td><td></td></tr>
+<tr data-ref="T8" data-title="Ort"><td class="id">T8</td><td><b>Ort</b>: Installation, Workspace oder Projekt</td><td></td><td class="yes">genau einer</td><td></td></tr>
+<tr data-ref="T9" data-title="Goals"><td class="id">T9</td><td><b>Goals</b></td><td></td><td class="yes">ist Owner oder Contributor</td><td>das Goal selbst liegt im Projekt</td></tr>
+<tr data-ref="T10" data-title="Notes"><td class="id">T10</td><td><b>Notes</b>: was sie an diesem Ort gelernt hat</td><td></td><td class="yes">eigen</td><td></td></tr>
+<tr data-ref="T11" data-title="Decisions"><td class="id">T11</td><td><b>Decisions</b>: Vorschläge und Entscheidungen mit Ausgang</td><td></td><td class="yes">eigen</td><td></td></tr>
+<tr data-ref="T12" data-title="Log"><td class="id">T12</td><td><b>Log</b>: was wann passiert ist</td><td></td><td class="yes">eigen, nur anhängen</td><td></td></tr>
+<tr data-ref="T13" data-title="Regeln des Teams"><td class="id">T13</td><td><b>Regeln des Teams</b>, z. B. „Testprojekt vor Testlauf bauen“</td><td></td><td>prüft dagegen, schlägt Änderungen per Karte vor</td><td class="yes">verbindlich</td></tr>
+<tr data-ref="T14" data-title="Build-Profil, Befehle, Schwellen"><td class="id">T14</td><td><b>Build-Profil, Befehle, Schwellen</b></td><td></td><td>Steering schlägt vor</td><td class="yes">verbindlich</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:10px">T13 und T14 folgen deinen Entscheidungen vom 06.12. und 09.12.: Projektentscheidungen sind Projektdaten. Die Plattform liefert nur den Mechanismus.</p>
+</div></section>
+
+<section class="band" id="bestand"><div class="wrap">
+<h2>Bestand: Die Persona-Datei ist heute eine Rolle</h2>
+<p class="lead">Code auf develop <code>9b9c53b624</code>, 08.12.2026 23:00Z.</p>
+<div class="grid">
+<article class="blk" data-ref="B1"><h3><span class="punkt" style="background:var(--kV)"></span>Persona-Datei beschreibt eine Aufgabe</h3><span class="zahl">19</span><p>Jede Datei enthält Charter, Bereich, Rechte, <span class="wort" tabindex="0" data-tip="A0 beobachten und berichten, A1 zusätzlich vorschlagen, A2 in Grenzen entscheiden (nur Manager).">Autonomie</span>, Modellklasse, Takt, Auslöser, Budget und Berichtsvorlage. Das beschreibt eine Aufgabe, keinen Akteur mit Geschichte.</p><p class="mute">Ort: <code>backend/Policies/personas/*.persona.json</code></p></article>
+<article class="blk" data-ref="B2"><h3><span class="punkt" style="background:var(--kE)"></span>Kein Projektbezug</h3><span class="zahl">19 von 19</span><p>Alle Dateien haben <code>scope.projects = "*"</code>. Du kannst den Bereich bei der Aktivierung einengen.</p><p class="mute">Ort: <code>PersonaScopeNarrowingV1</code> in <code>PersonaActivationStore.cs</code></p></article>
+<article class="blk" data-ref="B3"><h3><span class="punkt" style="background:var(--pers)"></span>Eine Aktivierung je Rolle und Workspace</h3><span class="zahl">1</span><p>Die Aktivierung hängt an der Persona-ID im Workspace. Quality lead zweimal, für zwei Projekte, geht nur über einen <span class="wort" tabindex="0" data-tip="Eigene Kopie einer Persona-Datei im Workspace, mit eigener ID und eigener Revisionskette.">Fork</span>, also über eine Kopie der Datei.</p><p class="mute">Ort: <code>PersonaActivationV1</code>, <code>PersonaForkV1</code></p></article>
+<article class="blk" data-ref="B4"><h3><span class="punkt" style="background:var(--kL)"></span>Steering ist schon an ein Projekt gebunden</h3><span class="zahl">1 Fall</span><p>Bei der Aktivierung von Steering legt das Studio den Bereich auf ein Projekt und einen Bereich fest (<code>SteeringBinding</code>). Das ist heute der einzige Fall „eine Persona je Projekt“.</p><p class="mute">Ort: <code>PersonaActivationStore.Activate</code></p></article>
+<article class="blk" data-ref="B5"><h3><span class="punkt" style="background:var(--card)"></span>Was eine Persona heute behält</h3><span class="zahl">0 Notes</span><p>Sie behält Feed-Einträge mit Wichtigkeit und Änderungsverlauf, Berichte, Kennzahlen und die Zustandswechsel der Aktivierung. Ein Lauf bekommt Fakten und frühere Ergebnisse als Quellen. Gepflegte Notizen und ein Entscheidungsjournal je Persona gibt es nicht.</p><p class="mute">Ort: <code>PersonaItems.cs</code>, <code>PersonaReports.cs</code>, <code>PersonaStatsProjection.cs</code>, <code>PersonaGroundsPolicy.cs</code></p></article>
+<article class="blk" data-ref="B6"><h3><span class="punkt" style="background:var(--kS)"></span>Instanzen sind geplant, nicht gebaut</h3><span class="zahl">PT-14</span><p>Die Aktivierung hat schon ein Feld <code>RoleId</code> mit dem Kommentar „PT-14 can create more instances of the same role“. Die Slice PT-14 „Role templates, persona instances and scope assignment“ ist beschrieben, aber nicht umgesetzt. Die Entscheidung dazu (PT-D13) ist seit 10.11. offen.</p><p class="mute">Ort: <code>docs/persona-team/workbench.json</code></p></article>
+</div>
+</div></section>
+
+<section class="band alt" id="memory"><div class="wrap">
+<h2>Memory: vier Schichten und eine Grenze</h2>
+<p class="lead">So könnte das Memory einer Persona aufgebaut sein. Die Farben entsprechen den Kästchen im Hauptbild.</p>
+<div class="grid">
+<article class="blk" data-ref="G1"><h3><span class="punkt" style="background:var(--card)"></span>Log</h3><p>Was wann passiert ist: Läufe, gelesene Quellen, Ausgaben, Kosten. Es wird nur angehängt, nie geändert. Das Dossier empfiehlt ein hash-verkettetes Log je Persona (PT-D19). Es kommt nie als Ganzes in einen Lauf.</p><p><span class="pill p">geplant, PT-D19 offen</span></p></article>
+<article class="blk" data-ref="G2"><h3><span class="punkt" style="background:var(--kS)"></span>Decisions</h3><p>Was die Persona vorgeschlagen oder entschieden hat, was du daraus gemacht hast und was danach gemessen wurde. Ein abgelehnter Vorschlag steht mit deinem Grund da. So wiederholt sie ihn nicht.</p><p><span class="pill n">neu</span></p></article>
+<article class="blk" data-ref="G3"><h3><span class="punkt" style="background:var(--kL)"></span>Notes</h3><p>Gepflegtes Wissen über diesen Ort. Eine Note enthält einen Fakt mit Art, Quelle, Datum und Ablaufdatum. Es gibt drei Arten: Owner preference, Observation und Lesson.</p><p class="mute">Beispiel: „Projektregeln gehören in Projektdaten, nicht in Plattformcode.“ Quelle: Owner, 06.12. und 09.12.</p><p><span class="pill n">neu</span></p></article>
+<article class="blk" data-ref="G4"><h3><span class="punkt" style="background:var(--goal)"></span>Goals</h3><p>Die Goals, deren Owner oder Contributor die Persona ist. Seit 07.12. hat jedes Goal genau einen Owner unter den Personas. Mit Instanzen gehört G5 in AGT der Persona Quality · AGT und nicht der Rolle Quality lead.</p><p><span class="pill y">entschieden 07.12.</span></p></article>
+<article class="blk" data-ref="G5" style="border-color:var(--kE)"><h3><span class="punkt" style="background:var(--kE)"></span>Grenze: Regel statt Note</h3><p>Eine Regel, die für alle gilt, ist keine Note. Sie gehört ins Projekt-Git, und nur eine Karte ändert sie. Die Persona darf eine Note als Regel vorschlagen. Danach prüft sie Karten gegen die Regel, nicht mehr gegen ihre Note.</p><p><span class="pill n">wichtig</span></p></article>
+<article class="blk" data-ref="G6"><h3><span class="punkt" style="background:var(--kB)"></span>Pflege</h3><p>Nach jedem Lauf schreibt die Persona höchstens 3 neue oder geänderte Notes. Einmal pro Woche verdichtet sie: Doppelte führt sie zusammen, Abgelaufenes entfernt sie, insgesamt höchstens 40 Notes. Du siehst jede Note und kannst sie ändern oder löschen. Jede Änderung steht im Log.</p><p><span class="pill c">Vorschlag, Zahlen offen</span></p></article>
+</div>
+</div></section>
+
+<section class="band" id="lauf"><div class="wrap">
+<h2>Ein Lauf: Memory geht hinein und kommt zurück</h2>
+<p class="lead">Ablauf einer Persona-Sitzung mit Memory. S2 und S5 sind neu, der Rest läuft heute schon so.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 270" role="img" aria-label="Ein Auslöser startet den Lauf. Die Persona packt Charter, Goals, Notes, Decisions, Regeln und Fakten in den Kontext, arbeitet, gibt Items, Berichte, Vorschläge oder Einsprüche aus und schreibt Log, Decisions und höchstens drei Notes zurück. Du entscheidest über Vorschläge. Das Ergebnis geht in die Decisions. Der nächste Lauf liest es.">
+<defs><marker id="pf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g class="kN" data-ref="S1" data-title="Auslöser"><rect class="k" x="8" y="30" width="172" height="96" rx="8"/><text class="t" x="22" y="56">Auslöser</text><text class="r" x="170" y="48" text-anchor="end">S1</text><text class="s" x="22" y="82">Takt: Di, Fr 07:00</text><text class="s" x="22" y="100">Ereignis: batch.red</text><text class="s" x="22" y="118">neu: card.ready</text></g>
+<line class="pf" x1="182" y1="78" x2="196" y2="78" marker-end="url(#pf2)"/>
+<g class="kO" data-ref="S2" data-title="Kontext packen"><rect class="k" x="198" y="30" width="172" height="96" rx="8"/><text class="t" x="212" y="56">Kontext packen</text><text class="r" x="360" y="48" text-anchor="end">S2</text><text class="s" x="212" y="82">Charter · Goals</text><text class="s" x="212" y="100">Notes · Decisions</text><text class="s" x="212" y="118">Regeln · Fakten</text></g>
+<line class="pf" x1="372" y1="78" x2="386" y2="78" marker-end="url(#pf2)"/>
+<g class="kN" data-ref="S3" data-title="Arbeiten"><rect class="k" x="388" y="30" width="172" height="96" rx="8"/><text class="t" x="402" y="56">Arbeiten</text><text class="r" x="550" y="48" text-anchor="end">S3</text><text class="s" x="402" y="82">beobachten</text><text class="s" x="402" y="100">bewerten</text><text class="s" x="402" y="118">nichts selbst ändern</text></g>
+<line class="pf" x1="562" y1="78" x2="576" y2="78" marker-end="url(#pf2)"/>
+<g class="kN" data-ref="S4" data-title="Ausgabe"><rect class="k" x="578" y="30" width="172" height="96" rx="8"/><text class="t" x="592" y="56">Ausgabe</text><text class="r" x="740" y="48" text-anchor="end">S4</text><text class="s" x="592" y="82">Item · Bericht</text><text class="s" x="592" y="100">Vorschlag · Entwurf</text><text class="s" x="592" y="118">Einspruch an Karte</text></g>
+<line class="pf" x1="752" y1="78" x2="766" y2="78" marker-end="url(#pf2)"/>
+<g class="kO" data-ref="S5" data-title="Memory schreiben"><rect class="k" x="768" y="30" width="172" height="96" rx="8"/><text class="t" x="782" y="56">Memory</text><text class="r" x="930" y="48" text-anchor="end">S5</text><text class="s" x="782" y="82">Log: immer</text><text class="s" x="782" y="100">Decision je Vorschlag</text><text class="s" x="782" y="118">höchstens 3 Notes</text></g>
+<line class="pf" x1="664" y1="128" x2="664" y2="166" marker-end="url(#pf2)"/><text class="el" x="657" y="152" text-anchor="end">Vorschlag</text>
+<g class="kN" data-ref="S6" data-title="Du entscheidest"><rect class="k" x="578" y="168" width="172" height="64" rx="8"/><text class="t" x="592" y="194">Du entscheidest</text><text class="r" x="740" y="186" text-anchor="end">S6</text><text class="s" x="592" y="218">Ergebnis mit Grund</text></g>
+<path class="pf" d="M752 200H830V130" marker-end="url(#pf2)"/><text class="el" x="790" y="194" text-anchor="middle">Ergebnis</text>
+<path class="pf2" d="M900 128V252H284V130" marker-end="url(#pf2)"/><text class="el" x="430" y="246" text-anchor="middle">der nächste Lauf liest es</text>
+</svg></div>
+<figcaption>Gelb sind die neuen Schritte. S2 nimmt nur passende Notes und offene Decisions, nicht das ganze Log. S5 schreibt immer ins Log, bei jedem Vorschlag einen Decision-Eintrag und höchstens 3 Notes. Der gestrichelte Pfeil zeigt die Rückkopplung.</figcaption></figure>
+
+<h3>Was in den Kontext eines Laufs geht</h3>
+<p class="mute" style="margin:0 0 6px">Vorschlag für die Aufteilung. Die Anteile sind nicht gemessen.</p>
+<div class="stk" role="img" aria-label="Vorschlag: Charter 8 Prozent, Goals 7, Notes 20, Decisions 10, Regeln 15, Fakten 40 Prozent">
+<span style="width:8%;background:var(--kV)">Charter</span><span style="width:7%;background:var(--goal)">Goals</span><span style="width:20%;background:var(--kL)">Notes 20 %</span><span style="width:10%;background:var(--kS)">Decisions</span><span style="width:15%;background:var(--kE)">Regeln 15 %</span><span style="width:40%;background:var(--card)">Fakten aus gewährten Schnittstellen 40 %</span>
+</div>
+<div class="legend"><span><i class="sw" style="background:var(--kV)"></i>Charter der Rolle 8 %</span><span><i class="sw" style="background:var(--goal)"></i>eigene Goals 7 %</span><span><i class="sw" style="background:var(--kL)"></i>passende Notes 20 %</span><span><i class="sw" style="background:var(--kS)"></i>offene Decisions 10 %</span><span><i class="sw" style="background:var(--kE)"></i>Projektregeln 15 %</span><span><i class="sw" style="background:var(--card)"></i>Fakten 40 %</span></div>
+
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Schritt</th><th>Was passiert</th><th>Heute</th></tr></thead><tbody>
+<tr data-ref="S1" data-title="Auslöser"><td class="id">S1</td><td><b>Auslöser</b></td><td>Takt aus der Rolle, z. B. Di und Fr 07:00 bei Quality lead, oder ein Ereignis wie <code>batch.red</code>. Für den Card steward käme <code>card.ready</code> dazu.</td><td><span class="pill y">da</span> außer card.ready</td></tr>
+<tr data-ref="S2" data-title="Kontext packen"><td class="id">S2</td><td><b>Kontext packen</b></td><td>Charter, eigene Goals, passende Notes, offene Decisions, Projektregeln, Fakten. Fakten nur aus Schnittstellen, die die Persona lesen darf.</td><td><span class="pill p">teilweise</span> Fakten ja, Memory nein</td></tr>
+<tr data-ref="S3" data-title="Arbeiten"><td class="id">S3</td><td><b>Arbeiten</b></td><td>Beobachten und bewerten. Auf A0 und A1 ändert sie nichts selbst.</td><td><span class="pill y">da</span></td></tr>
+<tr data-ref="S4" data-title="Ausgabe"><td class="id">S4</td><td><b>Ausgabe</b></td><td>Item im Feed, Bericht, Vorschlag, Kartenentwurf. Neu wäre der Einspruch an einer Karte.</td><td><span class="pill p">teilweise</span> ohne Einspruch</td></tr>
+<tr data-ref="S5" data-title="Memory schreiben"><td class="id">S5</td><td><b>Memory schreiben</b></td><td>Log immer. Decision-Eintrag je Vorschlag. Höchstens 3 Notes.</td><td><span class="pill n">neu</span></td></tr>
+<tr data-ref="S6" data-title="Du entscheidest"><td class="id">S6</td><td><b>Du entscheidest</b></td><td>Annehmen, ablehnen oder widersprechen, jeweils mit Grund. Der Grund landet in den Decisions der Persona.</td><td><span class="pill p">teilweise</span> Entscheidung ja, Rückfluss nein</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="fall"><div class="wrap">
+<h2>Der Fall vom 09.12. mit Persona</h2>
+<p class="lead">Ich habe heute eine Karte geschrieben, die eine Projektregel in Plattformcode legt. So hätte eine Persona das abgefangen.</p>
+<div class="grid2">
+<article class="blk" data-ref="F1"><h3>Was passiert ist</h3><p>Ich habe AGT-4883 geschrieben: einen Code-Fix in <code>RemoteReviewPlanBuilder</code> für <code>DependencyMap.Tests</code> mit <code>--no-build</code>. Du hast gesagt: Das ist eine Projektregel und gehört nicht in den Code. Die Grenze hattest du schon am 06.12. gezogen.</p></article>
+<article class="blk" data-ref="F2"><h3>Was die Rolle allein leistet</h3><p>Die Rolle Card steward sagt: „Prüfe jede Karte vor Ready gegen Owner-Entscheidungen und Projektregeln.“ Sie weiß aber nicht, was du in AGT entschieden hast.</p></article>
+<article class="blk" data-ref="F3"><h3>Was die Persona zusätzlich hat</h3><p>Card steward · AGT hat die Note „Projektregeln gehören in Projektdaten“ aus deiner Decision vom 06.12. Beim Eintritt in Ready hält sie AGT-4883 in Preparation an und nennt die Quelle. Der Brief-Check seit Deploy 75 (AGT-4727) prüft heute nur gegen den Leitfaden für Karten.</p></article>
+<article class="blk" data-ref="F4"><h3>Was es dafür braucht</h3><p>Den Auslöser <code>card.ready</code>, ein neues Recht <code>card.object</code> für den Einspruch und Lesezugriff auf Projektregeln und Owner-Decisions. Widersprichst du dem Einspruch, wird daraus eine Note. So lernt die Persona die Ausnahme.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="aussehen"><div class="wrap">
+<h2>So könnte es aussehen</h2>
+<p class="lead">Vier Entwürfe. Produktbegriffe sind englisch. Inhalte sind Beispiel, außer wo eine Karte genannt ist.</p>
+<div class="mocks">
+
+<div class="mk" data-ref="M1" data-title="Mockup Team-Seite eines Projekts"><h3>Team-Seite eines Projekts</h3><p class="mute">Ein Projekt zeigt seine Personas. Jede Zeile ist eine Instanz mit Rolle, Zustand, Goals, Memory und Budget.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projects · AGT · Team</span></div><div class="in">
+<div class="mh"><b class="tt">Team</b><span class="mute2">5 personas in this project · 3 at installation level</span><span class="ex">Beispiel</span><span class="btn f right">+ Add persona from role</span></div>
+<div class="scroll"><table><thead><tr><th>Persona</th><th>Role</th><th>State</th><th>Owns</th><th>Notes</th><th>Open</th><th>Budget this week</th><th>Last run</th></tr></thead><tbody>
+<tr><td><span class="av">CS</span> <b>Card steward · AGT</b></td><td>Card steward 2026.12.1</td><td><span class="ch tL">Shadow</span></td><td>–</td><td>6</td><td>1 objection</td><td><span class="mini"><i style="width:22%"></i></span> 22 %</td><td>09.12. 08:20</td></tr>
+<tr><td><span class="av">QA</span> <b>Quality · AGT</b></td><td>Quality lead 2026.11.1</td><td><span class="ch tG">Active</span></td><td><span class="ch tG">G5 Delivery is good</span></td><td>18</td><td>2 proposals</td><td><span class="mini"><i style="width:61%"></i></span> 61 %</td><td>Tue 07:00</td></tr>
+<tr><td><span class="av">ST</span> <b>Steering · AGT</b></td><td>Steering 2026.11.1</td><td><span class="ch tG">Active</span></td><td>–</td><td>11</td><td>1 card draft</td><td><span class="mini"><i style="width:35%"></i></span> 35 %</td><td>08.12. 22:10</td></tr>
+<tr><td><span class="av">SO</span> <b>Security · AGT</b></td><td>Security officer 2026.11.1</td><td><span class="ch tG">Active</span></td><td><span class="ch tG">G1 The software is secure</span></td><td>9</td><td>–</td><td><span class="mini"><i style="width:48%"></i></span> 48 %</td><td>07:10</td></tr>
+<tr><td><span class="av">DL</span> <b>Design · AGT</b></td><td>Design lead 2026.11.1</td><td><span class="ch tL">Paused</span></td><td><span class="ch tG">G7 The UI is consistent</span></td><td>14</td><td>–</td><td><span class="mini"><i style="width:0%"></i></span> 0 %</td><td>05.12. 07:00</td></tr>
+</tbody></table></div>
+<p class="mute2" style="margin:10px 0 0">Installation level: Fleet operator · Chief of staff · Budget steward. Their page is Studio · Installation · Team.</p>
+</div></div></div>
+
+<div class="mk" data-ref="M2" data-title="Mockup Persona-Seite, Tab Memory"><h3>Persona-Seite, Tab Memory</h3><p class="mute">Eine Persona mit ihrer Rolle, ihrem Ort und ihren Notes. Die Notes N-4 und N-7 kommen aus echten Fällen (AGT-4881, AGT-3779).</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Projects · AGT · Team · Quality · AGT</span></div><div class="in">
+<div class="mh"><span class="av big">QA</span><b class="tt">Quality · AGT</b><span class="ch tP">Persona</span><span class="ch tR">Role: Quality lead 2026.11.1</span><span class="ch tJ">Project AGT</span><span class="ch tL">A1 · Propose</span><span class="ex">Beispiel</span></div>
+<div class="tabs"><span>Overview</span><span>Goals (1)</span><span class="on">Memory (18)</span><span>Decisions (23)</span><span>Log</span><span>Settings</span></div>
+<div class="mgrid"><div>
+<div class="mh"><span class="ch tN">Notes 18 of 40</span><span class="mute2">Filter: all kinds · sorted by last used</span><span class="btn q right">Consolidate now</span></div>
+<div class="notes">
+<div class="note hl"><b>Never ask for a rebase onto origin/develop in follow-up rounds.</b><div class="nm"><b>N-7</b><span class="ch tD">Owner preference</span><span>Source: owner, AGT-3779</span><span>Expires: never</span><span>Used 5×</span></div><div class="acts"><span>Edit</span><span>Delete</span><span style="font-weight:700">Propose as project rule</span></div></div>
+<div class="note"><b>A re-delivery round without changes cannot be accepted: the review then runs without build and test.</b><div class="nm"><b>N-4</b><span class="ch tN">Lesson</span><span>Source: AGT-4881, 09.12.</span><span>Expires: 09.03.2027</span><span>Used 2×</span></div><div class="acts"><span>Edit</span><span>Delete</span><span>Propose as project rule</span></div></div>
+<div class="note"><b>Repeated review rounds cluster in frontend cards with Playwright evidence (4 of 6 in week 49).</b><div class="nm"><b>N-11</b><span class="ch tL">Observation</span><span>Source: Log L-311 to L-342</span><span>Expires: 23.12.</span><span>Used 1×</span></div><div class="acts"><span>Edit</span><span>Delete</span></div></div>
+<div class="note"><b>Project rules in platform code were flagged by the owner twice (AGT-4698, AGT-4883).</b><div class="nm"><b>N-15</b><span class="ch tN">Lesson</span><span>Source: Decisions D-19, D-22</span><span>Expires: never</span><span>Used 3×</span></div><div class="acts"><span>Edit</span><span>Delete</span></div></div>
+</div>
+</div><div class="side">
+<h4>Goals</h4>
+<div class="row2"><span><span class="ch tG">G5 Delivery is good</span></span><span class="mute2">Owner · On track</span></div>
+<div class="row2"><span class="mute2">Contributes to G1, G7</span></div>
+<h4>Budget this week</h4>
+<div class="row2"><span>74k of 120k tokens</span><span class="mini"><i style="width:61%"></i></span></div>
+<div class="row2"><span>4 of 7 sessions</span><span class="mute2">next Fri 07:00</span></div>
+<h4>Same role elsewhere</h4>
+<div class="row2"><span>Quality · Website</span><span class="mute2">own memory, 7 notes</span></div>
+<h4>Role update</h4>
+<div class="row2"><span>Quality lead 2026.12.1 available</span><span class="btn q">Review</span></div>
+</div></div>
+</div></div></div>
+
+<div class="mk" data-ref="M3" data-title="Mockup Einspruch an einer Karte"><h3>Einspruch an einer Karte</h3><p class="mute">So hätte der Fall vom 09.12. auf der Karte ausgesehen. Die Persona hält die Karte an, nennt die Quelle und schlägt einen Schnitt vor.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · AGT · Board · AGT-4883</span></div><div class="in">
+<div class="mh"><b class="tt">AGT-4883 · Build DependencyMap.Tests before the --no-build test run</b><span class="ch tX">Held in Preparation</span><span class="ex">Beispiel</span></div>
+<div class="obj">
+<div><span class="av">CS</span> <b>Card steward · AGT</b> <span class="mute2">objects · 09.12. 08:20</span></div>
+<div>This card puts a project rule into platform code (<code>RemoteReviewPlanBuilder</code>). The owner decided on 06.12.: project decisions are project data, and the platform offers only the mechanism.</div>
+<div class="mute2">Sources: Note N-3 · Owner decision 06.12. (global personas Dossier, AGT-4710)</div>
+<div><b>Suggested split</b><ol><li>Platform card: declared test prerequisites in the build profile, central fallback unchanged.</li><li>Data card for AGT, after deploy: declare “build DependencyMap.Tests first”.</li></ol></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="btn f">Split as suggested</span><span class="btn q">Run anyway (reason)</span><span class="btn q">Disagree (teaches the persona)</span></div>
+</div>
+</div></div></div>
+
+<div class="mk" data-ref="M4" data-title="Mockup studio-op für Rollen und Personas"><h3>studio-op für Rollen und Personas</h3><p class="mute">Du willst Personas über studio-op verwalten. AGT-4891 baut <code>studio-op role</code>. Die Befehle für Personas wären neu.</p>
+<pre class="term"><span class="p">$</span> studio-op role list
+<span class="h">ID             REVISION    PLACES                INSTANCES</span>
+card-steward   2026.12.1   project               1
+quality-lead   2026.11.1   project, workspace    2
+chief-of-staff 2026.11.1   installation (once)   1
+
+<span class="p">$</span> studio-op persona create --role quality-lead --project Website --name "Quality · Website"
+<span class="c">created @quality-web (shadow until 16.12.), memory empty, goals: none</span>
+
+<span class="p">$</span> studio-op persona memory @quality-agt --kind owner-preference
+<span class="h">ID    KIND              USED  EXPIRES  TEXT</span>
+N-7   owner-preference     5  never    Never ask for a rebase onto origin/develop in follow-up rounds.
+
+<span class="p">$</span> studio-op persona memory forget @quality-agt N-11 --reason "week 49 only"
+<span class="p">$</span> studio-op persona memory promote @quality-agt N-7   <span class="c"># drafts a card for the project rule</span></pre>
+</div>
+
+</div>
+</div></section>
+
+<section class="band alt" id="andere"><div class="wrap">
+<h2>Wie andere das machen</h2>
+<p class="lead">R1 und R2 aus meiner Kenntnis, Stand Mitte 2026, für diese Seite nicht neu nachgeschlagen. R3 habe ich geprüft.</p>
+<div class="grid">
+<article class="blk" data-ref="R1"><h3>CrewAI</h3><p>Ein Agent hat <code>role</code>, <code>goal</code> und <code>backstory</code>. Memory gibt es als Kurzzeit-, Langzeit- und Entity-Memory. Rolle und Instanz sind dort dasselbe Objekt.</p></article>
+<article class="blk" data-ref="R2"><h3>Letta, früher MemGPT</h3><p>Der Agent hat feste Memory-Blöcke im Kontext, darunter einen Block namens <code>persona</code> für das Selbstbild, und ein Archiv außerhalb. Er ändert seine Blöcke selbst über Werkzeuge.</p></article>
+<article class="blk" data-ref="R3"><h3>Diese Claude-Session</h3><span class="zahl">136</span><p>136 Notizen, eine Datei je Fakt, mit Art (user, feedback, project, reference) und den Zeilen Why und How to apply. Ein Index wird zu Beginn jeder Sitzung geladen. Das ist das Muster von G3 und G6.</p><p class="mute">Ort: <code>~/.claude/projects/c--Projects-agent-taskboard-devspace/memory/</code></p></article>
+</div>
+</div></section>
+
+<section class="band" id="zweit"><div class="wrap">
+<h2>Schnelle Zyklen und Zweitmeinungen</h2>
+<p class="quote">„Zyklen sollen immer schnell sein. Sensible Entscheidungen müssen evaluiert werden. Hierfür soll es eigene Personas geben, die zueinander in Bezug stehen. Zweitmeinungen etc.“<br><span class="mute">Du, 09.12.2026</span></p>
+<p class="lead">Vorschlag: Zwei Pfade. Fast alles nimmt den schnellen Pfad ohne Zweitmeinung. Nur sensible Entscheidungen prüft eine zweite Persona, und zwar parallel, damit der Zyklus kurz bleibt. Die Ausarbeitung läuft in der Konzeptkarte <b>AGT-4911</b>: Inventar aller Stellen, an denen Arbeit auf einen Menschen wartet, Entscheidungsrechte, Beziehungen, Hierarchie. Deine Wahl zu E10 bis E15 steht dort seit 09.12. als feste Vorgabe.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 300" role="img" aria-label="Eine Persona will entscheiden oder vorschlagen und stuft das selbst ein. Ist es nicht sensibel, nimmt es den schnellen Pfad ohne festes Zeitbudget und wirkt oder geht als Vorschlag an dich. Ist es sensibel, prüft eine Zweitmeinungs-Persona mit anderer Perspektive parallel und blind. Sind beide einig, wirkt es. Widersprechen sie sich, entscheidet eine dritte Persona, du kannst überstimmen.">
+<defs><marker id="pf3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g class="kP" data-ref="Z1" data-title="Entscheidung oder Vorschlag"><rect class="k" x="8" y="110" width="172" height="80" rx="8"/><text class="t" x="22" y="138">Persona will</text><text class="r" x="170" y="128" text-anchor="end">Z1</text><text class="s" x="22" y="160">entscheiden oder</text><text class="s" x="22" y="178">vorschlagen</text></g>
+<line class="pf" x1="182" y1="150" x2="208" y2="150" marker-end="url(#pf3)"/>
+<g class="kO" data-ref="Z2" data-title="Sensibel?"><rect class="k" x="210" y="120" width="120" height="60" rx="8"/><text class="t" x="224" y="155">Sensibel?</text><text class="r" x="322" y="136" text-anchor="end">Z2</text></g>
+<path class="pf" d="M270 118V60H398" marker-end="url(#pf3)"/><text class="el" x="280" y="92">nein</text>
+<path class="pf" d="M270 182V235H398" marker-end="url(#pf3)"/><text class="el" x="280" y="214">ja</text>
+<g class="kN" data-ref="Z3" data-title="Schneller Pfad"><rect class="k" x="400" y="20" width="230" height="80" rx="8"/><text class="t" x="414" y="46">Schneller Pfad</text><text class="r" x="620" y="38" text-anchor="end">Z3</text><text class="s" x="414" y="68">kein festes Zeitbudget</text><text class="s" x="414" y="86">fail-open bei Fehlern</text></g>
+<g class="kP" data-ref="Z4" data-title="Zweitmeinung"><rect class="k" x="400" y="190" width="230" height="90" rx="8"/><text class="t" x="414" y="216">Zweitmeinung</text><text class="r" x="620" y="208" text-anchor="end">Z4</text><text class="s" x="414" y="238">eigene Persona, parallel</text><text class="s" x="414" y="256">blind, andere Perspektive</text></g>
+<line class="pf" x1="632" y1="60" x2="786" y2="60" marker-end="url(#pf3)"/>
+<line class="pf" x1="632" y1="235" x2="666" y2="235" marker-end="url(#pf3)"/>
+<g class="kO" data-ref="Z5" data-title="Einig?"><rect class="k" x="668" y="205" width="92" height="60" rx="8"/><text class="t" x="682" y="240">Einig?</text><text class="r" x="754" y="220" text-anchor="end">Z5</text></g>
+<path class="pf" d="M714 203V150H868V102" marker-end="url(#pf3)"/><text class="el" x="724" y="180">ja</text>
+<line class="pf" x1="762" y1="240" x2="786" y2="240" marker-end="url(#pf3)"/><text class="el" x="774" y="228" text-anchor="middle">nein</text>
+<g class="kG" data-ref="Z6" data-title="Wirkt"><rect class="k" x="788" y="20" width="164" height="80" rx="8"/><text class="t" x="802" y="46">Wirkt</text><text class="r" x="942" y="38" text-anchor="end">Z6</text><text class="s" x="802" y="68">A2 in Grenzen, sonst</text><text class="s" x="802" y="86">Vorschlag an dich</text></g>
+<g class="kJ" data-ref="Z7" data-title="Dritte Persona entscheidet"><rect class="k" x="788" y="200" width="164" height="80" rx="8"/><text class="t" x="802" y="226">Dritte Persona</text><text class="r" x="942" y="218" text-anchor="end">Z7</text><text class="s" x="802" y="248">entscheidet, du</text><text class="s" x="802" y="266">kannst überstimmen</text></g>
+</svg></div>
+<figcaption>Violett: Personas. Gelb: Weichen. Weiß: der schnelle Pfad. Grün: Die Entscheidung wirkt. Orange: Eine dritte Persona entscheidet (E13), wer das ist, regelt die <a href="#hierarchie">Hierarchie</a>. Die Zweitmeinung läuft parallel zur ersten Persona, nicht danach. So kostet sie Zeit nur bei sensiblen Entscheidungen.</figcaption></figure>
+
+<div class="grid" style="margin-top:18px">
+<article class="blk" data-ref="Z2"><h3><span class="punkt" style="background:var(--kS)"></span>Sensibel heißt</h3><p>Die Rolle stuft jede Entscheidung selbst ein (E10). Anhaltspunkte: schwer umkehrbar oder eine Grenze verschiebt sich, zum Beispiel Rechte erweitern, eine Prüfung überspringen, eine Entscheidung überstimmen, eine Projektregel ändern, Budget umschichten, eine Karte annehmen.</p></article>
+<article class="blk" data-ref="Z3"><h3><span class="punkt" style="background:var(--card)"></span>Schneller Pfad</h3><p>Kein festes Zeitbudget (E15). Prüfungen laufen parallel und lassen nur bei Fehlern durch. Beispiel: Der Card steward hält eine Karte an. Er stuft das als nicht sensibel ein, weil es umkehrbar ist (AGT-4909).</p></article>
+<article class="blk" data-ref="Z4"><h3><span class="punkt" style="background:var(--pers)"></span>Zweitmeinung</h3><p>Eine eigene Persona der Rolle Second opinion prüft dieselben Quellen, zuerst ohne das Urteil der ersten (blind). Entscheidend ist ihre andere Perspektive, nicht ein anderes Modell (deine Ergänzung zu E11).</p></article>
+<article class="blk" data-ref="Z7"><h3><span class="punkt" style="background:var(--kE)"></span>Widerspruch: eine dritte Persona entscheidet</h3><p>Sie sieht beide Begründungen und entscheidet (E13). Du siehst das nachträglich und kannst überstimmen. Dein Überstimmen geht als Lesson in die Notes aller drei.</p></article>
+<article class="blk" data-ref="B7"><h3><span class="punkt" style="background:var(--kV)"></span>Heute gibt es das nur im Review</h3><p>Die Review-Aspekte laufen auf zwei Anbietern: concept-fit, code-quality und visual auf Opus, die übrigen auf Codex (Stand 08.12.). Bei Personas nimmt heute der Chief of staff Vorschläge in seinen Grenzen allein an (Operation <code>persona.proposal.accept</code>, PT-D6).</p></article>
+</div>
+
+<h3>Beziehungen zwischen Personas</h3>
+<p class="mute" style="margin:0 0 8px">Typisierte Beziehungen. Die Rolle gibt vor, welche es gibt, jede Persona belegt sie.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Beziehung</th><th>Von, zu</th><th>Beispiel</th><th>Heute</th></tr></thead><tbody>
+<tr data-ref="Y1" data-title="Second opinion for"><td class="id">Y1</td><td><b>Second opinion for</b></td><td>Persona → Persona</td><td>„Second opinion · Installation“ prüft sensible Entscheidungen von Budget steward und Chief of staff, aus eigener Perspektive.</td><td><span class="pill n">fehlt</span></td></tr>
+<tr data-ref="Y2" data-title="Escalates to"><td class="id">Y2</td><td><b>Escalates to</b></td><td>Persona → Persona oder du</td><td>Quality · AGT → Lead · AGT → Chief of staff → du (Vorschlag, siehe <a href="#hierarchie">Hierarchie</a>)</td><td><span class="pill p">teilweise</span> Chief of staff eskaliert an dich</td></tr>
+<tr data-ref="Y3" data-title="Reports to"><td class="id">Y3</td><td><b>Reports to</b></td><td>Persona → Manager-Persona</td><td>Card steward · AGT → Chief of staff</td><td><span class="pill p">teilweise</span> Manager-Rollen, PT-D6</td></tr>
+<tr data-ref="Y4" data-title="Hands off to"><td class="id">Y4</td><td><b>Hands off to</b></td><td>Persona → Persona</td><td>Fleet operator übergibt einen Fall an die Rolle, der die Entscheidung gehört.</td><td><span class="pill y">da</span> im Charter des Fleet operator</td></tr>
+<tr data-ref="Y5" data-title="Owns, contributes to"><td class="id">Y5</td><td><b>Owns</b>, <b>contributes to</b></td><td>Persona → Goal</td><td>Quality · AGT owns G5</td><td><span class="pill y">entschieden</span> 07.12., Instanz ab AGT-4910</td></tr>
+</tbody></table></div>
+
+<div class="mk" data-ref="M5" data-title="Mockup Zweitmeinung an einer sensiblen Entscheidung" style="margin-top:22px"><h3>Zweitmeinung an einer sensiblen Entscheidung</h3><p class="mute">Der Budget steward will Budget umschichten und stuft das als sensibel ein. Die Zweitmeinung widerspricht. Die nächsthöhere Persona entscheidet, du kannst überstimmen.</p>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>Studio · Decisions · waiting for you</span></div><div class="in">
+<div class="mh"><b class="tt">Move 40k tokens/week from Design · AGT to Quality · AGT</b><span class="ch tD">Sensitive (own rating)</span><span class="ch tX">Opinions differ</span><span class="ch tG">Decided by Chief of staff</span><span class="ex">Beispiel</span></div>
+<div class="two">
+<div class="op yes"><div><span class="av">BS</span> <b>Budget steward · Installation</b> <span class="mute2">perspective: spend where it is used</span></div><div><b>Accept.</b> Quality · AGT used 96 % of its allowance in weeks 48 and 49. Design · AGT is paused since 05.12.</div><div class="mute2">Sources: allowance ledger weeks 48-49 · Design · AGT state</div></div>
+<div class="op no"><div><span class="av">SO</span> <b>Second opinion · Installation</b> <span class="mute2">perspective: goals and deadlines · blind</span></div><div><b>Reject.</b> Design · AGT is paused only until 12.12., and G7 The UI is consistent has a review due on 15.12. Moving the budget would leave G7 without reports.</div><div class="mute2">Sources: Design · AGT pause note · G7 schedule</div></div>
+</div>
+<div class="op" style="margin-top:12px;box-shadow:inset 4px 0 0 var(--kE)"><div><span class="av">CS</span> <b>Chief of staff · Installation</b> <span class="mute2">third persona, escalates-to of Budget steward</span></div><div><b>Decision: move 20k now, review on 12.12.</b> Quality · AGT needs budget this week; G7 keeps enough for its review on 15.12.</div><div class="mute2">Recorded in the decisions of all three personas · in effect since 15:42</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><span class="btn q">Override</span><span class="mute2" style="align-self:center">An override goes as a lesson note to all three personas.</span></div>
+</div></div></div>
+
+<h3 style="margin-top:28px">Entscheidungen E10 bis E15</h3>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E10" data-title="Was gilt als sensibel?"><h3>Was gilt als sensibel?</h3><p>Empfehlung A: Eine Liste ist vorhersehbar und schnell zu prüfen. Sie gehört als Projektdaten dem Team, wie jede Projektregel. Eine Einstufung durch die Rolle selbst kostet einen Modellaufruf und kann irren.</p>
+<p class="wahl">Entschieden am 09.12.2026: Die Rolle stuft jede Entscheidung selbst ein.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Liste als Projektdaten, die Plattform bringt eine Vorgabe mit (Z2)">Liste als Projektdaten, die Plattform bringt eine Vorgabe mit (Z2)<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Die Rolle stuft jede Entscheidung selbst ein">Die Rolle stuft jede Entscheidung selbst ein</button><button type="button" class="option" aria-pressed="false" data-wahl="Feste Liste in der Plattform">Feste Liste in der Plattform</button></div></div>
+<div class="blk done" data-ref="E11" data-title="Wer gibt die Zweitmeinung?"><h3>Wer gibt die Zweitmeinung?</h3><p>Empfehlung A: Eine eigene Rolle hat einen klaren Auftrag (widersprechen, wenn es Gründe gibt) und läuft auf einem anderen Anbieter. Eine Nachbar-Persona hätte eigene Ziele im Kopf.</p>
+<p class="wahl">Entschieden am 09.12.2026: Eigene Rolle „Second opinion“ je Ort. Deine Ergänzung: Nicht das zweite Modell zählt, sondern eine zweite Persona mit anderer Perspektive.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eigene Rolle Second opinion je Ort, anderer Modellanbieter">Eigene Rolle „Second opinion“ je Ort, anderer Modellanbieter<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Eine fachlich benachbarte Persona, z. B. Security für Quality">Eine fachlich benachbarte Persona, z. B. Security für Quality</button><button type="button" class="option" aria-pressed="false" data-wahl="Zwei Personas derselben Rolle">Zwei Personas derselben Rolle</button></div></div>
+<div class="blk done" data-ref="E12" data-title="Wie arbeitet die Zweitmeinung?"><h3>Wie arbeitet die Zweitmeinung?</h3><p>Empfehlung A: Parallel hält den Zyklus kurz. Blind verhindert, dass die zweite Persona nur das erste Urteil bestätigt.</p>
+<p class="wahl">Entschieden am 09.12.2026: Parallel und blind, danach Vergleich.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Parallel und blind, danach Vergleich">Parallel und blind, danach Vergleich<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nacheinander, sieht das erste Urteil">Nacheinander, sieht das erste Urteil</button></div></div>
+<div class="blk done" data-ref="E13" data-title="Was passiert bei Widerspruch?"><h3>Was passiert bei Widerspruch?</h3><p>Empfehlung A: Sensible Entscheidungen mit zwei Meinungen sind selten, und dann sollst du sie sehen. „Die vorsichtigere gilt“ wäre schneller, blockiert aber still.</p>
+<p class="wahl">Entschieden am 09.12.2026: Eine dritte Persona entscheidet.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Geht an dich mit beiden Begründungen">Geht an dich mit beiden Begründungen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Die vorsichtigere Meinung gilt">Die vorsichtigere Meinung gilt</button><button type="button" class="option" aria-pressed="false" data-wahl="Eine dritte Persona entscheidet">Eine dritte Persona entscheidet</button></div></div>
+<div class="blk done" data-ref="E14" data-title="Wie werden Beziehungen festgelegt?"><h3>Wie werden Beziehungen festgelegt?</h3><p>Empfehlung A: Die Rolle legt die Typen fest (Y1 bis Y5), damit jede Persona derselben Rolle gleich eingebunden ist. Du belegst sie je Persona, per Seite oder studio-op.</p>
+<p class="wahl">Entschieden am 09.12.2026: Die Rolle gibt Beziehungstypen vor, je Persona belegt.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Die Rolle gibt Beziehungstypen vor, je Persona belegt">Die Rolle gibt Beziehungstypen vor, je Persona belegt<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Frei je Persona">Frei je Persona</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur feste Paare im Code">Nur feste Paare im Code</button></div></div>
+<div class="blk done" data-ref="E15" data-title="Wie schnell muss eine normale Prüfung sein?"><h3>Wie schnell muss eine normale Prüfung sein?</h3><p>Empfehlung A: Ein festes Zeitbudget mit fail-open hält jeden Zyklus kurz, auch wenn ein Modell hängt. AGT-4909 nutzt schon 60 s.</p>
+<p class="wahl">Entschieden am 09.12.2026: Ohne festes Budget, nur fail-open bei Fehlern.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="60 s je Prüfung, parallel, fail-open; je Rolle kürzer einstellbar">60 s je Prüfung, parallel, fail-open; je Rolle kürzer einstellbar<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="30 s je Prüfung">30 s je Prüfung</button><button type="button" class="option" aria-pressed="false" data-wahl="Ohne festes Budget, nur fail-open bei Fehlern">Ohne festes Budget, nur fail-open bei Fehlern</button></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="hierarchie"><div class="wrap">
+<h2>Hierarchie: wer oben steht und entscheiden darf</h2>
+<p class="quote">„Was mir noch fehlt: das hierarchische Modell, wo jemand in der Hierarchie ganz oben steht und Entscheidungen treffen darf.“<br><span class="mute">Du, 09.12.2026</span></p>
+<p class="lead">Vorschlag mit drei Ebenen unter dir. Eine Entscheidung fällt auf der untersten Ebene, die das Recht dazu hat. Ein Widerspruch geht eine Ebene nach oben (E13). Oben steht eine Persona der Installation, über ihr stehst du mit harten Grenzen und Veto.</p>
+<p class="obj" style="max-width:78ch;margin:0 0 18px"><b>Seit 10.12.2026:</b> Hierarchie, Kommunikation und Entscheidungsrechte legst du je Team selbst fest, im Projekt und optional im Workspace. Das Bild unten zeigt den Vorschlag vom 09.12. Weiter auf der Seite <a href="https://claude.ai/artifact/4vLcwCHH189a5RKuQ1hMQ8">Teams und Entscheidungsspur</a>.</p>
+<figure><div class="dia">
+<svg viewBox="0 0 960 420" role="img" aria-label="Oben der Owner mit harten Grenzen und Veto. Darunter die Top-Persona der Installation, daneben ihre Zweitmeinung. Darunter je Projekt ein Lead. Unten die Personas der Projekte mit je einer Zweitmeinung. Widersprüche und sensible Entscheidungen gehen eine Ebene nach oben.">
+<defs><marker id="pf4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="s" x="8" y="52">Owner</text><text class="s" x="8" y="156">Spitze</text><text class="s" x="8" y="270">Lead</text><text class="s" x="8" y="378">Personas</text>
+<g class="kJ" data-ref="H1" data-title="Du, Owner"><rect class="k" x="370" y="16" width="220" height="64" rx="8"/><text class="t" x="386" y="42">Du (Owner)</text><text class="r" x="580" y="34" text-anchor="end">H1</text><text class="s" x="386" y="64">harte Grenzen, Veto</text></g>
+<line class="pf" x1="480" y1="120" x2="480" y2="84" marker-end="url(#pf4)"/>
+<g class="kP" data-ref="H2" data-title="Top-Persona der Installation"><rect class="k" x="330" y="122" width="300" height="72" rx="8"/><text class="t" x="346" y="148">Chief of staff · Installation</text><text class="r" x="620" y="140" text-anchor="end">H2</text><text class="s" x="346" y="172">entscheidet alles in den Grenzen</text></g>
+<line class="pf2" x1="632" y1="158" x2="700" y2="158"/><text class="el" x="666" y="150" text-anchor="middle">2. Meinung</text>
+<g class="kO" data-ref="H3" data-title="Second opinion · Installation"><rect class="k" x="702" y="122" width="240" height="72" rx="8"/><text class="t" x="718" y="148">Second opinion</text><text class="r" x="932" y="140" text-anchor="end">H3</text><text class="s" x="718" y="172">Installation, andere Sicht</text></g>
+<path class="pf" d="M280 234V214H400V198" marker-end="url(#pf4)"/>
+<path class="pf" d="M730 234V214H560V198" marker-end="url(#pf4)"/>
+<g class="kN" data-ref="H4" data-title="Lead · AGT"><rect class="k" x="150" y="236" width="260" height="72" rx="8"/><text class="t" x="166" y="262">Lead · AGT</text><text class="r" x="400" y="254" text-anchor="end">H4</text><text class="s" x="166" y="286">entscheidet im Projekt</text></g>
+<g class="kN" data-ref="H5" data-title="Lead · Website"><rect class="k" x="600" y="236" width="260" height="72" rx="8"/><text class="t" x="616" y="262">Lead · Website</text><text class="r" x="850" y="254" text-anchor="end">H5</text><text class="s" x="616" y="286">entscheidet im Projekt</text></g>
+<path class="pf" d="M170 344V312" marker-end="url(#pf4)"/><path class="pf" d="M340 344V312" marker-end="url(#pf4)"/><path class="pf2" d="M510 344V326H390V308"/>
+<path class="pf" d="M700 344V312" marker-end="url(#pf4)"/><path class="pf2" d="M870 344V326H830V308"/>
+<g data-ref="H6" data-title="Personas in AGT"><g class="kP"><rect class="k" x="90" y="346" width="160" height="64" rx="8"/><text class="v" x="104" y="372">Quality</text><text class="s" x="104" y="394">AGT</text></g><g class="kP"><rect class="k" x="260" y="346" width="160" height="64" rx="8"/><text class="v" x="274" y="372">Card steward</text><text class="s" x="274" y="394">AGT</text></g><g class="kO"><rect class="k" x="430" y="346" width="160" height="64" rx="8"/><text class="v" x="444" y="372">Second opinion</text><text class="s" x="444" y="394">AGT</text><text class="r" x="580" y="394" text-anchor="end">H6</text></g></g>
+<g data-ref="H7" data-title="Personas in Website"><g class="kP"><rect class="k" x="620" y="346" width="160" height="64" rx="8"/><text class="v" x="634" y="372">Quality</text><text class="s" x="634" y="394">Website</text></g><g class="kO"><rect class="k" x="790" y="346" width="160" height="64" rx="8"/><text class="v" x="804" y="372">Second opinion</text><text class="s" x="804" y="394">Website</text><text class="r" x="940" y="394" text-anchor="end">H7</text></g></g>
+</svg></div>
+<figcaption>Pfeile zeigen nach oben: eskaliert an, berichtet an. Gestrichelt: Zweitmeinung, sie berichtet an dieselbe Ebene wie die Persona, die sie prüft. Violett: Personas, gelb: Zweitmeinung, weiß: Lead je Projekt (neue Rolle), orange: du. Namen und Zahl der Ebenen sind Vorschlag, siehe E16 bis E20.</figcaption></figure>
+
+<h3>Wer was entscheiden darf (Vorschlag)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Ebene</th><th>Entscheidet allein</th><th>Entscheidet mit Zweitmeinung</th><th>Geht nach oben</th></tr></thead><tbody>
+<tr data-ref="L1" data-title="Persona im Projekt"><td class="id">L1</td><td><b>Persona</b> (A1)</td><td>Items, Berichte, Einspruch an einer Karte, Notes</td><td>was sie selbst als sensibel einstuft (E10), als Vorschlag</td><td>Widerspruch mit der Zweitmeinung</td></tr>
+<tr data-ref="L2" data-title="Lead je Projekt"><td class="id">L2</td><td><b>Lead</b> je Projekt (A2)</td><td>Holds, Reihenfolge in Ready, Widersprüche im Projekt, Annahme von Vorschlägen im Projekt</td><td>Projektregel ändern, Budget im Projekt umschichten</td><td>alles mit Wirkung über das Projekt hinaus</td></tr>
+<tr data-ref="L3" data-title="Spitze der Installation"><td class="id">L3</td><td><b>Spitze</b> der Installation (A2)</td><td>Widersprüche zwischen Projekten, Prioritäten über Projekte, Budget zwischen Personas</td><td>Rechte erweitern, Prüfung überspringen</td><td>harte Grenzen, deine Vorbehalte</td></tr>
+<tr data-ref="L4" data-title="Owner"><td class="id">L4</td><td><b>Du</b></td><td>harte Grenzen, was du dir vorbehältst, Überstimmen jeder Entscheidung</td><td>–</td><td>–</td></tr>
+</tbody></table></div>
+
+<div class="grid" style="margin-top:18px">
+<article class="blk" data-ref="B8"><h3><span class="punkt" style="background:var(--kV)"></span>Heute: zwei Manager, keine Hierarchie</h3><p>Chief of staff und Budget steward haben Autonomie A2 (PT-D6). Der Chief of staff ordnet Ready, nimmt Vorschläge in Grenzen an und eskaliert den Rest an dich. Eine Kette „eskaliert an“ zwischen Personas und einen Lead je Projekt gibt es nicht.</p></article>
+<article class="blk" data-ref="B9"><h3><span class="punkt" style="background:var(--kE)"></span>Harte Grenzen bleiben bei dir</h3><p>Seit 07.12. gilt: Hard limits wägt keine Persona gegen andere Goals ab, ein Konflikt mit ihnen geht an dich. Die Spitze entscheidet alles darunter.</p></article>
+</div>
+
+<h3 style="margin-top:28px">Entscheidungen zur Hierarchie</h3>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E16" data-title="Wer steht ganz oben?"><h3>Wer steht ganz oben?</h3><p>Empfehlung A: Eine Persona an der Spitze entscheidet schnell und ohne dich. Du bleibst darüber für harte Grenzen und Veto.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: Keine feste Spitze. Wer oben steht, legst du je Team im Team-Editor fest. Über allem bleibst du mit harten Grenzen.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eine Top-Persona der Installation, darüber du mit harten Grenzen und Veto">Eine Top-Persona der Installation, darüber du mit harten Grenzen und Veto<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Du stehst oben, die Top-Persona entscheidet nur, was du freigibst">Du stehst oben, die Top-Persona entscheidet nur, was du freigibst</button><button type="button" class="option" aria-pressed="false" data-wahl="Je Workspace eine Spitze, keine für die Installation">Je Workspace eine Spitze, keine für die Installation</button></div></div>
+<div class="blk done" data-ref="E17" data-title="Welche Rolle wird die Spitze?"><h3>Welche Rolle wird die Spitze?</h3><p>Empfehlung A: Der Chief of staff ordnet heute schon Ready und nimmt Vorschläge an. Eine neue Rolle darüber wäre eine Ebene ohne eigene Aufgabe.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: Frei je Team. Die Spitze kann jede Rolle sein, die Entscheidungsrechte tragen darf.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Chief of staff wird zur Spitze erweitert">Chief of staff wird zur Spitze erweitert<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Neue Rolle Director über dem Chief of staff">Neue Rolle „Director“ über dem Chief of staff</button><button type="button" class="option" aria-pressed="false" data-wahl="Wechselnd je Thema: Security, Budget, Produkt">Wechselnd je Thema: Security, Budget, Produkt</button></div></div>
+<div class="blk done" data-ref="E18" data-title="Wie viele Ebenen?"><h3>Wie viele Ebenen?</h3><p>Empfehlung A: Ein Lead je Projekt entscheidet nah an der Arbeit und entlastet die Spitze. Eine Workspace-Ebene lohnt erst bei mehreren Projekten je Workspace.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: Hierarchie je Projekt, optional je Workspace. Ob es darüber noch eine Ebene gibt, fragt E28 auf der neuen Seite.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Drei: Personas, Lead je Projekt, Spitze der Installation">Drei: Personas, Lead je Projekt, Spitze der Installation<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Zwei: Personas, Spitze">Zwei: Personas, Spitze</button><button type="button" class="option" aria-pressed="false" data-wahl="Vier, mit Lead je Workspace">Vier, mit Lead je Workspace</button></div></div>
+<div class="blk done" data-ref="E19" data-title="Wer ist die dritte Persona bei Widerspruch?"><h3>Wer ist die dritte Persona bei Widerspruch (E13)?</h3><p>Empfehlung A: Die nächsthöhere Ebene kennt den Zusammenhang und hält die Spitze frei für Fragen über Projekte hinweg.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: Frei je Team, als Beziehung „entscheidet Widerspruch“ im Team-Editor.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Die nächsthöhere Persona in der Hierarchie">Die nächsthöhere Persona in der Hierarchie<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Immer die Spitze">Immer die Spitze</button><button type="button" class="option" aria-pressed="false" data-wahl="Eine feste Schiedsrolle je Ort">Eine feste Schiedsrolle je Ort</button></div></div>
+<div class="blk done" data-ref="E20" data-title="Wie erfährst du von Entscheidungen oben?"><h3>Wie erfährst du von Entscheidungen oben?</h3><p>Empfehlung A: Du wartest nicht vorher, siehst aber jede Entscheidung mit Begründung und kannst sie überstimmen.</p>
+<p class="wahl">Entschieden am 10.12.2026 mit eigener Vorgabe: An Karte, im Magazin und im Dokument, alle mit demselben Datensatz, nachträglich mit Ablauf, Quellen und Kosten. Einzelheiten: E34 bis E36 auf der neuen Seite.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Nachträglich im Feed mit Begründung und Override-Knopf">Nachträglich im Feed mit Begründung und Override-Knopf<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Tagesbericht der Spitze">Tagesbericht der Spitze</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur bei harten Grenzen">Nur bei harten Grenzen</button></div></div>
+</div>
+</div></section>
+
+<section class="band" id="abteilungen"><div class="wrap">
+<h2>Fachabteilungen: Rollen, die von selbst nachsehen</h2>
+<p class="quote">„Es soll Fachabteilungen geben, die sich speziellen Themen annehmen. Produktion: Monitoring der Live-Apps. Quality: wie viele Bugs wir haben. Die sollen nicht mit dem Ticket arbeiten oder auf Aktionen folgen. Die sollen azyklisch aufwachen und sich fragen: Läuft alles gut?“<br><span class="mute">Du, 09.12.2026, gekürzt</span></p>
+<p class="lead">Eine <span class="wort" tabindex="0" data-tip="Produktbegriff, Vorschlag: Department. Eine Rolle mit einem festen Thema, die nicht an Karten arbeitet, sondern in eigenem Rhythmus nachsieht und berichtet.">Fachabteilung</span> ist eine Rolle mit genau einem Thema. Sie arbeitet an keiner Karte. Sie wacht in ihrem eigenen Rhythmus auf, liest ihre Datenquellen und vergleicht mit ihrem Verlauf und ihren Goals. Dann beantwortet sie eine Frage: Läuft alles gut? Das Ergebnis ist ein Bericht mit Status und Kennzahlen, bei Bedarf ein Item oder ein Vorschlag.</p>
+
+<figure><div class="dia">
+<svg viewBox="0 0 960 300" role="img" aria-label="Die Abteilung wacht auf, liest ihre Datenquellen, vergleicht mit Verlauf und Goals, stellt fest, ob alles gut läuft, und schreibt einen Bericht. Die Kennzahlen jedes Laufs gehen in den Verlauf. Sie setzt den nächsten Weckzeitpunkt selbst, enger, wenn etwas schlecht aussieht. Ereignisse wecken sie nicht, sie liegen für den nächsten Lauf bereit.">
+<defs><marker id="pf5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="pf" d="M700 108V48H100V108" marker-end="url(#pf5)"/><text class="el" x="400" y="36" text-anchor="middle">setzt den nächsten Weckzeitpunkt selbst, enger bei „schlecht“</text>
+<g class="kN" data-ref="U1" data-title="Aufwachen"><rect class="k" x="20" y="110" width="160" height="80" rx="8"/><text class="t" x="34" y="136">Aufwachen</text><text class="r" x="170" y="128" text-anchor="end">U1</text><text class="s" x="34" y="158">eigener Rhythmus,</text><text class="s" x="34" y="176">keine Karte</text></g>
+<line class="pf" x1="180" y1="150" x2="216" y2="150" marker-end="url(#pf5)"/>
+<g class="kR" data-ref="U2" data-title="Quellen lesen"><rect class="k" x="220" y="110" width="160" height="80" rx="8"/><text class="t" x="234" y="136">Quellen lesen</text><text class="r" x="370" y="128" text-anchor="end">U2</text><text class="s" x="234" y="158">Kosten, Health,</text><text class="s" x="234" y="176">Reviews, Tests</text></g>
+<line class="pf" x1="380" y1="150" x2="416" y2="150" marker-end="url(#pf5)"/>
+<g class="kP" data-ref="U3" data-title="Vergleichen"><rect class="k" x="420" y="110" width="160" height="80" rx="8"/><text class="t" x="434" y="136">Vergleichen</text><text class="r" x="570" y="128" text-anchor="end">U3</text><text class="s" x="434" y="158">mit Verlauf</text><text class="s" x="434" y="176">und Goals</text></g>
+<line class="pf" x1="580" y1="150" x2="616" y2="150" marker-end="url(#pf5)"/>
+<g class="kO" data-ref="U4" data-title="Läuft alles gut?"><rect class="k" x="620" y="110" width="160" height="80" rx="8"/><text class="t" x="634" y="136">Alles gut?</text><text class="r" x="770" y="128" text-anchor="end">U4</text><text class="s" x="634" y="158">gut, beobachten</text><text class="s" x="634" y="176">oder schlecht</text></g>
+<line class="pf" x1="780" y1="150" x2="796" y2="150" marker-end="url(#pf5)"/>
+<g class="kG" data-ref="U5" data-title="Bericht"><rect class="k" x="800" y="110" width="150" height="80" rx="8"/><text class="t" x="814" y="136">Bericht</text><text class="r" x="940" y="128" text-anchor="end">U5</text><text class="s" x="814" y="158">Status, Zahlen,</text><text class="s" x="814" y="176">Items, Vorschlag</text></g>
+<path class="pf" d="M875 192V250H584" marker-end="url(#pf5)"/>
+<g class="kN" data-ref="U6" data-title="Verlauf"><rect class="k" x="420" y="222" width="160" height="64" rx="8"/><text class="t" x="434" y="248">Verlauf</text><text class="r" x="570" y="240" text-anchor="end">U6</text><text class="s" x="434" y="270">Zahlen je Lauf</text></g>
+<line class="pf" x1="500" y1="222" x2="500" y2="194" marker-end="url(#pf5)"/>
+<g class="kN" data-ref="U7" data-title="Ereignisse"><rect class="k" x="20" y="222" width="160" height="64" rx="8"/><text class="t" x="34" y="248">Ereignisse</text><text class="r" x="170" y="240" text-anchor="end">U7</text><text class="s" x="34" y="270">liegen bereit</text></g>
+<path class="pf2" d="M180 254H300V194" marker-end="url(#pf5)"/>
+</svg></div>
+<figcaption>Weiß: Auslöser und Speicher. Blau: Datenquellen. Violett: die Persona denkt. Gelb: die eine Frage. Grün: Ergebnis. Gestrichelt: Ereignisse wie „Batch rot“ starten keinen Lauf, sie werden beim nächsten Lauf mitgelesen (Vorschlag E23). Der Bogen oben: Die Abteilung entscheidet selbst, wann sie wieder nachsieht.</figcaption></figure>
+
+<h3>Was es heute gibt</h3>
+<div class="grid">
+<article class="blk" data-ref="K1"><h3><span class="punkt" style="background:var(--kV)"></span>Die Abteilungen sind als Rollen schon beschrieben</h3><p>19 Rollen-Dateien liegen in <code>backend/Policies/personas</code>, darunter cost-controller (Tokens und Kosten), quality-lead, reliability-engineer, operations-warden und security-officer. Jede hat einen Rhythmus (<code>cadence</code>, etwa täglich 06:45) und Auslöser (<code>triggers</code>, etwa <code>batch.red</code>). Stand develop 9b9c53b624.</p></article>
+<article class="blk" data-ref="K2"><h3><span class="punkt" style="background:var(--red)"></span>Nur eine ist aktiv, und sie läuft nie</h3><p>Aktiv ist allein cost-controller im Workspace ws-test, seit 07.12. 00:03Z. Bis 09.12. 15:02Z: 0 Modellaufrufe, 7 Berichte nur als Platzhalter, 617 Einträge „Persona report unavailable“. Gründe: 307 × Karte in Ready wartet, 279 × Modellroute wartet, 31 × kein freier Slot. Studio Daily meldet jeden Tag „0 personas reported“.</p></article>
+<article class="blk" data-ref="K3"><h3><span class="punkt" style="background:var(--red)"></span>Kartenarbeit geht immer vor</h3><p>Regel im Dossier <code>docs/persona-team</code>: „Card work always wins.“ Eine Persona läuft nur, wenn im Workspace keine Karte in Ready wartet (<code>PersonaSchedulingService.cs</code>, Zeile 633). Ist Ready dauerhaft voll, kommt sie nie dran. Das ist das Gegenteil von „wacht von selbst auf“.</p></article>
+<article class="blk" data-ref="K4"><h3><span class="punkt" style="background:var(--kS)"></span>Wenig Geschichte im Blick</h3><p>Jede Rolle schaut 7 Tage zurück (<code>window: P7D</code>). Die Daten selbst reichen weiter: Health-Proben halten 30 Tage roh und 400 Tage stündlich, den Quota-Verlauf gibt es als eigenen Speicher. Einen Verlauf der eigenen Kennzahlen je Lauf hat keine Rolle.</p></article>
+</div>
+
+<h3 style="margin-top:28px">Abteilungen und ihre Datenquellen</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Abteilung</th><th>Frage beim Aufwachen</th><th>Rolle heute</th><th>Datenquellen heute</th><th>Lücke</th></tr></thead><tbody>
+<tr data-ref="D1" data-title="Kosten"><td class="id">D1</td><td><b>Kosten</b></td><td>Liegt der Token-Verbrauch im Plan? Wohin geht er?</td><td>cost-controller</td><td>Quota-Meter, Quota-Verlauf, Modellwahl-Ledger, Preise</td><td>läuft nie (K2); Kosten je Modellaufruf erst teilweise (AGT-4435 ff.)</td></tr>
+<tr data-ref="D2" data-title="Review"><td class="id">D2</td><td><b>Review</b></td><td>Sind die Review-Entscheidungen gut? Wie viele Runden, wie oft überstimmt?</td><td>Teil von quality-lead</td><td>Review-Runden, Aspekt-Befunde</td><td>keine eigene Rolle; einzelne Review-Holds entscheiden gehört zu AGT-4911</td></tr>
+<tr data-ref="D3" data-title="Qualität"><td class="id">D3</td><td><b>Qualität</b></td><td>Wie viele Bugs haben wir? Werden es mehr?</td><td>quality-lead</td><td>rote Batches, flaky Tests, Review-Befunde</td><td>Kartenart gibt es: <code>taskType</code> „bug“, 759 von 1.778 Karten in Agent Studio (09.12.); es fehlen Zählung über die Zeit und Signale (E25)</td></tr>
+<tr data-ref="D4" data-title="Produktion"><td class="id">D4</td><td><b>Produktion</b></td><td>Laufen die Live-Apps? Uptime, Antwortzeit, Incidents</td><td><span class="pill n">keine</span></td><td>Environment Health je Projekt (IP-14): Uptime, Latenz, Incidents, 400 Tage</td><td>Rolle fehlt; live keine Umgebung überwacht (<code>/api/environment/health</code>, 09.12. 15:17Z)</td></tr>
+<tr data-ref="D5" data-title="Lieferfluss"><td class="id">D5</td><td><b>Lieferfluss</b></td><td>Fließt die Arbeit? Stillstände, rote Batches, Wartezeiten</td><td>reliability-engineer</td><td>Läufe, Batches, Eskalationen, Runner-Last</td><td>läuft nicht (inaktiv)</td></tr>
+<tr data-ref="D6" data-title="Betrieb der Installation"><td class="id">D6</td><td><b>Betrieb</b></td><td>Sind Backups, Zertifikate und Zugänge in Ordnung?</td><td>operations-warden</td><td>Backups, Restore-Tests, TLS, Credentials</td><td>läuft nicht (inaktiv)</td></tr>
+<tr data-ref="D7" data-title="Sicherheit"><td class="id">D7</td><td><b>Sicherheit</b></td><td>Gibt es neue Schwachstellen?</td><td>security-officer</td><td>Merges, Abhängigkeiten, Credentials, Audit-Kette</td><td>läuft nicht (inaktiv)</td></tr>
+<tr data-ref="D8" data-title="Design, Doku, Produkt"><td class="id">D8</td><td><b>Design, Doku, Produkt</b></td><td>Passt das Produkt zum Stil, die Doku zum Verhalten, die Arbeit zu den Zielen?</td><td>design-lead, documentation-editor, product-manager</td><td>Screenshots, Doku-Index, Dossiers</td><td>laufen nicht (inaktiv)</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:28px">So könnte die Übersicht aussehen</h3>
+<div class="mock" data-ref="M6" data-title="Übersicht Läuft alles gut?"><div class="bar"><i></i><i></i><i></i><span>Studio · Departments · alle Projekte</span></div><div class="in">
+<div class="mh"><b class="tt">Läuft alles gut?</b><span class="ch tG">4 gut</span><span class="ch tD">1 beobachten</span><span class="ch tX">1 schlecht</span><span class="ex">Beispiel</span></div>
+<div class="scroll"><table><thead><tr><th>Department</th><th>Status</th><th>Kennzahlen</th><th>Zur Vorwoche</th><th>Zuletzt</th><th>Nächster Lauf</th></tr></thead><tbody>
+<tr><td><span class="av">QA</span> <b>Quality · AGT</b></td><td><span class="ch tX">schlecht</span></td><td>14 offene Bugs, 2 Rücknahmen, 6 flaky Tests</td><td>+5 Bugs</td><td>14:10</td><td>16:10 <span class="mute2">enger</span></td></tr>
+<tr><td><span class="av">PR</span> <b>Production · Website</b></td><td><span class="ch tD">beobachten</span></td><td>Website 99,2 % Uptime, p95 840 ms, 1 Incident</td><td>p95 +310 ms</td><td>13:00</td><td>17:00</td></tr>
+<tr><td><span class="av">CO</span> <b>Cost · AGT</b></td><td><span class="ch tG">gut</span></td><td>412k von 500k Tokens, 3 Fallbacks, 18k je Karte</td><td>−6 %</td><td>06:45</td><td>morgen 06:45</td></tr>
+<tr><td><span class="av">RV</span> <b>Review · AGT</b></td><td><span class="ch tG">gut</span></td><td>1,4 Runden je Karte, 2 % überstimmt</td><td>gleich</td><td>07:00</td><td>morgen 07:00</td></tr>
+<tr><td><span class="av">FL</span> <b>Delivery flow · AGT</b></td><td><span class="ch tG">gut</span></td><td>0 Stillstände, 1 roter Batch, Ready-Wartezeit 22 min</td><td>−8 min</td><td>07:00</td><td>morgen 07:00</td></tr>
+<tr><td><span class="av">OP</span> <b>Operations · Installation</b></td><td><span class="ch tG">gut</span></td><td>Backup 03:00 ok, TLS 61 Tage, 0 Credentials fällig</td><td>gleich</td><td>06:30</td><td>morgen 06:30</td></tr>
+</tbody></table></div>
+<div class="note hl" style="margin-top:12px"><div class="nm"><span class="av">QA</span> <b>Quality · AGT</b> · Bericht 14:10 · nächster Lauf 16:10, weil Status schlecht</div><div>Offene Bugs von 9 auf 14 in 7 Tagen. 3 der 5 neuen betreffen dieselbe Datei. Zwei Karten wurden nach Annahme zurückgenommen. Vorschlag: eine Karte, die die drei Bugs gemeinsam behebt, und ein Test für die Datei.</div><div class="acts"><span>Verlauf 90 Tage</span><span>Quellen</span><span>Vorschlag öffnen</span></div></div>
+</div></div>
+
+<h3 style="margin-top:28px">Entscheidungen zu Fachabteilungen</h3>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E21" data-title="Wie kommen Abteilungen an die Reihe?"><h3>Wie kommen Abteilungen an die Reihe, wenn Ready voll ist?</h3><p>Empfehlung A: Ein Lauf dauert höchstens 5 Minuten, das Wochenbudget der Rolle begrenzt die Menge. Ohne eigenen Anteil läuft heute keine Abteilung (K2, K3).</p>
+<p class="wahl">Entschieden am 09.12.2026: Eigener kleiner Anteil: ein fälliger Lauf bekommt einen Slot, auch wenn Karten warten; Grenze ist das Wochenbudget. Karte AGT-4917.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Eigener kleiner Anteil: ein fälliger Lauf bekommt einen Slot, auch wenn Karten warten; Grenze ist das Wochenbudget">Eigener kleiner Anteil: ein fälliger Lauf bekommt einen Slot, auch wenn Karten warten; Grenze ist das Wochenbudget<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Wie heute: Karten gehen immer vor">Wie heute: Karten gehen immer vor</button><button type="button" class="option" aria-pressed="false" data-wahl="Eigener Slot nur für Personas auf jedem Host">Eigener Slot nur für Personas auf jedem Host</button></div></div>
+<div class="blk done" data-ref="E22" data-title="Wann wacht eine Abteilung auf?"><h3>Wann wacht eine Abteilung auf?</h3><p>Empfehlung A: Der Grundrhythmus macht sie planbar. Den nächsten Lauf setzt sie selbst, so sieht sie öfter nach, wenn etwas schlecht aussieht.</p>
+<p class="wahl">Entschieden am 09.12.2026: Grundrhythmus je Rolle, den nächsten Weckzeitpunkt setzt die Persona selbst. Karte AGT-4918.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Grundrhythmus je Rolle, den nächsten Weckzeitpunkt setzt die Persona selbst">Grundrhythmus je Rolle, den nächsten Weckzeitpunkt setzt die Persona selbst<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur fester Rhythmus">Nur fester Rhythmus</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur selbst gesetzt, ohne Grundrhythmus">Nur selbst gesetzt, ohne Grundrhythmus</button></div></div>
+<div class="blk done" data-ref="E23" data-title="Was machen Ereignisse?"><h3>Was machen Ereignisse wie „Batch rot“?</h3><p>Empfehlung A: Ereignisse wecken nicht, wie von dir gewünscht. Eine ausgefallene Live-App soll aber nicht bis zum nächsten Rhythmus warten.</p>
+<p class="wahl">Entschieden am 09.12.2026: Ereignisse liegen für den nächsten Lauf bereit; nur ein schwerer Alarm weckt sofort. Karte AGT-4918.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Ereignisse liegen für den nächsten Lauf bereit; nur ein schwerer Alarm wie Live-App down weckt sofort">Ereignisse liegen für den nächsten Lauf bereit; nur ein schwerer Alarm wie „Live-App down“ weckt sofort<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Ereignisse wecken nie">Ereignisse wecken nie</button><button type="button" class="option" aria-pressed="false" data-wahl="Wie heute: Ereignisse wecken">Wie heute: Ereignisse wecken</button></div></div>
+<div class="blk done" data-ref="E24" data-title="Wie viel Geschichte?"><h3>Wie viel Geschichte sieht eine Abteilung?</h3><p>Empfehlung A: Eine Zeitreihe der eigenen Kennzahlen zeigt Trends über Monate. 90 Tage verdichtet halten den Kontext klein.</p>
+<p class="wahl">Entschieden am 09.12.2026: Unbegrenzt, die Persona wählt selbst (abweichend von der Empfehlung). Karte AGT-4919: Kennzahlen ohne Ablaufdatum, Abfrage beliebiger Zeiträume, höchstens 500 Punkte je Abfrage.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Jeder Lauf speichert seine Kennzahlen als Zeitreihe, 400 Tage; die Persona liest 7 Tage genau und 90 Tage verdichtet">Jeder Lauf speichert seine Kennzahlen als Zeitreihe, 400 Tage; die Persona liest 7 Tage genau und 90 Tage verdichtet<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Wie heute: 7 Tage">Wie heute: 7 Tage</button><button type="button" class="option" aria-pressed="false" data-wahl="Unbegrenzt, die Persona wählt selbst">Unbegrenzt, die Persona wählt selbst</button></div></div>
+<div class="blk done" data-ref="E25" data-title="Was zählt als Bug?"><h3>Was zählt als Bug?</h3><p>Empfehlung A: Eine Kartenart allein verpasst Fehler, die niemand meldet. Signale allein verpassen gemeldete Fehler.</p>
+<p class="wahl">Entschieden am 09.12.2026: Kartenart „bug“ plus Signale. Karte AGT-4921.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Kartenart bug plus Signale: Incident einer Live-App, Rücknahme nach Annahme, Regression im Gate">Kartenart „bug“ plus Signale: Incident einer Live-App, Rücknahme nach Annahme, Regression im Gate<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur eine Kartenart bug">Nur eine Kartenart „bug“</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur automatische Signale">Nur automatische Signale</button></div></div>
+<div class="blk done" data-ref="E26" data-title="Wo leben Abteilungen?"><h3>Wo leben Abteilungen?</h3><p>Empfehlung A: Eine Abteilung je Thema für alle Projekte spart Läufe und vergleicht Projekte. Sie berichtet an die Spitze (H2).</p>
+<p class="wahl">Entschieden am 09.12.2026: Je Projekt eigene Abteilungen, berichten an den Lead (abweichend von der Empfehlung). Karte AGT-4922; den Lead gibt es erst nach deiner Wahl zur Hierarchie.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Je Installation eine Abteilung, Bericht je Projekt aufgeschlüsselt, berichtet an die Spitze">Je Installation eine Abteilung, Bericht je Projekt aufgeschlüsselt, berichtet an die Spitze<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Je Projekt eigene Abteilungen, berichten an den Lead">Je Projekt eigene Abteilungen, berichten an den Lead</button><button type="button" class="option" aria-pressed="false" data-wahl="Je Workspace">Je Workspace</button></div></div>
+<div class="blk done" data-ref="E27" data-title="Wie sieht ein Bericht aus?"><h3>Wie sieht ein Bericht aus?</h3><p>Empfehlung A: Status und Trend zuerst, dann siehst du in Sekunden, wo es klemmt (M6).</p>
+<p class="wahl">Entschieden am 09.12.2026: Status, 3 bis 5 Kennzahlen mit Trend, eine gemeinsame Übersicht. Karten AGT-4919 und AGT-4920.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Status gut/beobachten/schlecht, 3 bis 5 Kennzahlen mit Trend zur Vorwoche, eine gemeinsame Übersicht">Status gut, beobachten oder schlecht, 3 bis 5 Kennzahlen mit Trend zur Vorwoche, eine gemeinsame Übersicht<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Freier Bericht je Rolle wie heute">Freier Bericht je Rolle wie heute</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur bei Abweichung berichten">Nur bei Abweichung berichten</button></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="entscheidungen"><div class="wrap">
+<h2>Entscheidungen E1 bis E9</h2>
+<p class="lead"><b>E40 bis E48 und E52</b> stehen <a href="#offen">oben vor dem Abschnitt Team-Mitglieder</a>.</p>
+<p class="lead">Alle neun hast du am 09.12.2026 wie empfohlen entschieden. E1, E2 und E4 schließen PT-D13, PT-D14 und PT-D19 im Dossier persona-team; AGT-4905 trägt sie dort ein. Die neuen Fragen zu Zweitmeinungen stehen im Abschnitt davor als E10 bis E15.</p>
+<div style="display:grid;gap:14px">
+<div class="blk done" data-ref="E1" data-title="Ist eine Persona die Instanz einer Rolle?"><h3>Ist eine Persona die Instanz einer Rolle?</h3><p>Heute ist die Persona-Datei die Rolle selbst, mit einer Aktivierung je Workspace. Memory und Goals brauchen einen Träger, der an einem Ort lebt. Empfehlung A, weil zwei Projekte sonst ein Memory teilen. Dossier: PT-D13.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Ja: Rolle ist Vorlage, Persona ist Instanz mit eigenem Zustand">Ja: Rolle ist Vorlage, Persona ist Instanz mit eigenem Zustand<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nein: nur Rollen, Zustand je Rolle und Workspace (heute)">Nein: nur Rollen, Zustand je Rolle und Workspace (heute)</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Rollen, Zustand je Rolle und Projekt, ohne Namen">Nur Rollen, Zustand je Rolle und Projekt, ohne Namen</button></div></div>
+
+<div class="blk done" data-ref="E2" data-title="Wo kann eine Persona leben?"><h3>Wo kann eine Persona leben?</h3><p>Fleet operator, Budget steward und Chief of staff arbeiten für die ganze Installation. Quality lead und Steering arbeiten in einem Projekt. Empfehlung A: Die Rolle legt fest, welche Orte erlaubt sind (T3). Dossier: PT-D14.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Projekt, Workspace oder Installation; die Rolle bestimmt die erlaubten">Projekt, Workspace oder Installation; die Rolle bestimmt die erlaubten<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Projekt">Nur Projekt</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Workspace (heute)">Nur Workspace (heute)</button></div></div>
+
+<div class="blk done" data-ref="E3" data-title="Wie heißt eine Persona?"><h3>Wie heißt eine Persona?</h3><p>Der Name steht auf Karten, im Feed und in Berichten. Empfehlung A: Rolle und Ort, weil man dann sofort sieht, wer was prüft.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<p class="mute">Abgelöst am 10.12.2026 durch E40: eigene Namen nach der Namensstrategie des Teams. „Rolle und Ort“ bleibt als Strategie V1 wählbar.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Rolle und Ort: Quality · AGT, Handle @quality-agt">Rolle und Ort: Quality · AGT, Handle @quality-agt<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Eigener Vorname, z. B. Karla">Eigener Vorname, z. B. Karla</button><button type="button" class="option" aria-pressed="false" data-wahl="Rolle und Ort als Standard, Vorname optional">Rolle und Ort als Standard, Vorname optional</button></div></div>
+
+<div class="blk done" data-ref="E4" data-title="Welche Form hat das Memory?"><h3>Welche Form hat das Memory?</h3><p>Das Dossier empfiehlt bisher nur ein Log je Persona (PT-D19). Empfehlung A: Ohne Notes und Decisions lernt die Persona nichts aus deinen Antworten.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Vier Schichten: Log, Decisions, Notes, Goals; Notes einzeln mit Quelle und Ablauf">Vier Schichten: Log, Decisions, Notes, Goals; Notes einzeln mit Quelle und Ablauf<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur Log, Zusammenfassung bei Bedarf">Nur Log, Zusammenfassung bei Bedarf</button><button type="button" class="option" aria-pressed="false" data-wahl="Eine freie Markdown-Datei je Persona">Eine freie Markdown-Datei je Persona</button></div></div>
+
+<div class="blk done" data-ref="E5" data-title="Wo liegt das Memory?"><h3>Wo liegt das Memory?</h3><p>Am 07.12. hast du entschieden: kein zweiter Speicher für Wissen, alles im Projekt-Git (E16 bis E19 auf der Seite „Dokumente und Ziele“). Log und Decisions sind Ereignisdaten wie die Kartenhistorie. Empfehlung A: Ein Commit je Note wäre zu viel Last für die Integrationsspur, gesammelt einmal am Tag passt.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<p class="mute">Am 10.12.2026 zu E30 auf der Teams-Seite: Studio ist das Produkt, Daten und Konfiguration brauchen einen eigenen Git-Store außerhalb davon. Für AGT ist das Projekt-Git das Produkt-Repo. Wo Notes künftig liegen, entscheidet E49 dort.</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Notes im Projekt-Git, gesammelt geschrieben; Log und Decisions im Studio">Notes im Projekt-Git, gesammelt geschrieben; Log und Decisions im Studio<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Alles im Studio">Alles im Studio</button><button type="button" class="option" aria-pressed="false" data-wahl="Alles im Projekt-Git">Alles im Projekt-Git</button></div></div>
+
+<div class="blk done" data-ref="E6" data-title="Wer schreibt ins Memory?"><h3>Wer schreibt ins Memory?</h3><p>Empfehlung A: Wenn jede Note deine Freigabe braucht, wirst du zum Engpass. Die Grenze von 3 Notes je Lauf und die Sicht für dich halten es klein.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Die Persona selbst, höchstens 3 Notes je Lauf; du siehst alles und kannst löschen">Die Persona selbst, höchstens 3 Notes je Lauf; du siehst alles und kannst löschen<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur nach deiner Freigabe">Nur nach deiner Freigabe</button><button type="button" class="option" aria-pressed="false" data-wahl="Nur automatische Verdichtung aus dem Log">Nur automatische Verdichtung aus dem Log</button></div></div>
+
+<div class="blk done" data-ref="E7" data-title="Wer setzt die Goals einer Persona?"><h3>Wer setzt die Goals einer Persona?</h3><p>Goals sind seit 07.12. eigene Documents mit genau einem Owner. Empfehlung A, weil Goals die Richtung festlegen und die bei dir liegt.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Du setzt sie, die Persona schlägt Goals als Draft vor">Du setzt sie, die Persona schlägt Goals als Draft vor<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Die Persona leitet sie aus dem Charter ab">Die Persona leitet sie aus dem Charter ab</button><button type="button" class="option" aria-pressed="false" data-wahl="Keine eigenen Goals, nur der Charter">Keine eigenen Goals, nur der Charter</button></div></div>
+
+<div class="blk done" data-ref="E8" data-title="Was nimmt eine Persona mit, wenn sie kopiert wird?"><h3>Was nimmt eine Persona mit, wenn sie kopiert wird?</h3><p>Beispiel: Quality · AGT dient als Vorlage für Quality · Website. Empfehlung A: Notes über AGT wären in Website falsch, deine Vorlieben aber nicht.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Rolle, Einstellungen und Owner preferences; projektbezogene Notes nicht">Rolle, Einstellungen und Owner preferences; projektbezogene Notes nicht<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Nur die Rolle">Nur die Rolle</button><button type="button" class="option" aria-pressed="false" data-wahl="Alles, auch alle Notes">Alles, auch alle Notes</button></div></div>
+
+<div class="blk done" data-ref="E9" data-title="Wie heißt die Vorlage im Produkt?"><h3>Wie heißt die Vorlage im Produkt?</h3><p>„Role“ ist im Produkt schon vergeben: Zugriffsrollen Viewer, Contributor, Operator und Owner (<code>StudioRoles</code>, <code>IamRoles</code>). „Persona“ bleibt der Begriff für die Instanz. Empfehlung A, weil sie sich klar von den Zugriffsrollen abhebt.</p>
+<p class="wahl">Entschieden am 09.12.2026: Empfehlung A (erste Option).</p>
+<div class="optionen"><button type="button" class="option" aria-pressed="false" data-wahl="Agent role">Agent role<small>empfohlen</small></button><button type="button" class="option" aria-pressed="false" data-wahl="Role">Role</button><button type="button" class="option" aria-pressed="false" data-wahl="Role template (Begriff aus PT-14)">Role template (Begriff aus PT-14)</button></div></div>
+</div>
+</div></section>
+
+<section class="band" id="schritte"><div class="wrap">
+<h2>Schritte: sechs Karten seit 09.12.</h2>
+<p class="lead">Alle auf Codex gpt-6.2-sol, als Kette angelegt, damit sich keine Lieferungen im selben Bereich überschneiden. Stand beim Anlegen: alle in Ready, A wartet auf nichts.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Karte</th><th>Inhalt</th><th>Wartet auf</th><th>Stufe</th></tr></thead><tbody>
+<tr data-ref="N1" data-title="Entscheidungen ins Dossier"><td class="id">N1</td><td><b>AGT-4905</b></td><td>Entscheidungen E1 bis E9 ins Dossier persona-team, PT-D13 und PT-D14 als entschieden.</td><td>–</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N2" data-title="Agent roles und Persona-Instanzen"><td class="id">N2</td><td><b>AGT-4905</b> Agent roles and persona instances</td><td>Instanzen mit Ort, Name, Handle, eigenem Principal und Budget; jede Aktivierung wird eine Persona; „Agent role“ in UI und API.</td><td>–</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N3" data-title="Memory"><td class="id">N3</td><td><b>AGT-4906</b> Log und Decisions<br><b>AGT-4907</b> Notes im Projekt-Git</td><td>Log und Decisions im Studio; Notes als Datei je Persona im Projekt, einmal am Tag geschrieben, höchstens 3 je Lauf, Verdichtung wöchentlich.</td><td>AGT-4905, dann AGT-4906</td><td><span class="pill y">medium</span> / <span class="pill p">high</span></td></tr>
+<tr data-ref="N4" data-title="studio-op persona"><td class="id">N4</td><td><b>AGT-4908</b> studio-op persona</td><td>list, show, create, rename, pause, resume, retire, memory, forget, promote.</td><td>AGT-4907, AGT-4891</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N5" data-title="Pilot Card steward"><td class="id">N5</td><td><b>AGT-4909</b> Card steward</td><td>Neue Rolle; prüft beim Eintritt in Ready parallel zum Brief-Check, fail-open nur bei Fehlern (E15); startet in Shadow.</td><td>AGT-4907</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N6" data-title="Goals als Draft"><td class="id">N6</td><td><b>AGT-4910</b> Goals als Draft</td><td>Goal-Owner wird die Persona-Instanz; Operation goal.draft; deine Antwort geht in ihre Decisions.</td><td>AGT-4909, AGT-4768, AGT-4769</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N7" data-title="Zweitmeinungen und Hierarchie"><td class="id">N7</td><td><b>AGT-4911</b> Konzept</td><td>Entscheidungsrechte, schnelle Zyklen, Zweitmeinungen, Beziehungen und Hierarchie; E10 bis E15 als Vorgabe. Ergebnis sind nummerierte Entscheidungen und Folgekarten.</td><td>–</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N8" data-title="Fachabteilungen"><td class="id">N8</td><td><b>AGT-4917</b> bis <b>AGT-4922</b></td><td>4917 Anteil an Slots, Modellroute, ein Platzhalter je Lauf (E21) → 4918 Weckmodell (E22, E23) → 4919 Bericht, Kennzahlen-Verlauf, <code>history.read</code> (E24, E27) → 4920 Übersicht und 4922 Rollen Production, Review, Quality mit Bugs (E26). 4921 Bug-Quelle (E25) läuft unabhängig. 4917 wartet auf AGT-4910, weil derselbe Code-Bereich.</td><td>AGT-4910</td><td><span class="pill p">4917 high</span></td></tr>
+</tbody></table></div>
+<h3>Karten seit 10.12. zu E40 bis E48 und E52</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ID</th><th>Karte</th><th>Inhalt</th><th>Wartet auf</th><th>Stufe</th></tr></thead><tbody>
+<tr data-ref="N22" data-title="Umbenennung Persona zu Team member"><td class="id">N22</td><td><b>AGT-4967</b> Rename</td><td>Persona heißt überall Team member, auch in Code, API-Pfaden, Verträgen und studio-op (E45). Alte Pfade und <code>studio-op persona</code> als Alias mit Deprecation-Hinweis; gespeicherte Feldnamen bleiben vorerst; ein Prüftest hält neue Persona-Namen fern.</td><td>AGT-4908, AGT-4919, AGT-4920, AGT-4922</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N17" data-title="Namen für Team-Mitglieder"><td class="id">N17</td><td><b>AGT-4968</b> Names</td><td>V1 bis V5, Vorgabe V2, eindeutig im Team, nie neu vergeben, Handle mit Ort, Umbenennen mit Verlauf; bestehende Mitglieder bekommen nach dem Deploy einen Namen (E41 bis E44).</td><td>AGT-4967, AGT-4962</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N18" data-title="Profil eines Team-Mitglieds"><td class="id">N18</td><td><b>AGT-4969</b> Profile</td><td>P1 bis P7 im Kopf der Mitgliedsseite, darunter der Namensverlauf. Leselisten mit Tokens für jeden Lauf, nicht nur für Entscheidungen.</td><td>AGT-4968, AGT-4958</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N19" data-title="Einstellen mit People partner"><td class="id">N19</td><td><b>AGT-4970</b> Hiring</td><td>People partner, Fragen Q1 bis Q6, drei Kandidaten, Probeaufgabe auf Klick mit Kosten vorab, Einstellen durch Owner, Probezeit in Shadow bis zum ersten Bericht (mindestens 7 Tage), Onboarding (E46 bis E48).</td><td>AGT-4969, AGT-4963</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N23" data-title="Rechte der Spitze eines Teams"><td class="id">N23</td><td><b>AGT-4971</b> Team top rights</td><td><code>team.hire</code> und <code>team.edit</code> als Recht, das du der Spitze gibst; Rubrik „Team changes“ im Magazin; angeheftet im Decision Desk; Rückgängig je Änderungsart (E52).</td><td>AGT-4970, AGT-4959, AGT-4963</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N24" data-title="Versionen und Fassungsliste"><td class="id">N24</td><td><b>AGT-4975</b> Version set</td><td>Eine Form für Versionen aller Objekte aus J1 bis J9; Fassungsliste je Lauf und je Entscheidung; alte Fassungen lesbar, auch in der Datenbank; Detailseite öffnet die Fassung von damals und zeigt „seitdem geändert“ (E53).</td><td>–</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N25" data-title="Änderungsdatensatz"><td class="id">N25</td><td><b>AGT-4976</b> Change record</td><td>Jede bewusste neue Version schreibt einen Decision record der Art <code>change</code> mit vorher/nachher, Grund und Kurzfassung; Versionsverlauf im Profil und an jedem Objekt; Magazin-Rubrik (E54).</td><td>AGT-4975</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N26" data-title="Folgen vorher"><td class="id">N26</td><td><b>AGT-4977</b> Impact before saving</td><td>Rückwärtsindex „wer nutzt das“ und Vorschau der Folgen im Team-Editor, in den Einstellungen eines Mitglieds und beim Bearbeiten von Prompts und Skills; feste Grenzen blockieren (E55).</td><td>AGT-4976</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N27" data-title="Wirkung nachher"><td class="id">N27</td><td><b>AGT-4978</b> Effect after a change</td><td>Fenster je Änderung, Kennzahlen je Bereich vorher und nachher, Überlappung, Ergebnis besser, schlechter, keine Wirkung oder nicht zuordenbar (E56).</td><td>AGT-4976, AGT-4965</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N28" data-title="Vergleichslauf"><td class="id">N28</td><td><b>AGT-4979</b> Comparison run</td><td>Alte und neue Fassung eines Prompts oder Skills auf denselben Stichproben, Kosten vorab (E57).</td><td>AGT-4978</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N29" data-title="Beobachter"><td class="id">N29</td><td><b>AGT-4980</b> Organisation watches changes</td><td>Das Team-Mitglied aus E58 schreibt die erwartete Wirkung, urteilt nach dem Fenster, schlägt bei schlechter Wirkung die Rücknahme vor (E59) und berichtet im Magazin und im Decision log.</td><td>AGT-4978, AGT-4965</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N30" data-title="Entscheidungsweg im Team"><td class="id">N30</td><td><b>AGT-4982</b> Decision flow</td><td>Rechte aus der Team-Datei, Zweitmeinung blind und parallel, Widerspruch entscheidet das benannte Mitglied, sonst Eskalation bis zu dir; dein Überstimmen wird eine Lesson für alle Beteiligten. Erster Einsatz: Holds des Card steward, weiter in Shadow (E10 bis E20, E38).</td><td>AGT-4977</td><td><span class="pill p">high</span></td></tr>
+<tr data-ref="N31" data-title="Goals und Regeln ins Daten-Repo"><td class="id">N31</td><td><b>AGT-4983</b> Goals and agent rules</td><td><code>docs/goals</code> und <code>.agent-studio/prompt-rules</code> ziehen ins Daten-Repo je Projekt, mit Version; Migration wie bei den Notes (E30, E49).</td><td>AGT-4977</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N32" data-title="Mitarbeitergespräch und Abschied"><td class="id">N32</td><td><b>AGT-4984</b> Monthly review, farewell</td><td>People partner prüft monatlich P1 bis P7 und macht höchstens drei Vorschläge als offene Entscheidung; Abschied mit Übergabe von Notes, Goals und Beziehungen (X8, X9).</td><td>AGT-4983, AGT-4977</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N33" data-title="Namensstrategie im Team-Editor"><td class="id">N33</td><td><b>AGT-4985</b> Naming strategy</td><td>Auswahl V1 bis V5 im Team-Editor, Vorgabe der Installation vorausgewählt; bestehende Namen bleiben (E42).</td><td>AGT-4977</td><td><span class="pill g">low</span></td></tr>
+<tr data-ref="N34" data-title="Gespeicherte Namen"><td class="id">N34</td><td><b>AGT-4986</b> Stored names</td><td>Gespeicherte Daten schreiben die neuen Namen, Leser verstehen beide; prüft vorher, dass alle Hosts AGT-4967 haben (E45).</td><td>AGT-4982 bis AGT-4985</td><td><span class="pill y">medium</span></td></tr>
+<tr data-ref="N35" data-title="Aliase entfernen"><td class="id">N35</td><td><b>AGT-4987</b> Remove aliases (Backlog)</td><td>Alte Persona-Pfade, <code>studio-op persona</code> und alte Leser entfernen, wenn alle Hosts und studio-op-Installationen die neuen Namen nutzen. Ich hole sie nach Ready, wenn das erfüllt ist.</td><td>AGT-4986</td><td><span class="pill g">low</span></td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:10px">AGT-4955 und AGT-4961 warten jetzt zusätzlich auf AGT-4967. Alle elf Karten AGT-4955 bis AGT-4965 haben den Zusatz, die neuen Namen aus AGT-4967 zu verwenden; AGT-4962 außerdem, dass Rechte einen Inhaber haben, damit AGT-4971 sie vergeben kann. Noch anzulegen: neue Feldnamen in gespeicherten Daten und Entfernen der Aliase (wenn alle Hosts die neue Version haben), Auswahl der Namensstrategie im Editor (nach AGT-4968), Mitarbeitergespräch und Abschied (X8, X9).</p>
+<p class="mute" style="margin-top:10px">Noch offen im Dossier und nicht in diesen Karten: PT-D15 bis PT-D18 und PT-D20 (Rechte-Katalog, Freigaben, T2, Auslöser, Durchsetzung).</p>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="wrap">
+<h2>Begriffe</h2>
+<div class="grid">
+<div class="blk" data-ref="W1"><h3>Agent role (Rolle)</h3><p>Vorlage im Katalog: Charter, Rechte-Obergrenze, erlaubte Orte, Modellklasse, Takt, Standardbudget. Versioniert, ohne Zustand.</p></div>
+<div class="blk" data-ref="W2"><h3>Team member (Team-Mitglied)</h3><p>Bis 10.12. Persona. Instanz einer Rolle an genau einem Ort. Es hat einen Namen nach der Namensstrategie des Teams, Principal, Goals, Memory, Decisions, Log und Budget.</p></div>
+<div class="blk" data-ref="W13"><h3>Naming strategy (Namensstrategie)</h3><p>Regel, nach der das Studio einem neuen Team-Mitglied einen Namen gibt, z. B. neutrale Vornamen oder ein Thema. Von Hand umbenennen geht immer.</p></div>
+<div class="blk" data-ref="W14"><h3>People partner</h3><p>Vorschlag für eine Agent role: findet Lücken im Team, führt das Gespräch beim Einstellen, legt Kandidaten vor und führt das monatliche Mitarbeitergespräch.</p></div>
+<div class="blk" data-ref="W15"><h3>Version set (Fassungsliste)</h3><p>Liste der Versionen, mit denen ein Lauf gearbeitet hat: Team, Mitglied, Rolle, Goals, Prompt, Skills, gelesene Dokumente, Modell, Plattform. Eine Entscheidung übernimmt die Listen ihrer Läufe.</p></div>
+<div class="blk" data-ref="W16"><h3>Change record (Änderungsdatensatz)</h3><p>Decision record der Art <code>change</code> für eine neue Version: vorher, nachher, wer, warum, erwartete Wirkung und später das Urteil.</p></div>
+<div class="blk" data-ref="W17"><h3>Effect window (Fenster)</h3><p>Zeitraum nach einer Änderung, über den die Wirkung gemessen wird. Vorschlag: 14 Tage oder 20 betroffene Läufe, was später erreicht ist.</p></div>
+<div class="blk" data-ref="W3"><h3>Ort</h3><p>Wo eine Persona arbeitet: Installation, Workspace oder Projekt. Im Dossier heißt das assignment.</p></div>
+<div class="blk" data-ref="W4"><h3>Memory</h3><p>Notes, Decisions und Log einer Persona. Es gilt nur für sie und bindet niemanden sonst.</p></div>
+<div class="blk" data-ref="W5"><h3>Note</h3><p>Ein Fakt mit Art, Quelle, Datum und Ablaufdatum. Es gibt die Arten Owner preference, Observation und Lesson.</p></div>
+<div class="blk" data-ref="W6"><h3>Projektregel</h3><p>Verbindliche Vorgabe des Teams im Projekt-Git. Nur eine Karte ändert sie.</p></div>
+<div class="blk" data-ref="W7"><h3>Charter</h3><p>Auftrag einer Rolle in wenigen Sätzen, mit dem, was sie nie selbst tut.</p></div>
+<div class="blk" data-ref="W8"><h3>Principal</h3><p>Identität für die Rechteprüfung. Jede Persona hat eine eigene (PT-D10, entschieden 09.11.).</p></div>
+<div class="blk" data-ref="W9"><h3>Shadow</h3><p>Erste Berichtsperiode nach der Aktivierung. Die Persona schreibt nur in ihren eigenen Feed.</p></div>
+<div class="blk" data-ref="W10"><h3>Autonomie A0, A1, A2</h3><p>A0 beobachtet und berichtet. A1 schlägt zusätzlich vor. A2 entscheidet in Grenzen und ist nur für Manager-Rollen.</p></div>
+<div class="blk" data-ref="W11"><h3>Fork</h3><p>Eigene Kopie einer Persona-Datei im Workspace, mit eigener ID und Revisionskette. Das gibt es heute schon.</p></div>
+<div class="blk" data-ref="W12"><h3>Department (Fachabteilung)</h3><p>Vorschlag für den Produktbegriff. Eine Rolle mit einem Thema, die an keiner Karte arbeitet, in eigenem Rhythmus nachsieht und mit Status und Kennzahlen berichtet.</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Erstellt mit dem Skill erklaerseite am 09.12.2026, Fassung 11 am 13.12.2026. Kästen, Zeilen und Optionen anklicken, dann „Für den Chat kopieren“.</p></div></footer>
+
+<aside class="auswahl" aria-label="Auswahl für den Chat"><div class="wrap">
+<span class="hinweis" id="hinweis">Klicke Kästen, Zeilen oder Optionen an. Die Auswahl kopierst du als Text in den Chat.</span>
+<div class="chips" id="chips"></div>
+<textarea id="notiz" rows="1" placeholder="Notiz oder Frage (optional)"></textarea>
+<button class="knopf" id="kopieren" type="button">Für den Chat kopieren</button>
+<button class="knopf zweit" id="leeren" type="button" hidden>Leeren</button>
+<div class="kopierfeld" id="kopierfeld"><p class="mute">Der Browser hat das Kopieren gesperrt. Text markieren und mit Strg+C kopieren:</p><textarea id="kopiertext" readonly></textarea></div>
+</div></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const datei=document.body.dataset.datei||decodeURIComponent(location.pathname.split('/').pop()||'');
+const titel=(document.querySelector('h1')?.textContent||document.title).trim();
+const KEY='erklaerseite:'+datei;
+const wahl=new Map();
+const kurz=t=>(t||'').replace(/\s+/g,' ').trim();
+const sel=ref=>`[data-ref="${CSS.escape(ref)}"]`;
+const nameVon=el=>kurz(el.dataset.title||el.querySelector('h3,dt,.t,td:nth-child(2)')?.textContent||el.textContent).slice(0,90);
+for(const el of $$('[data-ref]')){
+  el.tabIndex=0;
+  if(!(el instanceof SVGElement)&&el.tagName!=='TR'&&!el.querySelector(':scope>.ref')){const t=document.createElement('span');t.className='ref';t.textContent=el.dataset.ref;t.setAttribute('aria-hidden','true');el.prepend(t)}
+}
+function optionenAus(ref){for(const o of $$(sel(ref)+' .option'))o.setAttribute('aria-pressed','false')}
+function render(){
+  for(const el of $$('[data-ref]'))el.classList.toggle('sel',wahl.has(el.dataset.ref));
+  const chips=$('#chips');chips.textContent='';
+  for(const [ref,v] of wahl){
+    const c=document.createElement('span');c.className='chip';
+    const s=document.createElement('span');s.textContent=`${ref} ${v.name}${v.option?' → '+v.option:''}`;s.title=s.textContent;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',ref+' entfernen');
+    b.addEventListener('click',()=>{wahl.delete(ref);optionenAus(ref);render()});
+    c.append(s,b);chips.append(c);
+  }
+  const leer=wahl.size===0,notiz=kurz($('#notiz').value);
+  $('#hinweis').hidden=!leer;$('#leeren').hidden=leer&&!notiz;
+  $('#kopieren').textContent=leer?'Für den Chat kopieren':`${wahl.size} für den Chat kopieren`;
+  try{localStorage.setItem(KEY,JSON.stringify({w:[...wahl],n:$('#notiz').value}))}catch(e){}
+}
+function umschalten(el){const ref=el.dataset.ref;if(wahl.has(ref)){wahl.delete(ref);optionenAus(ref)}else wahl.set(ref,{name:nameVon(el)});render()}
+document.addEventListener('click',e=>{
+  const opt=e.target.closest('.option');
+  if(opt){
+    const box=opt.closest('[data-ref]');if(!box)return;
+    const ref=box.dataset.ref,an=opt.getAttribute('aria-pressed')!=='true';
+    optionenAus(ref);
+    if(an){opt.setAttribute('aria-pressed','true');wahl.set(ref,{name:nameVon(box),option:kurz(opt.dataset.wahl||opt.textContent)})}else wahl.delete(ref);
+    render();return;
+  }
+  if(e.target.closest('a,button,input,textarea,select,summary,.auswahl'))return;
+  const el=e.target.closest('[data-ref]');if(el)umschalten(el);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-ref]')){e.preventDefault();umschalten(e.target)}});
+function text(){
+  const z=[`Bezug auf „${titel}“ (${datei}):`];
+  for(const [ref,v] of wahl)z.push(`- [${ref}] ${v.name}${v.option?' → Wahl: '+v.option:''}`);
+  const n=$('#notiz').value.trim();if(n)z.push('',`Notiz: ${n}`);
+  return z.join('\n');
+}
+$('#kopieren').addEventListener('click',async()=>{
+  if(!wahl.size&&!kurz($('#notiz').value))return;
+  const t=text(),b=$('#kopieren');
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert';$('#kopierfeld').classList.remove('offen');setTimeout(render,1500)}
+  catch(e){const f=$('#kopiertext');f.value=t;$('#kopierfeld').classList.add('offen');f.focus();f.select();try{document.execCommand('copy')}catch(x){}}
+});
+$('#leeren').addEventListener('click',()=>{wahl.clear();$$('.option').forEach(o=>o.setAttribute('aria-pressed','false'));$('#notiz').value='';$('#kopierfeld').classList.remove('offen');render()});
+$('#notiz').addEventListener('input',render);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s){for(const [ref,v] of s.w||[]){const el=document.querySelector(sel(ref));if(!el||el.classList.contains('done'))continue;wahl.set(ref,v);if(v.option)for(const o of $$(sel(ref)+' .option'))if(kurz(o.dataset.wahl||o.textContent)===v.option)o.setAttribute('aria-pressed','true')}$('#notiz').value=s.n||''}
+}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1547 @@
+{
+  "checks": [
+    "Three board detail levels change visible facts.",
+    "Full workflow exposes all twelve canonical lanes and sixteen cards.",
+    "1440 px \u00b7 AGT-4061 fully visible; owner ellipsized.",
+    "1024 px \u00b7 AGT-4061 fully visible; owner fits.",
+    "390 px \u00b7 AGT-4061 fully visible; owner ellipsized.",
+    "Keyboard context menu exposes the full owner and closes with Escape.",
+    "Board links open the matching task; run switch changes verdict, timeline and integration evidence.",
+    "Operations diagram selects a release and discloses its head and latency.",
+    "Access search, sorting, identity bindings, invitation, tabs, empty state and confirmation work offline.",
+    "Keyboard focus reveals the tooltip.",
+    "Project switch changes the board, card and project-scoped links.",
+    "Phone navigation follows the selected project into its empty Operations state.",
+    "Theme preference survives reload."
+  ],
+  "pages": [
+    {
+      "label": "board light",
+      "violations": []
+    },
+    {
+      "label": "detail light",
+      "violations": []
+    },
+    {
+      "label": "operations light",
+      "violations": []
+    },
+    {
+      "label": "access light",
+      "violations": []
+    },
+    {
+      "label": "needs light",
+      "violations": []
+    },
+    {
+      "label": "components light",
+      "violations": []
+    },
+    {
+      "label": "board dark",
+      "violations": []
+    },
+    {
+      "label": "detail dark",
+      "violations": []
+    },
+    {
+      "label": "operations dark",
+      "violations": []
+    },
+    {
+      "label": "access dark",
+      "violations": []
+    },
+    {
+      "label": "needs dark",
+      "violations": []
+    },
+    {
+      "label": "components dark",
+      "violations": []
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "light",
+      "pairs": [
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-surface",
+          "colors": "#1a1a1a / #ffffff",
+          "ratio": 17.4
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#1a1a1a / #f8f8f8",
+          "ratio": 16.39
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-editor",
+          "colors": "#1a1a1a / #ffffff",
+          "ratio": 17.4
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-elevated",
+          "colors": "#1a1a1a / #ffffff",
+          "ratio": 17.4
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-surface",
+          "colors": "#333333 / #ffffff",
+          "ratio": 12.63
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#333333 / #f8f8f8",
+          "ratio": 11.9
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-editor",
+          "colors": "#333333 / #ffffff",
+          "ratio": 12.63
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-elevated",
+          "colors": "#333333 / #ffffff",
+          "ratio": 12.63
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-surface",
+          "colors": "#555555 / #ffffff",
+          "ratio": 7.46
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#555555 / #f8f8f8",
+          "ratio": 7.02
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-editor",
+          "colors": "#555555 / #ffffff",
+          "ratio": 7.46
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-elevated",
+          "colors": "#555555 / #ffffff",
+          "ratio": 7.46
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-surface",
+          "colors": "#626262 / #ffffff",
+          "ratio": 6.1
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#626262 / #f8f8f8",
+          "ratio": 5.74
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-editor",
+          "colors": "#626262 / #ffffff",
+          "ratio": 6.1
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-elevated",
+          "colors": "#626262 / #ffffff",
+          "ratio": 6.1
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-surface",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#2c50d0 / #f8f8f8",
+          "ratio": 6.25
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-editor",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-elevated",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-surface",
+          "colors": "#166534 / #ffffff",
+          "ratio": 7.13
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#166534 / #f8f8f8",
+          "ratio": 6.71
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-editor",
+          "colors": "#166534 / #ffffff",
+          "ratio": 7.13
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-elevated",
+          "colors": "#166534 / #ffffff",
+          "ratio": 7.13
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-surface",
+          "colors": "#965009 / #ffffff",
+          "ratio": 6.09
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#965009 / #f8f8f8",
+          "ratio": 5.73
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-editor",
+          "colors": "#965009 / #ffffff",
+          "ratio": 6.09
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-elevated",
+          "colors": "#965009 / #ffffff",
+          "ratio": 6.09
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-surface",
+          "colors": "#b91c1c / #ffffff",
+          "ratio": 6.47
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#b91c1c / #f8f8f8",
+          "ratio": 6.09
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-editor",
+          "colors": "#b91c1c / #ffffff",
+          "ratio": 6.47
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-elevated",
+          "colors": "#b91c1c / #ffffff",
+          "ratio": 6.47
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-surface",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#0f766e / #f8f8f8",
+          "ratio": 5.15
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-editor",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-elevated",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-surface",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#6d28d9 / #f8f8f8",
+          "ratio": 6.69
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-editor",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-elevated",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-surface",
+          "colors": "#0369a1 / #ffffff",
+          "ratio": 5.93
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#0369a1 / #f8f8f8",
+          "ratio": 5.59
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-editor",
+          "colors": "#0369a1 / #ffffff",
+          "ratio": 5.93
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-elevated",
+          "colors": "#0369a1 / #ffffff",
+          "ratio": 5.93
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-surface",
+          "colors": "#c2410c / #ffffff",
+          "ratio": 5.18
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#c2410c / #f8f8f8",
+          "ratio": 4.88
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-editor",
+          "colors": "#c2410c / #ffffff",
+          "ratio": 5.18
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-elevated",
+          "colors": "#c2410c / #ffffff",
+          "ratio": 5.18
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-surface",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#6d28d9 / #f8f8f8",
+          "ratio": 6.69
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-editor",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-elevated",
+          "colors": "#6d28d9 / #ffffff",
+          "ratio": 7.1
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-surface",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#0f766e / #f8f8f8",
+          "ratio": 5.15
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-editor",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-elevated",
+          "colors": "#0f766e / #ffffff",
+          "ratio": 5.47
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-surface",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#2c50d0 / #f8f8f8",
+          "ratio": 6.25
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-editor",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-elevated",
+          "colors": "#2c50d0 / #ffffff",
+          "ratio": 6.63
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-surface",
+          "colors": "#888888 / #ffffff",
+          "ratio": 3.54
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#888888 / #f8f8f8",
+          "ratio": 3.34
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-editor",
+          "colors": "#888888 / #ffffff",
+          "ratio": 3.54
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-elevated",
+          "colors": "#888888 / #ffffff",
+          "ratio": 3.54
+        },
+        {
+          "fg": "--studio-on-accent",
+          "bg": "--studio-accent",
+          "colors": "#ffffff / #2c50d0",
+          "ratio": 6.63
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "pairs": [
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-surface",
+          "colors": "#f8fafc / #1e1e2e",
+          "ratio": 15.68
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#f8fafc / #181825",
+          "ratio": 16.78
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-editor",
+          "colors": "#f8fafc / #181825",
+          "ratio": 16.78
+        },
+        {
+          "fg": "--studio-fg-strong",
+          "bg": "--studio-bg-elevated",
+          "colors": "#f8fafc / #252537",
+          "ratio": 14.35
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-surface",
+          "colors": "#cdd6f4 / #1e1e2e",
+          "ratio": 11.34
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#cdd6f4 / #181825",
+          "ratio": 12.14
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-editor",
+          "colors": "#cdd6f4 / #181825",
+          "ratio": 12.14
+        },
+        {
+          "fg": "--studio-fg",
+          "bg": "--studio-bg-elevated",
+          "colors": "#cdd6f4 / #252537",
+          "ratio": 10.38
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-surface",
+          "colors": "#bac2de / #1e1e2e",
+          "ratio": 9.26
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#bac2de / #181825",
+          "ratio": 9.91
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-editor",
+          "colors": "#bac2de / #181825",
+          "ratio": 9.91
+        },
+        {
+          "fg": "--studio-fg-dim",
+          "bg": "--studio-bg-elevated",
+          "colors": "#bac2de / #252537",
+          "ratio": 8.48
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-surface",
+          "colors": "#a6adc8 / #1e1e2e",
+          "ratio": 7.37
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#a6adc8 / #181825",
+          "ratio": 7.89
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-editor",
+          "colors": "#a6adc8 / #181825",
+          "ratio": 7.89
+        },
+        {
+          "fg": "--studio-fg-muted",
+          "bg": "--studio-bg-elevated",
+          "colors": "#a6adc8 / #252537",
+          "ratio": 6.75
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-surface",
+          "colors": "#a9bcff / #1e1e2e",
+          "ratio": 8.84
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#a9bcff / #181825",
+          "ratio": 9.47
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-editor",
+          "colors": "#a9bcff / #181825",
+          "ratio": 9.47
+        },
+        {
+          "fg": "--studio-link",
+          "bg": "--studio-bg-elevated",
+          "colors": "#a9bcff / #252537",
+          "ratio": 8.1
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-surface",
+          "colors": "#a6e3a1 / #1e1e2e",
+          "ratio": 11.03
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#a6e3a1 / #181825",
+          "ratio": 11.81
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-editor",
+          "colors": "#a6e3a1 / #181825",
+          "ratio": 11.81
+        },
+        {
+          "fg": "--studio-status-success",
+          "bg": "--studio-bg-elevated",
+          "colors": "#a6e3a1 / #252537",
+          "ratio": 10.1
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-surface",
+          "colors": "#f9e2af / #1e1e2e",
+          "ratio": 12.91
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#f9e2af / #181825",
+          "ratio": 13.81
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-editor",
+          "colors": "#f9e2af / #181825",
+          "ratio": 13.81
+        },
+        {
+          "fg": "--studio-status-warning",
+          "bg": "--studio-bg-elevated",
+          "colors": "#f9e2af / #252537",
+          "ratio": 11.82
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-surface",
+          "colors": "#f38ba8 / #1e1e2e",
+          "ratio": 7.08
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#f38ba8 / #181825",
+          "ratio": 7.58
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-editor",
+          "colors": "#f38ba8 / #181825",
+          "ratio": 7.58
+        },
+        {
+          "fg": "--studio-status-danger",
+          "bg": "--studio-bg-elevated",
+          "colors": "#f38ba8 / #252537",
+          "ratio": 6.49
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-surface",
+          "colors": "#94e2d5 / #1e1e2e",
+          "ratio": 11.01
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#94e2d5 / #181825",
+          "ratio": 11.79
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-editor",
+          "colors": "#94e2d5 / #181825",
+          "ratio": 11.79
+        },
+        {
+          "fg": "--studio-status-info",
+          "bg": "--studio-bg-elevated",
+          "colors": "#94e2d5 / #252537",
+          "ratio": 10.08
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-surface",
+          "colors": "#cba6f7 / #1e1e2e",
+          "ratio": 8.07
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#cba6f7 / #181825",
+          "ratio": 8.64
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-editor",
+          "colors": "#cba6f7 / #181825",
+          "ratio": 8.64
+        },
+        {
+          "fg": "--lane-human-review",
+          "bg": "--studio-bg-elevated",
+          "colors": "#cba6f7 / #252537",
+          "ratio": 7.39
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-surface",
+          "colors": "#89b4fa / #1e1e2e",
+          "ratio": 7.79
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#89b4fa / #181825",
+          "ratio": 8.34
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-editor",
+          "colors": "#89b4fa / #181825",
+          "ratio": 8.34
+        },
+        {
+          "fg": "--model-family-codex",
+          "bg": "--studio-bg-elevated",
+          "colors": "#89b4fa / #252537",
+          "ratio": 7.13
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-surface",
+          "colors": "#fab387 / #1e1e2e",
+          "ratio": 9.27
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#fab387 / #181825",
+          "ratio": 9.92
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-editor",
+          "colors": "#fab387 / #181825",
+          "ratio": 9.92
+        },
+        {
+          "fg": "--model-family-claude",
+          "bg": "--studio-bg-elevated",
+          "colors": "#fab387 / #252537",
+          "ratio": 8.48
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-surface",
+          "colors": "#cba6f7 / #1e1e2e",
+          "ratio": 8.07
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#cba6f7 / #181825",
+          "ratio": 8.64
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-editor",
+          "colors": "#cba6f7 / #181825",
+          "ratio": 8.64
+        },
+        {
+          "fg": "--model-family-gemini",
+          "bg": "--studio-bg-elevated",
+          "colors": "#cba6f7 / #252537",
+          "ratio": 7.39
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-surface",
+          "colors": "#94e2d5 / #1e1e2e",
+          "ratio": 11.01
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#94e2d5 / #181825",
+          "ratio": 11.79
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-editor",
+          "colors": "#94e2d5 / #181825",
+          "ratio": 11.79
+        },
+        {
+          "fg": "--studio-model-copilot",
+          "bg": "--studio-bg-elevated",
+          "colors": "#94e2d5 / #252537",
+          "ratio": 10.08
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-surface",
+          "colors": "#a9bcff / #1e1e2e",
+          "ratio": 8.84
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#a9bcff / #181825",
+          "ratio": 9.47
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-editor",
+          "colors": "#a9bcff / #181825",
+          "ratio": 9.47
+        },
+        {
+          "fg": "--studio-focus-ring",
+          "bg": "--studio-bg-elevated",
+          "colors": "#a9bcff / #252537",
+          "ratio": 8.1
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-surface",
+          "colors": "#7f849c / #1e1e2e",
+          "ratio": 4.44
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-sidebar",
+          "colors": "#7f849c / #181825",
+          "ratio": 4.75
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-editor",
+          "colors": "#7f849c / #181825",
+          "ratio": 4.75
+        },
+        {
+          "fg": "--studio-border-strong",
+          "bg": "--studio-bg-elevated",
+          "colors": "#7f849c / #252537",
+          "ratio": 4.06
+        },
+        {
+          "fg": "--studio-on-accent",
+          "bg": "--studio-accent",
+          "colors": "#ffffff / #2c50d0",
+          "ratio": 6.63
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "capture": [
+    {
+      "page": "board",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-1440x900-light.png"
+    },
+    {
+      "page": "board",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-1440x900-dark.png"
+    },
+    {
+      "page": "board",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-1024x900-light.png"
+    },
+    {
+      "page": "board",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-1024x900-dark.png"
+    },
+    {
+      "page": "board",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-390x844-light.png"
+    },
+    {
+      "page": "board",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/board-390x844-dark.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-1440x900-light.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-1440x900-dark.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-1024x900-light.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-1024x900-dark.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-390x844-light.png"
+    },
+    {
+      "page": "detail",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/detail-390x844-dark.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-1440x900-light.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-1440x900-dark.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-1024x900-light.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-1024x900-dark.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-390x844-light.png"
+    },
+    {
+      "page": "operations",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/operations-390x844-dark.png"
+    },
+    {
+      "page": "access",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-1440x900-light.png"
+    },
+    {
+      "page": "access",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-1440x900-dark.png"
+    },
+    {
+      "page": "access",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-1024x900-light.png"
+    },
+    {
+      "page": "access",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-1024x900-dark.png"
+    },
+    {
+      "page": "access",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-390x844-light.png"
+    },
+    {
+      "page": "access",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/access-390x844-dark.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-1440x900-light.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-1440x900-dark.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-1024x900-light.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-1024x900-dark.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-390x844-light.png"
+    },
+    {
+      "page": "needs",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/needs-390x844-dark.png"
+    },
+    {
+      "page": "components",
+      "viewport": "1440x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-1440x900-light.png"
+    },
+    {
+      "page": "components",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-1440x900-dark.png"
+    },
+    {
+      "page": "components",
+      "viewport": "1024x900",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-1024x900-light.png"
+    },
+    {
+      "page": "components",
+      "viewport": "1024x900",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 1024,
+        "scrollWidth": 1024,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-1024x900-dark.png"
+    },
+    {
+      "page": "components",
+      "viewport": "390x844",
+      "theme": "light",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-390x844-light.png"
+    },
+    {
+      "page": "components",
+      "viewport": "390x844",
+      "theme": "dark",
+      "layout": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "fontsLoaded": [
+          "Inter 100 900",
+          "JetBrains Mono 100 800"
+        ],
+        "horizontalOverflowPx": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "issues": [],
+      "file": "screens/components-390x844-dark.png"
+    }
+  ],
+  "method": "Chromium via the repository visual-design capture tool. Accessibility checks use the installed axe-core WCAG 2 A, AA and 2.1 AA rules on six default desktop pages per theme. Local file interaction checks use a browser context with HTTP networking disabled. Hue ratios use the computed sRGB foreground and background with relative luminance."
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agent Studio · Live structure</title>
+  <link rel="stylesheet" href="structure.css">
+  <script src="installation.js" defer></script>
+  <script src="structure.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Agent Studio</span></div>
+    <span class="brand-context">Operations</span>
+    <div class="session">
+      <span class="live-state" id="live-state"><i class="status-dot"></i><span id="live-label">Live simulation</span></span>
+      <button id="pause" class="icon-button session-button" aria-label="Pause simulation" title="Pause simulation"><i class="icon pause" aria-hidden="true"></i></button>
+      <button id="theme" class="icon-button session-button" aria-label="Switch color theme" title="Switch color theme"><i class="icon theme" aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <div class="mast">
+    <div class="heading">
+      <h1>Live structure</h1>
+      <p>Self-hosted installation</p>
+    </div>
+    <div class="summaries" aria-label="Installation totals">
+      <div class="summary">
+        <span class="summary-label">Runner slots</span>
+        <div class="total"><strong data-read="total.used">13</strong><span class="total-cap"> / <span data-read="total.max">23</span></span></div>
+        <div class="slotbank total-slots" data-slots="total" aria-hidden="true"></div>
+      </div>
+      <div class="summary">
+        <span class="summary-label">Queue</span>
+        <div class="total"><strong data-read="total.queue">6</strong><span class="total-unit"> jobs</span></div>
+        <canvas class="queue-trace" width="170" height="12" data-chart="total.queue" data-max="24" aria-hidden="true"></canvas>
+      </div>
+      <button class="summary summary-alert" id="open-warnings" aria-label="Show active warnings">
+        <span class="summary-label">Warnings</span>
+        <span class="total"><i class="warning-icon" aria-hidden="true">!</i><strong data-read="total.warnings">3</strong></span>
+        <span class="summary-link">View warnings <span aria-hidden="true">↗</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="layerbar">
+    <div class="layers" role="group" aria-label="Map layers">
+      <span class="layer-title">Layers</span>
+      <button type="button" data-layer="perf" aria-pressed="false"><i class="layer-icon perf" aria-hidden="true"></i>Perf</button>
+      <button type="button" data-layer="network" aria-pressed="true"><i class="layer-icon network" aria-hidden="true"></i>Network</button>
+      <button type="button" data-layer="storage" aria-pressed="false"><i class="layer-icon storage" aria-hidden="true"></i>Storage</button>
+      <button type="button" data-layer="backup" aria-pressed="false"><i class="layer-icon backup" aria-hidden="true"></i>Backup</button>
+      <button type="button" data-layer="warnings" aria-pressed="true"><i class="layer-icon warnings" aria-hidden="true"></i>Warnings</button>
+    </div>
+    <button class="layer-info" id="layer-info" aria-label="Open layer information"><i class="info-symbol" aria-hidden="true">i</i><span>Layer info</span></button>
+  </div>
+
+  <main class="workspace">
+    <section class="map" aria-label="Installation map">
+      <nav class="mapbar" aria-label="Map location">
+        <div id="breadcrumbs"><button type="button" data-frame="installation">Installation</button><span class="trail-divider" aria-hidden="true">/</span><span aria-current="location">Overview</span></div>
+        <span class="sample" id="sample-status" aria-label="Sampling every second"><i class="sample-tick" aria-hidden="true"></i><span id="sample-text">1 s sampling</span></span>
+      </nav>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Topology canvas. Use arrow keys to pan, plus or minus to zoom, and zero to fit the map.">
+        <div class="world" id="world" data-level="overview"></div>
+      </div>
+      <div class="mapfoot">
+        <div class="map-key" aria-label="Map key">
+          <span><i class="machine-key"></i>Machine</span>
+          <span><i class="vm-key"></i>Virtual machine</span>
+          <span><i class="service-key"></i>Workload</span>
+        </div>
+        <div class="camera">
+          <button class="fit" id="fit" aria-label="Fit installation" title="Fit installation (0)"><i class="icon fit-icon" aria-hidden="true"></i><span>Fit</span></button>
+          <div class="stepper" role="group" aria-label="Zoom">
+            <button class="icon-button" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <output id="zoom-readout" aria-label="Map scale">100%</output>
+            <button class="icon-button" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="inspector" id="inspector" aria-labelledby="inspector-title" tabindex="-1">
+      <div id="inspect-content"></div>
+    </aside>
+  </main>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

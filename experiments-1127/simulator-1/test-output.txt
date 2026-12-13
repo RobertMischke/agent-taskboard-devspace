@@ -1,0 +1,1 @@
+PASS: dependency integration before every coding admission; pool capacity and draining; same seed yields identical full run. 27447 card journeys, 67301 event snapshots across 550 scenarios; quota, immutability, three forced escalations and chunking also pass.

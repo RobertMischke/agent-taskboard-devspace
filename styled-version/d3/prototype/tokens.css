@@ -1,0 +1,196 @@
+/* Theme-independent contracts inherit into both themes. Geometry for SVG drawings uses viewBox coordinates. */
+:root {
+  --font-ui:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk", var(--font-ui);
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --studio-bg-surface: #ffffff;
+  --studio-bg-editor: #ffffff;
+  --studio-bg-sidebar: #f8f8f8;
+  --studio-card-bg: var(--studio-bg-surface);
+  --studio-fg: #333333;
+  --studio-fg-strong: #1a1a1a;
+  --studio-fg-dim: #555555;
+  --studio-border: #e1e1e1;
+  --studio-border-strong: #d4d4d4;
+  --studio-field-border: #888888;
+  --studio-brand-royal: #2c50d0;
+  --studio-on-brand: #fff;
+  --studio-focus: #2c50d0;
+  --studio-link: #2c50d0;
+  --studio-bg-selected: #f1f5f9;
+  --studio-bg-hover: #f3f3f3;
+  --studio-status-success: #116432;
+  --studio-status-warning: #7b3d08;
+  --studio-status-danger: #b91c1c;
+  --studio-status-running: #1d4ed8;
+  --studio-status-info: #0f766e;
+  --studio-accent-4-strong: #6d28d9;
+  --model-family-claude: #c2410c;
+  --model-family-codex: #0369a1;
+  --model-family-gemini: #6d28d9;
+  --studio-scrim: rgba(2, 6, 23, 0.5);
+  --studio-floating-shadow: 0 8px 32px rgba(2, 6, 23, 0.15);
+  --studio-spacing-1: 4px;
+  --studio-spacing-2: 8px;
+  --studio-spacing-3: 12px;
+  --studio-spacing-4: 16px;
+  --studio-spacing-5: 24px;
+  --studio-spacing-7: 48px;
+  --studio-font-size-sm: 12px;
+  --studio-font-size-md: 13px;
+  --studio-font-size-lg: 14px;
+  --studio-font-size-xl: 18px;
+  --studio-font-size-2xl: 20px;
+  --studio-card-meta-size: 11px;
+  --studio-card-title-size: 15px;
+  --studio-statement-size: clamp(32px, 3.25vw, 50px);
+  --studio-inspector-title: 25px;
+  --studio-weight-regular: 400;
+  --studio-weight-medium: 500;
+  --studio-weight-bold: 600;
+  --studio-weight-heavy: 700;
+  --studio-leading-tight: 1.08;
+  --studio-leading-normal: 1.45;
+  --studio-tracking-tight: -0.045em;
+  --studio-tracking-label: 0.085em;
+  --studio-card-radius: 8px;
+  --studio-action-radius-sm: 6px;
+  --studio-pill-radius: 999px;
+  --studio-line: 1px;
+  --studio-focus-width: 2px;
+  --studio-focus-offset: 2px;
+  --studio-motion-fast: 140ms;
+  --studio-motion-curve: ease-out;
+  --studio-motion-none: 0ms;
+  --studio-rail-width: 70px;
+  --studio-inspector-width: 302px;
+  --studio-inspector-min: 240px;
+  --studio-inspector-max: 420px;
+  --studio-header-height: 56px;
+  --studio-footer-height: 34px;
+  --studio-toolbar-control: 34px;
+  --studio-touch: 44px;
+  --studio-icon-sm: 16px;
+  --studio-icon-md: 20px;
+  --studio-logo-size: 32px;
+  --studio-dot-size: 7px;
+  --studio-marker-size: 26px;
+  --studio-pane-pad: clamp(18px, 2.25vw, 36px);
+  --studio-menu-width: 210px;
+  --studio-dialog-width: 460px;
+  --studio-sample-min: 250px;
+  --studio-lane-gap: 12px;
+  --studio-resizer-width: 8px;
+  --studio-rail-label: 10px;
+  --studio-z-bar: 3;
+  --studio-z-float: 5;
+  --studio-z-sheet: 7;
+  --studio-sheet-width: min(90vw, 360px);
+  --studio-filter-max: 240px;
+  --studio-progress-height: 4px;
+  --studio-footer-meter: 42px;
+  --studio-diagram-label: 11px;
+  --studio-diagram-count: 24px;
+  --studio-pop-max: 65vh;
+  --studio-tile-min: 136px;
+  --studio-fill: 100%;
+  --studio-view: 100dvh;
+}
+[data-studio-theme="dark"] {
+  color-scheme: dark;
+  --studio-bg-surface: #0f0f1a;
+  --studio-bg-editor: #0f0f1a;
+  --studio-bg-sidebar: #181825;
+  --studio-card-bg: #1e1e2e;
+  --studio-fg: #e2e8f0;
+  --studio-fg-strong: #f8fafc;
+  --studio-fg-dim: #94a3b8;
+  --studio-border: #313244;
+  --studio-border-strong: #45475a;
+  --studio-field-border: #7f849c;
+  --studio-focus: #93c5fd;
+  --studio-link: #93c5fd;
+  --studio-bg-selected: #252537;
+  --studio-bg-hover: #252537;
+  --studio-status-success: #86efac;
+  --studio-status-warning: #fcd34d;
+  --studio-status-danger: #fda4af;
+  --studio-status-running: #93c5fd;
+  --studio-status-info: #94e2d5;
+  --studio-accent-4-strong: #c4b5fd;
+  --model-family-claude: #fab387;
+  --model-family-codex: #89dceb;
+  --model-family-gemini: #cba6f7;
+  --studio-scrim: rgba(2, 6, 23, 0.7);
+  --studio-floating-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --studio-motion-fast: var(--studio-motion-none);
+  }
+}
+
+:root {
+  --studio-layout: wide;
+  --studio-column-count: 3;
+  --studio-half: 50%;
+  --studio-gutter: 2px;
+  --studio-modal-inset: min(6vw, 32px);
+}
+@media (max-width: 1199px) {
+  :root {
+    --studio-layout: compact;
+    --studio-inspector-width: 248px;
+    --studio-rail-width: 58px;
+    --studio-pane-pad: 18px;
+    --studio-column-count: 2;
+  }
+}
+@media (max-width: 759px) {
+  :root {
+    --studio-layout: phone;
+    --studio-header-height: 50px;
+    --studio-pane-pad: 16px;
+    --studio-column-count: 1;
+    --studio-touch: 44px;
+    --studio-footer-height: 30px;
+  }
+}
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --studio-inspector-leading: 1.16;
+  --studio-card-title-lh: 1.3;
+  --studio-card-tracking: -0.015em;
+  --studio-hover-brightness: 1.08;
+  --studio-overlay-max: 90vw;
+  --studio-reading-width: 65ch;
+  --studio-skip-offset: -120%;
+  --studio-grid-identity-width: 39%;
+  --studio-grid-mobile-identity-width: 54%;
+  --studio-fact-label-share: 0.8fr;
+  --studio-fact-value-share: 1.2fr;
+  --elevation-popover: var(--studio-floating-shadow);
+  --elevation-modal: var(--studio-floating-shadow);
+}

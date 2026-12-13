@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "view": "backup",
+  "blocks": [
+    {
+      "type": "headline",
+      "source": "backup.proof",
+      "verdict": "Recovery still needs a witnessed restore.",
+      "attribution": {
+        "author": "Operations warden",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-28T07:45:00Z",
+        "sources": [
+          "backup.proof",
+          "backup.history"
+        ]
+      }
+    },
+    {
+      "type": "comparison",
+      "source": "backup.history"
+    },
+    {
+      "type": "assessment",
+      "source": "backup.proof",
+      "text": "The archive contract covers installation state and sealed secrets. To call this installation recoverable, I need to trace one archive from creation through an off-host copy to sign-in on a clean host.",
+      "attribution": {
+        "author": "Operations warden",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-28T07:45:00Z",
+        "sources": [
+          "backup.proof",
+          "backup.coverage"
+        ]
+      }
+    },
+    {
+      "type": "factTable",
+      "source": "backup.proof"
+    },
+    {
+      "type": "rankedList",
+      "source": "backup.proof",
+      "items": [
+        {
+          "importance": 95,
+          "action": "Read the schedule and last good archive ID. If either is missing, configure the schedule and record the first completed archive."
+        },
+        {
+          "importance": 90,
+          "action": "Match that archive ID to the off-host receipt and have the owner confirm independent recovery-key escrow."
+        },
+        {
+          "importance": 85,
+          "action": "Restore that copy on a clean host. Record sign-in, task and secret checks, elapsed time and the archive ID."
+        }
+      ],
+      "attribution": {
+        "author": "Operations warden",
+        "model": "gpt-6.2-sol",
+        "writtenAt": "2026-11-27T07:45:00Z",
+        "expiresAt": "2026-11-28T07:45:00Z",
+        "sources": [
+          "backup.proof",
+          "backup.coverage",
+          "backup.history"
+        ]
+      }
+    },
+    {
+      "type": "factTable",
+      "source": "backup.coverage"
+    },
+    {
+      "type": "factTable",
+      "source": "recovery.risks"
+    }
+  ]
+}

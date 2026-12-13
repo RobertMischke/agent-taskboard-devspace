@@ -1,0 +1,305 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:studio:research:system-view:1.0",
+  "title": "Persona system view 1.0",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "view": {
+      "enum": [
+        "backup",
+        "capacity",
+        "gates"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/block"
+      },
+      "minItems": 1,
+      "maxItems": 24
+    }
+  },
+  "required": [
+    "version",
+    "view",
+    "blocks"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]{0,47}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 480,
+      "pattern": "^(?=.*\\S)[^<>\\u0000-\\u001f]+$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "attribution": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/text"
+        },
+        "model": {
+          "$ref": "#/definitions/text"
+        },
+        "writtenAt": {
+          "$ref": "#/definitions/utc"
+        },
+        "expiresAt": {
+          "$ref": "#/definitions/utc"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/source"
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "author",
+        "model",
+        "writtenAt",
+        "expiresAt",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/text"
+        },
+        "importance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "action",
+        "importance"
+      ],
+      "additionalProperties": false
+    },
+    "headline": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "headline"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "attribution": {
+          "$ref": "#/definitions/attribution"
+        },
+        "verdict": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "attribution",
+        "verdict"
+      ],
+      "additionalProperties": false
+    },
+    "factTable": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "factTable"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        }
+      },
+      "required": [
+        "type",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "assessment"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "attribution": {
+          "$ref": "#/definitions/attribution"
+        },
+        "text": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "attribution",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "rankedList": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "rankedList"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "attribution": {
+          "$ref": "#/definitions/attribution"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/item"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "attribution",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "diagram"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        }
+      },
+      "required": [
+        "type",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "warning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "warning"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "attribution": {
+          "$ref": "#/definitions/attribution"
+        },
+        "text": {
+          "$ref": "#/definitions/text"
+        },
+        "action": {
+          "$ref": "#/definitions/text"
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "attribution",
+        "text",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "comparison"
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        }
+      },
+      "required": [
+        "type",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/headline"
+        },
+        {
+          "$ref": "#/definitions/factTable"
+        },
+        {
+          "$ref": "#/definitions/assessment"
+        },
+        {
+          "$ref": "#/definitions/rankedList"
+        },
+        {
+          "$ref": "#/definitions/diagram"
+        },
+        {
+          "$ref": "#/definitions/warning"
+        },
+        {
+          "$ref": "#/definitions/comparison"
+        }
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "view": {
+          "enum": [
+            "backup",
+            "capacity",
+            "gates"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {},
+          "minItems": 1,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "version",
+        "view",
+        "blocks"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
