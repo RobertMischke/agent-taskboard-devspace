@@ -294,6 +294,7 @@
     tasks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/></svg>',
     projects: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     decisions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5 12 5 5L20 7"/></svg>',
+    progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19h16M4 15l4-4 4 3 6-7"/><circle cx="18" cy="7" r="1.5"/></svg>',
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     branch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5c0 4-12 3-12 7"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
@@ -410,6 +411,7 @@
           ${navLink('#tasks', 'tasks', 'Taskboard', SVGS.tasks, openTasks)}
           ${navLink('#projects', 'projects', 'Projects', SVGS.projects, ws.projectCount)}
           ${navLink('#decisions/activity', 'decisions', 'Decisions', SVGS.decisions)}
+          ${navLink('#progress', 'progress', 'Progress &amp; Story', SVGS.progress, 4)}
           ${navLink('#chat', 'chat', 'Chat', SVGS.chat, chatCount)}
         </div>
         <div class="nav-group">
@@ -461,6 +463,7 @@
           ${navLink('#overview', 'overview', 'Overview', SVGS.overview)}
           ${navLink('#tasks', 'tasks', 'Taskboard', SVGS.tasks, cfg.counts.tasks)}
           ${navLink('#decisions/activity', 'decisions', 'Decisions', SVGS.decisions)}
+          ${navLink('#progress', 'progress', 'Progress &amp; Story', SVGS.progress, 4)}
           ${navLink('#chat', 'chat', 'Chat', SVGS.chat, cfg.counts.chats)}
         </div>
 
